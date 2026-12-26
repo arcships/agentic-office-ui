@@ -2,6 +2,7 @@
   <div
     ref="scrollContainerRef"
     class="docx-viewer-root"
+    tabindex="0"
     :data-docx-page-count="pageCount"
     :data-docx-paragraph-count="documentParagraphCount"
     :data-docx-active-node-index="activeParagraphNodeIndex"
@@ -248,6 +249,12 @@ export interface DocxViewerRootProps {
    * the same way and switching modes can stay on the current page.
    */
   viewMode?: DocxViewMode
+  /**
+   * When `true` (default) in `spread` mode at default 100% zoom, automatically
+   * scales the two-page pair down to fit the measured container width so neither
+   * page clips past the right edge. Set to `false` after an explicit user zoom.
+   */
+  spreadAutoFit?: boolean
   /** `null` follows the controller flag; `false` always hides. */
   showTrackedChanges?: boolean | null
   /**
@@ -314,6 +321,7 @@ const props = withDefaults(
     showComments: null,
     fitMode: null,
     viewMode: "continuous",
+    spreadAutoFit: true,
   }
 )
 
@@ -470,7 +478,7 @@ const measuredPageHeights = ref<Record<number, { heightPx: number; layoutKey: st
 // paragraph hosts; table rows come from table hosts; page content heights come
 // from the page body. A bounded convergence gate decides whether another pass
 // is allowed, and resets whenever the document/layout changes.
-const PAGINATION_MEASUREMENT_MAX_ITERATIONS = 3
+const PAGINATION_MEASUREMENT_MAX_ITERATIONS = 4
 const TABLE_SLICE_REPAIR_MAX_PASSES = 3
 let tableSliceRepairPasses = 0
 const PAGINATION_MEASUREMENT_TOLERANCE_PX = 1
@@ -911,6 +919,13 @@ const fitZoom = computed(() => {
   if (!baseDocumentLayout.value) return 1
   const pageWidth = baseDocumentLayout.value.pageWidthPx
   if (!pageWidth || pageWidth <= 0) return 1
+  if (viewMode.value === "spread") {
+    // In spread mode, fit both pages plus the gap and any column gutters side
+    // by side so neither page clips behind the thumbnail rail or past the right edge.
+    const spreadWidth = pageWidth * 2 + SPREAD_COLUMN_GAP + gutterScreenWidthPx.value * 2
+    const spreadAvailable = Math.max(200, containerWidth.value - FIT_ZOOM_SIDE_PAD)
+    return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, spreadAvailable / spreadWidth))
+  }
   // The annotation gutter is part of the horizontal footprint; reserve its
   // screen-space width so fit-width does not introduce a horizontal scrollbar
   // when it is visible.
@@ -933,10 +948,28 @@ const fitPageZoom = computed(() => {
   )
 })
 
+const spreadZoomOverridden = ref(false)
+watch(
+  () => props.zoomScale,
+  (next, previous) => {
+    if (viewMode.value === "spread" && previous !== undefined && next !== previous) {
+      spreadZoomOverridden.value = true
+    }
+  },
+)
+
 const zoomFactor = computed(() => {
   if (fitMode.value === "page") return fitPageZoom.value
   if (fitMode.value === "width") return fitZoom.value
   if (props.fitWidth) return fitZoom.value
+  if (
+    viewMode.value === "spread" &&
+    props.spreadAutoFit !== false &&
+    !spreadZoomOverridden.value &&
+    props.zoomScale === 100
+  ) {
+    return Math.min(1, fitZoom.value)
+  }
   return Math.min(2, Math.max(0.5, props.zoomScale / 100))
 })
 
@@ -1609,11 +1642,15 @@ function pageWrapperStyle(entry: VisiblePageEntry): Record<string, string | numb
   const offsetPx = row && position >= 0
     ? Math.round(row.pageLeftsPx[position] + row.pageWidthsPx[position] / 2 - row.widthPx / 2)
     : 0
-  // When the paper is wider than the scroll viewport, the reference centres
-  // it on the viewport (negative overflow), not on the min-width spacer.
+  // When the paper (or two-page spread) overflows the scroll viewport, keep it
+  // anchored to the spacer instead of applying a negative delta that shifts
+  // the left page past scrollLeft = 0 (behind the thumbnail sidebar).
   const spacerWidthPx = Math.max(containerWidth.value, viewLayout.value.maxRowWidthPx + PAGE_SIDE_PADDING)
+  const overflowsViewport = viewLayout.value.maxRowWidthPx + PAGE_SIDE_PADDING > containerWidth.value
   const viewportClientWidthPx = containerWidth.value + 32
-  const centeringDeltaPx = Math.round((viewportClientWidthPx - spacerWidthPx) / 2 - 16)
+  const centeringDeltaPx = overflowsViewport || viewMode.value === "spread"
+    ? 0
+    : Math.round((viewportClientWidthPx - spacerWidthPx) / 2 - 16)
   const leftPx = offsetPx + centeringDeltaPx
   return {
     position: "absolute",
@@ -1684,15 +1721,38 @@ function snapSinglePage(): boolean {
 }
 
 function updateVisibleRange(): void {
-  const visibleIndexes = new Set(normalViewerRows.value.flatMap(row => row.pageIndexes))
-  const entries = visiblePageEntries.value.filter(entry => visibleIndexes.has(entry.pageIndex))
-  if (entries.length === 0) {
+  const layout = viewLayout.value
+  if (pageCount.value === 0 || layout.rows.length === 0) {
     emit("visiblePageRange", { startPageIndex: 0, endPageIndex: -1 })
     return
   }
+  // Never derive the visible page range from `normalViewerRows`: during
+  // initial measurement passes `renderEveryPage` mounts every page at once,
+  // which previously emitted `{ startPageIndex: 0, endPageIndex: 12 }` and
+  // made the viewer report "Page 7 of 13" while showing Page 1.
+  const top = Math.max(0, scrollTop.value)
+  const height = Math.max(0, viewportHeight.value)
+  // At the top of the document, always anchor to Page 1 (even if the viewport
+  // is taller than a short first page).
+  const anchorRowIndex = top <= PAGE_TOP_PADDING
+    ? 0
+    : docxRowIndexAtOffset(layout.rows, top, height)
+  const anchorRow = anchorRowIndex >= 0 ? layout.rows[anchorRowIndex] : layout.rows[0]
+  const indexes = anchorRow?.pageIndexes ?? []
+  if (indexes.length === 0) {
+    emit("visiblePageRange", { startPageIndex: 0, endPageIndex: -1 })
+    return
+  }
+  if (layout.mode === "spread") {
+    emit("visiblePageRange", {
+      startPageIndex: indexes[0],
+      endPageIndex: indexes[indexes.length - 1],
+    })
+    return
+  }
   emit("visiblePageRange", {
-    startPageIndex: entries[0].pageIndex,
-    endPageIndex: entries[entries.length - 1].pageIndex,
+    startPageIndex: indexes[0],
+    endPageIndex: indexes[0],
   })
 }
 
@@ -1745,6 +1805,20 @@ function scrollPageIntoView(pageIndex: number, behavior: ScrollBehavior = "smoot
   scrollTop.value = top
   scrollContainerTo(container, top, behavior)
 }
+
+watch(
+  () => props.viewMode,
+  () => {
+    spreadZoomOverridden.value = false
+    const container = scrollContainerRef.value
+    if (container && viewMode.value === "spread") {
+      container.scrollLeft = 0
+    }
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => updateVisibleRange())
+    }
+  },
+)
 
 function scheduleBookmarkHighlightClear(): void {
   if (bookmarkHighlightTimer !== undefined) clearTimeout(bookmarkHighlightTimer)
@@ -1919,27 +1993,48 @@ function pageIdentityKey(pageIndex: number): string {
  */
 const PAGINATION_MEASUREMENT_FLUSH_DELAY_MS = 120
 
+let measurementFlushFrameHandle: number | undefined
+
 function schedulePaginationMeasurementFlush(): void {
-  if (measurementFlushScheduled) return
+  // Trailing debounce keeps active typing/undo/redo bursts smooth instead of
+  // running a synchronous pagination feedback pass mid-keystroke.
+  if (measurementFlushHandle !== undefined) {
+    clearTimeout(measurementFlushHandle)
+    measurementFlushHandle = undefined
+  }
+  if (measurementFlushFrameHandle !== undefined && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(measurementFlushFrameHandle)
+    measurementFlushFrameHandle = undefined
+  }
   measurementFlushScheduled = true
   measurementFlushHandle = setTimeout(() => {
-    measurementFlushScheduled = false
     measurementFlushHandle = undefined
-    flushPaginationMeasurementFeedback()
-    // The loop just asked for a repaginate: observe the re-rendered plan once
-    // more so the published state can settle on `converged` instead of staying
-    // on the last `repaginating` decision.
-    if (paginationState.value === "repaginating") {
-      schedulePaginationMeasurementFlush()
+    const runFlush = (): void => {
+      measurementFlushFrameHandle = undefined
+      measurementFlushScheduled = false
+      flushPaginationMeasurementFeedback()
+      // The loop just asked for a repaginate: observe the re-rendered plan once
+      // more so the published state can settle on `converged` instead of staying
+      // on the last `repaginating` decision.
+      if (paginationState.value === "repaginating") {
+        schedulePaginationMeasurementFlush()
+      }
     }
+    if (typeof requestAnimationFrame === "function") {
+      measurementFlushFrameHandle = requestAnimationFrame(runFlush)
+      return
+    }
+    runFlush()
   }, PAGINATION_MEASUREMENT_FLUSH_DELAY_MS)
 }
 
 function onParagraphMeasure(nodeIndex: number, heightPx: number): void {
   if (!Number.isFinite(heightPx) || heightPx <= 0) return
+  const rounded = Math.round(heightPx)
+  if (measuredParagraphHeightsPxByNodeIndex.value[nodeIndex] === rounded) return
   measuredParagraphHeightsPxByNodeIndex.value = {
     ...measuredParagraphHeightsPxByNodeIndex.value,
-    [nodeIndex]: Math.round(heightPx),
+    [nodeIndex]: rounded,
   }
   schedulePaginationMeasurementFlush()
 }
@@ -2126,10 +2221,30 @@ const layoutOptionsKey = computed(() => JSON.stringify(props.layoutOptions ?? nu
 
 
 
+function resetAllPaginationMeasurements(): void {
+  measuredPageHeights.value = {}
+  measuredParagraphHeightsPxByNodeIndex.value = {}
+  measuredTableRowHeightsPxByNodeIndex.value = {}
+  tableRowMeasurementAccumulator.clear()
+  for (const index of Object.keys(tableRowOccupiedSpansByNodeIndex)) delete tableRowOccupiedSpansByNodeIndex[Number(index)]
+  measuredPageContentHeights.value = {}
+  paginationMeasurementFeedback.value = undefined
+  // A fresh document starts its measurement pass from scratch.
+  measureAllPages.value = true
+  measurementFlushCount = 0
+  tableSliceRepairPasses = 0
+  paginationMeasurementLoop = createPaginationMeasurementLoop()
+  paginationState.value = "idle"
+  paginationIterations.value = 0
+  paginationTargetReached.value = false
+  pendingPaginationScrollAnchor = undefined
+}
+
 // A new document (or a new pagination layout) invalidates every cached height:
 // only mounted pages re-measure, so stale values would corrupt offsets for all
-// virtualized pages until each one has been visited. It also starts a fresh
-// convergence run with the new document's advisory page-count target.
+// virtualized pages until each one has been visited. Incremental edits (typing,
+// formatting, undo/redo) on the same document only invalidate the changed node
+// entries instead of triggering a full-document `measureAllPages = true` remount.
 watch(
   () => [
     props.model,
@@ -2138,23 +2253,84 @@ watch(
     effectiveRevisionDisplay.value,
     trackedChangesVisible.value,
   ] as const,
-  () => {
-    measuredPageHeights.value = {}
-    measuredParagraphHeightsPxByNodeIndex.value = {}
-    measuredTableRowHeightsPxByNodeIndex.value = {}
-    tableRowMeasurementAccumulator.clear()
-    for (const index of Object.keys(tableRowOccupiedSpansByNodeIndex)) delete tableRowOccupiedSpansByNodeIndex[Number(index)]
+  (next, previous) => {
+    if (!previous) {
+      resetAllPaginationMeasurements()
+      return
+    }
+    const [nextModel, nextNonce, nextLayout, nextRevDisplay, nextTracked] = next
+    const [prevModel, prevNonce, prevLayout, prevRevDisplay, prevTracked] = previous
+    const layoutOrDocChanged =
+      nextNonce !== prevNonce ||
+      nextLayout !== prevLayout ||
+      nextRevDisplay !== prevRevDisplay ||
+      nextTracked !== prevTracked ||
+      nextModel.metadata.sectionPropertiesXml !== prevModel.metadata.sectionPropertiesXml
+    if (layoutOrDocChanged) {
+      resetAllPaginationMeasurements()
+      return
+    }
+    if (nextModel === prevModel) return
+
+    const prevLen = prevModel.nodes.length
+    const nextLen = nextModel.nodes.length
+    const commonLen = Math.min(prevLen, nextLen)
+    const changedIndexes: number[] = []
+    for (let i = 0; i < commonLen; i += 1) {
+      if (nextModel.nodes[i] !== prevModel.nodes[i]) {
+        changedIndexes.push(i)
+      }
+    }
+    // Without a controller nonce, treat wholesale model replacement as a new doc.
+    const wholesaleReplace =
+      props.controller === undefined &&
+      changedIndexes.length > Math.max(2, Math.floor(Math.max(prevLen, nextLen) * 0.25))
+    if (wholesaleReplace) {
+      resetAllPaginationMeasurements()
+      return
+    }
+
+    // Incremental edit / Undo / Redo: keep untouched measurements warm and do
+    // NOT toggle `measureAllPages = true` (eliminates full-doc remount spikes).
+    let paraDirty = false
+    let tableDirty = false
+    const nextPara = { ...measuredParagraphHeightsPxByNodeIndex.value }
+    const nextTable = { ...measuredTableRowHeightsPxByNodeIndex.value }
+    if (prevLen !== nextLen) {
+      const firstChanged = changedIndexes[0] ?? commonLen
+      for (const key of Object.keys(nextPara)) {
+        const idx = Number(key)
+        if (idx >= firstChanged) {
+          delete nextPara[idx]
+          paraDirty = true
+        }
+      }
+      for (const key of Object.keys(nextTable)) {
+        const idx = Number(key)
+        if (idx >= firstChanged) {
+          delete nextTable[idx]
+          tableRowMeasurementAccumulator.delete(idx)
+          delete tableRowOccupiedSpansByNodeIndex[idx]
+          tableDirty = true
+        }
+      }
+    } else {
+      for (const idx of changedIndexes) {
+        if (idx in nextPara) {
+          delete nextPara[idx]
+          paraDirty = true
+        }
+        if (idx in nextTable) {
+          delete nextTable[idx]
+          tableRowMeasurementAccumulator.delete(idx)
+          delete tableRowOccupiedSpansByNodeIndex[idx]
+          tableDirty = true
+        }
+      }
+    }
+    if (paraDirty) measuredParagraphHeightsPxByNodeIndex.value = nextPara
+    if (tableDirty) measuredTableRowHeightsPxByNodeIndex.value = nextTable
     measuredPageContentHeights.value = {}
-    paginationMeasurementFeedback.value = undefined
-    // A fresh document starts its measurement pass from scratch.
-    measureAllPages.value = true
-    measurementFlushCount = 0
-    tableSliceRepairPasses = 0
-    paginationMeasurementLoop = createPaginationMeasurementLoop()
-    paginationState.value = "idle"
-    paginationIterations.value = 0
-    paginationTargetReached.value = false
-    pendingPaginationScrollAnchor = undefined
   }
 )
 
@@ -2318,6 +2494,10 @@ onUnmounted(() => {
   bookmarkNoticeTimer = undefined
   if (measurementFlushHandle !== undefined) clearTimeout(measurementFlushHandle)
   measurementFlushHandle = undefined
+  if (measurementFlushFrameHandle !== undefined && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(measurementFlushFrameHandle)
+  }
+  measurementFlushFrameHandle = undefined
   touchGestures.reset()
   const container = scrollContainerRef.value
   container?.removeEventListener("pointerdown", onTouchPointerDown)

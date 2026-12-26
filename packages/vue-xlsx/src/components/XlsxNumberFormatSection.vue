@@ -32,7 +32,9 @@
     </label>
     <p class="xlsx-authoring__hint" data-testid="xlsx-number-format-preview">
       {{ m.xlsx.authoring.numberFormat.preview }}: <strong>{{ preview }}</strong>
-      <code data-testid="xlsx-number-format-code">{{ pattern }}</code>
+      <template v-if="pattern !== preview">
+        · <code data-testid="xlsx-number-format-code">{{ pattern }}</code>
+      </template>
     </p>
     <div class="xlsx-authoring__actions">
       <button

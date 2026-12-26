@@ -2,7 +2,7 @@
   <div class="page" data-testid="docx-viewer-page">
     <header class="product-header">
       <div>
-        <h2>Word / OpenDocument 文档查看器</h2>
+        <h1>Word / OpenDocument 文档查看器</h1>
         <p class="desc">打开 Word 或 OpenDocument 文本文档后，可翻页、缩放、查看缩略图和下载原文件；OpenDocument 以只读方式打开，不提供 DOCX 导出。</p>
       </div>
       <div class="controls control-panel product-actions">
@@ -107,7 +107,7 @@
     </div>
 
     <details class="runtime-details" data-testid="docx-runtime-details">
-      <summary>运行配置与诊断</summary>
+      <summary data-testid="docx-runtime-summary">运行配置与诊断</summary>
       <fieldset class="runtime-config" data-testid="docx-runtime-config">
         <legend>DOCX 运行配置</legend>
         <label>
@@ -129,7 +129,7 @@
         <button data-testid="apply-docx-runtime" type="button" @click="applyRuntimeConfig">应用运行配置</button>
       </fieldset>
       <section class="source-graph" data-testid="docx-source-graph">
-        <h3>源文档图：保留 vs 近似</h3>
+        <h2>源文档图：保留 vs 近似</h2>
         <p v-if="!sourceGraph" data-testid="docx-source-graph-empty" class="source-graph-empty">
           尚未收到源文档图。导入成功后，这里会列出部件字节范围和保留/近似特性。
         </p>
@@ -140,7 +140,7 @@
           </p>
           <div class="source-graph-features">
             <div data-testid="docx-preserved-only-features" data-support="preserved_only">
-              <h4>仅保留（preserved_only）</h4>
+              <h3>仅保留（preserved_only）</h3>
               <ul>
                 <li v-for="feature in preservedOnlyFeatures" :key="`${feature.partName}:${feature.feature}`" :data-feature="feature.feature">
                   <code>{{ feature.feature }}</code> × {{ feature.occurrences }} — {{ feature.partName }}
@@ -149,7 +149,7 @@
               <p v-if="preservedOnlyFeatures.length === 0">无</p>
             </div>
             <div data-testid="docx-approximate-features" data-support="approximate_rendering">
-              <h4>近似渲染（approximate_rendering）</h4>
+              <h3>近似渲染（approximate_rendering）</h3>
               <ul>
                 <li v-for="feature in approximateFeatures" :key="`${feature.partName}:${feature.feature}`" :data-feature="feature.feature">
                   <code>{{ feature.feature }}</code> × {{ feature.occurrences }} — {{ feature.partName }}
@@ -178,7 +178,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, shallowRef } from "vue"
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue"
 import { useRoute } from "vue-router"
 import type { DocxRevisionDisplay } from "@arcships/docx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -251,6 +251,9 @@ const showUpload = ref(true)
 const showDownload = ref(true)
 const defaultThumbnailsOpen = ref(false)
 const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  isDark.value = readDemoTheme() === "dark"
+})
 const defaultZoom = ref(100)
 const viewMode = ref<import("@arcships/vue-docx").DocxViewMode>("continuous")
 const zoomOptions = [50, 75, 100, 125, 150, 175, 200]
@@ -341,7 +344,13 @@ function createPageRuntime() {
 const runtime = shallowRef(createPageRuntime())
 const viewerKey = computed(() => `${displayName.value}-${loadCounter.value}-${String(defaultThumbnailsOpen.value)}`)
 
-function setError(message: string, code: string): void {
+function setError(message: string, code: string, options?: { clearBuffer?: boolean }): void {
+  if (options?.clearBuffer) {
+    fileBuffer.value = null
+    displayName.value = ""
+    sourceKind.value = "pending"
+    sourceGraph.value = null
+  }
   error.value = message
   errorCode.value = code
   pageState.value = "error"
@@ -397,7 +406,10 @@ async function loadSelectedSample(): Promise<void> {
     if (!isCurrentPageLoad(request)) return
     if (!response.ok) {
       activePageLoad = undefined
-      setError(`Sample file not found: ${fileName}`, "FETCH_FAILED")
+      const message = response.status === 404
+        ? `Sample file not found: ${fileName}`
+        : `Failed to load sample (${fileName}): HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ""}`
+      setError(message, "FETCH_FAILED", { clearBuffer: true })
       recordPageLoadDiagnostic("page-load-error", request)
       return
     }
@@ -409,7 +421,7 @@ async function loadSelectedSample(): Promise<void> {
   } catch (cause) {
     if (!isCurrentPageLoad(request) || fetchController.signal.aborted) return
     activePageLoad = undefined
-    setError(`Failed to load sample: ${String(cause)}`, "FETCH_FAILED")
+    setError(`Failed to load sample: ${String(cause)}`, "FETCH_FAILED", { clearBuffer: true })
     recordPageLoadDiagnostic("page-load-error", request)
   }
 }
@@ -448,7 +460,7 @@ void loadSelectedSample()
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .product-header .desc { margin-bottom: 0; }
@@ -468,8 +480,8 @@ h2 { margin-bottom: 4px; }
 .runtime-config .checkbox-label { flex-direction: row; align-items: center; }
 .runtime-config .checkbox-label input { padding: 0; }
 .source-graph { margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; }
-.source-graph h3 { margin: 0 0 8px; font-size: 13px; }
-.source-graph h4 { margin: 0 0 4px; font-size: 12px; }
+.source-graph h2 { margin: 0 0 8px; font-size: 13px; }
+.source-graph h3 { margin: 0 0 4px; font-size: 12px; }
 .source-graph ul { margin: 0; padding-left: 18px; }
 .source-graph code { overflow-wrap: anywhere; }
 .source-graph-empty { margin: 0; }

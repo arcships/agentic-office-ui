@@ -80,8 +80,23 @@ import {
   ZoomInAreaIcon,
 } from "@hugeicons/core-free-icons"
 import { resolveOfficeMessages, type OfficeMessages } from "@arcships/office-interaction"
-import { HugeIcon, OfficeButton, OfficeIconButton } from "@arcships/vue-ui"
+import { HugeIcon, OfficeButton, OfficeIconButton, SignaturePad } from "@arcships/vue-ui"
 import PdfViewer from "./PdfViewer.vue"
+import { pdfDisplayPointToCanonical } from "../pdf/pdf-coordinate-transform"
+import { usePdfAgentSession } from "../pdf/usePdfAgentSession"
+import type {
+  OfficeSaveLocalOptions,
+  OfficeSaveMode,
+  PdfEditableSession,
+} from "../pdf/pdf-agent"
+import type { PdfAnnotationCreateInput } from "../pdf/pdf-mutation-runtime"
+import type {
+  PdfFormFieldValue,
+  PdfRenderAnnotation,
+  PdfRenderPageInfo,
+  PdfRenderRect,
+  PdfRotation,
+} from "../pdf/pdf-render-runtime"
 import type {
   PdfEditorFeatureFlags,
   PdfEditorLeftPanel,
@@ -243,8 +258,461 @@ const searchOpen = ref(false)
 const searchQuery = ref("")
 const searchResult = ref("")
 const moreOpen = ref(false)
-const dialog = ref<"properties" | "shortcuts" | null>(null)
+const dialog = ref<"properties" | "shortcuts" | "signature" | null>(null)
 const appliedRedactions = ref(0)
+const annotationsList = ref<readonly PdfRenderAnnotation[]>([])
+const formFieldsList = ref<readonly PdfRenderAnnotation[]>([])
+const pendingRedactList = ref<readonly PdfRenderAnnotation[]>([])
+const selectedAnnotationId = ref<string | null>(null)
+const savedSignatures = ref<string[]>([])
+const activeSignatureDataUrl = ref<string | null>(null)
+const draftSignatureDataUrl = ref<string | null>(null)
+const mutationError = ref("")
+const isMutating = ref(false)
+
+interface OverlayDragState {
+  pointerId: number
+  start: { x: number; y: number }
+  current: { x: number; y: number }
+  points: Array<{ x: number; y: number }>
+  page: PdfRenderPageInfo
+  pageIndex: number
+  zoom: number
+  rotation: PdfRotation
+}
+const overlayDrag = ref<OverlayDragState | null>(null)
+
+const nonDrawingTools = new Set(["hand", "zoomArea", "capture"])
+const interactiveOverlayActive = computed(() =>
+  activeTool.value !== null && !nonDrawingTools.has(activeTool.value),
+)
+
+const agentSession = usePdfAgentSession(
+  {
+    getRuntime: () => viewer.value?.getRuntime(),
+    getDocument: () => viewer.value?.getRenderDocument() ?? undefined,
+    onPageMutated: async (pageIndex) => {
+      await viewer.value?.refreshPage(pageIndex)
+      await refreshDocumentMetadataLists()
+    },
+    fileName: () => displayFileName.value,
+    author: () => props.annotationAuthor,
+  },
+  {
+    defaultAuthor: props.annotationAuthor,
+    defaultMode: "review",
+    fileName: props.fileName ?? "document.pdf",
+  },
+)
+
+const canUndo = agentSession.canUndo
+const canRedo = agentSession.canRedo
+const pendingProposals = agentSession.pendingProposals
+
+async function refreshDocumentMetadataLists(): Promise<void> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (!runtime || !doc || typeof runtime.getPageAnnotations !== "function") {
+    annotationsList.value = []
+    formFieldsList.value = []
+    pendingRedactList.value = []
+    appliedRedactions.value = 0
+    return
+  }
+  const allAnnots: PdfRenderAnnotation[] = []
+  const allFields: PdfRenderAnnotation[] = []
+  const allRedacts: PdfRenderAnnotation[] = []
+  for (let i = 0; i < doc.pageCount; i++) {
+    try {
+      const pageItems = await runtime.getPageAnnotations(doc, i)
+      for (const item of pageItems) {
+        if (item.kind === "widget") {
+          allFields.push(item)
+        } else if (item.subtype === "redact") {
+          allRedacts.push(item)
+          allAnnots.push(item)
+        } else if (item.kind !== "link") {
+          allAnnots.push(item)
+        }
+      }
+    } catch {
+      // Ignore transient read errors on individual pages.
+    }
+  }
+  annotationsList.value = allAnnots
+  formFieldsList.value = allFields
+  pendingRedactList.value = allRedacts
+  appliedRedactions.value = allRedacts.length
+}
+
+async function dataUrlToBytes(dataUrl: string): Promise<{ bytes: ArrayBuffer; mimeType: "image/png" | "image/jpeg" }> {
+  const match = dataUrl.match(/^data:(image\/(?:png|jpeg));base64,(.+)$/)
+  if (!match) throw new Error("Unsupported signature image format.")
+  const mimeType = match[1] as "image/png" | "image/jpeg"
+  const binary = atob(match[2])
+  const buffer = new ArrayBuffer(binary.length)
+  const view = new Uint8Array(buffer)
+  for (let i = 0; i < binary.length; i++) view[i] = binary.charCodeAt(i)
+  return { bytes: buffer, mimeType }
+}
+
+async function createAnnotationAt(
+  pageIndex: number,
+  input: PdfAnnotationCreateInput,
+): Promise<PdfRenderAnnotation | undefined> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (!runtime || !doc || typeof runtime.createAnnotation !== "function") return undefined
+  isMutating.value = true
+  mutationError.value = ""
+  try {
+    const created = await runtime.createAnnotation(doc, pageIndex, input, {
+      author: props.annotationAuthor,
+    })
+    const createdId = created.id
+    const savedRaw = typeof runtime.getRawAnnotation === "function"
+      ? await runtime.getRawAnnotation(doc, pageIndex, createdId)
+      : undefined
+    let currentId = createdId
+    agentSession.recordMutation({
+      label: `Add ${input.kind} on page ${pageIndex + 1}`,
+      undo: async () => {
+        if (typeof runtime.removeAnnotation === "function") {
+          await runtime.removeAnnotation(doc, pageIndex, currentId)
+          await viewer.value?.refreshPage(pageIndex)
+          await refreshDocumentMetadataLists()
+        }
+      },
+      redo: async () => {
+        if (savedRaw && typeof runtime.restoreRawAnnotation === "function") {
+          const restored = await runtime.restoreRawAnnotation(doc, pageIndex, savedRaw)
+          currentId = restored.id
+        } else if (typeof runtime.createAnnotation === "function") {
+          const recreated = await runtime.createAnnotation(doc, pageIndex, { ...input, id: currentId }, { author: props.annotationAuthor })
+          currentId = recreated.id
+        }
+        await viewer.value?.refreshPage(pageIndex)
+        await refreshDocumentMetadataLists()
+      },
+    })
+    await viewer.value?.refreshPage(pageIndex)
+    await refreshDocumentMetadataLists()
+    return created
+  } catch (error) {
+    mutationError.value = error instanceof Error ? error.message : String(error)
+    return undefined
+  } finally {
+    isMutating.value = false
+  }
+}
+
+async function removeAnnotationById(pageIndex: number, annotationId: string): Promise<boolean> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (!runtime || !doc || typeof runtime.removeAnnotation !== "function") return false
+  isMutating.value = true
+  mutationError.value = ""
+  try {
+    const savedRaw = typeof runtime.getRawAnnotation === "function"
+      ? await runtime.getRawAnnotation(doc, pageIndex, annotationId)
+      : undefined
+    const ok = await runtime.removeAnnotation(doc, pageIndex, annotationId)
+    if (ok) {
+      if (selectedAnnotationId.value === annotationId) selectedAnnotationId.value = null
+      let currentId = annotationId
+      if (savedRaw) {
+        agentSession.recordMutation({
+          label: `Delete annotation on page ${pageIndex + 1}`,
+          undo: async () => {
+            if (typeof runtime.restoreRawAnnotation === "function") {
+              const restored = await runtime.restoreRawAnnotation(doc, pageIndex, savedRaw)
+              currentId = restored.id
+              await viewer.value?.refreshPage(pageIndex)
+              await refreshDocumentMetadataLists()
+            }
+          },
+          redo: async () => {
+            if (typeof runtime.removeAnnotation === "function") {
+              await runtime.removeAnnotation(doc, pageIndex, currentId)
+              await viewer.value?.refreshPage(pageIndex)
+              await refreshDocumentMetadataLists()
+            }
+          },
+        })
+      }
+      await viewer.value?.refreshPage(pageIndex)
+      await refreshDocumentMetadataLists()
+    }
+    return ok
+  } catch (error) {
+    mutationError.value = error instanceof Error ? error.message : String(error)
+    return false
+  } finally {
+    isMutating.value = false
+  }
+}
+
+async function deleteSelectedAnnotation(): Promise<void> {
+  const id = selectedAnnotationId.value
+  if (!id) return
+  const target = annotationsList.value.find((item) => item.id === id)
+  if (!target) return
+  await removeAnnotationById(target.pageIndex, target.id)
+}
+
+async function updateFormField(
+  field: PdfRenderAnnotation,
+  value: PdfFormFieldValue,
+): Promise<PdfRenderAnnotation | undefined> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (!runtime || !doc || typeof runtime.setFormFieldValue !== "function") return undefined
+  isMutating.value = true
+  mutationError.value = ""
+  try {
+    const prevValue: PdfFormFieldValue = field.fieldType === "checkbox"
+      ? field.fieldValue === "Yes" || field.fieldValue === "true" || field.fieldValue === "On"
+      : (field.fieldValue ?? "")
+    const updated = await runtime.setFormFieldValue(doc, field.pageIndex, field.id, value)
+    agentSession.recordMutation({
+      label: `Edit field ${field.fieldName ?? field.id}`,
+      undo: async () => {
+        if (typeof runtime.setFormFieldValue === "function") {
+          await runtime.setFormFieldValue(doc, field.pageIndex, field.id, prevValue)
+          await viewer.value?.refreshPage(field.pageIndex)
+          await refreshDocumentMetadataLists()
+        }
+      },
+      redo: async () => {
+        if (typeof runtime.setFormFieldValue === "function") {
+          await runtime.setFormFieldValue(doc, field.pageIndex, field.id, value)
+          await viewer.value?.refreshPage(field.pageIndex)
+          await refreshDocumentMetadataLists()
+        }
+      },
+    })
+    await viewer.value?.refreshPage(field.pageIndex)
+    await refreshDocumentMetadataLists()
+    return updated
+  } catch (error) {
+    mutationError.value = error instanceof Error ? error.message : String(error)
+    return undefined
+  } finally {
+    isMutating.value = false
+  }
+}
+
+async function clearFormFieldValues(): Promise<void> {
+  for (const field of formFieldsList.value) {
+    if (field.readOnly) continue
+    if (field.fieldType === "checkbox") {
+      await updateFormField(field, false)
+    } else if (field.fieldType === "text") {
+      await updateFormField(field, "")
+    }
+  }
+}
+
+function handleUndo(): void {
+  agentSession.undo()
+}
+
+function handleRedo(): void {
+  agentSession.redo()
+}
+
+function handleSignatureConfirm(dataUrl: string | null): void {
+  if (!dataUrl) return
+  if (!savedSignatures.value.includes(dataUrl)) {
+    savedSignatures.value = [...savedSignatures.value, dataUrl]
+  }
+  activeSignatureDataUrl.value = dataUrl
+  draftSignatureDataUrl.value = null
+  dialog.value = null
+  activeTool.value = "signature"
+}
+
+function onOverlayPointerDown(
+  event: PointerEvent,
+  page: PdfRenderPageInfo | undefined,
+  pageIndex: number,
+  pageZoom: number,
+  pageRotation: PdfRotation,
+): void {
+  if (!interactiveOverlayActive.value || !page || event.button !== 0) return
+  const target = event.currentTarget as HTMLElement | null
+  if (!target) return
+  const bounds = target.getBoundingClientRect()
+  const point = pdfDisplayPointToCanonical(
+    page,
+    { x: event.clientX - bounds.left, y: event.clientY - bounds.top },
+    pageRotation,
+    pageZoom,
+  )
+  target.setPointerCapture?.(event.pointerId)
+  overlayDrag.value = {
+    pointerId: event.pointerId,
+    start: point,
+    current: point,
+    points: [point],
+    page,
+    pageIndex,
+    zoom: pageZoom,
+    rotation: pageRotation,
+  }
+}
+
+function onOverlayPointerMove(event: PointerEvent): void {
+  const drag = overlayDrag.value
+  if (!drag || drag.pointerId !== event.pointerId) return
+  const target = event.currentTarget as HTMLElement | null
+  if (!target) return
+  const bounds = target.getBoundingClientRect()
+  const point = pdfDisplayPointToCanonical(
+    drag.page,
+    { x: event.clientX - bounds.left, y: event.clientY - bounds.top },
+    drag.rotation,
+    drag.zoom,
+  )
+  drag.current = point
+  if (activeTool.value === "ink" || activeTool.value === "inkHighlighter") {
+    drag.points.push(point)
+  }
+}
+
+async function onOverlayPointerUp(event: PointerEvent): Promise<void> {
+  const drag = overlayDrag.value
+  if (!drag || drag.pointerId !== event.pointerId) return
+  overlayDrag.value = null
+  const tool = activeTool.value
+  if (!tool) return
+
+  const minX = Math.min(drag.start.x, drag.current.x)
+  const minY = Math.min(drag.start.y, drag.current.y)
+  const width = Math.abs(drag.current.x - drag.start.x)
+  const height = Math.abs(drag.current.y - drag.start.y)
+  const rect: PdfRenderRect = {
+    x: minX,
+    y: minY,
+    width: Math.max(width, 24),
+    height: Math.max(height, 16),
+  }
+
+  const selection = viewer.value?.getSelectionState()
+  const selectedRects =
+    selection?.kind === "text" && selection.range.pageIndex === drag.pageIndex && selection.rects.length
+      ? selection.rects
+      : undefined
+
+  if (tool === "highlight" || tool === "underline" || tool === "strikeout" || tool === "squiggly") {
+    const segs = selectedRects ?? [rect]
+    await createAnnotationAt(drag.pageIndex, {
+      kind: tool,
+      rect: segs[0],
+      segmentRects: segs,
+    })
+    viewer.value?.clearSelection()
+    return
+  }
+  if (tool === "textComment") {
+    await createAnnotationAt(drag.pageIndex, {
+      kind: "text",
+      rect: { x: drag.start.x, y: drag.start.y, width: 24, height: 24 },
+      contents: "Note",
+    })
+    return
+  }
+  if (tool === "freeText" || tool === "freeTextCallout") {
+    await createAnnotationAt(drag.pageIndex, {
+      kind: "freeText",
+      rect: { x: minX, y: minY, width: Math.max(width, 140), height: Math.max(height, 36) },
+      contents: "Text",
+    })
+    return
+  }
+  if (tool === "square" || tool === "circle") {
+    await createAnnotationAt(drag.pageIndex, {
+      kind: tool,
+      rect: { x: minX, y: minY, width: Math.max(width, 40), height: Math.max(height, 32) },
+    })
+    return
+  }
+  if (tool === "line" || tool === "lineArrow") {
+    await createAnnotationAt(drag.pageIndex, {
+      kind: tool,
+      rect,
+      start: drag.start,
+      end: drag.current,
+    })
+    return
+  }
+  if (tool === "ink" || tool === "inkHighlighter") {
+    if (drag.points.length < 2) return
+    await createAnnotationAt(drag.pageIndex, {
+      kind: "ink",
+      rect,
+      strokes: [drag.points],
+      strokeWidth: tool === "inkHighlighter" ? 10 : 2,
+      opacity: tool === "inkHighlighter" ? 0.35 : 1,
+    })
+    return
+  }
+  if (tool === "redact" || tool === "redactSelection" || tool === "redactArea") {
+    const segs = selectedRects ?? [rect]
+    await createAnnotationAt(drag.pageIndex, {
+      kind: "redact",
+      rect: segs[0],
+      segmentRects: segs,
+    })
+    viewer.value?.clearSelection()
+    return
+  }
+  if (tool === "signature" || tool === "initials" || tool === "stamp") {
+    const sigUrl = activeSignatureDataUrl.value
+    if (!sigUrl && (tool === "signature" || tool === "initials")) {
+      dialog.value = "signature"
+      return
+    }
+    if (sigUrl) {
+      const { bytes, mimeType } = await dataUrlToBytes(sigUrl)
+      await createAnnotationAt(drag.pageIndex, {
+        kind: "stamp",
+        rect: { x: minX, y: minY, width: Math.max(width, 140), height: Math.max(height, 56) },
+        imageBytes: bytes,
+        mimeType,
+      })
+    } else {
+      await createAnnotationAt(drag.pageIndex, {
+        kind: "stamp",
+        rect: { x: minX, y: minY, width: Math.max(width, 120), height: Math.max(height, 44) },
+      })
+    }
+  }
+}
+
+const overlayPreviewStyle = computed<Record<string, string> | null>(() => {
+  const drag = overlayDrag.value
+  if (!drag || activeTool.value === "ink" || activeTool.value === "inkHighlighter") return null
+  const left = Math.min(drag.start.x, drag.current.x) * drag.zoom
+  const top = Math.min(drag.start.y, drag.current.y) * drag.zoom
+  const width = Math.max(2, Math.abs(drag.current.x - drag.start.x) * drag.zoom)
+  const height = Math.max(2, Math.abs(drag.current.y - drag.start.y) * drag.zoom)
+  return {
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+  }
+})
+
+const overlayInkPath = computed<string>(() => {
+  const drag = overlayDrag.value
+  if (!drag || (activeTool.value !== "ink" && activeTool.value !== "inkHighlighter")) return ""
+  if (drag.points.length < 2) return ""
+  return drag.points
+    .map((p, idx) => `${idx === 0 ? "M" : "L"}${(p.x * drag.zoom).toFixed(1)},${(p.y * drag.zoom).toFixed(1)}`)
+    .join(" ")
+})
 const pageEditing = ref(false)
 const pageInputRef = ref<HTMLInputElement | null>(null)
 const zoomMenuOpen = ref(false)
@@ -305,9 +773,23 @@ const zoomOptions = computed(() => {
   return options
 })
 
+let uploadedObjectUrl: string | undefined
+
+function revokeUploadedObjectUrl(): void {
+  if (!uploadedObjectUrl) return
+  const url = uploadedObjectUrl
+  uploadedObjectUrl = undefined
+  try {
+    URL.revokeObjectURL(url)
+  } catch {
+    // Best-effort revocation.
+  }
+}
+
 watch(
   () => props.src,
   (next) => {
+    revokeUploadedObjectUrl()
     source.value = next ? { kind: "url", url: next } : undefined
     documentState.value = next ? "loading" : "ready"
   },
@@ -366,6 +848,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  revokeUploadedObjectUrl()
   resizeObserver?.disconnect()
   resizeObserver = undefined
   document.removeEventListener("pointerdown", onDocumentPointerDown)
@@ -528,6 +1011,7 @@ function onDocumentLoadSuccess(pages: number): void {
   if (props.defaultZoom === "fit-width" || props.defaultZoom === "fit-page") {
     void nextTick(() => viewer.value?.setFitMode(props.defaultZoom as "fit-width" | "fit-page"))
   }
+  void refreshDocumentMetadataLists()
   emit("document-load-success", { numPages: pages, fileName: props.fileName ?? "document.pdf" })
 }
 
@@ -559,17 +1043,87 @@ function closeSearch(): void {
 function onFileChange(event: Event): void {
   const file = (event.target as HTMLInputElement | null)?.files?.[0]
   if (!file) return
-  source.value = { kind: "url", url: URL.createObjectURL(file) }
+  const nextUrl = URL.createObjectURL(file)
+  revokeUploadedObjectUrl()
+  uploadedObjectUrl = nextUrl
+  source.value = { kind: "url", url: nextUrl }
   documentState.value = "loading"
   ;(event.target as HTMLInputElement).value = ""
 }
 
-function applyRedactions(): void {
-  appliedRedactions.value = 0
+async function applyRedactions(): Promise<void> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (!runtime || !doc || typeof runtime.applyRedactions !== "function") return
+  isMutating.value = true
+  mutationError.value = ""
+  try {
+    const result = await runtime.applyRedactions(doc)
+    for (const p of result.appliedPages) {
+      await viewer.value?.refreshPage(p)
+    }
+    await refreshDocumentMetadataLists()
+  } catch (error) {
+    mutationError.value = error instanceof Error ? error.message : String(error)
+  } finally {
+    isMutating.value = false
+    moreOpen.value = false
+  }
+}
+
+async function clearPendingRedactions(): Promise<void> {
+  for (const redact of [...pendingRedactList.value]) {
+    await removeAnnotationById(redact.pageIndex, redact.id)
+  }
   moreOpen.value = false
 }
 
+async function flattenCurrentPage(pageIndex?: number): Promise<boolean> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (!runtime || !doc || typeof runtime.flattenPage !== "function") return false
+  isMutating.value = true
+  mutationError.value = ""
+  try {
+    const ok = await runtime.flattenPage(doc, pageIndex)
+    await viewer.value?.refreshPage(pageIndex ?? activePage.value - 1)
+    await refreshDocumentMetadataLists()
+    return ok
+  } catch (error) {
+    mutationError.value = error instanceof Error ? error.message : String(error)
+    return false
+  } finally {
+    isMutating.value = false
+    moreOpen.value = false
+  }
+}
+
+async function toBytes(options: { mode?: OfficeSaveMode; signal?: AbortSignal } = {}): Promise<Uint8Array> {
+  return agentSession.toBytes(options)
+}
+
+async function saveToLocal(options: OfficeSaveLocalOptions = {}) {
+  const result = await agentSession.saveToLocal({
+    fileName: options.fileName ?? displayFileName.value,
+    ...options,
+  })
+  return result
+}
+
 async function download(): Promise<void> {
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (runtime && doc && typeof runtime.saveDocument === "function") {
+    try {
+      const bytes = await agentSession.toBytes({ mode: "preserve" })
+      emit("save", bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer, displayFileName.value)
+      await agentSession.saveToLocal({ fileName: displayFileName.value, mode: "preserve" })
+      moreOpen.value = false
+      return
+    } catch (error) {
+      mutationError.value = error instanceof Error ? error.message : String(error)
+    }
+  }
   await viewer.value?.download()
   moreOpen.value = false
 }
@@ -578,6 +1132,64 @@ function print(): void {
   void viewer.value?.print()
   moreOpen.value = false
 }
+
+defineExpose<{
+  agentSession: PdfEditableSession
+  applyAgentTransaction: PdfEditableSession["applyAgentTransaction"]
+  acceptProposal: PdfEditableSession["acceptProposal"]
+  rejectProposal: PdfEditableSession["rejectProposal"]
+  acceptAllProposals: PdfEditableSession["acceptAllProposals"]
+  rejectAllProposals: PdfEditableSession["rejectAllProposals"]
+  undo: () => boolean
+  redo: () => boolean
+  toBytes: typeof toBytes
+  saveToLocal: typeof saveToLocal
+  createAnnotation: typeof createAnnotationAt
+  removeAnnotation: typeof removeAnnotationById
+  setFormFieldValue: (pageIndex: number, annotationId: string, value: PdfFormFieldValue) => Promise<PdfRenderAnnotation | undefined>
+  applyRedactions: (pageIndex?: number) => Promise<void>
+  flattenPage: typeof flattenCurrentPage
+  getAnnotations: (pageIndex?: number) => Promise<readonly PdfRenderAnnotation[]>
+  getFormFields: (pageIndex?: number) => Promise<readonly PdfRenderAnnotation[]>
+  refreshPage: (pageIndex?: number) => Promise<void>
+  getState: PdfEditableSession["getState"]
+}>({
+  agentSession: agentSession.session,
+  applyAgentTransaction: agentSession.applyAgentTransaction,
+  acceptProposal: agentSession.acceptProposal,
+  rejectProposal: agentSession.rejectProposal,
+  acceptAllProposals: agentSession.acceptAllProposals,
+  rejectAllProposals: agentSession.rejectAllProposals,
+  undo: agentSession.undo,
+  redo: agentSession.redo,
+  toBytes,
+  saveToLocal,
+  createAnnotation: createAnnotationAt,
+  removeAnnotation: removeAnnotationById,
+  setFormFieldValue: async (pageIndex, annotationId, value) => {
+    const field = formFieldsList.value.find((f) => f.pageIndex === pageIndex && f.id === annotationId)
+    if (field) return updateFormField(field, value)
+    const runtime = viewer.value?.getRuntime()
+    const doc = viewer.value?.getRenderDocument()
+    if (!runtime || !doc || typeof runtime.setFormFieldValue !== "function") return undefined
+    const updated = await runtime.setFormFieldValue(doc, pageIndex, annotationId, value)
+    await viewer.value?.refreshPage(pageIndex)
+    await refreshDocumentMetadataLists()
+    return updated
+  },
+  applyRedactions: async () => { await applyRedactions() },
+  flattenPage: flattenCurrentPage,
+  getAnnotations: async (pageIndex) => {
+    if (pageIndex === undefined) return annotationsList.value
+    return annotationsList.value.filter((a) => a.pageIndex === pageIndex)
+  },
+  getFormFields: async (pageIndex) => {
+    if (pageIndex === undefined) return formFieldsList.value
+    return formFieldsList.value.filter((f) => f.pageIndex === pageIndex)
+  },
+  refreshPage: async (pageIndex) => { await viewer.value?.refreshPage(pageIndex) },
+  getState: () => agentSession.session.getState(),
+})
 
 const leftTabs: { id: PdfEditorLeftPanel; labelKey: string; icon: typeof ViewIcon }[] = [
   { id: "thumbnails", labelKey: "pdf.editor.panels.pages", icon: GridViewIcon },
@@ -680,10 +1292,22 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
               :class="{ 'pdf-editor-toolbar__row--compact': compact }"
             >
               <div class="pdf-editor-group">
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.toolbar.undo" disabled>
+                <OfficeIconButton
+                  size="icon-sm"
+                  variant="ghost"
+                  :label="ui.toolbar.undo"
+                  :disabled="controlsDisabled || !canUndo"
+                  @click="handleUndo"
+                >
                   <HugeIcon :icon="Undo02Icon" class="pdf-editor-icon" />
                 </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.toolbar.redo" disabled>
+                <OfficeIconButton
+                  size="icon-sm"
+                  variant="ghost"
+                  :label="ui.toolbar.redo"
+                  :disabled="controlsDisabled || !canRedo"
+                  @click="handleRedo"
+                >
                   <HugeIcon :icon="Redo02Icon" class="pdf-editor-icon" />
                 </OfficeIconButton>
               </div>
@@ -860,7 +1484,13 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                   <HugeIcon :icon="StampIcon" class="pdf-editor-icon" />
                 </OfficeIconButton>
                 <div class="pdf-editor-ribbon__tail">
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.deleteSelected" disabled>
+                  <OfficeIconButton
+                    size="icon-sm"
+                    variant="ghost"
+                    :label="ui.tools.deleteSelected"
+                    :disabled="controlsDisabled || !selectedAnnotationId"
+                    @click="deleteSelectedAnnotation"
+                  >
                     <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
                   </OfficeIconButton>
                   <OfficeIconButton
@@ -957,7 +1587,13 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                   </OfficeIconButton>
                 </template>
                 <div class="pdf-editor-ribbon__tail">
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.deleteSelected" disabled>
+                  <OfficeIconButton
+                    size="icon-sm"
+                    variant="ghost"
+                    :label="ui.tools.deleteSelected"
+                    :disabled="controlsDisabled || !selectedAnnotationId"
+                    @click="deleteSelectedAnnotation"
+                  >
                     <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
                   </OfficeIconButton>
                   <OfficeIconButton
@@ -996,8 +1632,8 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                 </OfficeIconButton>
                 <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
                 <span class="pdf-editor-badge">{{ t("pdf.editor.badge.pending").replace("{count}", String(appliedRedactions)) }}</span>
-                <OfficeButton size="sm" :disabled="true">{{ ui.badge.applyAll }}</OfficeButton>
-                <OfficeButton size="sm" variant="ghost" @click="applyRedactions">{{ ui.badge.clear }}</OfficeButton>
+                <OfficeButton size="sm" :disabled="appliedRedactions === 0 || isMutating" @click="applyRedactions">{{ ui.badge.applyAll }}</OfficeButton>
+                <OfficeButton size="sm" variant="ghost" :disabled="appliedRedactions === 0 || isMutating" @click="clearPendingRedactions">{{ ui.badge.clear }}</OfficeButton>
               </template>
             </div>
           </div>
@@ -1075,7 +1711,29 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
             @active-page-change="onActivePageChange"
             @zoom-change="zoom = $event"
             @rotation-change="rotation = $event"
-          />
+          >
+            <template #page-overlay="{ page, pageIndex, zoom: pageZoom, rotation: pageRotation }">
+              <div
+                v-if="interactiveOverlayActive && page"
+                class="pdf-editor-overlay"
+                data-testid="pdf-editor-overlay"
+                :data-tool="activeTool ?? undefined"
+                @pointerdown.stop="onOverlayPointerDown($event, page, pageIndex, pageZoom, pageRotation)"
+                @pointermove.stop="onOverlayPointerMove"
+                @pointerup.stop="onOverlayPointerUp"
+              >
+                <div
+                  v-if="overlayPreviewStyle"
+                  class="pdf-editor-overlay__box"
+                  :class="{ 'pdf-editor-overlay__box--redact': activeTool?.startsWith('redact') }"
+                  :style="overlayPreviewStyle"
+                />
+                <svg v-if="overlayInkPath" class="pdf-editor-overlay__ink" aria-hidden="true">
+                  <path :d="overlayInkPath" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </template>
+          </PdfViewer>
         </div>
 
         <aside v-if="rightPanel" class="pdf-editor__side pdf-editor__side--right" data-slot="pdf-editor-right-panel">
@@ -1107,15 +1765,85 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
               <p>{{ ui.panels.nothingSelectedDescription }}</p>
             </div>
           </div>
-          <div v-else-if="rightPanel === 'comments'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
-            <div class="pdf-editor-empty">
+          <div v-else-if="rightPanel === 'comments'" class="pdf-editor-panel__body" :class="{ 'pdf-editor-panel__body--empty': !annotationsList.length && !pendingProposals.length }">
+            <template v-if="pendingProposals.length || annotationsList.length">
+              <div v-if="pendingProposals.length" class="pdf-editor-proposals">
+                <div class="pdf-editor-proposals__head">
+                  <strong>Pending ({{ pendingProposals.length }})</strong>
+                  <div class="pdf-editor-proposals__actions">
+                    <OfficeButton size="sm" variant="outline" @click="agentSession.acceptAllProposals()">Accept all</OfficeButton>
+                    <OfficeButton size="sm" variant="ghost" @click="agentSession.rejectAllProposals()">Reject all</OfficeButton>
+                  </div>
+                </div>
+                <div
+                  v-for="prop in pendingProposals"
+                  :key="prop.id"
+                  class="pdf-editor-list-item"
+                  :data-testid="`pdf-proposal-${prop.id}`"
+                >
+                  <div class="pdf-editor-list-item__meta">
+                    <span class="pdf-editor-list-item__author">{{ prop.author }}</span>
+                    <p>{{ prop.summary }}</p>
+                  </div>
+                  <div class="pdf-editor-list-item__actions">
+                    <OfficeButton size="sm" variant="outline" @click="agentSession.acceptProposal(prop.id)">Accept</OfficeButton>
+                    <OfficeButton size="sm" variant="ghost" @click="agentSession.rejectProposal(prop.id)">Reject</OfficeButton>
+                  </div>
+                </div>
+              </div>
+              <div v-if="annotationsList.length" class="pdf-editor-list">
+                <div
+                  v-for="annot in annotationsList"
+                  :key="annot.id"
+                  class="pdf-editor-list-item"
+                  :data-selected="selectedAnnotationId === annot.id ? 'true' : undefined"
+                  @click="selectedAnnotationId = annot.id"
+                >
+                  <div class="pdf-editor-list-item__meta">
+                    <span class="pdf-editor-list-item__author">{{ annot.subtype ?? annot.kind }} · p.{{ annot.pageIndex + 1 }}</span>
+                    <p v-if="annot.contents">{{ annot.contents }}</p>
+                  </div>
+                  <OfficeIconButton
+                    size="icon-sm"
+                    variant="ghost"
+                    :label="ui.tools.deleteSelected"
+                    @click.stop="removeAnnotationById(annot.pageIndex, annot.id)"
+                  >
+                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                </div>
+              </div>
+            </template>
+            <div v-else class="pdf-editor-empty">
               <span class="pdf-editor-empty__icon"><HugeIcon :icon="MessageMultiple01Icon" /></span>
               <strong>{{ ui.panels.noComments }}</strong>
               <p>{{ ui.panels.noCommentsDescription }}</p>
             </div>
           </div>
-          <div v-else-if="rightPanel === 'redactions'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
-            <div class="pdf-editor-empty">
+          <div v-else-if="rightPanel === 'redactions'" class="pdf-editor-panel__body" :class="{ 'pdf-editor-panel__body--empty': !pendingRedactList.length }">
+            <template v-if="pendingRedactList.length">
+              <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
+                <OfficeButton size="sm" :disabled="isMutating" @click="applyRedactions">{{ ui.badge.applyAll }}</OfficeButton>
+                <OfficeButton size="sm" variant="outline" :disabled="isMutating" @click="clearPendingRedactions">{{ ui.badge.clear }}</OfficeButton>
+              </div>
+              <div class="pdf-editor-list">
+                <div v-for="redact in pendingRedactList" :key="redact.id" class="pdf-editor-list-item">
+                  <div class="pdf-editor-list-item__meta">
+                    <span class="pdf-editor-list-item__author">Redaction · p.{{ redact.pageIndex + 1 }}</span>
+                    <p v-if="redact.overlayText">{{ redact.overlayText }}</p>
+                  </div>
+                  <OfficeIconButton
+                    size="icon-sm"
+                    variant="ghost"
+                    :label="ui.tools.deleteSelected"
+                    @click="removeAnnotationById(redact.pageIndex, redact.id)"
+                  >
+                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
+                  </OfficeIconButton>
+                </div>
+              </div>
+            </template>
+            <div v-else class="pdf-editor-empty">
               <span class="pdf-editor-empty__icon"><HugeIcon :icon="ViewOffIcon" /></span>
               <strong>{{ ui.panels.noRedactions }}</strong>
               <p>{{ ui.panels.noRedactionsDescription }}</p>
@@ -1123,18 +1851,30 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
           </div>
           <div v-else-if="rightPanel === 'signatures'" class="pdf-editor-panel__body pdf-editor-panel__body--empty pdf-editor-panel__body--signatures">
             <div class="pdf-editor-panel__action">
-              <OfficeButton size="sm" class="pdf-editor-panel__action-button" @click="dialog = null">
+              <OfficeButton size="sm" class="pdf-editor-panel__action-button" @click="dialog = 'signature'">
                 <HugeIcon :icon="PlusSignIcon" class="pdf-editor-icon" />
                 {{ ui.panels.createSignature }}
               </OfficeButton>
             </div>
-            <div class="pdf-editor-empty">
+            <div v-if="savedSignatures.length" class="pdf-editor-list">
+              <button
+                v-for="(sig, idx) in savedSignatures"
+                :key="idx"
+                type="button"
+                class="pdf-editor-signature-item"
+                :data-active="activeSignatureDataUrl === sig ? 'true' : undefined"
+                @click="activeSignatureDataUrl = sig; activeTool = 'signature'"
+              >
+                <img :src="sig" alt="Signature" />
+              </button>
+            </div>
+            <div v-else class="pdf-editor-empty">
               <span class="pdf-editor-empty__icon"><HugeIcon :icon="SignatureIcon" /></span>
               <strong>{{ ui.panels.noSignatures }}</strong>
               <p>{{ ui.panels.noSignaturesDescription }}</p>
             </div>
           </div>
-          <div v-else-if="rightPanel === 'forms'" class="pdf-editor-panel__body pdf-editor-panel__body--empty pdf-editor-panel__body--forms">
+          <div v-else-if="rightPanel === 'forms'" class="pdf-editor-panel__body pdf-editor-panel__body--forms" :class="{ 'pdf-editor-panel__body--empty': !formFieldsList.length }">
             <div class="pdf-editor-design-mode">
               <div>
                 <strong>{{ ui.panels.designMode }}</strong>
@@ -1151,15 +1891,42 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
               />
             </div>
             <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
-              <OfficeButton size="sm" variant="outline">
+              <OfficeButton size="sm" variant="outline" @click="download">
                 <HugeIcon :icon="Download01Icon" class="pdf-editor-icon" />{{ ui.panels.exportValues }}
               </OfficeButton>
               <OfficeButton size="sm" variant="outline">
                 <HugeIcon :icon="Upload01Icon" class="pdf-editor-icon" />{{ ui.panels.importValues }}
               </OfficeButton>
-              <OfficeButton size="sm" variant="outline">{{ ui.panels.clearValues }}</OfficeButton>
+              <OfficeButton size="sm" variant="outline" :disabled="!formFieldsList.length || isMutating" @click="clearFormFieldValues">{{ ui.panels.clearValues }}</OfficeButton>
             </div>
-            <div class="pdf-editor-empty">
+            <div v-if="formFieldsList.length" class="pdf-editor-list">
+              <label v-for="field in formFieldsList" :key="field.id" class="pdf-editor-field">
+                <span>{{ field.fieldName ?? field.id }}</span>
+                <input
+                  v-if="field.fieldType === 'checkbox'"
+                  type="checkbox"
+                  :checked="field.fieldValue === 'Yes' || field.fieldValue === 'true' || field.fieldValue === 'On'"
+                  :disabled="field.readOnly"
+                  @change="updateFormField(field, ($event.target as HTMLInputElement).checked)"
+                />
+                <select
+                  v-else-if="(field.fieldType === 'combobox' || field.fieldType === 'listbox' || field.fieldType === 'radio') && field.options?.length"
+                  :value="field.fieldValue ?? ''"
+                  :disabled="field.readOnly"
+                  @change="updateFormField(field, ($event.target as HTMLSelectElement).value)"
+                >
+                  <option v-for="opt in field.options" :key="opt.label" :value="opt.label">{{ opt.label }}</option>
+                </select>
+                <input
+                  v-else
+                  type="text"
+                  :value="field.fieldValue ?? ''"
+                  :disabled="field.readOnly"
+                  @change="updateFormField(field, ($event.target as HTMLInputElement).value)"
+                />
+              </label>
+            </div>
+            <div v-else class="pdf-editor-empty">
               <span class="pdf-editor-empty__icon"><HugeIcon :icon="InputTextIcon" /></span>
               <strong>{{ ui.panels.noFormFields }}</strong>
               <p>{{ ui.panels.noFormFieldsDescription }}</p>
@@ -1245,7 +2012,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
             <button v-if="resolvedFeatures.security" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
               <HugeIcon :icon="Shield01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.security }}</span>
             </button>
-            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="flattenCurrentPage()">
               <HugeIcon :icon="Layers01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.flattenAnnotations }}</span>
             </button>
             <div class="pdf-editor-menu__sep" />
@@ -1297,19 +2064,29 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
             </button>
           </div>
 
-          <div v-if="dialog" class="pdf-editor-dialog" role="dialog" aria-modal="true" :aria-label="dialog === 'properties' ? ui.dialogs.documentProperties : ui.dialogs.keyboardShortcuts">
+          <div v-if="dialog" class="pdf-editor-dialog" role="dialog" aria-modal="true" :aria-label="dialog === 'properties' ? ui.dialogs.documentProperties : dialog === 'signature' ? ui.panels.createSignature : ui.dialogs.keyboardShortcuts">
             <div class="pdf-editor-dialog__viewport">
               <div class="pdf-editor-dialog__card" :class="{ 'pdf-editor-dialog__card--shortcuts': dialog === 'shortcuts' }">
                 <div class="pdf-editor-dialog__head">
                   <div>
-                    <h2>{{ dialog === "properties" ? ui.dialogs.documentProperties : ui.dialogs.keyboardShortcuts }}</h2>
+                    <h2>{{ dialog === "properties" ? ui.dialogs.documentProperties : dialog === "signature" ? ui.panels.createSignature : ui.dialogs.keyboardShortcuts }}</h2>
                     <p v-if="dialog === 'properties'">{{ displayFileName }}</p>
                   </div>
                   <button type="button" class="pdf-editor-panel__close" :aria-label="ui.dialogs.close" @click="dialog = null">
                     <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
                   </button>
                 </div>
-                <div v-if="dialog === 'properties'" class="pdf-editor-dialog__body">
+                <div v-if="dialog === 'signature'" class="pdf-editor-dialog__body">
+                  <SignaturePad
+                    v-model="draftSignatureDataUrl"
+                    mode="draw"
+                    show-cancel
+                    show-confirm
+                    @cancel="dialog = null"
+                    @confirm="handleSignatureConfirm"
+                  />
+                </div>
+                <div v-else-if="dialog === 'properties'" class="pdf-editor-dialog__body">
                   <section class="pdf-editor-dialog__section">
                     <h3>{{ ui.dialogs.description }}</h3>
                     <label v-for="field in [
@@ -1353,7 +2130,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                     </dl>
                   </section>
                 </div>
-                <div class="pdf-editor-dialog__foot">
+                <div v-if="dialog !== 'signature'" class="pdf-editor-dialog__foot">
                   <template v-if="dialog === 'properties'">
                     <OfficeButton size="sm" variant="outline" @click="dialog = null">{{ ui.dialogs.cancel }}</OfficeButton>
                     <OfficeButton size="sm" @click="dialog = null">{{ ui.dialogs.save }}</OfficeButton>
@@ -2815,5 +3592,113 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   .pdf-editor-dialog__foot .office-button {
     width: 100%;
   }
+}
+
+/* ── Live editing overlay & panels ─────────────────────────────────────── */
+.pdf-editor-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  cursor: crosshair;
+  touch-action: none;
+  color: var(--office-primary);
+}
+
+.pdf-editor-overlay__box {
+  position: absolute;
+  border: 1.5px solid var(--office-primary);
+  background: color-mix(in oklab, var(--office-primary) 16%, transparent);
+  pointer-events: none;
+}
+
+.pdf-editor-overlay__box--redact {
+  border-color: var(--office-destructive);
+  background: color-mix(in oklab, var(--office-destructive) 24%, transparent);
+}
+
+.pdf-editor-overlay__ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: var(--office-foreground);
+}
+
+.pdf-editor-proposals,
+.pdf-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.pdf-editor-proposals__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-proposals__actions,
+.pdf-editor-list-item__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdf-editor-list-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-background);
+  padding: 8px 10px;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-list-item[data-selected="true"] {
+  border-color: var(--office-primary);
+}
+
+.pdf-editor-list-item__meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.pdf-editor-list-item__meta p {
+  margin: 2px 0 0;
+  color: var(--office-foreground);
+  word-break: break-word;
+}
+
+.pdf-editor-list-item__author {
+  color: var(--office-muted-foreground);
+  font-weight: 500;
+}
+
+.pdf-editor-signature-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: 1px solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-background);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.pdf-editor-signature-item[data-active="true"] {
+  border-color: var(--office-primary);
+}
+
+.pdf-editor-signature-item img {
+  max-width: 100%;
+  max-height: 56px;
+  object-fit: contain;
 }
 </style>

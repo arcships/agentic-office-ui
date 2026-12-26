@@ -120,12 +120,7 @@ export function paragraphDominantFontSizePt(
   return dominantFontSizePt;
 }
 
-export function paragraphBaseFontSizePx(paragraph: ParagraphNode): number {
-  const cached = paragraphBaseFontSizePxByParagraph.get(paragraph);
-  if (cached !== undefined) {
-    return cached;
-  }
-
+function exactParagraphBaseFontSizePx(paragraph: ParagraphNode): number {
   const dominantRunFontSizePt = paragraphDominantFontSizePt(paragraph);
   const fontSizePt =
     dominantRunFontSizePt && dominantRunFontSizePt > 0
@@ -134,8 +129,16 @@ export function paragraphBaseFontSizePx(paragraph: ParagraphNode): number {
       ? DEFAULT_PARAGRAPH_FONT_SIZE_PT +
         Math.max(0, 6 - (paragraph.style?.headingLevel ?? 6))
       : DEFAULT_PARAGRAPH_FONT_SIZE_PT;
+  return Math.max(10, (fontSizePt * 96) / 72);
+}
 
-  const baseFontSizePx = Math.max(10, Math.round((fontSizePt * 96) / 72));
+export function paragraphBaseFontSizePx(paragraph: ParagraphNode): number {
+  const cached = paragraphBaseFontSizePxByParagraph.get(paragraph);
+  if (cached !== undefined) {
+    return cached;
+  }
+
+  const baseFontSizePx = Math.max(10, Math.round(exactParagraphBaseFontSizePx(paragraph)));
   paragraphBaseFontSizePxByParagraph.set(paragraph, baseFontSizePx);
   return baseFontSizePx;
 }
@@ -442,7 +445,13 @@ export function measureTextWidthPx(
   const gdiFamily = resolveDocxScriptFontFamily(style, "ascii");
   const gdiSize = style?.fontSizePt;
   if (gdiFamily && gdiSize) {
-    const gdiWidth = gdiAdvanceWidthPx(gdiFamily, gdiSize, text, style?.bold === true);
+    const gdiWidth = gdiAdvanceWidthPx(
+      gdiFamily,
+      gdiSize,
+      text,
+      style?.bold === true,
+      style?.italic === true
+    );
     if (gdiWidth !== undefined) return gdiWidth;
   }
 
@@ -856,15 +865,15 @@ function measureFontForFamily(
 export function paragraphNaturalLineHeightPx(
   paragraph: ParagraphNode
 ): number {
-  const baseFontPx = paragraphBaseFontSizePx(paragraph);
+  const exactFontPx = exactParagraphBaseFontSizePx(paragraph);
   const fontFamily = paragraphDominantFontFamily(paragraph);
   const { ascentPx, descentPx } = fontVerticalMetrics(
-    measureFontForFamily(paragraph, baseFontPx, fontFamily)
+    measureFontForFamily(paragraph, exactFontPx, fontFamily)
   );
   const measured = ascentPx + descentPx;
   const natural =
     normalizeFontFamilyToken(fontFamily) === "calibri"
-      ? Math.max(measured, baseFontPx * CALIBRI_NATURAL_LINE_HEIGHT_EM)
+      ? Math.max(measured, exactFontPx * CALIBRI_NATURAL_LINE_HEIGHT_EM)
       : measured;
   return Math.max(1, natural);
 }
@@ -880,19 +889,66 @@ export function paragraphNaturalLineHeightPx(
  */
 const WORD_SINGLE_LINE_EM_BY_FAMILY: Record<string, number> = {
   calibri: 1.2273,
+  "calibri bold": 1.2273,
+  "calibri italic": 1.2273,
+  "calibri light": 1.2207,
   cambria: 1.1591,
+  "cambria bold": 1.1591,
+  // Arial's sTypo/canvas single-line height (~1.0625-1.0884) avoids the
+  // oversized usWinAscent+usWinDescent (1.1172) inflation seen on 0117/0229/0309/1541.
+  arial: 1.0625,
+  "arial bold": 1.0625,
+  "arial italic": 1.0625,
+  "arial unicode ms": 1.0625,
+  arialmt: 1.0625,
+  helvetica: 1.0625,
+  "helvetica neue": 1.0625,
+  "helvetica neue lt std": 1.0625,
+  "helvetica neue lt com": 1.0625,
+  "segoe ui": 1.3125,
+  tahoma: 1.1875,
+  verdana: 1.1875,
+  georgia: 1.1362,
+  "courier new": 1.125,
+  courier: 1.125,
+  consolas: 1.1709,
+  "trebuchet ms": 1.1611,
+  trebuchetms: 1.1611,
+  corbel: 1.2075,
   simsun: 1.2955,
+  nsimsun: 1.2955,
+  "宋体": 1.2955,
+  "新宋体": 1.2955,
+  simhei: 1.2955,
+  "黑体": 1.2955,
+  fangsong: 1.2955,
+  "仿宋": 1.2955,
+  "仿宋_gb2312": 1.2955,
   dengxian: 1.3636,
+  "等线": 1.3636,
+  "等線": 1.3636,
   "microsoft yahei": 1.7143,
+  "微软雅黑": 1.7143,
   "microsoft jhenghei": 1.7366,
+  "微軟正黑體": 1.7366,
   "dfkai-sb": 1.1875,
+  "標楷體": 1.1875,
   "times new roman": 1.1544,
+  "times new roman bold": 1.1544,
+  "times new roman italic": 1.1544,
+  times: 1.1544,
+  "times roman": 1.1544,
   pmingliu: 1.2955,
+  mingliu: 1.2955,
+  "新細明體": 1.2955,
+  "細明體": 1.2955,
   // KaiTi_GB2312 is not installed on the recording host; Word substitutes a
   // CJK fallback with Microsoft YaHei metrics (SA8000 line-level probe: 12pt →
   // 20.5pt line, 12 × 1.7143; round 300).
   "kaiti_gb2312": 1.7143,
+  "楷体_gb2312": 1.7143,
   kaiti: 1.3,
+  "楷体": 1.3,
 };
 
 export function wordSingleLineEmForParagraph(
@@ -924,7 +980,8 @@ export function estimateParagraphLineHeightPx(
     docGridLinePitchPx,
     disableDocGridSnap
   );
-  const baseFontPx = paragraphBaseFontSizePx(paragraph);
+  const baseFontPx = exactParagraphBaseFontSizePx(paragraph);
+  const roundedBaseFontPx = paragraphBaseFontSizePx(paragraph);
   const baseFontFamily = paragraphDominantFontFamily(paragraph);
   const singleLineScale = resolveParagraphSingleLineAutoScale(
     paragraph,
@@ -941,7 +998,7 @@ export function estimateParagraphLineHeightPx(
     1,
     naturalLineHeightPx,
     Math.round(
-      baseFontPx *
+      roundedBaseFontPx *
         calibrateAutoLineSpacingMultiple(
           DEFAULT_PARAGRAPH_LINE_MULTIPLE,
           baseFontFamily,

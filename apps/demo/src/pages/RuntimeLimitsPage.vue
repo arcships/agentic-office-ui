@@ -1,6 +1,6 @@
 <template>
   <main class="page" data-testid="runtime-limits-page">
-    <h2>DOCX / XLSX 资源上限公开消费页</h2>
+    <h1>DOCX / XLSX 资源上限公开消费页</h1>
     <p>本页只使用公开 Runtime 和组件接口，可由宿主配置资源上限并查看结构化结果。</p>
 
     <div data-testid="page-status" data-state="ready">ready</div>
@@ -63,12 +63,13 @@
       </div>
     </section>
 
-    <section class="surface">
+    <section class="surface product-surface">
       <DocxViewer
         v-if="format === 'docx' && fileBuffer"
         :key="`docx-${generation}`"
         :file="fileBuffer"
         :runtime="docxRuntime"
+        default-fit-mode="width"
         @load-start="state = 'loading'"
         @load-success="onDocxSuccess"
         @load-error="onLoadError"
@@ -86,7 +87,7 @@
     </section>
 
     <section class="panel">
-      <h3>公开诊断</h3>
+      <h2>公开诊断</h2>
       <pre data-testid="runtime-limits-diagnostics">{{ JSON.stringify(diagnostics, null, 2) }}</pre>
     </section>
   </main>
@@ -368,10 +369,12 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.page { max-width: 1100px; margin: 0 auto; padding: 24px; }
-.panel { display: grid; gap: 8px; margin: 12px 0; }
-label { display: grid; gap: 4px; }
-textarea, select, button, input { font: inherit; padding: 6px; }
+.page { width: 100%; min-width: 0; max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.17em; }
+.panel { display: grid; gap: 8px; margin: 12px 0; min-width: 0; }
+.panel label { display: grid; gap: 4px; }
+.panel :is(textarea, select, button, input) { font: inherit; padding: 6px; }
 pre { overflow: auto; white-space: pre-wrap; }
-.surface { min-height: 120px; border: 1px solid var(--border); padding: 8px; }
+.surface { width: 100%; min-width: 0; min-height: 120px; border: 1px solid var(--border); padding: 8px; overflow: hidden; }
 </style>

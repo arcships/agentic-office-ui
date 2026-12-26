@@ -99,6 +99,7 @@
         :model="renderedModel"
         :controller="controller"
         :editable="editable && !controller.viewOnlyReason"
+        :input-surface="props.inputSurface"
         :theme="isDarkTheme ? 'dark' : 'light'"
         :zoom-scale="zoomPercent"
         :surface-padding-block-px="16"
@@ -910,7 +911,7 @@ function onKeydown(event: KeyboardEvent): void {
     tagName === "input" ||
     tagName === "select" ||
     (tagName === "textarea" &&
-      !target?.closest?.(".docx-paragraph-mirror"))
+      !target?.closest?.(".docx-paragraph-mirror, .docx-cursor-agent__input"))
 
   // Ctrl/Cmd + F opens the find bar even in a read-only editor: searching is
   // always allowed, only the replace half is disabled.

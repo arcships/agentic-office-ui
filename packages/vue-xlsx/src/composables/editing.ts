@@ -8,6 +8,10 @@ import type {
   XlsxSheetNameIssue
 } from "@arcships/xlsx-core";
 import {
+  extrapolateLinearFillValue,
+  resolveLinearFillStep,
+} from "../components/grid-fill-handle";
+import {
   applyWorkbookSheetRename,
   loadWorkbookChartAssets,
   resolveWorksheetMergedRegions,
@@ -572,6 +576,45 @@ export function createEditingDomain(ctx: XlsxControllerContext) {
       return;
     }
 
+    const fillVerticalOnly = nextRange.start.col === sourceRange.start.col
+      && nextRange.end.col === sourceRange.end.col
+      && (nextRange.start.row < sourceRange.start.row || nextRange.end.row > sourceRange.end.row);
+    const fillHorizontalOnly = nextRange.start.row === sourceRange.start.row
+      && nextRange.end.row === sourceRange.end.row
+      && (nextRange.start.col < sourceRange.start.col || nextRange.end.col > sourceRange.end.col);
+
+    const readRawValue = (row: number, col: number): unknown => {
+      if (worksheet.getFormulaAt(row, col)) return null;
+      const cellVal = worksheet.getCellAt(row, col);
+      try {
+        return cellVal.toJs();
+      } finally {
+        cellVal.free();
+      }
+    };
+
+    const columnLinearSeries = new Map<number, { base: number; step: number }>();
+    if (fillVerticalOnly && sourceHeight >= 2) {
+      for (let col = sourceRange.start.col; col <= sourceRange.end.col; col += 1) {
+        const values = Array.from({ length: sourceHeight }, (_, i) => readRawValue(sourceRange.start.row + i, col));
+        const step = resolveLinearFillStep(values);
+        if (step !== null) {
+          columnLinearSeries.set(col, { base: values[0] as number, step });
+        }
+      }
+    }
+
+    const rowLinearSeries = new Map<number, { base: number; step: number }>();
+    if (fillHorizontalOnly && sourceWidth >= 2) {
+      for (let row = sourceRange.start.row; row <= sourceRange.end.row; row += 1) {
+        const values = Array.from({ length: sourceWidth }, (_, i) => readRawValue(row, sourceRange.start.col + i));
+        const step = resolveLinearFillStep(values);
+        if (step !== null) {
+          rowLinearSeries.set(row, { base: values[0] as number, step });
+        }
+      }
+    }
+
     const mutations: import("./internal").RangeCellMutation[] = [];
     for (let row = nextRange.start.row; row <= nextRange.end.row; row += 1) {
       for (let col = nextRange.start.col; col <= nextRange.end.col; col += 1) {
@@ -585,12 +628,24 @@ export function createEditingDomain(ctx: XlsxControllerContext) {
           continue;
         }
 
-        const sourceRow = sourceRange.start.row + ((row - nextRange.start.row) % sourceHeight);
-        const sourceCol = sourceRange.start.col + ((col - nextRange.start.col) % sourceWidth);
+        const colSeries = columnLinearSeries.get(col);
+        const rowSeries = rowLinearSeries.get(row);
+        const sourceRow = sourceRange.start.row + ((row - sourceRange.start.row) % sourceHeight + sourceHeight) % sourceHeight;
+        const sourceCol = sourceRange.start.col + ((col - sourceRange.start.col) % sourceWidth + sourceWidth) % sourceWidth;
         const sourceFormula = worksheet.getFormulaAt(sourceRow, sourceCol);
         const sourceStyle = cloneCellStyle(worksheet.getCellStyleAt(sourceRow, sourceCol));
 
-        if (sourceFormula) {
+        if (colSeries) {
+          worksheet.setCell(
+            cellAddressToA1(targetCell),
+            extrapolateLinearFillValue(colSeries.base, colSeries.step, row - sourceRange.start.row),
+          );
+        } else if (rowSeries) {
+          worksheet.setCell(
+            cellAddressToA1(targetCell),
+            extrapolateLinearFillValue(rowSeries.base, rowSeries.step, col - sourceRange.start.col),
+          );
+        } else if (sourceFormula) {
           // Fill tiles the source range, so each copy shifts its relative
           // references by the distance from the cell it was copied from.
           worksheet.setFormula(

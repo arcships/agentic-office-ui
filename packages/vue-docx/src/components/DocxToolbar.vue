@@ -203,7 +203,7 @@
         <!-- Font family / size / spacing -->
         <template v-if="hasDocument">
           <OfficeSelect
-            :model-value="selectedRunStyle?.fontFamily ?? 'Calibri'"
+            :model-value="fontFamilySelectValue"
             :options="fontFamilyOptions"
             :aria-label="m.docx.editor.fontFamily"
             :disabled="readOnly"
@@ -242,12 +242,12 @@
           <select
             class="office-ui docx-toolbar-select"
             data-testid="editor-font-family"
-            :value="selectedRunStyle?.fontFamily ?? 'Calibri'"
+            :value="fontFamilySelectValue"
             @change="onFontFamilyNative"
             :title="m.docx.editor.fontFamily"
             :aria-label="m.docx.editor.fontFamily"
           >
-            <option v-for="font of FONT_FAMILIES" :key="font" :value="font">{{ font }}</option>
+            <option v-for="option of fontFamilyOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
           </select>
           <select
             class="office-ui docx-toolbar-select docx-toolbar-select-sm"
@@ -1106,11 +1106,24 @@ const fontSizes = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48]
 const LINE_SPACING_OPTIONS = [1, 1.15, 1.2, 1.5, 2, 2.5, 3] as const
 const m = useDocxMessages()
 
-const fontFamilyOptions: OfficeSelectOption[] = FONT_FAMILIES.map((value) => ({
+const baseFontFamilyOptions: OfficeSelectOption[] = FONT_FAMILIES.map((value) => ({
   value,
   label: value,
   fontFamily: value === "Calibri" ? undefined : value,
 }))
+const fontFamilySelectValue = computed(() => {
+  const raw = props.controller.selectedRunStyle?.fontFamily?.trim()
+  return raw && raw.length > 0 ? raw : "Calibri"
+})
+const fontFamilyOptions = computed<OfficeSelectOption[]>(() => {
+  const current = fontFamilySelectValue.value
+  if (baseFontFamilyOptions.some((option) => option.value.toLowerCase() === current.toLowerCase())) {
+    return baseFontFamilyOptions.find((option) => option.value.toLowerCase() === current.toLowerCase())?.value === current
+      ? baseFontFamilyOptions
+      : [{ value: current, label: current, fontFamily: current }, ...baseFontFamilyOptions]
+  }
+  return [{ value: current, label: current, fontFamily: current }, ...baseFontFamilyOptions]
+})
 const fontSizeOptions: OfficeSelectOption[] = fontSizes.map((size) => ({
   value: String(size),
   label: `${size} pt`,

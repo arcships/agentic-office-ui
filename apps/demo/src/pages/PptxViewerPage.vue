@@ -2,7 +2,7 @@
   <div class="pptx-demo">
     <header class="pptx-demo__header">
       <div>
-        <h2>PowerPoint 网页预览与播放</h2>
+        <h1>PowerPoint 网页预览与播放</h1>
         <p>同一份文件可以切换浏览和演示模式，演示模式支持动画、媒体、键盘与全屏控制。</p>
       </div>
       <div class="pptx-demo__actions">
@@ -102,7 +102,7 @@ function onDropFile(file: File): void {
 <style scoped>
 .pptx-demo { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; padding: 18px 24px 24px; }
 .pptx-demo__header { align-items: center; display: flex; gap: 24px; justify-content: space-between; }
-.pptx-demo__header h2 { font-size: 20px; margin: 0 0 4px; }
+.pptx-demo__header h1 { font-size: 20px; margin: 0 0 4px; }
 .pptx-demo__header p,
 .pptx-demo__file,
 .pptx-demo__status { color: var(--muted-foreground); font-size: 13px; margin: 0; }

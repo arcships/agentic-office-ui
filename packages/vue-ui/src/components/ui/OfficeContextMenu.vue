@@ -7,7 +7,10 @@ import {
   ContextMenuRoot,
   ContextMenuTrigger,
 } from "reka-ui"
-import { useOfficePortalTarget } from "../../composables/office-portal"
+import {
+  useOfficePortalTarget,
+  useOfficePortalTheme,
+} from "../../composables/office-portal"
 import { OfficeMenuList } from "./OfficeMenuItems"
 import {
   officeClass,
@@ -64,6 +67,7 @@ const emit = defineEmits<{
 }>()
 
 const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 
 const contentClasses = computed(() =>
   officeClass("office-ui", "office-menu__content", props.contentClass),
@@ -88,7 +92,7 @@ function onCloseAutoFocus(event: Event) {
   <ContextMenuRoot
     :open="props.open"
     :disabled="props.disabled"
-    @update:open="emit('update:open', $event)"
+    @update:open="refreshPortalTheme(); emit('update:open', $event)"
   >
     <ContextMenuTrigger
       as-child
@@ -105,6 +109,8 @@ function onCloseAutoFocus(event: Event) {
         :side-offset="props.sideOffset"
         :align-offset="props.alignOffset"
         :data-testid="props.contentTestId"
+        :data-office-theme="portalTheme"
+        :data-office-density="portalDensity"
         :aria-label="props.menuLabel"
         v-bind="props.contentData"
         data-slot="context-menu-content"

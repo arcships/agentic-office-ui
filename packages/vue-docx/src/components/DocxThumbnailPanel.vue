@@ -492,6 +492,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  cancelScheduledThumbnailFrame()
   if (typeof window === "undefined") return
   window.removeEventListener("resize", syncDevicePixelRatio)
   dprMediaQuery?.removeEventListener?.("change", syncDevicePixelRatio)
@@ -611,13 +612,33 @@ function setCanvasRef(pageIndex: number, el: HTMLCanvasElement | null): void {
 
 // ── Thumbnail rendering ────────────────────────────────────────────
 let renderScheduled = false
+let renderFrameHandle: number | undefined
+let renderGeneration = 0
+
+function cancelScheduledThumbnailFrame(): void {
+  if (renderFrameHandle !== undefined && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(renderFrameHandle)
+    renderFrameHandle = undefined
+  }
+}
 
 function scheduleThumbnailRender(): void {
+  renderGeneration += 1
   if (renderScheduled) return
   renderScheduled = true
   void nextTick(() => {
     renderScheduled = false
-    void renderVisibleThumbnails()
+    if (typeof requestAnimationFrame === "function") {
+      cancelScheduledThumbnailFrame()
+      const gen = renderGeneration
+      renderFrameHandle = requestAnimationFrame(() => {
+        renderFrameHandle = undefined
+        if (gen !== renderGeneration) return
+        renderVisibleThumbnailsChunked(gen)
+      })
+      return
+    }
+    renderVisibleThumbnails()
   })
 }
 
@@ -1042,70 +1063,100 @@ function drawPageChrome(
   })
 }
 
+function renderSingleThumbnail(
+  pageIndex: number,
+  snapshot: NonNullable<typeof layoutSnapshot.value>,
+  dpr: number
+): void {
+  const canvas = canvasRefs.get(pageIndex)
+  if (!canvas) return
+
+  const metric = pageMetrics.value[pageIndex]
+  if (!metric) return
+  const page = snapshot.pages[pageIndex]
+  if (!page) {
+    canvas.dataset.thumbnailState = "unavailable"
+    canvas.dataset.thumbnailContentBlocks = "0"
+    setThumbnailState(pageIndex, "unavailable")
+    return
+  }
+
+  const ctx = canvas.getContext("2d")
+  if (!ctx) {
+    canvas.dataset.thumbnailState = "error"
+    setThumbnailState(pageIndex, "error")
+    return
+  }
+  canvas.dataset.thumbnailState = "rendering"
+
+  try {
+    renderScale = metric.scale
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.fillStyle =
+      documentPagePatternStyle.value.backgroundColor ??
+      documentBackgroundColor.value ??
+      "#ffffff"
+    ctx.fillRect(0, 0, metric.width, metric.height)
+    paintPagePatternOnCanvas(ctx, documentBackgroundPattern.value, {
+      widthPx: metric.width,
+      heightPx: metric.height,
+    })
+    ctx.strokeStyle = "#d4d4d4"
+    ctx.lineWidth = 1
+    ctx.strokeRect(0.5, 0.5, metric.width - 1, metric.height - 1)
+
+    ctx.save()
+    ctx.scale(metric.scale, metric.scale)
+    for (const block of page.blocks) {
+      if (block.kind === "paragraph") drawParagraph(ctx, block, page)
+      else drawTable(ctx, block, page)
+    }
+    drawPageChrome(ctx, page, pagePresentations.value[pageIndex])
+    ctx.restore()
+
+    canvas.dataset.thumbnailState = "ready"
+    canvas.dataset.thumbnailContentBlocks = String(page.blocks.length)
+    setThumbnailState(pageIndex, "ready")
+  } catch {
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    canvas.dataset.thumbnailState = "error"
+    canvas.dataset.thumbnailContentBlocks = "0"
+    setThumbnailState(pageIndex, "error")
+  }
+}
+
+const THUMBNAIL_FRAME_BUDGET_MS = 6
+
+function renderVisibleThumbnailsChunked(gen: number, startOffset = 0): void {
+  if (gen !== renderGeneration) return
+  const snapshot = layoutSnapshot.value
+  if (!snapshot) return
+  const range = renderedPageRange.value
+  const dpr = devicePixelRatio.value
+  const startMs = typeof performance !== "undefined" ? performance.now() : Date.now()
+  let index = startOffset
+  while (index < range.length) {
+    renderSingleThumbnail(range[index], snapshot, dpr)
+    index += 1
+    const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - startMs
+    if (index < range.length && elapsed >= THUMBNAIL_FRAME_BUDGET_MS) {
+      renderFrameHandle = requestAnimationFrame(() => {
+        renderFrameHandle = undefined
+        renderVisibleThumbnailsChunked(gen, index)
+      })
+      return
+    }
+  }
+}
+
 function renderVisibleThumbnails(): void {
   const snapshot = layoutSnapshot.value
   if (!snapshot) return
-
   const dpr = devicePixelRatio.value
-
   for (const pageIndex of renderedPageRange.value) {
-    const canvas = canvasRefs.get(pageIndex)
-    if (!canvas) continue
-
-    const metric = pageMetrics.value[pageIndex]
-    if (!metric) continue
-    const page = snapshot.pages[pageIndex]
-    if (!page) {
-      canvas.dataset.thumbnailState = "unavailable"
-      canvas.dataset.thumbnailContentBlocks = "0"
-      setThumbnailState(pageIndex, "unavailable")
-      continue
-    }
-
-    const ctx = canvas.getContext("2d")
-    if (!ctx) {
-      canvas.dataset.thumbnailState = "error"
-      setThumbnailState(pageIndex, "error")
-      continue
-    }
-    canvas.dataset.thumbnailState = "rendering"
-
-    try {
-      renderScale = metric.scale
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.fillStyle =
-        documentPagePatternStyle.value.backgroundColor ??
-        documentBackgroundColor.value ??
-        "#ffffff"
-      ctx.fillRect(0, 0, metric.width, metric.height)
-      paintPagePatternOnCanvas(ctx, documentBackgroundPattern.value, {
-        widthPx: metric.width,
-        heightPx: metric.height,
-      })
-      ctx.strokeStyle = "#d4d4d4"
-      ctx.lineWidth = 1
-      ctx.strokeRect(0.5, 0.5, metric.width - 1, metric.height - 1)
-
-      ctx.save()
-      ctx.scale(metric.scale, metric.scale)
-      for (const block of page.blocks) {
-        if (block.kind === "paragraph") drawParagraph(ctx, block, page)
-        else drawTable(ctx, block, page)
-      }
-      drawPageChrome(ctx, page, pagePresentations.value[pageIndex])
-      ctx.restore()
-
-      canvas.dataset.thumbnailState = "ready"
-      canvas.dataset.thumbnailContentBlocks = String(page.blocks.length)
-      setThumbnailState(pageIndex, "ready")
-    } catch {
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
-      canvas.dataset.thumbnailState = "error"
-      canvas.dataset.thumbnailContentBlocks = "0"
-      setThumbnailState(pageIndex, "error")
-    }
+    renderSingleThumbnail(pageIndex, snapshot, dpr)
   }
 }
 
@@ -1247,6 +1298,14 @@ function onSidebarOpen(open: boolean): void {
   border-radius: var(--office-radius-md);
   background: #fff;
 }
+.docx-thumbnail-panel--dark :deep(.docx-thumbnail-preview) {
+  background: var(--office-surface);
+  outline: 1px solid var(--office-border);
+  outline-offset: -1px;
+}
+.docx-thumbnail-panel--dark .docx-thumbnail-canvas {
+  filter: invert(0.88) hue-rotate(180deg);
+}
 /* A blank page a section's parity inserted stays an empty sheet; the dashed
    edge keeps it from reading as a page that failed to render. */
 .docx-thumbnail-panel .docx-thumbnail-item--blank :deep(.docx-thumbnail-preview) {
@@ -1292,7 +1351,7 @@ function onSidebarOpen(open: boolean): void {
   inline-size: 40px;
   margin-block-start: 12px;
   margin-inline: auto;
-  border-radius: 9999px;
+  border-radius: var(--office-radius-full);
   background: var(--office-muted);
 }
 

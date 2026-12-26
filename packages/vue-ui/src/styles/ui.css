@@ -109,11 +109,97 @@
   }
 }
 
+/* ── Host CSS isolation for overlay and primitive surfaces ────────────────── */
+/* Keep rules at (0,1,0) using `:where(...)` so they beat bare host element
+ * selectors (`input { all: unset }`, `table td { padding: 12px }`,
+ * `button { border: 2px solid red }`) while letting component and host class
+ * selectors override cleanly. */
+
+.office-dialog__content,
+.office-sheet__content,
+.office-popover__content,
+.office-menu__content,
+.office-select__content,
+.office-tooltip__content {
+  box-sizing: border-box;
+  font-family: var(--office-font-sans);
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
+}
+
+.office-dialog__content :where(*, *::before, *::after),
+.office-sheet__content :where(*, *::before, *::after),
+.office-popover__content :where(*, *::before, *::after),
+.office-menu__content :where(*, *::before, *::after),
+.office-select__content :where(*, *::before, *::after),
+.office-tooltip__content :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+.office-dialog__content :where(input:not(.office-input):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"])),
+.office-sheet__content :where(input:not(.office-input):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"])),
+.office-popover__content :where(input:not(.office-input):not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"])) {
+  box-sizing: border-box;
+  display: inline-block;
+  appearance: auto;
+  margin: 0;
+  padding: var(--office-ui-space-1) var(--office-ui-space-2);
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-md);
+  background: var(--office-background);
+  color: var(--office-foreground);
+  font-family: inherit;
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
+  cursor: text;
+}
+
+.office-dialog__content :where(textarea:not(.office-textarea)),
+.office-sheet__content :where(textarea:not(.office-textarea)),
+.office-popover__content :where(textarea:not(.office-textarea)) {
+  box-sizing: border-box;
+  display: block;
+  appearance: auto;
+  margin: 0;
+  padding: var(--office-ui-space-1-5) var(--office-ui-space-2);
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-md);
+  background: var(--office-background);
+  color: var(--office-foreground);
+  font-family: inherit;
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
+  cursor: text;
+}
+
+.office-dialog__content :where(table),
+.office-sheet__content :where(table),
+.office-popover__content :where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+  color: var(--office-foreground);
+}
+
+.office-dialog__content :where(th, td),
+.office-sheet__content :where(th, td),
+.office-popover__content :where(th, td) {
+  box-sizing: border-box;
+  padding: var(--office-ui-space-1-5) var(--office-ui-space-2);
+}
+
+.office-dialog__content :where(button:not(.office-button):not(.office-toggle):not(.office-tabs__trigger):not(.office-toast__close)),
+.office-sheet__content :where(button:not(.office-button):not(.office-toggle):not(.office-tabs__trigger):not(.office-toast__close)),
+.office-popover__content :where(button:not(.office-button):not(.office-toggle):not(.office-tabs__trigger):not(.office-toast__close)) {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
 /* ── Button ─────────────────────────────────────────────────────────────── */
 
 .office-button {
   --office-ui-button-shadow: 0 0 0 0 transparent;
   --office-ui-button-active-shadow: 0 0 0 0 transparent;
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -121,13 +207,17 @@
   justify-content: center;
   gap: var(--office-control-gap);
   height: var(--office-ui-height-default);
+  margin: 0;
+  padding-block: 0;
   padding-inline: calc(var(--office-control-padding-inline) - var(--office-border-width));
   border: var(--office-border-width) solid transparent;
   border-radius: var(--office-radius-lg);
+  appearance: none;
   font-family: inherit;
   font-size: var(--office-text-base);
   font-weight: 500;
   line-height: var(--office-leading-base);
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -525,17 +615,22 @@
 }
 
 .office-input {
+  box-sizing: border-box;
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
   height: var(--office-ui-input-height);
+  margin: 0;
+  padding-block: 0;
   padding-inline: calc(var(--office-control-padding-inline) - var(--office-border-width));
   border: 0;
   border-radius: inherit;
   background: transparent;
   color: inherit;
+  cursor: text;
   font: inherit;
   line-height: var(--office-ui-input-height);
+  text-align: start;
   outline: none;
 }
 
@@ -604,18 +699,22 @@
 }
 
 .office-textarea {
+  box-sizing: border-box;
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
   min-block-size: calc(var(--office-ui-input-height) * 2.5);
+  margin: 0;
   padding: var(--office-ui-space-2) var(--office-ui-space-3);
   border: var(--office-border-width) solid var(--office-input);
   border-radius: var(--office-radius-lg);
   background: var(--office-popover);
   color: var(--office-foreground);
+  cursor: text;
   font-family: inherit;
   font-size: var(--office-text-sm);
   line-height: var(--office-leading-sm);
+  text-align: start;
   box-shadow: var(--office-shadow-xs);
   outline: none;
   resize: vertical;
@@ -666,6 +765,7 @@
 /* ── Select ─────────────────────────────────────────────────────────────── */
 
 .office-select__trigger {
+  box-sizing: border-box;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -674,9 +774,12 @@
   inline-size: 100%;
   min-inline-size: 9rem;
   height: var(--office-ui-height-default);
+  margin: 0;
+  padding-block: 0;
   padding-inline: calc(var(--office-control-padding-inline) - var(--office-border-width));
   border: var(--office-border-width) solid var(--office-input);
   border-radius: var(--office-radius-lg);
+  appearance: none;
   background: var(--office-background);
   background: light-dark(
     var(--office-background),

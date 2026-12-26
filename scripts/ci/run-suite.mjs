@@ -72,6 +72,7 @@ const coreBehaviorFiles = [
   "tests/unit/demo-host-layout.test.mjs",
   "tests/unit/office-interaction.test.mjs",
   "tests/unit/office-interaction-objects.test.mjs",
+  "tests/unit/office-editable-session.test.mjs",
   "tests/unit/docx-object-index.test.mjs",
   "tests/unit/xlsx-object-index.test.mjs",
   "tests/unit/pdf-object-index.test.mjs",
@@ -79,6 +80,7 @@ const coreBehaviorFiles = [
   "tests/unit/i18n.test.mjs",
   "tests/unit/image-budget.test.mjs",
   "tests/unit/docx-core.test.mjs",
+  "tests/unit/docx-agent-session.test.mjs",
   "tests/unit/docx-demo-acceptance.test.mjs",
   "tests/unit/docx-search.test.mjs",
   "tests/unit/docx-replace.test.mjs",
@@ -98,6 +100,7 @@ const coreBehaviorFiles = [
   "tests/unit/docx-pagination-performance.test.mjs",
   "tests/unit/docx-paragraph-spacing.test.mjs",
   "tests/unit/docx-line-metrics.test.mjs",
+  "tests/unit/docx-deterministic-layout.test.mjs",
   "tests/unit/docx-pagination-fidelity.test.mjs",
   "tests/unit/docx-pagination-completion.test.mjs",
   "tests/unit/docx-pagination-measure-loop.test.mjs",
@@ -150,6 +153,7 @@ const coreBehaviorFiles = [
   "tests/unit/xlsx-pivot-slicers.test.mjs",
   "tests/unit/xlsx-fill-handle-autofit.test.mjs",
   "tests/unit/xlsx-reference-adapter.test.mjs",
+  "tests/unit/xlsx-agent-session.test.mjs",
   "tests/unit/xlsx-sheet-rename.test.mjs",
   "tests/unit/xlsx-sheet-order.test.mjs",
   "tests/unit/xlsx-sheet-visibility.test.mjs",
@@ -165,7 +169,9 @@ const coreBehaviorFiles = [
   "tests/unit/pdf-page-raster.test.mjs",
   "tests/unit/pdf-page-layout.test.mjs",
   "tests/unit/pdf-reference-adapter.test.mjs",
+  "tests/unit/pdf-editable-session.test.mjs",
   "tests/unit/pptx-core.test.mjs",
+  "tests/unit/pptx-editor-engine.test.mjs",
   "tests/unit/pptx-video-playback.test.mjs",
   "tests/unit/pptx-smartart-model.test.mjs",
   "tests/unit/pptx-smartart-render.test.mjs",
@@ -389,6 +395,7 @@ command("vue-component-behavior-2", process.execPath, [
       "tests/component/docx-drawing-objects.test.mjs",
       "tests/component/docx-block-highlights.test.mjs",
       "tests/component/docx-page-budget.test.mjs",
+      "tests/component/docx-cursor-agent.test.mjs",
 
     ]),
     command("vue-component-behavior-3", process.execPath, [
@@ -401,9 +408,11 @@ command("vue-component-behavior-2", process.execPath, [
       "tests/component/pdf-navigation-aids.test.mjs",
       "tests/component/pdf-chrome.test.mjs",
       "tests/component/pdf-editor.test.mjs",
+      "tests/component/pdf-editor-mutations.test.mjs",
       "tests/component/pdf-surface-toolbar.test.mjs",
       "tests/component/pptx-slide-sorter.test.mjs",
       "tests/component/pptx-presenter-view.test.mjs",
+      "tests/component/pptx-editor.test.mjs",
       "tests/component/pptx-context-menu.test.mjs",
       "tests/component/docx-notes.test.mjs",
       "tests/component/docx-history-budget.test.mjs",
@@ -444,6 +453,7 @@ command("vue-component-behavior-4", process.execPath, [
       "tests/component/xlsx-cell-editor-multiline.test.mjs",
       "tests/component/xlsx-formula-reference-highlight.test.mjs",
       "tests/component/xlsx-chart-range-highlight.test.mjs",
+      "tests/component/xlsx-agent-proposal.test.mjs",
       "tests/component/xlsx-ime-composition.test.mjs",
       "tests/component/xlsx-clipboard-search.test.mjs",
       "tests/component/xlsx-cut.test.mjs",
@@ -1006,6 +1016,9 @@ for (const step of steps) {
       encoding: "utf8",
       env: { ...baseEnv, ...(step.env || {}) },
       maxBuffer: 64 * 1024 * 1024,
+      shell:
+        process.platform === "win32" &&
+        step.executable.toLowerCase().endsWith(".cmd"),
     });
     status = result.status ?? 1;
     signal = result.signal || null;

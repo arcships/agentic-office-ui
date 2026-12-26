@@ -80,9 +80,9 @@
         :footer-reserve-px="pageFurnitureReservePx.footer"
         :on-internal-link-click="onInternalLinkClick"
         :bookmark-target="bookmarkTarget"
-        @paragraph-measure="(nodeIndex: number, heightPx: number) => emit('paragraphMeasure', nodeIndex, heightPx)"
-        @table-row-measure="(nodeIndex: number, rowHeightsPx: number[], completeRowIndexes?: number[], occupiedSpans?: Record<number, [number, number][]>) => emit('tableRowMeasure', nodeIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)"
-        @content-measure="(heightPx: number) => emit('contentMeasure', heightPx)"
+        @paragraph-measure="onBodyParagraphMeasure"
+        @table-row-measure="onBodyTableRowMeasure"
+        @content-measure="onBodyContentMeasure"
       >
         <template v-if="footnotes.length" #footnotes>
           <DocxNotesSection
@@ -1050,6 +1050,23 @@ function onSurfaceClick(event: MouseEvent): void {
   if (annotationId) {
     activateAnnotation(annotationId)
   }
+}
+
+function onBodyParagraphMeasure(nodeIndex: number, heightPx: number): void {
+  emit("paragraphMeasure", nodeIndex, heightPx)
+}
+
+function onBodyTableRowMeasure(
+  nodeIndex: number,
+  rowHeightsPx: number[],
+  completeRowIndexes?: number[],
+  occupiedSpans?: Record<number, [number, number][]>,
+): void {
+  emit("tableRowMeasure", nodeIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)
+}
+
+function onBodyContentMeasure(heightPx: number): void {
+  emit("contentMeasure", heightPx)
 }
 
 // ── Measure page height ────────────────────────────────────────────

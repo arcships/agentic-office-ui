@@ -78,11 +78,32 @@ export function parseCsvTextUpstream(
           ]
     return [...baseValues, ...paddedExtras]
   })
-  const firstError =
-    Array.isArray(results.errors) && results.errors.length > 0
-      ? results.errors[0]
-      : null
+  const errors = Array.isArray(results.errors) ? results.errors : []
+  const quoteError =
+    errors.find(
+      (entry) =>
+        entry &&
+        (entry.type === "Quotes" ||
+          entry.code === "MissingQuotes" ||
+          entry.code === "InvalidQuotes"),
+    ) ?? null
+  const firstError = errors.length > 0 ? errors[0] : null
+  const fatalError = quoteError ?? (rows.length === 0 ? firstError : null)
   const delimiter = results.meta.delimiter || ","
+
+  if (fatalError) {
+    return {
+      headers: [],
+      rows: [],
+      delimiter,
+      sourceHeaderCount: 0,
+      columnCount: 0,
+      error: {
+        code: "PARSE_ERROR",
+        detail: fatalError.message ? String(fatalError.message) : "",
+      },
+    }
+  }
 
   return {
     headers,
@@ -90,12 +111,6 @@ export function parseCsvTextUpstream(
     delimiter,
     sourceHeaderCount: fieldKeys.length,
     columnCount: headers.length,
-    error:
-      rows.length === 0 && firstError
-        ? {
-            code: "PARSE_ERROR",
-            detail: firstError.message ? String(firstError.message) : "",
-          }
-        : null,
+    error: null,
   }
 }

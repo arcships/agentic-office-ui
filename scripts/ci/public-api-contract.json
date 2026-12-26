@@ -13,8 +13,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 179,
-        "sha256": "192bd234d20107591accbf08aabc8be655cd18d98a5a2fe0f80fbf91868ad4f6"
+        "count": 201,
+        "sha256": "76a55386cf7f3a89244e781951569d80c449835df9be7931ca3e78cddc268430"
       }
     },
     {
@@ -30,6 +30,11 @@
           "types": "./dist/core.d.ts",
           "import": "./dist/core.js",
           "default": "./dist/core.js"
+        },
+        "./agent": {
+          "types": "./dist/agent/index.d.ts",
+          "import": "./dist/agent/index.js",
+          "default": "./dist/agent/index.js"
         },
         "./runtime": {
           "types": "./dist/runtime.d.ts",
@@ -50,8 +55,8 @@
         "setWasmSource"
       ],
       "rootDeclarationFingerprint": {
-        "count": 1657,
-        "sha256": "f796f52d4aca391d3d10d51cf45bc13f5df25bb9dc6083c10188fca111c5529a"
+        "count": 1714,
+        "sha256": "4cfee85bedd5e3cd2f0ff7e0337509ad81127f3470503a5beaabb4fc359d2026"
       }
     },
     {
@@ -67,6 +72,11 @@
           "types": "./dist/core.d.ts",
           "import": "./dist/core.js",
           "default": "./dist/core.js"
+        },
+        "./agent": {
+          "types": "./dist/agent.d.ts",
+          "import": "./dist/agent.js",
+          "default": "./dist/agent.js"
         },
         "./runtime": {
           "types": "./dist/runtime.d.ts",
@@ -89,8 +99,8 @@
         "getSheetsWasmModule"
       ],
       "rootDeclarationFingerprint": {
-        "count": 448,
-        "sha256": "2bd63390306bf2ae11093cf954d5a413f443ff91833190a3984e6e1c3f035e0f"
+        "count": 486,
+        "sha256": "db7cd71956c52b0cd031a4154529e9dd19441d355c9450e4d354fe89bb2257c7"
       }
     },
     {
@@ -132,8 +142,8 @@
         "notifyDocxViewerPageSurfaceListeners"
       ],
       "rootDeclarationFingerprint": {
-        "count": 230,
-        "sha256": "4482cb2e387a5d44ee677096e5264505df1566138be0614fba3872b380188581"
+        "count": 249,
+        "sha256": "67fc3369bdf969bf5833f8cc94332868c5a4cd2644cfbff53442c74d9e487f54"
       }
     },
     {
@@ -181,8 +191,8 @@
         "XlsxContextMenu"
       ],
       "rootDeclarationFingerprint": {
-        "count": 106,
-        "sha256": "c7988c4fd88119e1c5b6f2105549292297dd02faa15b25270016f3641868fe05"
+        "count": 132,
+        "sha256": "39ae62c2b09a34f3fe3fa26796007c90c0c4cf505774556a13f1778e552b5204"
       }
     },
     {
@@ -199,8 +209,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 139,
-        "sha256": "dc3be0251d4bdfa685a30ea5f07a4f49ba323169aba591caf8890e470fd0b63e"
+        "count": 193,
+        "sha256": "13295c22a0beac548db7a5b47acb578948b039faed47531c1d58480471bbaff6"
       }
     },
     {
@@ -236,12 +246,17 @@
           "import": "./dist/browser.js",
           "default": "./dist/browser.js"
         },
+        "./editor": {
+          "types": "./dist/editor.d.ts",
+          "import": "./dist/editor.js",
+          "default": "./dist/editor.js"
+        },
         "./package.json": "./package.json"
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 98,
-        "sha256": "2a44a494d93335114467f4a4a0695fc835170b485597f598883800c1d5bce00f"
+        "count": 147,
+        "sha256": "1184936a0c85064233d77a1ccbc59cbffda4b9ff8065d72fdc87ef24945467ac"
       }
     },
     {
@@ -257,8 +272,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 66,
-        "sha256": "0b8c85a674098c40e58f8bc0777da102e25993a95dd0efe4d7a408cb089dc14b"
+        "count": 88,
+        "sha256": "0668eb9756d66b77822908a0d873d3f2cd9ee0b03a84d29946b5b14cbe305f3d"
       }
     }
   ],
@@ -316,7 +331,10 @@
     "@arcships/pptx-core/browser",
     "@arcships/pptx-core/package.json",
     "@arcships/vue-pptx",
-    "@arcships/vue-pptx/style.css"
+    "@arcships/vue-pptx/style.css",
+    "@arcships/docx-core/agent",
+    "@arcships/xlsx-core/agent",
+    "@arcships/pptx-core/editor"
   ],
   "executableSpecifiers": [
     "@arcships/office-interaction",
@@ -337,7 +355,10 @@
     "@arcships/vue-ui",
     "@arcships/pptx-core",
     "@arcships/pptx-core/browser",
-    "@arcships/vue-pptx"
+    "@arcships/vue-pptx",
+    "@arcships/docx-core/agent",
+    "@arcships/xlsx-core/agent",
+    "@arcships/pptx-core/editor"
   ],
   "deepImportRejections": {
     "@arcships/office-interaction": [

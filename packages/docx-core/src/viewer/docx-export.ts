@@ -8,7 +8,26 @@ import {
 } from "../resource-limits";
 import { isUiEnvironment } from "./runtime-environment";
 import { isOpenDocumentModel, OPEN_DOCUMENT_VIEW_ONLY_REASON } from "./open-document";
+import {
+  exportDocxBytePreserving,
+  exportDocxBytePreservingDetailed,
+} from "../agent/byte-preserving-export";
+import type {
+  DocxBytePreservingExportOptions,
+  DocxBytePreservingExportResult,
+  DocxExportStrategy,
+} from "../agent/types";
 import type { WorkerWasmSource } from "./wasm-source";
+
+export {
+  exportDocxBytePreserving,
+  exportDocxBytePreservingDetailed,
+};
+export type {
+  DocxBytePreservingExportOptions,
+  DocxBytePreservingExportResult,
+  DocxExportStrategy,
+};
 
 export type DocxExportErrorCode =
   | "ABORTED"
@@ -66,6 +85,8 @@ export interface DocxExportOptions {
   /** A worker-transferable WASM source shared by the caller and Worker. */
   wasmSource?: WorkerWasmSource;
   limits?: DocxRuntimeLimits;
+  /** Optional byte-preserving splice configuration when original `.docx` bytes are available. */
+  bytePreserving?: Omit<DocxBytePreservingExportOptions, "basePackage">;
   onProgress?: (progress: DocxExportProgress) => void;
 }
 
@@ -150,6 +171,107 @@ function createExportError(message: string, cause?: unknown): DocxExportError {
   const error = new DocxExportError("EXPORT_FAILED", message);
   if (cause instanceof Error && cause.stack) error.stack = cause.stack;
   return error;
+}
+
+/**
+ * Strip reactive proxies (e.g. Vue `Proxy` wrappers) and non-cloneable fields
+ * before crossing `Worker.postMessage`, preserving binary `ArrayBuffer` /
+ * `TypedArray` payloads as zero-JSON binary buffers.
+ */
+export function cloneForStructuredTransfer<T>(
+  value: T,
+  seen: WeakMap<object, unknown> = new WeakMap(),
+): T {
+  if (value === null || value === undefined) return value;
+  const kind = typeof value;
+  if (kind === "string" || kind === "number" || kind === "boolean" || kind === "bigint") {
+    return value;
+  }
+  if (kind === "function" || kind === "symbol") {
+    return undefined as unknown as T;
+  }
+  const obj = value as object;
+  if (seen.has(obj)) {
+    return seen.get(obj) as T;
+  }
+  if (obj instanceof ArrayBuffer) {
+    const copy = obj.slice(0);
+    seen.set(obj, copy);
+    return copy as unknown as T;
+  }
+  if (ArrayBuffer.isView(obj)) {
+    if (obj instanceof DataView) {
+      const slice = obj.buffer.slice(obj.byteOffset, obj.byteOffset + obj.byteLength);
+      const copy = new DataView(slice);
+      seen.set(obj, copy);
+      return copy as unknown as T;
+    }
+    const TypedCtor = obj.constructor as new (buf: ArrayBufferLike, byteOffset?: number, length?: number) => ArrayBufferView;
+    const raw = new Uint8Array(obj.buffer, obj.byteOffset, obj.byteLength).slice();
+    if (obj instanceof Uint8Array) {
+      seen.set(obj, raw);
+      return raw as unknown as T;
+    }
+    const copy = new TypedCtor(raw.buffer);
+    seen.set(obj, copy);
+    return copy as unknown as T;
+  }
+  if (obj instanceof Date) {
+    const copy = new Date(obj.getTime());
+    seen.set(obj, copy);
+    return copy as unknown as T;
+  }
+  if (obj instanceof RegExp) {
+    const copy = new RegExp(obj.source, obj.flags);
+    seen.set(obj, copy);
+    return copy as unknown as T;
+  }
+  if (obj instanceof Map) {
+    const copy = new Map<unknown, unknown>();
+    seen.set(obj, copy);
+    obj.forEach((v, k) => {
+      copy.set(cloneForStructuredTransfer(k, seen), cloneForStructuredTransfer(v, seen));
+    });
+    return copy as unknown as T;
+  }
+  if (obj instanceof Set) {
+    const copy = new Set<unknown>();
+    seen.set(obj, copy);
+    obj.forEach((v) => {
+      copy.add(cloneForStructuredTransfer(v, seen));
+    });
+    return copy as unknown as T;
+  }
+  if (Array.isArray(obj)) {
+    const copy: unknown[] = new Array(obj.length);
+    seen.set(obj, copy);
+    for (let i = 0; i < obj.length; i += 1) {
+      copy[i] = cloneForStructuredTransfer(obj[i], seen);
+    }
+    return copy as unknown as T;
+  }
+  // Preserve WebAssembly.Module / Blob / Response / etc. if present as wasmSource.
+  const proto = Object.getPrototypeOf(obj);
+  if (proto !== null && proto !== Object.prototype) {
+    if (
+      (typeof Blob !== "undefined" && obj instanceof Blob) ||
+      (typeof Response !== "undefined" && obj instanceof Response) ||
+      (typeof WebAssembly !== "undefined" &&
+        typeof WebAssembly.Module === "function" &&
+        obj instanceof WebAssembly.Module)
+    ) {
+      return value;
+    }
+  }
+  const copy: Record<string, unknown> = {};
+  seen.set(obj, copy);
+  for (const key of Object.keys(obj)) {
+    const prop = (obj as Record<string, unknown>)[key];
+    if (typeof prop === "function" || typeof prop === "symbol") continue;
+    if (prop === undefined) continue;
+    copy[key] = cloneForStructuredTransfer(prop, seen);
+  }
+  return copy as T;
 }
 
 /**
@@ -249,6 +371,23 @@ export async function exportDocxBuffer(
     throw createAbortError();
   }
 
+  if (options.bytePreserving?.baseBytes && !options.bytePreserving.forceFullSerialize) {
+    reportProgress(options, "starting", 0);
+    const result = await exportDocxBytePreservingDetailed(model, {
+      ...options.bytePreserving,
+      basePackage,
+    });
+    if (options.signal?.aborted) {
+      throw createAbortError();
+    }
+    reportProgress(options, "finalizing", 90);
+    reportProgress(options, "completed", 100);
+    return result.bytes.buffer.slice(
+      result.bytes.byteOffset,
+      result.bytes.byteOffset + result.bytes.byteLength,
+    ) as ArrayBuffer;
+  }
+
   if (typeof Worker === "undefined" && options.workerFactory === undefined) {
     if (isUiEnvironment()) {
       throw createWorkerUnavailableError();
@@ -344,12 +483,13 @@ export async function exportDocxBuffer(
       const request: DocxExportWorkerRequest = {
         id: requestId,
         type: "export-docx",
-        model,
-        basePackage,
-        wasmSource: options.wasmSource,
+        model: cloneForStructuredTransfer(model),
+        basePackage: basePackage ? cloneForStructuredTransfer(basePackage) : undefined,
+        wasmSource: options.wasmSource ? cloneForStructuredTransfer(options.wasmSource) : undefined,
       };
-      // Structured clone keeps Uint8Array image bytes binary. There is no JSON
-      // stringification and no per-byte number array crossing the boundary.
+      // Structured clone keeps Uint8Array image bytes binary. Reactive proxies
+      // (such as Vue ref/reactive wrappers) are unwrapped above so postMessage
+      // never fails with DataCloneError.
       worker.postMessage(request);
     } catch (error) {
       fail(createExportError(

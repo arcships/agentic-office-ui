@@ -1373,6 +1373,14 @@ export interface OfficeXlsxMessages {
     aborted: string
     unknown: string
   }
+  proposal: {
+    accept: string
+    reject: string
+    /** Template with a `{summary}` placeholder. */
+    acceptAria: string
+    /** Template with a `{summary}` placeholder. */
+    rejectAria: string
+  }
 }
 
 export interface OfficePptxMessages {
@@ -1522,6 +1530,36 @@ export interface OfficePptxMessages {
   }
   stage: {
     region: string
+  }
+  shapes: {
+    rect: string
+    roundRect: string
+    ellipse: string
+    triangle: string
+    diamond: string
+    rightArrow: string
+    calloutRect: string
+    star5: string
+    line: string
+  }
+  editor: {
+    exitPresent: string
+    preparingPresentation: string
+    present: string
+    slide: string
+    insertTextbox: string
+    text: string
+    fontFamily: string
+    fontSizePt: string
+    textColor: string
+    fillColor: string
+    strokeColor: string
+    props: string
+    notes: string
+    proposals: string
+    proposalsCount: string
+    audit: string
+    auditCount: string
   }
 }
 
@@ -3304,6 +3342,12 @@ export const officeMessagesEn: OfficeMessages = {
       aborted: "Loading the spreadsheet was cancelled.",
       unknown: "Unable to load the spreadsheet.",
     },
+    proposal: {
+      accept: "Accept",
+      reject: "Reject",
+      acceptAria: "Accept proposal: {summary}",
+      rejectAria: "Reject proposal: {summary}",
+    },
   },
   pptx: {
     viewer: {
@@ -3420,6 +3464,36 @@ export const officeMessagesEn: OfficeMessages = {
     },
     stage: {
       region: "Choose slide area",
+    },
+    shapes: {
+      rect: "Rectangle",
+      roundRect: "Rounded Rectangle",
+      ellipse: "Ellipse",
+      triangle: "Triangle",
+      diamond: "Diamond",
+      rightArrow: "Right Arrow",
+      calloutRect: "Callout",
+      star5: "Star",
+      line: "Line",
+    },
+    editor: {
+      exitPresent: "Exit Present",
+      preparingPresentation: "Preparing presentation…",
+      present: "Present",
+      slide: "Slide",
+      insertTextbox: "Insert Textbox",
+      text: "Text",
+      fontFamily: "Font family",
+      fontSizePt: "Font size (pt)",
+      textColor: "Text color",
+      fillColor: "Fill color",
+      strokeColor: "Stroke color",
+      props: "Props",
+      notes: "Notes",
+      proposals: "Proposals",
+      proposalsCount: "Proposals ({count})",
+      audit: "Audit",
+      auditCount: "Audit ({count})",
     },
   },
   pdf: {
@@ -5087,7 +5161,7 @@ export const officeMessagesZhCN: OfficeMessages = {
     },
     clipboard: {
       copyFailed: "复制失败：当前浏览器不允许写入剪贴板。",
-      noDocument: "下载失败：当前环境没有可用的 document。",
+      noDocument: "下载失败：当前环境没有可用的文档对象。",
       invalidUrl: "下载地址无效。",
       unverifiedBlob: "下载只能使用已验证的 Blob 地址。",
     },
@@ -5126,6 +5200,12 @@ export const officeMessagesZhCN: OfficeMessages = {
       workerUnavailable: "工作簿 Worker 不可用。",
       aborted: "电子表格加载已取消。",
       unknown: "无法加载电子表格。",
+    },
+    proposal: {
+      accept: "接受",
+      reject: "拒绝",
+      acceptAria: "接受提案：{summary}",
+      rejectAria: "拒绝提案：{summary}",
     },
   },
   pptx: {
@@ -5243,6 +5323,36 @@ export const officeMessagesZhCN: OfficeMessages = {
     },
     stage: {
       region: "选择幻灯片区域",
+    },
+    shapes: {
+      rect: "矩形",
+      roundRect: "圆角矩形",
+      ellipse: "椭圆",
+      triangle: "三角形",
+      diamond: "菱形",
+      rightArrow: "右箭头",
+      calloutRect: "标注框",
+      star5: "五角星",
+      line: "直线",
+    },
+    editor: {
+      exitPresent: "退出演示",
+      preparingPresentation: "正在准备演示…",
+      present: "演示",
+      slide: "幻灯片",
+      insertTextbox: "插入文本框",
+      text: "文本",
+      fontFamily: "字体",
+      fontSizePt: "字号 (pt)",
+      textColor: "文字颜色",
+      fillColor: "填充颜色",
+      strokeColor: "描边颜色",
+      props: "属性",
+      notes: "备注",
+      proposals: "提案",
+      proposalsCount: "提案 ({count})",
+      audit: "检查",
+      auditCount: "检查 ({count})",
     },
   },
   pdf: {
@@ -5551,7 +5661,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       actual: "实际值",
       expected: "预期值",
       revert: "撤销修改",
-      setNull: "设为 NULL",
+      setNull: "设为空值",
       modified: "已修改",
       loading: "正在加载审核字段…",
       error: "审核字段加载失败。",
@@ -5597,7 +5707,7 @@ export const officeMessagesZhCN: OfficeMessages = {
       sign: "签名",
       edit: "编辑",
       export: "导出已签名 PDF",
-      exporting: "正在导出...",
+      exporting: "正在导出…",
       dialogTitle: "添加签名",
       dialogDescription: "绘制签名并放入选中的 PDF 字段。",
       fieldsTitle: "签名字段",

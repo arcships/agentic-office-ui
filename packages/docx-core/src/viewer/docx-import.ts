@@ -1,6 +1,10 @@
 import type { DocModel } from "../engine/types";
 import type { OoxmlPackage } from "../engine/ooxml-core";
-import { initWasm } from "../engine/wasm";
+import {
+  initWasm,
+  isUsAsciiEncodingError,
+  normalizeUsAsciiXmlDeclarations,
+} from "../engine/wasm";
 import {
   buildDocumentSourceGraph,
   type DocumentSourceGraph,
@@ -393,6 +397,64 @@ export function createBundledDocxWorker(): Worker {
   });
 }
 
+/**
+ * Idle timeout for the single warm default bundled DOCX import Worker.
+ * Keeps `docx-import-worker.js` and `docx_wasm_bg.wasm` warm across rapid
+ * document switches/tab toggles without leaking idle Workers forever.
+ */
+const DOCX_IMPORT_WORKER_IDLE_MS = 30_000;
+
+interface IdleDocxImportWorkerEntry {
+  key: string;
+  worker: Worker;
+  timer: ReturnType<typeof setTimeout>;
+}
+
+let idleDocxImportWorker: IdleDocxImportWorkerEntry | undefined;
+
+function evictIdleDocxImportWorker(): void {
+  const entry = idleDocxImportWorker;
+  if (!entry) return;
+  idleDocxImportWorker = undefined;
+  clearTimeout(entry.timer);
+  try {
+    entry.worker.terminate();
+  } catch {
+    // Best-effort termination.
+  }
+}
+
+function checkoutIdleDocxImportWorker(key: string): Worker | undefined {
+  const entry = idleDocxImportWorker;
+  if (!entry) return undefined;
+  if (entry.key !== key) {
+    evictIdleDocxImportWorker();
+    return undefined;
+  }
+  idleDocxImportWorker = undefined;
+  clearTimeout(entry.timer);
+  return entry.worker;
+}
+
+function parkIdleDocxImportWorker(key: string, worker: Worker): void {
+  evictIdleDocxImportWorker();
+  const timer = setTimeout(() => {
+    if (idleDocxImportWorker?.worker === worker) {
+      evictIdleDocxImportWorker();
+    }
+  }, DOCX_IMPORT_WORKER_IDLE_MS);
+  const timerObj = timer as unknown as { unref?: () => void };
+  if (typeof timerObj.unref === "function") {
+    timerObj.unref();
+  }
+  idleDocxImportWorker = { key, worker, timer };
+}
+
+/** Terminate any parked default bundled DOCX import Worker immediately. */
+export function disposeDocxImportWorkerPool(): void {
+  evictIdleDocxImportWorker();
+}
+
 function createWorkerFromUrl(url: string): Worker {
   return new Worker(url, {
     type: "module",
@@ -460,7 +522,19 @@ async function importDocxOnMainThread(
       });
       return openDocumentResult;
     }
-    validateOfficeArchive(buffer, limits, { format: "docx", signal: deadline.signal });
+    let archiveBuffer = buffer;
+    try {
+      validateOfficeArchive(archiveBuffer, limits, { format: "docx", signal: deadline.signal });
+    } catch (error) {
+      if (!isUsAsciiEncodingError(error)) throw error;
+      const normalized = normalizeUsAsciiXmlDeclarations(new Uint8Array(archiveBuffer));
+      if (!normalized) throw error;
+      archiveBuffer = normalized.buffer.slice(
+        normalized.byteOffset,
+        normalized.byteOffset + normalized.byteLength,
+      ) as ArrayBuffer;
+      validateOfficeArchive(archiveBuffer, limits, { format: "docx", signal: deadline.signal });
+    }
     assertWithinBudget();
     const [{ parseDocx }, { buildDocModel }] = await Promise.all([
       import("../engine/ooxml-core"),
@@ -471,7 +545,7 @@ async function importDocxOnMainThread(
       await initWasm(wasmSource);
     }
     assertWithinBudget();
-    const pkg = await parseDocx(buffer);
+    const pkg = await parseDocx(archiveBuffer);
     assertWithinBudget();
     validateDocxImageAssets(pkg, limits);
     assertWithinBudget();
@@ -644,44 +718,66 @@ export async function importDocxBuffer(
     return handleWorkerUnavailable(buffer, options, requestId, wasmSource);
   }
 
+  const canPoolWorker =
+    (!options.workerFactory || options.workerFactory === createBundledDocxWorker) &&
+    !options.workerUrl &&
+    typeof wasmSource === "string";
+
   let worker: Worker;
+  let reusedWorker = false;
   try {
-    worker = options.workerFactory
-      ? options.workerFactory()
-      : options.workerUrl
-        ? createWorkerFromUrl(options.workerUrl)
-        : createBundledDocxWorker();
+    if (options.workerFactory && !canPoolWorker) {
+      worker = options.workerFactory();
+    } else if (options.workerUrl) {
+      worker = createWorkerFromUrl(options.workerUrl);
+    } else {
+      const parked = canPoolWorker
+        ? checkoutIdleDocxImportWorker(wasmSource as string)
+        : undefined;
+      if (parked) {
+        worker = parked;
+        reusedWorker = true;
+      } else {
+        worker = options.workerFactory ? options.workerFactory() : createBundledDocxWorker();
+      }
+    }
   } catch (error) {
     return handleWorkerUnavailable(buffer, options, requestId, wasmSource, error);
   }
 
-  reportDiagnostic(options, {
-    type: "worker-created",
-    requestId,
-    source: "worker",
-    wasmUrl: typeof wasmSource === "string" ? wasmSource : undefined,
-    workerUrl: options.workerUrl,
-  });
+  if (!reusedWorker) {
+    reportDiagnostic(options, {
+      type: "worker-created",
+      requestId,
+      source: "worker",
+      wasmUrl: typeof wasmSource === "string" ? wasmSource : undefined,
+      workerUrl: options.workerUrl,
+    });
+  }
 
   return new Promise<DocxImportResult>((resolve, reject) => {
     let settled = false;
     let timeout: ReturnType<typeof setTimeout> | undefined;
 
-    const cleanup = (): void => {
+    const cleanup = (reuse: boolean): void => {
       if (timeout !== undefined) clearTimeout(timeout);
       worker.removeEventListener("message", handleMessage);
       worker.removeEventListener("error", handleError);
       worker.removeEventListener("messageerror", handleMessageError);
       options.signal?.removeEventListener("abort", handleAbort);
+      if (reuse && canPoolWorker) {
+        parkIdleDocxImportWorker(wasmSource as string, worker);
+        return;
+      }
       worker.terminate();
     };
 
-    const settle = (resolver: () => void): void => {
+    const settle = (resolver: () => void, reuse = false): void => {
       if (settled) {
         return;
       }
       settled = true;
-      cleanup();
+      cleanup(reuse);
       resolver();
     };
 
@@ -763,13 +859,15 @@ export async function importDocxBuffer(
         timings: response.timings,
       });
       reportSourceGraph(options, response.sourceGraph);
-      settle(() =>
-        resolve({
-          package: response.package,
-          model: response.model,
-          source: "worker",
-          timings: response.timings,
-        }),
+      settle(
+        () =>
+          resolve({
+            package: response.package,
+            model: response.model,
+            source: "worker",
+            timings: response.timings,
+          }),
+        true,
       );
     };
 

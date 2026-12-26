@@ -154,7 +154,10 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
 
   const forceAbsoluteFixedPositionSectionFloat =
     ctx.withinHeaderFooter === true &&
-    isPageOrMarginAnchoredWrappedFloatingImage(child)
+    (isPageOrMarginAnchoredWrappedFloatingImage(child) ||
+      (shouldRenderWrappedFloatingImage(child) &&
+        child.floating?.horizontalRelativeTo?.toLowerCase() === "column" &&
+        Number.isFinite(child.floating?.xPx)))
 
   const forceWrappedTopAnchoredSectionFloat =
     ctx.withinHeaderFooter === true &&
@@ -420,9 +423,14 @@ export function renderImageRun(ctx: ImageRunRenderContext): ImageRunRenderResult
 
   // Rendered image
   const cropLayout = imageCropLayout(child, contentWidthPx, contentHeightPx)
+  const isHeaderBehindWatermark =
+    ctx.withinHeaderFooter === true &&
+    child.floating?.behindDocument === true &&
+    /watermark/i.test(child.alt ?? "")
   const imageVisualStyle: Record<string, string | number | undefined> = {
     filter: appendCssFilters(child.cssFilter, extra?.imageFilterSuffix),
-    opacity: child.cssOpacity,
+    opacity: child.cssOpacity ?? (isHeaderBehindWatermark ? 0.2 : undefined),
+    objectFit: isHeaderBehindWatermark ? "contain" : undefined,
   }
   // The rotated image content keeps the unrotated (content) box; the frame that
   // holds it is swapped. `fillFrame: true` returns exactly that content box plus

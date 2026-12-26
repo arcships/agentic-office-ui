@@ -166,13 +166,25 @@ test("a mid-paragraph lastRenderedPageBreak splits lines instead of the node", (
   const xml =
     "<w:p><w:r><w:t>aaaaaaaa</w:t></w:r>" +
     "<w:r><w:lastRenderedPageBreak/><w:t>bbbbbbbb</w:t></w:r></w:p>";
-  const model = docModel([paragraph("a".repeat(8) + "b".repeat(8), { sourceXml: xml })]);
+  const lead = paragraph("lead");
+  const target = paragraph("a".repeat(8) + "b".repeat(8), { sourceXml: xml });
+  const model = docModel([lead, target]);
+  const baseCallbacks = segmentationCallbacks({ paragraphHeight: 120, lineCount: 6 });
 
+  // Place a 380px preceding paragraph on the 500px page so the mid-paragraph
+  // hint at line 3 (60px remaining <= 90px tolerance) is within the near-bottom
+  // gate and splits lines instead of pushing the whole node onto page 2.
   const pages = core.buildDocumentPageNodeSegments(
     model,
-    120,
     500,
-    segmentationCallbacks({ paragraphHeight: 120, lineCount: 6 }),
+    500,
+    {
+      ...baseCallbacks,
+      estimateDocNodeHeightPx: (node) => (node === lead ? 380 : 120),
+      estimateParagraphHeightPx: (node) => (node === lead ? 380 : 120),
+      paragraphLineCountWithinWidth: (node) => (node === lead ? 1 : 6),
+      paragraphCanSplitAcrossPages: (node) => node !== lead,
+    },
     undefined,
     [],
     {
@@ -182,19 +194,20 @@ test("a mid-paragraph lastRenderedPageBreak splits lines instead of the node", (
   );
 
   assert.equal(pages.length, 2);
+  const targetSegs = pages.map((page) => page.find((seg) => seg.nodeIndex === 1));
   assert.deepEqual(
-    pages.map((page) => page[0].paragraphLineRange.startLineIndex),
+    targetSegs.map((seg) => seg.paragraphLineRange.startLineIndex),
     [0, 3],
   );
   assert.deepEqual(
-    pages.map((page) => page[0].paragraphLineRange.endLineIndex),
+    targetSegs.map((seg) => seg.paragraphLineRange.endLineIndex),
     [3, 6],
   );
   // The paragraph itself stays on the page it started on; it is not moved
   // wholesale to the next page.
   assert.deepEqual(
     pages.map((page) => page.map((segment) => segment.nodeIndex)),
-    [[0], [0]],
+    [[0, 1], [1]],
   );
 });
 

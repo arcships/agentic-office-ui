@@ -1,6 +1,6 @@
 <template>
   <div class="page" data-testid="pdf-viewer-page">
-    <h2>📑 PDF Viewer — 真实渲染页</h2>
+    <h1>📑 PDF Viewer — 真实渲染页</h1>
     <p class="desc">PDFium Worker 从已取得的文档字节渲染真实页面，支持缩略图、翻页、缩放、旋转、全文搜索和下载。</p>
 
     <div class="controls control-panel">
@@ -24,7 +24,7 @@
     </div>
 
     <div class="policy-panel" data-testid="pdf-runtime-config">
-      <h3>公开来源规则</h3>
+      <h2>公开来源规则</h2>
       <label>
         PDF 地址
         <input v-model="urlDraft" data-testid="pdf-url-input" inputmode="url" />
@@ -78,7 +78,7 @@
       {{ pageError.code }}: {{ pageError.message }}
     </div>
 
-    <div class="viewer-container" data-route-region="viewer" data-testid="pdf-viewer-region">
+    <div class="viewer-container product-surface" data-route-region="viewer" data-testid="pdf-viewer-region">
       <PdfViewer
         v-if="source"
         :source="source"
@@ -103,7 +103,7 @@
     </div>
 
     <div class="diagnostics" data-testid="pdf-diagnostics" aria-live="polite">
-      <h3>公开诊断</h3>
+      <h2>公开诊断</h2>
       <ol>
         <li
           v-for="entry in diagnostics"
@@ -127,7 +127,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue"
+import { computed, ref, shallowRef, watch } from "vue"
+import { useRoute } from "vue-router"
 import { PdfViewer, type PdfDiagnostic, type PdfLoadError, type PdfSource, type PdfUrlPolicy } from "@arcships/vue-pdf"
 import "@fontsource-variable/geist"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -170,7 +171,11 @@ const maxFileSizeDraft = ref(String(DEFAULT_MAX_FILE_SIZE))
 const maxFileSizeInputError = ref("")
 const pdfPassword = ref("")
 const pageState = ref<"idle" | "loading" | "ready" | "error">("idle")
-const isDark = readDemoTheme() === "dark"
+const route = useRoute()
+const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  isDark.value = readDemoTheme() === "dark"
+})
 const pageError = ref<PdfLoadError | null>(null)
 const numPages = ref(0)
 const activePage = ref(1)
@@ -275,14 +280,14 @@ loadSelectedSample()
 
 <style scoped>
 .page { padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .controls, .policy-panel { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
 .controls label, .policy-panel label { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted-foreground); }
 .controls input, .controls select, .controls button, .policy-panel input, .policy-panel button { min-height: 36px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
 .controls button, .policy-panel button { cursor: pointer; }
 .policy-panel { align-items: end; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
-.policy-panel h3 { flex-basis: 100%; margin: 0; font-size: 14px; }
+.policy-panel h2 { flex-basis: 100%; margin: 0; font-size: 14px; }
 .policy-panel input:not([type="checkbox"]) { min-width: 180px; }
 .policy-panel .checkbox-label { flex-direction: row; align-items: center; min-height: 36px; }
 .policy-panel .checkbox-label input { min-height: auto; }
@@ -311,6 +316,6 @@ h2 { margin-bottom: 4px; }
 .viewer-container :deep(.pdf-viewer-region) { height: 560px; }
 .empty { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted-foreground); }
 .diagnostics { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13px; }
-.diagnostics h3 { margin: 0 0 8px; }
+.diagnostics h2 { margin: 0 0 8px; font-size: 1.17em; }
 .diagnostics ol { margin: 0; padding-left: 20px; }
 </style>

@@ -7,7 +7,10 @@ import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
 } from "reka-ui"
-import { useOfficePortalTarget } from "../../composables/office-portal"
+import {
+  useOfficePortalTarget,
+  useOfficePortalTheme,
+} from "../../composables/office-portal"
 import OfficeButton from "./OfficeButton.vue"
 import { OfficeMenuList } from "./OfficeMenuItems"
 import { useOfficeUiLabels } from "./labels"
@@ -82,6 +85,7 @@ const emit = defineEmits<{
 }>()
 
 const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 
 const labels = useOfficeUiLabels()
 
@@ -112,7 +116,7 @@ function onCloseAutoFocus(event: Event) {
     :open="props.open"
     :modal="props.modal"
     :disabled="props.disabled"
-    @update:open="emit('update:open', $event)"
+    @update:open="refreshPortalTheme(); emit('update:open', $event)"
   >
     <DropdownMenuTrigger
       v-if="$slots.trigger"
@@ -144,6 +148,8 @@ function onCloseAutoFocus(event: Event) {
         :side-offset="props.sideOffset"
         :align-offset="props.alignOffset"
         :data-testid="props.contentTestId"
+        :data-office-theme="portalTheme"
+        :data-office-density="portalDensity"
         :aria-label="props.menuLabel"
         v-bind="props.contentData"
         data-slot="dropdown-menu-content"

@@ -2,7 +2,7 @@
   <div class="page xlsx-demo-page" :class="{ 'xlsx-demo-page--editor': editor }" data-testid="xlsx-viewer-page">
     <header class="product-header">
       <div>
-        <h2>Excel/CSV 电子表格</h2>
+        <h1>Excel/CSV 电子表格</h1>
         <p class="desc">查看和编辑单元格；XLSX 还支持公式、样式、图表与图片。</p>
       </div>
       <div class="controls control-panel product-actions">
@@ -16,7 +16,7 @@
       <label class="inline"><input v-model="readOnly" data-testid="xlsx-read-only" type="checkbox" /> 只读</label>
       </div>
     </header>
-    <input ref="fileInputRef" class="visually-hidden" data-testid="xlsx-file-input" type="file" accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv" @change="onFileChange" />
+    <input ref="fileInputRef" class="visually-hidden" data-testid="xlsx-file-input" type="file" aria-label="上传 Excel 或 CSV 文件" accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv" @change="onFileChange" />
 
     <div v-if="pageError" class="error" data-testid="load-error" :data-error-code="pageError.code">
       {{ pageError.code }}: {{ pageError.message }}
@@ -388,7 +388,7 @@ loadSelectedSample()
 
 <style scoped>
 .page { padding: 17px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .product-header .desc { margin-bottom: 0; }
@@ -408,7 +408,8 @@ h2 { margin-bottom: 4px; }
 .policy-panel input:not([type="checkbox"]) { min-width: 180px; }
 .error { color: #dc2626; font-size: 13px; margin: 0 0 12px; }
 .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); font-size: 13px; }
-.worker-note { grid-column: 1 / -1; color: #b45309; }
+.worker-note { grid-column: 1 / -1; color: #92400e; }
+:global(:root[data-theme="dark"] .worker-note) { color: #fbbf24; }
 .viewer-container {
   border: 1px solid var(--border);
   border-radius: var(--radius);

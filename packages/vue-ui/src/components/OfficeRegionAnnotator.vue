@@ -749,16 +749,25 @@ onBeforeUnmount(() => {
 .office-region-annotator__color {
   align-items: center;
   display: inline-flex;
+  flex: 0 0 auto;
   font-size: 12px;
   gap: 4px;
+  white-space: nowrap;
 }
 
-.office-region-annotator__color input {
+.office-region-annotator__color input,
+.office-region-annotator__color input[type="color"] {
   background: none;
-  border: 0;
+  border: 1px solid var(--office-border, #d4d4d8);
+  border-radius: 4px;
+  box-sizing: border-box;
   cursor: pointer;
+  flex: 0 0 30px;
   height: 24px;
-  padding: 0;
+  inline-size: 30px;
+  min-inline-size: 28px;
+  min-width: 28px;
+  padding: 1px;
   width: 30px;
 }
 
@@ -857,10 +866,10 @@ onBeforeUnmount(() => {
 }
 
 .office-region-annotator__footer {
-  color: var(--office-muted-foreground, #71717a);
+  color: var(--office-muted-foreground);
   display: flex;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   gap: 6px 16px;
 }
 

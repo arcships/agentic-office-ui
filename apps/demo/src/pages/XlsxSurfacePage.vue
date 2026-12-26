@@ -3,7 +3,7 @@
     <span data-testid="page-status" :data-state="surfaceState" hidden></span>
     <header class="page-header">
       <div>
-        <h2>Excel/CSV Surface — 最小嵌入组件</h2>
+        <h1>Excel/CSV Surface — 最小嵌入组件</h1>
         <p class="desc">
           只负责渲染表格网格 + 图表/图片/绘图/选区叠加层 + 右键菜单，无内置 Toolbar / Ribbon / FormulaBar。
           宿主自行管理搜索、SheetTabs、文件加载和只读切换。
@@ -44,18 +44,20 @@
 
       <span class="sep" />
 
-      <OfficeFindBar
-        :query="searchQuery"
-        :status="searchState.status"
-        :active-index="searchState.activeIndex"
-        :result-count="searchState.matches.length"
-        :disabled="!surfaceKey"
-        placeholder="搜索工作簿"
-        @update:query="onSearchQuery"
-        @previous="void surfaceHostRef?.searchPrevious()"
-        @next="void surfaceHostRef?.searchNext()"
-        @close="closeSearch"
-      />
+      <div class="surface-find-wrap product-surface">
+        <OfficeFindBar
+          :query="searchQuery"
+          :status="searchState.status"
+          :active-index="searchState.activeIndex"
+          :result-count="searchState.matches.length"
+          :disabled="!surfaceKey"
+          placeholder="搜索工作簿"
+          @update:query="onSearchQuery"
+          @previous="void surfaceHostRef?.searchPrevious()"
+          @next="void surfaceHostRef?.searchNext()"
+          @close="closeSearch"
+        />
+      </div>
     </div>
 
     <p v-if="surfaceError" class="error" data-testid="xlsx-surface-error" :data-error-code="surfaceErrorCode">{{ surfaceError }}</p>
@@ -334,7 +336,7 @@ void loadSelectedSample()
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 0; font-size: 13px; line-height: 1.5; }
 
 .toolbar-zone {
@@ -343,9 +345,10 @@ h2 { margin-bottom: 4px; }
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--background);
 }
-.ctrl { display: flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; }
-.ctrl select { padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; }
-.ctrl input[type="file"] { font-size: 12px; }
+.ctrl { display: flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; min-width: 0; max-width: 100%; }
+.ctrl select { padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; max-width: 100%; min-width: 0; }
+.ctrl input[type="file"] { font-size: 12px; max-width: 100%; min-width: 0; }
+.surface-find-wrap { max-width: 100%; min-width: 0; }
 .toolbar-zone button {
   padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
   background: var(--background); cursor: pointer; font-size: 13px;
@@ -353,6 +356,13 @@ h2 { margin-bottom: 4px; }
 .toolbar-zone button:disabled { opacity: .4; cursor: default; }
 .zoom-value { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; }
 .sep { width: 1px; height: 20px; background: var(--border); }
+@media (max-width: 640px) {
+  .toolbar-zone { padding: 8px; gap: 6px; }
+  .ctrl { flex-wrap: wrap; white-space: normal; }
+  .ctrl select { flex: 1 1 140px; width: 100%; }
+  .surface-find-wrap { width: 100%; }
+  .sep { display: none; }
+}
 
 .surface-container {
   display: flex; flex-direction: column;

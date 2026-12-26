@@ -284,12 +284,15 @@ const thumbnailsLoading = computed(() =>
   !!renderDocument.value && Object.keys(thumbnailUrls.value).length === 0
 )
 const pdfPageLabels = ref<readonly string[]>([])
+const renderedPage = computed(() => renderDocument.value?.pages[renderedPageNumber.value - 1])
+const renderedDisplayZoom = ref(1)
+
 const pageImageStyle = computed(() => {
   const document = renderDocument.value
   const page = document?.pages[renderedPageNumber.value - 1]
   if (!page) return undefined
   const quarterTurns = ((page.rotation + renderedRotation.value) / 90) % 4
-  const width = (quarterTurns % 2 ? page.height : page.width) * renderedZoom.value
+  const width = (quarterTurns % 2 ? page.height : page.width) * renderedDisplayZoom.value
   return { width: `${Math.max(1, Math.round(width))}px` }
 })
 const printPageEntries = computed(() =>
@@ -315,15 +318,52 @@ const pageLayoutMode = computed<PdfPageLayout>(() =>
 )
 const viewerScrollTop = ref(0)
 const viewerViewportHeight = ref(0)
+const viewerViewportWidth = ref(0)
+const spreadZoomOverride = ref(false)
 
-/** On-screen size of a page at the current zoom and user rotation. */
-function viewerPageSize(pageIndex: number): { width: number; height: number } {
+/** Natural display dimensions of a page at scale 1 with current user rotation. */
+function viewerPageBaseSize(pageIndex: number): { width: number; height: number } {
   const page = renderDocument.value?.pages[pageIndex]
   if (!page) return { width: 1, height: 1 }
   const quarterTurns = ((page.rotation + rotation.value) / 90) % 4
   return {
-    width: Math.max(1, Math.round((quarterTurns % 2 ? page.height : page.width) * zoom.value)),
-    height: Math.max(1, Math.round((quarterTurns % 2 ? page.width : page.height) * zoom.value)),
+    width: quarterTurns % 2 ? page.height : page.width,
+    height: quarterTurns % 2 ? page.width : page.height,
+  }
+}
+
+/** Side-by-side scale that fits both facing spread pages inside the viewport width. */
+const spreadAutoFitScale = computed<number | null>(() => {
+  if (pageLayoutMode.value !== "spread" || printMode.value) return null
+  const doc = renderDocument.value
+  if (!doc || doc.pageCount <= 0) return null
+  const width = viewerViewportWidth.value
+  if (!(width > 0)) return null
+  const pair = pdfSpreadPagePair(doc.pageCount, activePage.value - 1)
+  if (pair.length === 0) return null
+  const pairWidth = pair.reduce((sum, idx) => sum + viewerPageBaseSize(idx).width, 0)
+    + PDF_VIEWER_COLUMN_GAP_PX * Math.max(0, pair.length - 1)
+  const availableWidth = Math.max(1, width - 52)
+  if (!(pairWidth > 0)) return null
+  return Math.max(MIN_ZOOM_LIMIT, Math.min(MAX_ZOOM_LIMIT, availableWidth / pairWidth))
+})
+
+/** Effective render/layout scale: fits spread pairs side-by-side unless user zoomed manually. */
+const effectiveZoom = computed<number>(() => {
+  if (pageLayoutMode.value === "spread" && !printMode.value && !spreadZoomOverride.value) {
+    const fit = spreadAutoFitScale.value
+    if (fit !== null) return Math.min(zoom.value, fit)
+  }
+  return zoom.value
+})
+
+/** On-screen size of a page at the current effective zoom and user rotation. */
+function viewerPageSize(pageIndex: number): { width: number; height: number } {
+  const base = viewerPageBaseSize(pageIndex)
+  const round = pageLayoutMode.value === "spread" ? Math.floor : Math.round
+  return {
+    width: Math.max(1, round(base.width * effectiveZoom.value)),
+    height: Math.max(1, round(base.height * effectiveZoom.value)),
   }
 }
 
@@ -348,11 +388,12 @@ const isStackedLayout = computed(() =>
 const pageStackStyle = computed<Record<string, string> | undefined>(() => {
   if (!isStackedLayout.value) return undefined
   const metrics = viewerLayoutMetrics.value
+  const stackWidth = `${Math.max(0, metrics.maxRowWidthPx)}px`
   return {
     height: `${Math.max(0, metrics.totalHeightPx)}px`,
-    minWidth: `${Math.max(0, metrics.maxRowWidthPx)}px`,
+    minWidth: stackWidth,
+    width: stackWidth,
     position: "relative",
-    width: "100%",
   }
 })
 
@@ -435,7 +476,7 @@ async function renderFacingPage(): Promise<void> {
   let candidate = ""
   try {
     const blob = await runtime.renderPage(document, pageNumber - 1, {
-      scale: zoom.value,
+      scale: effectiveZoom.value,
       rotation: rotation.value,
       dpr: renderDpr.value,
       signal: controller.signal,
@@ -469,8 +510,10 @@ function onFrameScroll(): void {
     if (!frame) return
     const top = typeof frame.scrollTop === "number" ? frame.scrollTop : 0
     const height = typeof frame.clientHeight === "number" ? frame.clientHeight : 0
+    const width = typeof frame.clientWidth === "number" ? frame.clientWidth : 0
     viewerScrollTop.value = top
     viewerViewportHeight.value = height
+    if (width > 0) viewerViewportWidth.value = width
     const pageIndex = pdfPageIndexAtOffset(viewerLayoutMetrics.value.rows, top, height)
     const page = pageIndex + 1
     if (page >= 1 && page <= numPages.value && page !== activePage.value) {
@@ -508,9 +551,29 @@ function scrollFrameToActivePage(): void {
   else frame.scrollTop = row.topPx
 }
 
+function measureFrameViewport(): void {
+  const frame = frameRef.value
+  if (!frame) return
+  if (typeof frame.clientWidth === "number" && frame.clientWidth > 0) {
+    viewerViewportWidth.value = frame.clientWidth
+  }
+  if (typeof frame.clientHeight === "number" && frame.clientHeight > 0) {
+    viewerViewportHeight.value = frame.clientHeight
+  }
+}
+
 // Switching modes keeps the active page: the scroll offset follows the row
 // that page now lives in (and returns to the top in single-page mode).
-watch(pageLayoutMode, () => { void nextTick(scrollFrameToActivePage) })
+watch(pageLayoutMode, (next) => {
+  if (next === "spread") {
+    spreadZoomOverride.value = false
+    measureFrameViewport()
+  }
+  void nextTick(() => {
+    measureFrameViewport()
+    scrollFrameToActivePage()
+  })
+})
 
 /** Page boxes painted around the visible window (they are decoration only). */
 const placeholderPages = computed(() => {
@@ -552,12 +615,10 @@ function isAbortError(error: unknown): boolean {
 
 // ── Single-page text selection ───────────────────────────────────────
 
-const renderedPage = computed(() => renderDocument.value?.pages[renderedPageNumber.value - 1])
-
 function selectionRectStyle(rect: PdfRenderRect): Record<string, string> {
   const page = renderedPage.value
   const displayed = page
-    ? pdfCanonicalRectToDisplay(page, rect, renderedRotation.value, renderedZoom.value)
+    ? pdfCanonicalRectToDisplay(page, rect, renderedRotation.value, renderedDisplayZoom.value)
     : rect
   return {
     left: `${displayed.x}px`,
@@ -591,7 +652,7 @@ async function loadPageTextLayer(pageNumber: number): Promise<void> {
 const textLayerTransform = computed(() => {
   const page = renderedPage.value
   if (!page) return ""
-  return pdfCanonicalToDisplayTransform(page, renderedRotation.value, renderedZoom.value)
+  return pdfCanonicalToDisplayTransform(page, renderedRotation.value, renderedDisplayZoom.value)
 })
 
 const textLayerStyle = computed<Record<string, string> | undefined>(() => {
@@ -695,7 +756,7 @@ function selectionPoint(event: { clientX: number; clientY: number }, layer: HTML
     page,
     { x: event.clientX - bounds.left, y: event.clientY - bounds.top },
     renderedRotation.value,
-    renderedZoom.value,
+    renderedDisplayZoom.value,
   )
 }
 
@@ -1261,6 +1322,7 @@ async function selectRuntime(): Promise<PdfRenderRuntime> {
       wasmUrl,
       password: props.password,
       onPassword: props.onPassword,
+      reuseEngine: true,
     })
     ownedRuntimeWasmUrl = wasmUrl
   }
@@ -1348,6 +1410,7 @@ function nextPaint(): Promise<void> {
 function applyZoom(next: number | undefined): void {
   if (next === undefined) return
   const clamped = clampZoom(next)
+  if (pageLayoutMode.value === "spread") spreadZoomOverride.value = true
   if (clamped === zoom.value) return
   fitMode = null
   const anchor = measureAnchor()
@@ -1360,14 +1423,18 @@ let fitMode: "fit-width" | "fit-page" | null = isFitZoom(props.defaultZoom) ? pr
 
 function computeFitZoom(mode: "fit-width" | "fit-page"): number | null {
   const frame = frameRef.value
-  const page = renderDocument.value?.pages[0]
+  const pages = renderDocument.value?.pages
+  const page = pages?.[Math.max(0, activePage.value - 1)] ?? pages?.[0]
   if (!frame || !page || !page.width || !page.height) return null
+  const quarterTurns = ((page.rotation + rotation.value) / 90) % 4
+  const displayWidth = quarterTurns % 2 ? page.height : page.width
+  const displayHeight = quarterTurns % 2 ? page.width : page.height
   const availableWidth = Math.max(1, frame.clientWidth - 48)
   const availableHeight = Math.max(1, frame.clientHeight - 48)
-  const widthZoom = availableWidth / page.width
+  const widthZoom = availableWidth / displayWidth
   return mode === "fit-width"
     ? widthZoom
-    : Math.min(widthZoom, availableHeight / page.height)
+    : Math.min(widthZoom, availableHeight / displayHeight)
 }
 
 function applyFitZoom(): void {
@@ -1423,6 +1490,16 @@ function setActivePage(page: number, options: { reveal?: boolean } = {}): void {
   if (changed && options.reveal !== false) scrollFrameToActivePage()
 }
 
+const pendingDownloadRevokes = new Map<string, ReturnType<typeof setTimeout>>()
+
+function flushDownloadRevokes(): void {
+  for (const [url, timer] of pendingDownloadRevokes) {
+    clearTimeout(timer)
+    revokeObjectUrl(url)
+  }
+  pendingDownloadRevokes.clear()
+}
+
 async function handleDownload(): Promise<void> {
   if (!verifiedBlob.value) return
   downloadError.value = ""
@@ -1435,7 +1512,11 @@ async function handleDownload(): Promise<void> {
     document.body.append(anchor)
     anchor.click()
     anchor.remove()
-    setTimeout(() => revokeObjectUrl(url), 0)
+    const timer = setTimeout(() => {
+      pendingDownloadRevokes.delete(url)
+      revokeObjectUrl(url)
+    }, 0)
+    pendingDownloadRevokes.set(url, timer)
     emitDiagnostic({
       type: "download",
       sourceKind: effectiveSource.value?.kind,
@@ -1456,6 +1537,7 @@ async function renderCurrentPage(
   if (!document || !runtime) return
   const pageNumber = activePage.value
   const renderZoom = zoom.value
+  const renderScale = effectiveZoom.value
   const renderRotation = rotation.value
   const renderDprValue = renderDpr.value
   const generation = ++renderGeneration
@@ -1470,13 +1552,13 @@ async function renderCurrentPage(
     type: "render-start",
     pageNumber,
     pageCount: document.pageCount,
-    zoom: renderZoom,
+    zoom: renderScale,
     rotation: renderRotation,
   })
   let candidateUrl = ""
   try {
     const blob = await runtime.renderPage(document, pageNumber - 1, {
-      scale: renderZoom,
+      scale: renderScale,
       rotation: renderRotation,
       dpr: renderDprValue,
       signal: controller.signal,
@@ -1499,6 +1581,7 @@ async function renderCurrentPage(
     candidateUrl = ""
     renderedPageNumber.value = pageNumber
     renderedZoom.value = renderZoom
+    renderedDisplayZoom.value = renderScale
     renderedRotation.value = renderRotation
     pageRenderState.value = "rendered"
     void loadPageTextLayer(pageNumber)
@@ -1507,7 +1590,7 @@ async function renderCurrentPage(
       type: "render-success",
       pageNumber,
       pageCount: document.pageCount,
-      zoom: renderZoom,
+      zoom: renderScale,
       rotation: renderRotation,
       bytes: blob.size,
     })
@@ -1706,6 +1789,7 @@ async function load(): Promise<void> {
     loadError.value = localizedError
     pageRenderState.value = "error"
     replacePageImage()
+    replaceFacingImage()
     clearThumbnails()
     verifiedBlob.value = null
     numPages.value = 0
@@ -1730,14 +1814,14 @@ watch(
   () => void load(),
   { immediate: true },
 )
-watch([activePage, zoom, rotation, renderDpr], () => {
+watch([activePage, effectiveZoom, rotation, renderDpr], () => {
   clearSelection()
   if (renderDocument.value && !isLoading.value) void renderCurrentPage(latestRequestId)
 })
 // A spread always shows its facing page rasterized; the page mode, zoom,
 // rotation or display scale decides which page that is.
 watch(
-  [facingPageNumber, zoom, rotation, renderDpr, renderDocument],
+  [facingPageNumber, effectiveZoom, rotation, renderDpr, renderDocument],
   () => { void renderFacingPage() },
 )
 watch([zoom, rotation, renderDpr], () => {
@@ -1752,19 +1836,49 @@ watch(numPages, (value) => emit("page-count-change", value))
 
 let frameResizeObserver: ResizeObserver | undefined
 
+let attachedTouchFrame: HTMLElement | null = null
+
+function detachTouchListeners(): void {
+  if (!attachedTouchFrame) return
+  attachedTouchFrame.removeEventListener("pointerdown", onTouchPointerDown)
+  attachedTouchFrame.removeEventListener("pointermove", onTouchPointerMove)
+  attachedTouchFrame.removeEventListener("pointerup", onTouchPointerUp)
+  attachedTouchFrame.removeEventListener("pointercancel", onTouchPointerCancel)
+  attachedTouchFrame = null
+}
+
+function attachFrameObserver(): void {
+  const element = frameRef.value
+  if (attachedTouchFrame !== element) {
+    detachTouchListeners()
+    if (element) {
+      element.addEventListener("pointerdown", onTouchPointerDown, { passive: true })
+      element.addEventListener("pointermove", onTouchPointerMove, { passive: true })
+      element.addEventListener("pointerup", onTouchPointerUp)
+      element.addEventListener("pointercancel", onTouchPointerCancel)
+      attachedTouchFrame = element
+    }
+  }
+  if (!element) return
+  measureFrameViewport()
+  if (typeof ResizeObserver === "function") {
+    frameResizeObserver?.disconnect()
+    frameResizeObserver = new ResizeObserver(() => {
+      measureFrameViewport()
+      applyFitZoom()
+    })
+    frameResizeObserver.observe(element)
+  }
+}
+
+watch(frameRef, () => {
+  attachFrameObserver()
+})
+
 onMounted(() => {
   setupPrintDetection()
   stopDprWatch = watchDevicePixelRatio((next) => { renderDpr.value = next })
-  const element = frameRef.value
-  if (!element) return
-  element.addEventListener("pointerdown", onTouchPointerDown, { passive: true })
-  element.addEventListener("pointermove", onTouchPointerMove, { passive: true })
-  element.addEventListener("pointerup", onTouchPointerUp)
-  element.addEventListener("pointercancel", onTouchPointerCancel)
-  if (typeof ResizeObserver === "function") {
-    frameResizeObserver = new ResizeObserver(() => applyFitZoom())
-    frameResizeObserver.observe(element)
-  }
+  attachFrameObserver()
 })
 
 onBeforeUnmount(() => {
@@ -1776,11 +1890,8 @@ onBeforeUnmount(() => {
   frameResizeObserver?.disconnect()
   frameResizeObserver = undefined
   touchGestures.reset()
-  const frame = frameRef.value
-  frame?.removeEventListener("pointerdown", onTouchPointerDown)
-  frame?.removeEventListener("pointermove", onTouchPointerMove)
-  frame?.removeEventListener("pointerup", onTouchPointerUp)
-  frame?.removeEventListener("pointercancel", onTouchPointerCancel)
+  flushDownloadRevokes()
+  detachTouchListeners()
   latestRequestId++
   replaceFacingImage()
   facingRenderAbort?.abort()
@@ -1799,6 +1910,23 @@ onBeforeUnmount(() => {
   void releaseCurrentDocument({ closeDocument }).finally(() => runtime?.dispose())
 })
 
+async function refreshPageInPlace(pageIndex?: number): Promise<void> {
+  const doc = renderDocument.value
+  const runtime = runtimeForDocument
+  if (!doc || !runtime) return
+  const target = pageIndex ?? activePage.value - 1
+  if (target < 0 || target >= doc.pageCount) return
+  selectionGeometries.delete(target)
+  selectionGeometryRequests.delete(target)
+  characterTextCache.delete(target)
+  if (target === activePage.value - 1) {
+    await renderCurrentPage(latestRequestId)
+  } else if (target === facingPageNumber.value - 1) {
+    await renderFacingPage()
+  }
+  void thumbnailPipeline.refreshPage(runtime, doc, target)
+}
+
 defineExpose({
   thumbnailUrls,
   setActivePage,
@@ -1812,6 +1940,15 @@ defineExpose({
   rotateBy,
   getPageCount: () => numPages.value,
   getActivePage: () => activePage.value,
+  getRuntime: () => runtimeForDocument,
+  getRenderDocument: () => renderDocument.value,
+  getPageAnnotations: async (pageIndex?: number) => {
+    const doc = renderDocument.value
+    const runtime = runtimeForDocument
+    if (!doc || !runtime || typeof runtime.getPageAnnotations !== "function") return []
+    return runtime.getPageAnnotations(doc, pageIndex ?? activePage.value - 1)
+  },
+  refreshPage: refreshPageInPlace,
   download: handleDownload,
   print: printAllPages,
   search: async (query: string) => {
@@ -1929,10 +2066,14 @@ defineExpose({
           @select="setActivePage"
         />
       </DocumentViewerSidebar>
-      <main
+      <div
         ref="frameRef"
         class="pdf-frame-wrap"
+        role="region"
+        :aria-label="getDownloadFileName()"
         :data-page-layout="pageLayoutMode"
+        :data-spread-scale="pageLayoutMode === 'spread' ? effectiveZoom : undefined"
+        tabindex="0"
         @scroll.passive="onFrameScroll"
       >
         <div
@@ -1988,6 +2129,7 @@ defineExpose({
               <div
                 class="pdf-viewer__selection-layer"
                 data-testid="pdf-selection-layer"
+                role="region"
                 :aria-label="m.pdf.viewer.selectionLayer"
                 @pointerdown="onSelectionPointerDown"
                 @pointermove="onSelectionPointerMove"
@@ -2002,6 +2144,14 @@ defineExpose({
                   :style="selectionRectStyle(rect)"
                 />
               </div>
+              <slot
+                name="page-overlay"
+                :page="renderedPage"
+                :page-index="renderedPageNumber - 1"
+                :page-number="renderedPageNumber"
+                :zoom="renderedZoom"
+                :rotation="renderedRotation"
+              />
             </div>
           </div>
           <div
@@ -2017,13 +2167,13 @@ defineExpose({
               data-testid="pdf-facing-page-image"
               class="pdf-page-image"
               :src="facingPageUrl"
-              :style="pageBitmapStyle(facingPageNumber, zoom)"
+              :style="pageBitmapStyle(facingPageNumber, effectiveZoom)"
               :alt="formatOfficeMessage(m.pdf.viewer.pageAlt, { page: facingPageNumber })"
             />
             <span v-else class="pdf-page-box__label">{{ formatOfficeMessage(m.pdf.viewer.pageLabel, { page: facingPageNumber }) }}</span>
           </div>
         </div>
-      </main>
+      </div>
     </div>
     <div
       v-if="printPageEntries.length"
@@ -2142,17 +2292,26 @@ defineExpose({
 .pdf-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .pdf-status-bar { flex: 0 0 auto; }
 .pdf-drop-error { padding: 8px 12px; font-size: 12px; color: #b91c1c; border-bottom: 1px solid var(--pdf-border); background: rgba(220, 38, 38, 0.08); }
-.pdf-state { flex: 1 1 auto; min-height: 0; }
+.pdf-state {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+}
 .download-error { padding: 8px 12px; font-size: 12px; color: #b91c1c; border-top: 1px solid var(--pdf-border); }
 .pdf-body { display: flex; position: relative; min-height: 0; flex: 1; min-width: 0; background: var(--pdf-canvas-bg); }
 .pdf-sidebar { --pdf-border: var(--office-border); }
 .pdf-frame-wrap { flex: 1; min-width: 0; min-height: 0; overflow: auto; position: relative; padding: 24px; touch-action: pan-x pan-y; }
+.pdf-frame-wrap:focus-visible { outline: 2px solid var(--pdf-link); outline-offset: -2px; }
 /* Single-page mode paints one stage exactly like before; the stack wrapper only
    exists so continuous and spread modes share the same template. */
 .pdf-page-stack { display: contents; }
 .pdf-page-stack--stacked { display: block; margin: 0 auto; }
 .pdf-page-stage { display: flex; min-width: min-content; min-height: 100%; align-items: flex-start; justify-content: center; position: relative; }
-.pdf-page-stage--stacked { min-height: 0; min-width: 0; }
+.pdf-page-stage--stacked { min-height: 0; min-width: 0; overflow: hidden; }
 /* Sized page boxes: the active stage and the spread's facing page. */
 .pdf-page-box {
   align-items: center;

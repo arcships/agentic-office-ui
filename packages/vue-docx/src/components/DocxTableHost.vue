@@ -69,8 +69,10 @@
     <!-- Table -->
     <table
       class="docx-table-host-table"
+      :dir="isBidiVisual ? 'rtl' : undefined"
       :style="tableStyle"
       :data-docx-source-id="sourceId"
+      :data-docx-bidi-visual="isBidiVisual ? 'true' : undefined"
     >
       <colgroup>
         <col
@@ -763,10 +765,26 @@ function rowClass(rowIndex: number): string | undefined {
     : undefined
 }
 
+const isBidiVisual = computed<boolean>(() => {
+  if (props.table.style?.bidiVisual === true) return true
+  if (props.table.style?.bidiVisual === false) return false
+  const src = props.table.sourceXml
+  if (!src) return false
+  const tblPr = /<w:tblPr\b[\s\S]*?<\/w:tblPr>/i.exec(src)?.[0]
+  if (!tblPr) return false
+  const tag = /<w:bidiVisual\b([^>]*)\/?>/i.exec(tblPr)
+  if (!tag) return false
+  const valMatch = /\bw:val\s*=\s*["']([^"']+)["']/i.exec(tag[1] ?? "")
+  if (!valMatch) return true
+  const val = valMatch[1]!.trim().toLowerCase()
+  return val !== "0" && val !== "false" && val !== "off"
+})
+
 const tableStyle = computed(() => ({
   width: `${Math.max(1, Math.round(renderedTableWidthPx.value))}px`,
   maxWidth: "100%",
   tableLayout: "fixed" as const,
+  direction: isBidiVisual.value ? ("rtl" as const) : undefined,
   ...tableElementBorderStyle(props.table),
 }))
 

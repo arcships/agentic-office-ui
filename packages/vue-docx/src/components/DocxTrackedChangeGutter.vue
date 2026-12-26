@@ -235,7 +235,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineComponent, nextTick, onMounted, ref, watch } from "vue"
+import { computed, defineComponent, nextTick, onMounted, onUnmounted, ref, watch } from "vue"
 import type { PropType, VNodeChild } from "vue"
 import {
   commentAccentColor,
@@ -707,6 +707,7 @@ function formatDate(dateStr?: string): string {
 // Cards are counter-scaled, so `offsetHeight` (layout px) equals their screen
 // height; the layout pipeline converts it back to page space.
 const cardElements = new Map<string, HTMLElement>()
+let cardResizeObserver: ResizeObserver | undefined
 
 function isMeasurableElement(element: unknown): element is HTMLElement {
   return (
@@ -716,9 +717,30 @@ function isMeasurableElement(element: unknown): element is HTMLElement {
   )
 }
 
+function ensureCardResizeObserver(): ResizeObserver | undefined {
+  if (cardResizeObserver || typeof ResizeObserver !== "function") {
+    return cardResizeObserver
+  }
+  cardResizeObserver = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      const target = entry.target as HTMLElement
+      const id = target.dataset?.docxGutterCardId
+      if (id && target.offsetHeight > 0) {
+        emit("cardHeight", id, target.offsetHeight)
+      }
+    }
+  })
+  return cardResizeObserver
+}
+
 function registerCardElement(annotationId: string, element: unknown): void {
+  const previous = cardElements.get(annotationId)
+  if (previous && previous !== element) {
+    cardResizeObserver?.unobserve(previous)
+  }
   if (isMeasurableElement(element)) {
     cardElements.set(annotationId, element)
+    ensureCardResizeObserver()?.observe(element)
     return
   }
 
@@ -745,10 +767,22 @@ async function measureCardsAfterRender(): Promise<void> {
 }
 
 onMounted(measureCardsAfterRender)
+onUnmounted(() => {
+  cardResizeObserver?.disconnect()
+  cardResizeObserver = undefined
+})
 watch(() => props.positioned, measureCardsAfterRender, { flush: "post" })
 // Host cards can change size without the annotation list changing (a renamed
 // action, a longer label), so measurement follows the resolved card entries.
 watch(customCards, measureCardsAfterRender, { flush: "post" })
+// Expanding/collapsing the inline reply composer or growing its textarea must
+// immediately re-measure cards so subsequent absolutely positioned cards push
+// down and never intercept clicks on the submit button.
+watch(
+  () => [props.composer?.mode, props.composer?.commentId, drawerOpen.value, draft.value] as const,
+  measureCardsAfterRender,
+  { flush: "post" }
+)
 
 // Activating an annotation from the page (marker or highlighted text) brings
 // its card into view inside the pane.
@@ -1001,6 +1035,9 @@ watch(
   cursor: default;
   top: 0;
   z-index: 1;
+}
+.docx-gutter-card--with-composer {
+  z-index: 2;
 }
 .docx-gutter-card-composer {
   border-top: 1px dashed var(--office-border);

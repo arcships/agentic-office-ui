@@ -121,7 +121,7 @@ function submitSearch() {
       <header class="chrome-page__header">
         <div>
           <p class="chrome-page__eyebrow">@arcships/vue-ui</p>
-          <h2>Shared Office chrome</h2>
+          <h1>Shared Office chrome</h1>
           <p class="chrome-page__lead">
             Toolbar, page/zoom/search controls, status bar and the canonical
             document sidebar. Resize the window to inspect inline/overlay and
@@ -157,7 +157,7 @@ function submitSearch() {
       </header>
 
       <section class="chrome-page__section">
-        <h3>Viewer shell</h3>
+        <h2>Viewer shell</h2>
         <div class="chrome-demo" data-testid="office-chrome-shell">
           <OfficeToolbar label="Demo document toolbar" data-testid="chrome-gallery-toolbar">
             <OfficeToolbarGroup gap="sm" grow>
@@ -232,7 +232,7 @@ function submitSearch() {
             <div class="chrome-demo__main">
               <div class="chrome-demo__surface" data-testid="chrome-content">
                 <article class="chrome-demo__paper" :style="{ transform: `scale(${zoom / 100})` }">
-                  <h4>Quarterly review</h4>
+                  <h3>Quarterly review</h3>
                   <p>Document content sits below the toolbar and above the status bar.</p>
                   <p class="chrome-demo__muted">
                     Page {{ page }} of {{ totalPages }} · {{ zoom }}%
@@ -259,10 +259,10 @@ function submitSearch() {
       </section>
 
       <section class="chrome-page__section">
-        <h3>Document states</h3>
+        <h2>Document states</h2>
         <div class="chrome-states" data-testid="office-chrome-states">
           <article class="chrome-state-card" data-testid="chrome-state-empty">
-            <h4>Empty</h4>
+            <h3>Empty</h3>
             <OfficeEmptyState compact :description="'Open a PDF, DOCX, XLSX or PPTX file to begin.'">
               <template #actions>
                 <OfficeButton size="sm">Open file</OfficeButton>
@@ -270,7 +270,7 @@ function submitSearch() {
             </OfficeEmptyState>
           </article>
           <article class="chrome-state-card" data-testid="chrome-state-error">
-            <h4>Error</h4>
+            <h3>Error</h3>
             <OfficeErrorState
               compact
               :error="'The worker returned an invalid page tree.'"
@@ -278,14 +278,14 @@ function submitSearch() {
             />
           </article>
           <article class="chrome-state-card" data-testid="chrome-state-loading">
-            <h4>Loading</h4>
+            <h3>Loading</h3>
             <OfficeLoadingState compact :progress="42" :description="'Rendering page 3…'" />
           </article>
         </div>
       </section>
 
       <section class="chrome-page__section">
-        <h3>Toolbar structure</h3>
+        <h2>Toolbar structure</h2>
         <OfficeToolbar label="Toolbar structure demo">
           <OfficeToolbarGroup gap="md" grow>
             <OfficeIconButton label="Open file" icon="folder-open" size="icon-sm" />
@@ -310,7 +310,7 @@ function submitSearch() {
       </section>
 
       <section class="chrome-page__section">
-        <h3>Spreadsheet chrome (#160)</h3>
+        <h2>Spreadsheet chrome (#160)</h2>
         <div class="xlsx-story" data-testid="xlsx-chrome-story">
           <XlsxToolbar :controller="xlsxController" :is-dark="theme === 'dark'" show-upload />
           <XlsxRibbon :controller="xlsxController" :is-dark="theme === 'dark'" />
@@ -351,9 +351,9 @@ function submitSearch() {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.chrome-page h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+.chrome-page h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
 .chrome-page__lead { margin: 0; max-width: 60ch; color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 14px; line-height: 1.55; }
-.chrome-page h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+.chrome-page h2 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
 .chrome-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .chrome-page__controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 12px; }
 .chrome-page__controls select { height: 30px; padding: 0 8px; border: 1px solid var(--office-input, var(--border)); border-radius: 7px; background: var(--office-background, var(--background)); color: inherit; }
@@ -442,7 +442,7 @@ function submitSearch() {
   transform-origin: top center;
   transition: transform 160ms ease-out;
 }
-.chrome-demo__paper h4 { margin: 0 0 10px; font-size: 18px; }
+.chrome-demo__paper h3 { margin: 0 0 10px; font-size: 18px; }
 .chrome-demo__paper p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
 .chrome-demo__muted { color: var(--office-muted-foreground, var(--muted-foreground)); }
 .chrome-demo__lines { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
@@ -480,7 +480,7 @@ function submitSearch() {
 }
 .chrome-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .chrome-state-card { overflow: hidden; border: 1px solid var(--office-border, var(--border)); border-radius: 10px; background: var(--office-background, var(--background)); }
-.chrome-state-card h4 { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--office-border, var(--border)); color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.chrome-state-card h3 { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--office-border, var(--border)); color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   .chrome-demo__paper { transition: none; }
 }

@@ -56,6 +56,7 @@ export interface LabTransition {
   duration: number
   advanceMs: number | null
   advanceOnClick: boolean
+  sound: LabAudioCue | null
 }
 
 export interface LabAudioCue {
@@ -356,9 +357,23 @@ function parseBuilds(doc: Document): LabBuild[] {
   }).filter((value): value is LabBuild => value !== null)
 }
 
+function parseTransitionSound(node: Element): LabAudioCue | null {
+  const soundAction = elements(node, "sndAc")[0]
+  if (!soundAction) return null
+  const startSound = elements(soundAction, "stSnd")[0] ?? soundAction
+  const sound = elements(startSound, "snd")[0]
+  if (!sound) return null
+  const relationId = localAttr(sound, "embed") ?? localAttr(sound, "link") ?? ""
+  if (!relationId) return null
+  return {
+    relationId,
+    name: sound.getAttribute("name")?.trim() || "transition-sound",
+  }
+}
+
 function parseTransition(node: Element | undefined): LabTransition | null {
   if (!node) return null
-  const effect = Array.from(node.children).find((child) => !["sndAc", "extLst"].includes(child.localName))
+  const effect = Array.from(node.children).find((child) => !["sndAc", "endSnd", "extLst"].includes(child.localName))
   const speed = node.getAttribute("spd")
   const fallback = speed === "fast" ? 500 : speed === "slow" ? 2000 : 1000
   const advance = node.getAttribute("advTm")
@@ -369,6 +384,7 @@ function parseTransition(node: Element | undefined): LabTransition | null {
     duration: readTime(localAttr(node, "dur"), fallback),
     advanceMs: advance === null ? null : readTime(advance),
     advanceOnClick: node.getAttribute("advClick") !== "0",
+    sound: parseTransitionSound(node),
   }
 }
 
@@ -554,12 +570,16 @@ export function parseSlideTiming(xml: string): LabTiming {
   const known = new Set(["entr", "exit", "emph", "path", "mediacall"])
   const rootTimeNode = elements(doc, "cTn").find((node) => node.getAttribute("nodeType") === "tmRoot")
   const timeTree = rootTimeNode ? parseTimeNode(rootTimeNode) : null
-  const audioCues = Array.from(new Map(
-    elements(doc, "sndTgt").flatMap((node): Array<[string, LabAudioCue]> => {
-      const relationId = Array.from(node.attributes).find((attr) => attr.localName === "embed")?.value ?? ""
-      return relationId ? [[relationId, { relationId, name: node.getAttribute("name") ?? "" }]] : []
-    }),
-  ).values())
+  const parsedTransition = parseTransition(transition)
+  const audioCueMap = new Map<string, LabAudioCue>()
+  for (const node of elements(doc, "sndTgt")) {
+    const relationId = localAttr(node, "embed") ?? localAttr(node, "link") ?? ""
+    if (relationId) audioCueMap.set(relationId, { relationId, name: node.getAttribute("name") ?? "" })
+  }
+  if (parsedTransition?.sound && !audioCueMap.has(parsedTransition.sound.relationId)) {
+    audioCueMap.set(parsedTransition.sound.relationId, parsedTransition.sound)
+  }
+  const audioCues = Array.from(audioCueMap.values())
   return {
     batches,
     effects,
@@ -570,7 +590,7 @@ export function parseSlideTiming(xml: string): LabTiming {
     )),
     interactive,
     builds: parseBuilds(doc),
-    transition: parseTransition(transition),
+    transition: parsedTransition,
     audioCues,
     mediaBookmarks: parseMediaBookmarks(doc),
     bookmarkSequences,

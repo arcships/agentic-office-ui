@@ -33,7 +33,20 @@ export default defineConfig({
       ],
       output: {
         manualChunks(id) {
-          return id.includes("/src/render/") ? "optional-renderers" : undefined
+          const normalized = id.replace(/\\/g, "/")
+          if (normalized.includes("/src/render/chart-shared.ts")) {
+            return "chart-shared"
+          }
+          if (normalized.includes("/src/render/conditional-format.ts")) {
+            return "conditional-format"
+          }
+          if (normalized.includes("/src/render/chart-types.ts")) {
+            return undefined
+          }
+          if (normalized.includes("/src/render/")) {
+            return "optional-renderers"
+          }
+          return undefined
         },
       },
     },

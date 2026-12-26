@@ -16,7 +16,10 @@ import {
   SelectValue,
   SelectViewport,
 } from "reka-ui"
-import { useOfficePortalTarget } from "../../composables/office-portal"
+import {
+  useOfficePortalTarget,
+  useOfficePortalTheme,
+} from "../../composables/office-portal"
 import { HugeIcon, type HugeIconData } from "../HugeIcon"
 import OfficeIcon from "../OfficeIcon.vue"
 import {
@@ -92,6 +95,7 @@ const emit = defineEmits<{
 }>()
 
 const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 // The DOM-free component renderer has no `document.body`; render the popup in
 // place there instead of teleporting into an undefined parent.
 const canPortal = typeof document !== "undefined" && Boolean(document.body)
@@ -157,6 +161,7 @@ function elementOf(value: { $el?: Element } | null): HTMLElement | null {
 
 function setOpen(value: boolean) {
   if (open.value === value) return
+  if (value) refreshPortalTheme(elementOf(triggerRef.value))
   open.value = value
   emit("update:open", value)
 }
@@ -391,7 +396,8 @@ onBeforeUnmount(() => {
         :side="props.side"
         :align="props.align"
         :side-offset="props.sideOffset"
-        :data-office-theme="props.contentTheme"
+        :data-office-theme="props.contentTheme ?? portalTheme"
+        :data-office-density="portalDensity"
         :position="props.alignItemWithTrigger ? 'item-aligned' : 'popper'"
         data-slot="select-content"
       >

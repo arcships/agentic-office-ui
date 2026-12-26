@@ -1,6 +1,10 @@
 import { buildDocModel } from "../engine/doc-model";
 import { parseDocx } from "../engine/ooxml-core";
-import { setWasmSource } from "../engine/wasm";
+import {
+  isUsAsciiEncodingError,
+  normalizeUsAsciiXmlDeclarations,
+  setWasmSource,
+} from "../engine/wasm";
 import { buildDocumentSourceGraph } from "../blocks/source-graph";
 import type { DocumentSourceGraph } from "../blocks/source-graph";
 import { importOpenDocumentBuffer, isOpenDocumentBytes } from "./open-document";
@@ -108,8 +112,20 @@ self.addEventListener(
         self.postMessage(response);
         return;
       }
-      validateOfficeArchive(request.buffer, request.limits, { format: "docx" });
-      const pkg = await parseDocx(request.buffer);
+      let archiveBuffer = request.buffer;
+      try {
+        validateOfficeArchive(archiveBuffer, request.limits, { format: "docx" });
+      } catch (error) {
+        if (!isUsAsciiEncodingError(error)) throw error;
+        const normalized = normalizeUsAsciiXmlDeclarations(new Uint8Array(archiveBuffer));
+        if (!normalized) throw error;
+        archiveBuffer = normalized.buffer.slice(
+          normalized.byteOffset,
+          normalized.byteOffset + normalized.byteLength,
+        ) as ArrayBuffer;
+        validateOfficeArchive(archiveBuffer, request.limits, { format: "docx" });
+      }
+      const pkg = await parseDocx(archiveBuffer);
       validateDocxImageAssets(pkg, request.limits);
       const parsedAt = performanceNow();
       const model = await buildDocModel(pkg);

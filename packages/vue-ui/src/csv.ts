@@ -50,6 +50,12 @@ export interface SerializeCsvOptions {
   delimiter?: string
   /** Record separator. Defaults to `\r\n`, matching common CSV exporters. */
   newline?: "\n" | "\r\n"
+  /**
+   * Prefix spreadsheet formula-injection triggers (`=`, `+`, `-`, `@`, tab,
+   * carriage return, or whitespace before `=`, `+`, `-`, `@`) with a leading
+   * apostrophe so spreadsheets treat exported cells as text. Defaults to `true`.
+   */
+  neutralizeFormulas?: boolean
 }
 
 export interface CsvVisibleRangeOptions {
@@ -333,14 +339,27 @@ export function serializeCsv(
     throw new Error("CSV delimiter must be a single character")
   }
   const newline = options.newline ?? "\r\n"
+  const neutralizeFormulas = options.neutralizeFormulas ?? true
   const lines = [headers, ...rows].map((record) =>
-    record.map((value) => escapeCsvCell(value, delimiter)).join(delimiter),
+    record
+      .map((value) => escapeCsvCell(value, delimiter, neutralizeFormulas))
+      .join(delimiter),
   )
   return lines.join(newline)
 }
 
-function escapeCsvCell(value: string, delimiter: string): string {
-  const text = value ?? ""
+const FORMULA_INJECTION_PREFIX_RE = /^(?:[\t\r]|[\s\t\r]*[=+\-@])/
+
+function escapeCsvCell(
+  value: string,
+  delimiter: string,
+  neutralizeFormulas = true,
+): string {
+  const raw = value ?? ""
+  const text =
+    neutralizeFormulas && FORMULA_INJECTION_PREFIX_RE.test(raw)
+      ? `'${raw}`
+      : raw
   if (
     text.includes(delimiter) ||
     text.includes('"') ||

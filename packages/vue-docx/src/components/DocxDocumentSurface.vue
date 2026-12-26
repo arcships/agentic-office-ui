@@ -21,6 +21,7 @@
       :fit-width="zoom === undefined ? fitWidth : false"
       :fit-mode="zoom === undefined ? fitMode : null"
       :view-mode="viewMode"
+      :spread-auto-fit="spreadAutoFit"
       :show-tracked-changes="showTrackedChanges"
       :revision-display="revisionDisplay"
       :show-comments="showComments"
@@ -50,6 +51,16 @@
     <div v-if="objectOutline" class="docx-document-surface__object-outline" :style="objectOutline.style">
       <span class="docx-document-surface__object-outline-label">{{ objectOutline.label }}</span>
     </div>
+    <DocxCursorAgent
+      v-if="cursorAgentEnabled"
+      ref="cursorAgentRef"
+      :controller="controller"
+      :surface-el="surfaceRef"
+      :editable="editable"
+      :read-only="Boolean(controller?.viewOnlyReason)"
+      :revision-display="effectiveRevisionDisplay"
+      :use-scroll-offset="false"
+    />
     <div
       v-if="selectionMode === 'region'"
       class="docx-document-surface__region-layer"
@@ -67,7 +78,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
+import { computed, inject, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from "vue"
 import { clampSurfaceZoom, nextSurfaceZoom } from "@arcships/office-runtime/gesture-zoom"
 import { createTouchGestureTracker, nextDoubleTapZoom } from "@arcships/office-runtime/touch-gestures"
 import {
@@ -133,6 +144,11 @@ import {
   type DocxSearchState,
 } from "../composables/useDocxSearch"
 import DocxViewerRoot from "./DocxViewerRoot.vue"
+import DocxCursorAgent from "./DocxCursorAgent.vue"
+import {
+  DOCX_INPUT_SURFACE_KEY,
+  type DocxInputSurface,
+} from "../composables/docx-input-surface"
 import { provideDocxMessages } from "../i18n"
 import type { DocxBookmarkRevealResult } from "../composables/docx-bookmarks"
 import { formatOfficeMessage, localizeOfficeObjectDescriptor, localizeOfficeResolveResult } from "@arcships/office-interaction"
@@ -157,11 +173,15 @@ const props = withDefaults(
     fitMode?: "width" | "page" | null
     /** Continuous scroll, single page, or two-page spreads. */
     viewMode?: import("../composables/docx-view-mode").DocxViewMode
+    /** Auto-fit two-page spreads at default 100% zoom until the user overrides zoom. */
+    spreadAutoFit?: boolean
     /** `null` follows the controller flag; `false` always hides. */
     showTrackedChanges?: boolean | null
     /** `null` follows the controller; defaults to `balloons`. */
     revisionDisplay?: DocxRevisionDisplay | null
     showComments?: boolean | null
+    /** Body-paragraph input surface; `"cursor-agent"` mounts the hidden IME textarea + caret/selection layers. */
+    inputSurface?: DocxInputSurface
     documentId?: string
     selectionMode?: OfficeSelectionMode
     emitReferenceCandidates?: boolean
@@ -185,6 +205,7 @@ const props = withDefaults(
     showComments: null,
     fitMode: null,
     viewMode: "continuous",
+    spreadAutoFit: true,
     locale: "en",
     messages: undefined,
   }
@@ -219,6 +240,26 @@ const descriptor = (
 ) => formatOfficeMessage(m.value.common.descriptors[key], values)
 const confirmFailed = () => formatOfficeMessage(m.value.common.reference.confirmFailed, { format: "DOCX" })
 const viewerRootRef = ref<InstanceType<typeof DocxViewerRoot>>()
+const cursorAgentRef = ref<InstanceType<typeof DocxCursorAgent>>()
+const injectedInputSurface = inject(DOCX_INPUT_SURFACE_KEY, undefined)
+if (props.inputSurface === "cursor-agent") {
+  provide(DOCX_INPUT_SURFACE_KEY, "cursor-agent")
+}
+const effectiveInputSurface = computed<DocxInputSurface>(
+  () => props.inputSurface ?? injectedInputSurface ?? "contenteditable",
+)
+const cursorAgentEnabled = computed(
+  () =>
+    props.editable &&
+    Boolean(props.controller) &&
+    effectiveInputSurface.value === "cursor-agent",
+)
+const effectiveRevisionDisplay = computed<DocxRevisionDisplay>(() => {
+  const showTracked =
+    props.showTrackedChanges ?? props.controller?.showTrackedChanges ?? false
+  if (!showTracked) return "none"
+  return props.revisionDisplay ?? props.controller?.revisionDisplay ?? "balloons"
+})
 const effectiveZoomScale = computed(() =>
   props.zoom === undefined ? props.zoomScale : clampSurfaceZoom(props.zoom) * 100
 )
@@ -291,6 +332,9 @@ function onPageCountChange(count: number): void {
 
 function onRawSelectionChange(selection: { kind: string; text?: string; pageIndex?: number }): void {
   emit("selectionChange", selection)
+  if (cursorAgentEnabled.value) {
+    void nextTick(() => cursorAgentRef.value?.syncFromController())
+  }
   if (selectionMode.value !== "content" || selection.kind !== "text" || !selection.text) return
   const root = surfaceRef.value
   const nativeSelection = root?.ownerDocument?.getSelection?.()
@@ -1346,8 +1390,12 @@ function onGestureChange(event: WebKitGestureEvent): void {
 }
 
 const touchGestures = createTouchGestureTracker({
-  isEnabled: () => selectionMode.value === "content" && !props.editable,
-  isDoubleTapEnabled: () => controlledZoom() !== undefined,
+  isEnabled: () =>
+    props.enableGestureZoom !== false &&
+    selectionMode.value === "content" &&
+    !props.editable,
+  isDoubleTapEnabled: () =>
+    props.enableGestureZoom !== false && controlledZoom() !== undefined,
   getZoom: controlledZoom,
   onZoom: (zoom, center) => requestGestureZoom(zoom, center.clientX, center.clientY),
   onDoubleTap: (pointer) => {
@@ -1361,6 +1409,19 @@ function onTouchPointerDown(event: PointerEvent): void { touchGestures.pointerDo
 function onTouchPointerMove(event: PointerEvent): void { touchGestures.pointerMove(event) }
 function onTouchPointerUp(event: PointerEvent): void { touchGestures.pointerUp(event) }
 function onTouchPointerCancel(event: PointerEvent): void { touchGestures.pointerCancel(event) }
+function onMultiTouchPreventPan(event: TouchEvent): void {
+  if (
+    props.enableGestureZoom === false ||
+    selectionMode.value !== "content" ||
+    props.editable ||
+    controlledZoom() === undefined
+  ) {
+    return
+  }
+  if (event.touches.length >= 2) {
+    event.preventDefault()
+  }
+}
 
 function attachGestureListeners(): void {
   cleanupGestureListeners?.()
@@ -1371,21 +1432,54 @@ function attachGestureListeners(): void {
   element.addEventListener("gesturestart", onGestureStart, { passive: false })
   element.addEventListener("gesturechange", onGestureChange as EventListener, { passive: false })
   element.addEventListener("gestureend", onGestureEnd)
+  element.addEventListener("touchstart", onMultiTouchPreventPan, { passive: false })
+  element.addEventListener("touchmove", onMultiTouchPreventPan, { passive: false })
   element.addEventListener("pointerdown", onTouchPointerDown, { passive: true })
   element.addEventListener("pointermove", onTouchPointerMove, { passive: true })
   element.addEventListener("pointerup", onTouchPointerUp)
   element.addEventListener("pointercancel", onTouchPointerCancel)
+  const onCursorScroll = () => {
+    if (cursorAgentEnabled.value) cursorAgentRef.value?.syncFromController()
+  }
+  const onCursorClick = (event: MouseEvent) => {
+    if (!cursorAgentEnabled.value) return
+    const target = event.target as HTMLElement | null
+    if (!target?.closest) return
+    if (target.closest("[data-docx-table-cell-paragraph-host='true'], [data-docx-form-field='true'], input, select, textarea, button, a[href], [data-docx-link-card]")) {
+      return
+    }
+    if (target.closest("[data-docx-paragraph-host='true']")) {
+      void nextTick(() => {
+        cursorAgentRef.value?.syncFromController()
+        cursorAgentRef.value?.focus()
+      })
+    }
+  }
+  element.addEventListener("scroll", onCursorScroll, { passive: true })
+  element.addEventListener("click", onCursorClick)
   cleanupGestureListeners = () => {
     element.removeEventListener("wheel", onWheel)
     element.removeEventListener("gesturestart", onGestureStart)
     element.removeEventListener("gesturechange", onGestureChange as EventListener)
     element.removeEventListener("gestureend", onGestureEnd)
+    element.removeEventListener("touchstart", onMultiTouchPreventPan)
+    element.removeEventListener("touchmove", onMultiTouchPreventPan)
     element.removeEventListener("pointerdown", onTouchPointerDown)
     element.removeEventListener("pointermove", onTouchPointerMove)
     element.removeEventListener("pointerup", onTouchPointerUp)
     element.removeEventListener("pointercancel", onTouchPointerCancel)
+    element.removeEventListener("scroll", onCursorScroll)
+    element.removeEventListener("click", onCursorClick)
   }
 }
+
+watch(
+  () => viewerRootRef.value?.scrollContainer,
+  () => {
+    attachGestureListeners()
+  },
+  { flush: "post" },
+)
 
 watch(() => props.zoom, (next) => {
   if (pendingAnchor && typeof next === "number" && clampSurfaceZoom(next) === pendingAnchor.requestedZoom) {
@@ -1421,6 +1515,7 @@ watch(
     void nextTick(() => {
       scheduleSearchHighlights()
       refreshRegionGeometry()
+      if (cursorAgentEnabled.value) cursorAgentRef.value?.syncFromController()
     })
   },
 )

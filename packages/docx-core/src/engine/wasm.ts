@@ -1,3 +1,5 @@
+import { strFromU8, strToU8, unzipSync } from "fflate";
+import { ensureCompressedDocxZip, zipDocxArchive } from "./zip-compress";
 import type { InitInput, InitOutput } from "./generated/docx_wasm.js";
 import wasmInit, {
   build_doc_model_from_bytes,
@@ -199,10 +201,52 @@ function attachWasmDocumentBackground<T>(model: T, pkg: WasmOoxmlPackage): T {
   return model;
 }
 
+/**
+ * Rewrite `encoding="us-ascii"` / `encoding="ascii"` XML declarations to
+ * `encoding="UTF-8"`. US-ASCII is a strict 7-bit subset of UTF-8, and the
+ * WASM XML parser otherwise rejects valid Office/OpenXML packages produced by
+ * legacy generators.
+ */
+export function normalizeUsAsciiXmlDeclarations(bytes: Uint8Array): Uint8Array | undefined {
+  let archive: Record<string, Uint8Array>;
+  try {
+    archive = unzipSync(bytes);
+  } catch {
+    return undefined;
+  }
+  const xmlDeclRe = /^(\uFEFF?<\?xml\b[^>]*\bencoding\s*=\s*["'])(?:us-)?ascii(["'])/i;
+  let changed = false;
+  for (const [name, data] of Object.entries(archive)) {
+    if (!/\.(?:xml|rels)$/i.test(name) || data.byteLength === 0) continue;
+    const head = strFromU8(data.subarray(0, Math.min(256, data.byteLength)));
+    if (!xmlDeclRe.test(head)) continue;
+    const full = strFromU8(data);
+    const updated = full.replace(xmlDeclRe, "$1UTF-8$2");
+    if (updated !== full) {
+      archive[name] = strToU8(updated);
+      changed = true;
+    }
+  }
+  if (!changed) return undefined;
+  return zipDocxArchive(archive);
+}
+
+export function isUsAsciiEncodingError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  return /(?:us-)?ascii/i.test(message);
+}
+
 export async function wasmParseDocx(bytes: ArrayBuffer | Uint8Array): Promise<WasmOoxmlPackage> {
   await initWasm();
   const payload = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  return parse_docx_wasm(payload) as WasmOoxmlPackage;
+  try {
+    return parse_docx_wasm(payload) as WasmOoxmlPackage;
+  } catch (error) {
+    if (!isUsAsciiEncodingError(error)) throw error;
+    const normalized = normalizeUsAsciiXmlDeclarations(payload);
+    if (!normalized) throw error;
+    return parse_docx_wasm(normalized) as WasmOoxmlPackage;
+  }
 }
 
 export async function wasmBuildDocModelFromPackage(pkg: WasmOoxmlPackage): Promise<unknown> {
@@ -217,10 +261,21 @@ export async function wasmBuildDocModelFromBytes(bytes: ArrayBuffer | Uint8Array
 }> {
   await initWasm();
   const payload = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  const result = build_doc_model_from_bytes(payload) as {
-    package: WasmOoxmlPackage;
-    model: unknown;
-  };
+  let result: { package: WasmOoxmlPackage; model: unknown };
+  try {
+    result = build_doc_model_from_bytes(payload) as {
+      package: WasmOoxmlPackage;
+      model: unknown;
+    };
+  } catch (error) {
+    if (!isUsAsciiEncodingError(error)) throw error;
+    const normalized = normalizeUsAsciiXmlDeclarations(payload);
+    if (!normalized) throw error;
+    result = build_doc_model_from_bytes(normalized) as {
+      package: WasmOoxmlPackage;
+      model: unknown;
+    };
+  }
   attachWasmDocumentBackground(result.model, result.package);
   return result;
 }
@@ -232,7 +287,8 @@ export async function wasmSerializeDocx(
   await initWasm();
   const modelJson = docModelToWasmJson(model);
   const bytes = serialize_docx_from_json_wasm(modelJson, basePackage ?? null);
-  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  const raw = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  return ensureCompressedDocxZip(raw);
 }
 
 export async function wasmModelToDocumentXml(

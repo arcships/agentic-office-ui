@@ -1,6 +1,6 @@
 <template>
   <main class="page" data-testid="runtime-worker-page">
-    <h2>XLSX Worker 超时、取消与恢复</h2>
+    <h1>XLSX Worker 超时、取消与恢复</h1>
     <p>本页只使用公开 Runtime、Worker 工厂和资源上限，用于验证故障时不会静默回到主线程解析。</p>
 
     <div data-testid="page-status" data-state="ready">ready</div>
@@ -229,6 +229,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .page { max-width: 900px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.5em; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 button { font: inherit; padding: 8px 12px; }
 dl { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 12px; }

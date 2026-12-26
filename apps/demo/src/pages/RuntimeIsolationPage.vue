@@ -1,6 +1,6 @@
 <template>
   <div class="page" data-testid="runtime-isolation-page">
-    <h2>DOCX Runtime 实例隔离</h2>
+    <h1>DOCX Runtime 实例隔离</h1>
     <p>两个公开 Runtime 在同页使用不同 WASM 地址、输入限制和任务序列。</p>
 
     <div data-testid="page-status" :data-state="pageState">{{ pageState }}</div>
@@ -12,19 +12,14 @@
         :data-runtime-id="runtimeAId"
         :data-input-limit="ISOLATION_SUCCESS_LIMIT_BYTES"
       >
-        <h3>Runtime A</h3>
+        <h2>Runtime A</h2>
         <div data-testid="runtime-a-status" :data-state="stateA">{{ stateA }}</div>
         <code data-testid="runtime-a-wasm">{{ wasmUrlA }}</code>
         <code data-testid="runtime-a-input-limit">maxInputBytes={{ ISOLATION_SUCCESS_LIMIT_BYTES }}</code>
-        <DocxViewer
-          v-if="bufferA"
-          :file="bufferA"
-          :runtime="runtimeA"
-          @load-success="onSuccess('A')"
-          @load-error="onError('A', $event)"
-        />
         <div
           v-if="errorA"
+          class="runtime-error"
+          role="alert"
           data-testid="runtime-a-error"
           :data-error-code="errorA.code"
           :data-error-phase="errorA.phase"
@@ -32,6 +27,16 @@
           :data-error-actual="errorA.actual"
           :data-error-allowed="errorA.allowed"
         >{{ errorA.code }}: {{ errorA.message }}</div>
+        <div class="runtime-viewer product-surface">
+          <DocxViewer
+            v-if="bufferA"
+            :file="bufferA"
+            :runtime="runtimeA"
+            default-fit-mode="width"
+            @load-success="onSuccess('A')"
+            @load-error="onError('A', $event)"
+          />
+        </div>
         <pre data-testid="runtime-a-diagnostics">{{ JSON.stringify(diagnosticsA, null, 2) }}</pre>
       </section>
 
@@ -41,19 +46,14 @@
         :data-input-limit="ISOLATION_REJECT_LIMIT_BYTES"
         :data-demo-rejection="isExpectedLimitRejection ? 'input-size' : ''"
       >
-        <h3>Runtime B</h3>
+        <h2>Runtime B</h2>
         <div data-testid="runtime-b-status" :data-state="stateB">{{ stateB }}</div>
         <code data-testid="runtime-b-wasm">{{ wasmUrlB }}</code>
         <code data-testid="runtime-b-input-limit">maxInputBytes={{ ISOLATION_REJECT_LIMIT_BYTES }}</code>
-        <DocxViewer
-          v-if="bufferB"
-          :file="bufferB"
-          :runtime="runtimeB"
-          @load-success="onSuccess('B')"
-          @load-error="onError('B', $event)"
-        />
         <div
           v-if="errorB"
+          class="runtime-error"
+          role="alert"
           data-testid="runtime-b-error"
           :data-error-code="errorB.code"
           :data-error-phase="errorB.phase"
@@ -61,6 +61,16 @@
           :data-error-actual="errorB.actual"
           :data-error-allowed="errorB.allowed"
         >{{ errorB.code }}: {{ errorB.message }}</div>
+        <div class="runtime-viewer product-surface">
+          <DocxViewer
+            v-if="bufferB"
+            :file="bufferB"
+            :runtime="runtimeB"
+            default-fit-mode="width"
+            @load-success="onSuccess('B')"
+            @load-error="onError('B', $event)"
+          />
+        </div>
         <pre data-testid="runtime-b-diagnostics">{{ JSON.stringify(diagnosticsB, null, 2) }}</pre>
       </section>
     </div>
@@ -177,10 +187,24 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.page { padding: 24px; max-width: 1440px; margin: 0 auto; }
-.runtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-section { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-width: 0; }
-code { display: block; overflow-wrap: anywhere; margin-bottom: 8px; }
-pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
+.page { width: 100%; min-width: 0; padding: 24px; max-width: 1440px; margin: 0 auto; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.17em; }
+.runtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
+section { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.runtime-viewer { width: 100%; min-width: 0; min-height: 460px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); }
+.runtime-viewer :deep(.docx-viewer) { width: 100%; height: 460px; }
+.runtime-error {
+  padding: 8px 10px;
+  border: 1px solid color-mix(in oklch, var(--destructive) 45%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in oklch, var(--destructive) 10%, var(--background));
+  color: var(--destructive);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+code { display: block; overflow-wrap: anywhere; margin-bottom: 4px; }
+pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 11px; margin: 0; }
 @media (max-width: 900px) { .runtime-grid { grid-template-columns: 1fr; } }
 </style>

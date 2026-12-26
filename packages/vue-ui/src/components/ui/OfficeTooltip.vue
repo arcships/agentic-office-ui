@@ -8,7 +8,10 @@ import {
   TooltipRoot,
   TooltipTrigger,
 } from "reka-ui"
-import { useOfficePortalTarget } from "../../composables/office-portal"
+import {
+  useOfficePortalTarget,
+  useOfficePortalTheme,
+} from "../../composables/office-portal"
 import {
   officeClass,
   type OfficeAlign,
@@ -43,6 +46,7 @@ const props = withDefaults(defineProps<OfficeTooltipProps>(), {
 })
 
 const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 
 const contentClasses = computed(() =>
   officeClass("office-ui", "office-tooltip__content", props.contentClass),
@@ -61,7 +65,10 @@ const contentClasses = computed(() =>
           :side="props.side"
           :align="props.align"
           :side-offset="props.sideOffset"
+          :data-office-theme="portalTheme"
+          :data-office-density="portalDensity"
           data-slot="tooltip-content"
+          @vue:mounted="refreshPortalTheme()"
         >
           <span class="office-tooltip__viewport">
             <slot name="content">{{ props.content }}</slot>

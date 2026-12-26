@@ -9,7 +9,10 @@ import {
   PopoverTrigger,
   type ReferenceElement,
 } from "reka-ui"
-import { useOfficePortalTarget } from "../../composables/office-portal"
+import {
+  useOfficePortalTarget,
+  useOfficePortalTheme,
+} from "../../composables/office-portal"
 import OfficeButton from "./OfficeButton.vue"
 import { useOfficeUiLabels } from "./labels"
 import {
@@ -76,6 +79,7 @@ const emit = defineEmits<{
 }>()
 
 const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 const attrs = useAttrs()
 
 const labels = useOfficeUiLabels()
@@ -108,6 +112,7 @@ function clearEmptyLabelledby(): void {
 }
 
 function onContentMounted(): void {
+  refreshPortalTheme()
   clearEmptyLabelledby()
   void nextTick(clearEmptyLabelledby)
 }
@@ -151,6 +156,8 @@ function onContentMounted(): void {
       <PopoverContent
         :class="contentClasses"
         :data-testid="props.contentTestId"
+        :data-office-theme="portalTheme"
+        :data-office-density="portalDensity"
         v-bind="contentAttributes"
         :side="props.side"
         :align="props.align"

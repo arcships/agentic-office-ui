@@ -25,13 +25,27 @@ export type DemoRouteCapture = {
 const MIN_ZOOM = 0.5
 const MAX_ZOOM = 2
 
+function readMergedQueryParams(): URLSearchParams {
+  const params = new URLSearchParams(window.location.search)
+  const hash = window.location.hash
+  const queryStart = hash.indexOf("?")
+  if (queryStart >= 0) {
+    const hashParams = new URLSearchParams(hash.slice(queryStart + 1))
+    hashParams.forEach((value, key) => {
+      params.set(key, value)
+    })
+  }
+  return params
+}
+
 export function readRouteCapture(): DemoRouteCapture {
   if (typeof window === "undefined") return { statusBar: false }
-  const params = new URLSearchParams(window.location.search)
+  const params = readMergedQueryParams()
   const sample = params.get("sample")?.trim()
-  const zoomParam = Number(params.get("zoom"))
+  const zoomRaw = params.get("zoom")
+  const zoomParam = zoomRaw !== null ? Number(zoomRaw) : Number.NaN
   const zoom =
-    Number.isFinite(zoomParam) && params.get("zoom") !== null
+    Number.isFinite(zoomParam) && zoomRaw !== null
       ? Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoomParam))
       : undefined
   const localeParam = params.get("locale")

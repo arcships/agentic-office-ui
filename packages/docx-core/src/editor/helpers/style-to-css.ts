@@ -48,6 +48,101 @@ export function resolveHighlightColor(value?: string): string | undefined {
   return HIGHLIGHT_TO_CSS[normalized] ?? normalized;
 }
 
+const DARK_PAGE_BG_LUMINANCE = 0.022; // ~#1f2937
+const DARK_MIN_CONTRAST = 4.5;
+
+function parseCssRgb(color: string): [number, number, number] | undefined {
+  const normalized = color.trim().toLowerCase();
+  if (normalized === "black") return [0, 0, 0];
+  if (normalized === "white") return [255, 255, 255];
+  if (normalized === "navy") return [0, 0, 128];
+  const hex3 = /^#([0-9a-f]{3})$/.exec(normalized);
+  if (hex3) {
+    const h = hex3[1]!;
+    return [
+      Number.parseInt(h[0]! + h[0]!, 16),
+      Number.parseInt(h[1]! + h[1]!, 16),
+      Number.parseInt(h[2]! + h[2]!, 16),
+    ];
+  }
+  const hex6 = /^#([0-9a-f]{6})$/.exec(normalized);
+  if (hex6) {
+    const h = hex6[1]!;
+    return [
+      Number.parseInt(h.slice(0, 2), 16),
+      Number.parseInt(h.slice(2, 4), 16),
+      Number.parseInt(h.slice(4, 6), 16),
+    ];
+  }
+  const rgb = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(normalized);
+  if (rgb) {
+    return [
+      Math.min(255, Math.max(0, Number(rgb[1]))),
+      Math.min(255, Math.max(0, Number(rgb[2]))),
+      Math.min(255, Math.max(0, Number(rgb[3]))),
+    ];
+  }
+  return undefined;
+}
+
+function relativeLuminance(r: number, g: number, b: number): number {
+  const toLinear = (c: number) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+}
+
+function contrastRatio(lumA: number, lumB: number): number {
+  const lighter = Math.max(lumA, lumB);
+  const darker = Math.min(lumA, lumB);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = 0;
+  if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+  else if (max === gn) h = (bn - rn) / d + 2;
+  else h = (rn - gn) / d + 4;
+  return [h / 6, s, l];
+}
+
+function hslToRgb(h: number, s: number, l: number): [number, number, number] {
+  if (s === 0) {
+    const v = Math.round(l * 255);
+    return [v, v, v];
+  }
+  const hue2rgb = (p: number, q: number, t: number) => {
+    let tt = t;
+    if (tt < 0) tt += 1;
+    if (tt > 1) tt -= 1;
+    if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+    if (tt < 1 / 2) return q;
+    if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+    return p;
+  };
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  return [
+    Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+    Math.round(hue2rgb(p, q, h) * 255),
+    Math.round(hue2rgb(p, q, h - 1 / 3) * 255),
+  ];
+}
+
+function toHexByte(value: number): string {
+  return Math.min(255, Math.max(0, value)).toString(16).padStart(2, "0");
+}
+
 export function themedRunColor(
   color: string | undefined,
   documentTheme: DocxDocumentTheme
@@ -73,7 +168,24 @@ export function themedRunColor(
     return "#f3f4f6";
   }
 
-  return color;
+  const rgb = parseCssRgb(normalized);
+  if (!rgb) return color;
+  const [r, g, b] = rgb;
+  if (contrastRatio(relativeLuminance(r, g, b), DARK_PAGE_BG_LUMINANCE) >= DARK_MIN_CONTRAST) {
+    return color;
+  }
+
+  const [h, s] = rgbToHsl(r, g, b);
+  // Lift near-neutral darks to light gray; lift saturated hues (e.g. dark navy headings)
+  // until they clear WCAG AA contrast against the dark page surface (#1f2937).
+  const adjustedSat = s < 0.12 ? s : Math.min(0.82, Math.max(s, 0.55));
+  for (let lightness = 0.58; lightness <= 0.92; lightness += 0.04) {
+    const [nr, ng, nb] = hslToRgb(h, adjustedSat, lightness);
+    if (contrastRatio(relativeLuminance(nr, ng, nb), DARK_PAGE_BG_LUMINANCE) >= DARK_MIN_CONTRAST) {
+      return `#${toHexByte(nr)}${toHexByte(ng)}${toHexByte(nb)}`;
+    }
+  }
+  return "#f3f4f6";
 }
 
 function fontFamilyTokens(value: string | undefined): string[] {

@@ -1,6 +1,7 @@
 <template>
   <div
-    :class="['office-region-selector', props.className, { 'is-disabled': props.disabled, 'is-drawing': drawing }]"
+    ref="rootRef"
+    :class="['office-region-selector', props.className, { 'is-disabled': props.disabled, 'is-drawing': drawing, 'is-resizing': resizingHandle !== null }]"
     :tabindex="props.disabled ? -1 : 0"
     role="group"
     :aria-label="props.ariaLabel ?? m.vueUi.regionSelector.defaultAriaLabel"
@@ -20,7 +21,15 @@
       @pointerdown.stop
     >
       <span class="office-region-selector__label">{{ m.vueUi.regionSelector.label }}</span>
-      <span v-for="handle in handles" :key="handle" :class="['office-region-selector__handle', `is-${handle}`]" />
+      <span
+        v-for="handle in handles"
+        :key="handle"
+        :class="['office-region-selector__handle', `is-${handle}`]"
+        :data-handle="handle"
+        :data-testid="`office-region-handle-${handle}`"
+        role="presentation"
+        @pointerdown.stop="onHandlePointerDown(handle, $event)"
+      />
     </div>
     <span class="office-region-selector__instructions">
       {{ m.vueUi.regionSelector.instructions }}
@@ -60,9 +69,12 @@ const emit = defineEmits<{
 }>()
 
 const handles = ["nw", "n", "ne", "e", "se", "s", "sw", "w"] as const
+type ResizeHandle = (typeof handles)[number]
+const rootRef = ref<HTMLElement | null>(null)
 const start = ref<NormalizedPoint | null>(null)
 const draft = ref<NormalizedRect | null>(null)
 const original = ref<NormalizedRect | null>(null)
+const resizingHandle = ref<ResizeHandle | null>(null)
 const activePointerId = ref<number | null>(null)
 const currentRect = computed(() => draft.value ?? props.modelValue ?? null)
 const drawing = computed(() => activePointerId.value !== null)
@@ -86,13 +98,45 @@ function minimumSize(): number {
 }
 
 function pointFromEvent(event: PointerEvent): NormalizedPoint {
-  const target = event.currentTarget as HTMLElement
+  const target = (rootRef.value ?? event.currentTarget) as HTMLElement
   const bounds = target.getBoundingClientRect()
   if (bounds.width <= 0 || bounds.height <= 0) throw new RangeError("region container must have positive dimensions")
   return {
     x: clamp((event.clientX - bounds.left) / bounds.width),
     y: clamp((event.clientY - bounds.top) / bounds.height),
   }
+}
+
+function resizedRect(handle: ResizeHandle, base: NormalizedRect, point: NormalizedPoint): NormalizedRect {
+  const min = minimumSize()
+  let left = base.x
+  let top = base.y
+  let right = base.x + base.width
+  let bottom = base.y + base.height
+  if (handle.includes("w")) left = clamp(point.x, 0, Math.max(0, right - min))
+  if (handle.includes("e")) right = clamp(point.x, Math.min(1, left + min), 1)
+  if (handle.includes("n")) top = clamp(point.y, 0, Math.max(0, bottom - min))
+  if (handle.includes("s")) bottom = clamp(point.y, Math.min(1, top + min), 1)
+  return {
+    x: left,
+    y: top,
+    width: Math.max(min, right - left),
+    height: Math.max(min, bottom - top),
+  }
+}
+
+function onHandlePointerDown(handle: ResizeHandle, event: PointerEvent): void {
+  if (props.disabled || event.button !== 0 || event.isPrimary === false) return
+  const base = currentRect.value
+  if (!base) return
+  resizingHandle.value = handle
+  original.value = { ...base }
+  draft.value = { ...base }
+  start.value = null
+  activePointerId.value = event.pointerId
+  const captureTarget = (rootRef.value ?? event.currentTarget) as HTMLElement
+  captureTarget?.setPointerCapture?.(event.pointerId)
+  event.preventDefault()
 }
 
 function rectStyle(rect: NormalizedRect): Record<string, string> {
@@ -128,7 +172,15 @@ function onPointerDown(event: PointerEvent): void {
 }
 
 function onPointerMove(event: PointerEvent): void {
-  if (props.disabled || event.pointerId !== activePointerId.value || !start.value) return
+  if (props.disabled || event.pointerId !== activePointerId.value) return
+  if (resizingHandle.value && original.value) {
+    const rect = resizedRect(resizingHandle.value, original.value, pointFromEvent(event))
+    draft.value = rect
+    emit("update:modelValue", rect)
+    emit("selection-change", rect)
+    return
+  }
+  if (!start.value) return
   const rect = validDraft(pointFromEvent(event))
   if (!rect) return
   draft.value = rect
@@ -137,21 +189,24 @@ function onPointerMove(event: PointerEvent): void {
 }
 
 function releasePointer(event: PointerEvent): void {
-  const target = event.currentTarget as HTMLElement
-  if (target.hasPointerCapture?.(event.pointerId)) target.releasePointerCapture?.(event.pointerId)
+  const target = (rootRef.value ?? event.currentTarget) as HTMLElement
+  if (target?.hasPointerCapture?.(event.pointerId)) target.releasePointerCapture?.(event.pointerId)
 }
 
 function finishDrawing(): void {
   start.value = null
   draft.value = null
   original.value = null
+  resizingHandle.value = null
   activePointerId.value = null
 }
 
 function onPointerUp(event: PointerEvent): void {
   if (event.pointerId !== activePointerId.value) return
   releasePointer(event)
-  const rect = validDraft(pointFromEvent(event)) ?? draft.value
+  const rect = resizingHandle.value && original.value
+    ? resizedRect(resizingHandle.value, original.value, pointFromEvent(event))
+    : (validDraft(pointFromEvent(event)) ?? draft.value)
   if (rect) {
     emit("update:modelValue", rect)
     emit("selection-commit", rect)
@@ -257,20 +312,29 @@ function onKeydown(event: KeyboardEvent): void {
   background: #fff;
   border: 2px solid #2563eb;
   border-radius: 50%;
-  height: 8px;
+  box-sizing: border-box;
+  height: 10px;
+  pointer-events: auto;
   position: absolute;
+  touch-action: none;
   transform: translate(-50%, -50%);
-  width: 8px;
+  width: 10px;
 }
 
-.office-region-selector__handle.is-nw { left: 0; top: 0; }
-.office-region-selector__handle.is-n { left: 50%; top: 0; }
-.office-region-selector__handle.is-ne { left: 100%; top: 0; }
-.office-region-selector__handle.is-e { left: 100%; top: 50%; }
-.office-region-selector__handle.is-se { left: 100%; top: 100%; }
-.office-region-selector__handle.is-s { left: 50%; top: 100%; }
-.office-region-selector__handle.is-sw { left: 0; top: 100%; }
-.office-region-selector__handle.is-w { left: 0; top: 50%; }
+.office-region-selector__handle::after {
+  content: "";
+  inset: -6px;
+  position: absolute;
+}
+
+.office-region-selector__handle.is-nw { cursor: nwse-resize; left: 0; top: 0; }
+.office-region-selector__handle.is-n { cursor: ns-resize; left: 50%; top: 0; }
+.office-region-selector__handle.is-ne { cursor: nesw-resize; left: 100%; top: 0; }
+.office-region-selector__handle.is-e { cursor: ew-resize; left: 100%; top: 50%; }
+.office-region-selector__handle.is-se { cursor: nwse-resize; left: 100%; top: 100%; }
+.office-region-selector__handle.is-s { cursor: ns-resize; left: 50%; top: 100%; }
+.office-region-selector__handle.is-sw { cursor: nesw-resize; left: 0; top: 100%; }
+.office-region-selector__handle.is-w { cursor: ew-resize; left: 0; top: 50%; }
 
 .office-region-selector__instructions {
   height: 1px;

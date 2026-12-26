@@ -301,11 +301,15 @@ export function createPptxDocumentSession(
     return models
   }
 
+  const releasePosterUrls = () => {
+    for (const url of posterUrls.values()) URL.revokeObjectURL(url)
+    posterUrls.clear()
+  }
+
   const releaseMediaUrls = () => {
     for (const url of mediaUrls.values()) URL.revokeObjectURL(url)
     mediaUrls.clear()
-    for (const url of posterUrls.values()) URL.revokeObjectURL(url)
-    posterUrls.clear()
+    releasePosterUrls()
     smartArtCache.clear()
   }
 
@@ -512,8 +516,12 @@ export function createPptxDocumentSession(
       if (!Number.isInteger(index) || index < 0 || index >= currentDocument.slides.length) {
         throw new PptxPreviewError("RENDER_FAILED", "页面编号超出范围。")
       }
+      const previousIndex = viewer.currentSlideIndex
       try {
         await viewer.goToSlide(index, { behavior: "instant", block: "center" })
+        if (renderMode === "slide" && index !== previousIndex) {
+          releasePosterUrls()
+        }
       } catch (error) {
         throw new PptxPreviewError("RENDER_FAILED", "无法渲染指定页面。", error)
       }

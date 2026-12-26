@@ -822,7 +822,22 @@ const sorterScrollTop = ref(0)
 const sorterViewportHeight = ref(SORTER_FALLBACK_VIEWPORT_PX)
 const sorterViewportWidth = ref(0)
 const sorterItemWidth = computed(() => Math.max(120, props.thumbnailWidth))
-const sorterThumbnailWidth = computed(() => Math.max(96, sorterItemWidth.value - SORTER_CARD_PADDING_PX * 2))
+const sorterColumns = computed(() => {
+  const width = sorterViewportWidth.value
+  if (!(width > 0)) return SORTER_FALLBACK_COLUMNS
+  const columns = Math.floor((width - 24 + SORTER_GRID_GAP_PX) / (sorterItemWidth.value + SORTER_GRID_GAP_PX))
+  return Math.min(SORTER_MAX_COLUMNS, Math.max(SORTER_MIN_COLUMNS, columns))
+})
+const sorterThumbnailWidth = computed(() => {
+  const width = sorterViewportWidth.value
+  if (width > 0) {
+    const columns = sorterColumns.value
+    const gridWidth = Math.max(0, width - 24 - SORTER_GRID_GAP_PX * Math.max(0, columns - 1))
+    const cardWidth = gridWidth / Math.max(1, columns)
+    return Math.max(96, Math.round(cardWidth - SORTER_CARD_PADDING_PX * 2))
+  }
+  return Math.max(96, sorterItemWidth.value - SORTER_CARD_PADDING_PX * 2)
+})
 /** Slide aspect ratio shared by the sorter card frame and the thumbnail canvas. */
 const slideAspectRatio = computed(() => {
   const slideshow = document.value
@@ -834,12 +849,6 @@ const sorterItemHeight = computed(() => {
   const ratio = slideshow && slideshow.width > 0 ? slideshow.height / slideshow.width : 9 / 16
   const frame = Math.max(THUMBNAIL_MIN_CANVAS_PX, Math.round(sorterThumbnailWidth.value * ratio))
   return frame + SORTER_CARD_CHROME_PX
-})
-const sorterColumns = computed(() => {
-  const width = sorterViewportWidth.value
-  if (!(width > 0)) return SORTER_FALLBACK_COLUMNS
-  const columns = Math.floor((width - 24 + SORTER_GRID_GAP_PX) / (sorterItemWidth.value + SORTER_GRID_GAP_PX))
-  return Math.min(SORTER_MAX_COLUMNS, Math.max(SORTER_MIN_COLUMNS, columns))
 })
 const sorterRowCount = computed(() => {
   const count = document.value?.slides.length ?? 0
@@ -1516,6 +1525,21 @@ watch(activeIndex, (index) => {
 
 // The sorter is a windowed grid; measure it once it is actually on screen so
 // the column count matches the width the host gave the viewer.
+let sorterResizeObserver: ResizeObserver | null = null
+watch(sorterRef, (element) => {
+  sorterResizeObserver?.disconnect()
+  sorterResizeObserver = null
+  if (!element) return
+  measureSorter()
+  if (typeof ResizeObserver === "undefined") return
+  sorterResizeObserver = new ResizeObserver(() => measureSorter())
+  sorterResizeObserver.observe(element)
+}, { flush: "post" })
+onBeforeUnmount(() => {
+  sorterResizeObserver?.disconnect()
+  sorterResizeObserver = null
+})
+
 watch(sorterVisible, (visible) => {
   if (!visible) return
   void nextTick(() => {

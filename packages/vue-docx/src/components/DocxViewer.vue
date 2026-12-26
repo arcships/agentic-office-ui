@@ -3,9 +3,10 @@
     ref="viewerRef"
     class="docx-viewer"
     :class="[{ 'docx-viewer--dark': darkTheme }, className]"
-    :style="minHeightStyle"
+    :style="viewerRootStyle"
     data-testid="docx-viewer"
     :data-state="viewerState"
+    :data-file-drop-active="isDragOver ? 'true' : undefined"
     :data-office-theme="darkTheme ? 'dark' : 'light'"
     data-office-density="comfortable"
     :data-show-tracked-changes="String(effectiveShowTrackedChanges)"
@@ -13,6 +14,10 @@
     :data-view-only="viewOnlyReason ? 'true' : undefined"
     tabindex="0"
     @keydown="onViewerKeydown"
+    @dragenter="onDragEnter"
+    @dragover="onDragOver"
+    @dragleave="onDragLeave"
+    @drop="onDrop"
   >
     <input
       ref="uploadInputRef"
@@ -87,7 +92,25 @@
       {{ viewOnlyReason }}
     </div>
 
+    <div
+      v-if="dropError"
+      class="docx-viewer__drop-error"
+      data-testid="docx-drop-error"
+      role="alert"
+    >
+      {{ dropError }}
+    </div>
+
     <div class="docx-viewer__body">
+      <div
+        v-if="isDragOver"
+        class="docx-viewer__drop-overlay"
+        data-testid="docx-drop-overlay"
+        aria-hidden="true"
+      >
+        <div class="docx-viewer__drop-badge">{{ m.docx.dragOverlay.drop }}</div>
+      </div>
+
       <DocxThumbnailPanel
         v-if="sidebarOpen && renderableModel"
         :model="renderableModel"
@@ -99,7 +122,11 @@
         @select-page="selectPageIndex"
       />
 
-      <main class="docx-viewer__content">
+      <div
+        class="docx-viewer__content"
+        role="region"
+        :aria-label="displayFileName || m.docx.thumbnail.pages"
+      >
         <div v-if="isLoading" class="docx-viewer-state" data-testid="docx-loading-state">
           <OfficeLoadingState
             compact
@@ -165,6 +192,7 @@
           :zoom="fitMode === 'none' ? zoomPercent / 100 : undefined"
           :fit-mode="fitMode === 'none' ? null : fitMode"
           :view-mode="effectiveViewMode"
+          :spread-auto-fit="spreadAutoFit"
           :editable="false"
           :show-tracked-changes="effectiveShowTrackedChanges"
           :revision-display="effectiveRevisionDisplay"
@@ -180,7 +208,7 @@
           @bookmark-missing="emit('bookmarkMissing', $event)"
           @update:zoom="onSurfaceZoom"
         />
-      </main>
+      </div>
     </div>
   </div>
 </template>
@@ -200,8 +228,19 @@ import type { DocxSearchOptions, DocxSearchState } from "../composables/useDocxS
 import {
   DOCX_FILE_ACCEPT,
   isSupportedDocxFileName,
+  SUPPORTED_DOCUMENT_FILE_EXTENSIONS,
+  SUPPORTED_DOCUMENT_FILE_MIME_TYPES,
 } from "../composables/docx-file-types"
-import { OfficeLiveStatus, OfficeEmptyState, OfficeErrorState, OfficeLoadingState, OfficeButton, useViewerKeys } from "@arcships/vue-ui"
+import {
+  FILE_DROP_OUTLINE,
+  OfficeButton,
+  OfficeEmptyState,
+  OfficeErrorState,
+  OfficeLiveStatus,
+  OfficeLoadingState,
+  useFileDrop,
+  useViewerKeys,
+} from "@arcships/vue-ui"
 import type { ViewerKeyCommand } from "@arcships/vue-ui"
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction"
 import DocxDocumentSurface from "./DocxDocumentSurface.vue"
@@ -345,17 +384,51 @@ const totalPages = ref(0)
 const sidebarOpen = ref(props.defaultThumbnailsOpen)
 const zoomPercent = ref(normalizeZoom(props.defaultZoom))
 const darkTheme = ref(props.isDark)
+const dropError = ref("")
+const activeObjectUrls = new Set<string>()
+
+function revokeTrackedObjectUrls(): void {
+  for (const url of activeObjectUrls) {
+    try {
+      URL.revokeObjectURL(url)
+    } catch {
+      // Best-effort cleanup.
+    }
+  }
+  activeObjectUrls.clear()
+}
+
+const fileDrop = useFileDrop({
+  accept: {
+    extensions: SUPPORTED_DOCUMENT_FILE_EXTENSIONS,
+    mimeTypes: SUPPORTED_DOCUMENT_FILE_MIME_TYPES,
+  },
+  onFile: async (file) => {
+    dropError.value = ""
+    await loadDroppedOrSelectedFile(file)
+  },
+  onReject: () => {
+    dropError.value = m.value.docx.viewer.unsupportedFile
+  },
+})
+const { isDragOver, onDragEnter, onDragOver, onDragLeave, onDrop } = fileDrop
+
 const minHeightStyle = computed(() => {
   const value = props.minHeight
   if (value === undefined) return undefined
   return { minHeight: typeof value === "number" ? `${value}px` : value }
 })
+const viewerRootStyle = computed(() => ({
+  ...minHeightStyle.value,
+  outline: isDragOver.value ? FILE_DROP_OUTLINE : undefined,
+}))
 const internalShowTrackedChanges = ref(props.defaultShowTrackedChanges)
 const internalShowComments = ref(props.defaultShowComments)
 const internalRevisionDisplay = ref<DocxRevisionDisplay>(
   props.defaultRevisionDisplay
 )
 const internalViewMode = ref<DocxViewMode>(normalizeDocxViewMode(props.defaultViewMode))
+const spreadAutoFit = ref(true)
 const internalFitMode = ref<DocxFitMode | "none">(
   normalizeDocxFitMode(props.defaultFitMode) ?? "none"
 )
@@ -458,7 +531,12 @@ watch(() => props.defaultViewMode, (value) => {
 watch(() => props.defaultFitMode, (value) => {
   if (props.fitMode == null) internalFitMode.value = normalizeDocxFitMode(value) ?? "none"
 })
-watch(effectiveViewMode, () => { void nextTick(keepCurrentPageVisible) })
+watch(effectiveViewMode, (nextMode) => {
+  if (nextMode === "spread") {
+    spreadAutoFit.value = true
+  }
+  void nextTick(keepCurrentPageVisible)
+})
 
 watch(
   [
@@ -544,8 +622,9 @@ function onViewerKeyCommand(command: ViewerKeyCommand): boolean {
     case "zoom-out":
       return stepZoom(-1)
     case "zoom-reset":
-      if (fitMode.value === "none" && zoomPercent.value === 100) return false
+      if (fitMode.value === "none" && zoomPercent.value === 100 && !spreadAutoFit.value) return false
       if (fitMode.value !== "none") setFitMode("none")
+      spreadAutoFit.value = false
       zoomPercent.value = 100
       return true
     case "search":
@@ -576,6 +655,7 @@ function stepZoom(direction: 1 | -1): boolean {
   if (next === undefined) return false
   // Zooming by keyboard leaves fit mode, exactly like the toolbar control.
   if (fitMode.value !== "none") setFitMode("none")
+  spreadAutoFit.value = false
   zoomPercent.value = next
   return true
 }
@@ -594,6 +674,8 @@ watch(
     const loader = resolveRuntimeLoader()
     pendingLoadResult.value = undefined
     layoutLimitExceeded.value = false
+    dropError.value = ""
+    revokeTrackedObjectUrls()
     currentPage.value = 1
     totalPages.value = 0
 
@@ -624,6 +706,7 @@ watch(
     } catch (cause) {
       if (!active) return
       const normalized = cause instanceof Error ? cause : new Error(m.value.docx.viewer.parseError)
+      parsedModel.value = undefined
       error.value = normalized
       pendingLoadResult.value = undefined
       emit("load-error", normalized)
@@ -696,11 +779,13 @@ function setFitMode(mode: DocxFitMode | "none"): void {
 /** Toolbar zoom is the new truth: leaving fit mode applies the chosen factor. */
 function applyToolbarZoom(value: number): void {
   if (fitMode.value !== "none") setFitMode("none")
+  spreadAutoFit.value = false
   zoomPercent.value = value
 }
 
 function onSurfaceZoom(zoom: number): void {
   if (fitMode.value !== "none") setFitMode("none")
+  spreadAutoFit.value = false
   zoomPercent.value = Math.round(zoom * 100)
 }
 
@@ -713,11 +798,7 @@ function selectPageIndex(pageIndex: number): void {
   currentPage.value = pageIndex + 1
 }
 
-async function onUploadChange(event: Event): Promise<void> {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  input.value = ""
-  if (!file) return
+async function loadDroppedOrSelectedFile(file: File): Promise<void> {
   if (!isSupportedDocxFileName(file.name)) {
     internalFile.value = undefined
     const unsupported = new Error(m.value.docx.viewer.unsupportedFile)
@@ -725,6 +806,7 @@ async function onUploadChange(event: Event): Promise<void> {
     emit("load-error", unsupported)
     return
   }
+  dropError.value = ""
   emit("file-selected", file)
 
   const allowed = loaderRuntime.limits?.maxInputBytes
@@ -754,6 +836,14 @@ async function onUploadChange(event: Event): Promise<void> {
   internalFile.value = buffer
 }
 
+async function onUploadChange(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = ""
+  if (!file) return
+  await loadDroppedOrSelectedFile(file)
+}
+
 function downloadFile(): void {
   if (viewOnlyReason.value) return
   const bytes = effectiveFile.value
@@ -769,11 +859,15 @@ function downloadFile(): void {
   const url = URL.createObjectURL(new Blob([bytes], {
     type: mimeType,
   }))
+  activeObjectUrls.add(url)
   const anchor = document.createElement("a")
   anchor.href = url
   anchor.download = displayFileName.value || "document.docx"
   anchor.click()
-  queueMicrotask(() => URL.revokeObjectURL(url))
+  queueMicrotask(() => {
+    if (!activeObjectUrls.delete(url)) return
+    URL.revokeObjectURL(url)
+  })
 }
 
 function toggleTheme(): void {
@@ -805,6 +899,7 @@ function normalizeZoom(value: number): number {
 }
 
 onBeforeUnmount(() => {
+  revokeTrackedObjectUrls()
   runtimeLoader.dispose()
   ownedRuntime.dispose()
 })
@@ -886,24 +981,63 @@ defineExpose({
   border-bottom-color: #7c2d12;
   color: #fdba74;
 }
+.docx-viewer__drop-error {
+  background: #fef2f2;
+  border-bottom: 1px solid #fecaca;
+  color: #b91c1c;
+  flex-shrink: 0;
+  font-size: var(--office-text-xs);
+  line-height: 1.5;
+  padding: 8px 14px;
+}
+.docx-viewer--dark .docx-viewer__drop-error {
+  background: #450a0a;
+  border-bottom-color: color-mix(in oklch, var(--office-destructive) 55%, var(--office-background));
+  color: var(--office-destructive-foreground);
+}
+.docx-viewer__drop-overlay {
+  align-items: center;
+  background: rgba(37, 99, 235, 0.08);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  z-index: 30;
+}
+.docx-viewer__drop-badge {
+  background: var(--office-popover);
+  border: 1px solid color-mix(in oklch, var(--office-info) 35%, var(--office-background));
+  border-radius: var(--office-radius-md);
+  box-shadow: var(--office-shadow-md);
+  color: var(--office-info-foreground);
+  font-size: var(--office-text-sm);
+  font-weight: 600;
+  padding: 10px 18px;
+}
+.docx-viewer--dark .docx-viewer__drop-badge {
+  background: var(--office-popover);
+  border-color: var(--office-info);
+  color: var(--office-info-foreground);
+}
 .docx-viewer__body { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
 .docx-viewer__content { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
 .docx-viewer-state {
   align-items: center;
-  color: var(--office-muted-foreground, #71717a);
+  color: var(--office-muted-foreground);
   display: flex;
   flex: 1;
   justify-content: center;
   min-height: 260px;
   padding: var(--office-ui-space-8, 32px);
 }
-.docx-viewer-state--error { color: var(--office-destructive-foreground, #b91c1c); }
+.docx-viewer-state--error { color: var(--office-destructive-foreground); }
 .docx-viewer-error-code { display: block; font-family: var(--office-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-weight: 600; margin-bottom: var(--office-ui-space-1, 4px); }
 
 @media print {
   .docx-viewer {
-    background: #fff !important;
-    color: #000 !important;
+    background: white !important;
+    color: black !important;
     border: 0 !important;
     border-radius: 0 !important;
     height: auto !important;

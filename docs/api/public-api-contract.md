@@ -23,6 +23,7 @@
 |  | `./package.json` | 不适用 | `./package.json` |
 | `@arcships/docx-core` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./core` | `./dist/core.d.ts` | `./dist/core.js` |
+|  | `./agent` | `./dist/agent/index.d.ts` | `./dist/agent/index.js` |
 |  | `./runtime` | `./dist/runtime.d.ts` | `./dist/runtime.js` |
 |  | `./wasm-url` | `./dist/wasm-url.d.ts` | `./dist/wasm-url.js` |
 |  | `./assets/docx_wasm_bg.wasm` | 不适用 | `./dist/assets/docx_wasm_bg.wasm` |
@@ -31,6 +32,7 @@
 |  | `./package.json` | 不适用 | `./package.json` |
 | `@arcships/xlsx-core` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./core` | `./dist/core.d.ts` | `./dist/core.js` |
+|  | `./agent` | `./dist/agent.d.ts` | `./dist/agent.js` |
 |  | `./runtime` | `./dist/runtime.d.ts` | `./dist/runtime.js` |
 |  | `./wasm-url` | `./dist/wasm-url.d.ts` | `./dist/wasm-url.js` |
 |  | `./assets/duke_sheets_wasm_bg.wasm` | 不适用 | `./dist/assets/duke_sheets_wasm_bg.wasm` |
@@ -52,6 +54,7 @@
 |  | `./theme.css` | 不适用 | `./dist/theme.css` |
 | `@arcships/pptx-core` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./browser` | `./dist/browser.d.ts` | `./dist/browser.js` |
+|  | `./editor` | `./dist/editor.d.ts` | `./dist/editor.js` |
 |  | `./package.json` | 不适用 | `./package.json` |
 | `@arcships/vue-pptx` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./style.css` | 不适用 | `./dist/style.css` |
@@ -512,3 +515,16 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
 7. 黑盒消费页只通过本文公开入口、公开事件和公开错误观察结果，不读取模块私有变量。
 
 本会话的开发后自测只能作为同会话复测；候选发布仍需另一个全新会话执行 `BB-RELEASE` 独立复核。
+
+## 8. 统一可编辑会话与四格式 Agent 扩展
+
+本节登记 `OfficeEditableSession` 合同及各包新增的 L1 内存 Agent、字节保留导出与原生编辑入口（保持 `0.x` 向后兼容，不引入新 npm 依赖，不泄漏 `@arcships/office-runtime` 或绝对路径）：
+
+- **`@arcships/office-interaction`**：新增零依赖框架无关合同 `OfficeEditableSession<TFormat>`、`OfficeEditProposal`、`OfficeEditApplyMode`（`"review" | "immediate"`）、`OfficeProposalStatus`、`OfficeSaveMode`（`"preserve" | "incremental" | "rewrite"`）、`OfficeAgentToolDefinition`、`OfficeAgentToolCall`、`OfficeAgentTransactionInput`、`OfficeAgentTransactionResult`、`OfficeExportBytesOptions`、`OfficeSaveLocalOptions`、`OfficeSaveLocalResult`、`OfficeEditableSessionState`，以及辅助函数 `createOfficeProposalStore`、`validateOfficeAgentToolCall`、`saveBytesToLocal`（File System Access API / `<a download>` Blob 回退 / `headless-noop`）、`createOfficeTransactionId`、`formatOfficeEditableSessionError`。
+- **`@arcships/docx-core/agent`**：导出 11 个类型化 DOCX Agent 工具定义与执行器（`DOCX_AGENT_TOOLS`、`executeDocxAgentToolCall`），`review` 模式直接生成实时 OOXML `w:ins`/`w:del`/`w:rPrChange`/`w:pPrChange`；导出脏块字节保留导出辅助 `exportDocxBytePreserving` / `exportDocxBytePreservingDetailed`（未修改顶层 XML 块与非正文 ZIP 条目保持逐字节一致，结构变更自动回退至完整序列化）。
+- **`@arcships/vue-docx`**：导出 `useDocxAgentSession`（实现 `OfficeEditableSession<"docx">`，含 `toBytes()` / `saveToLocal()` 与提案接受/拒绝/撤销/重做）；导出可选 `"cursor-agent"` 输入表面组件与组合函数 `DocxCursorAgent`、`DocxCaretLayer`、`DocxSelectionLayer`、`useDocxCursorAgent`（保留 `"contenteditable"` 与 `"mirror"` 默认路径）。
+- **`@arcships/xlsx-core/agent`**：导出 10 个类型化 XLSX Agent 工具（`XLSX_AGENT_TOOLS`、`validateXlsxAgentToolCall`）及纯 TS 差异预览与区间辅助函数。
+- **`@arcships/vue-xlsx`**：导出 `useXlsxAgentSession`（实现 `OfficeEditableSession<"xlsx">`，零重载内存执行、`safeCalculate()` 实时重算、`toBytes()` / `saveToLocal()`）、`saveXlsxBytesToLocal` 与可选 `XlsxProposalOverlay`（默认关闭，无待审阅提案时不渲染额外节点）。
+- **`@arcships/pptx-core/editor`**：导出纯 TS 可编辑 PPTX AST、可逆操作日志（`PptxOpLog`、`runPptxTransaction`）、零 `eval` 安全布局脚本沙箱、排版几何审计器、17 个 Agent 工具（`PPTX_AGENT_TOOLS`、`executePptxAgentToolCall`）与脏幻灯片字节保留导出器（`exportPptxDeckBytes`）。
+- **`@arcships/vue-pptx`**：导出原生编辑壳 `PptxEditor`、`PptxEditorStage`、`usePptxEditor`、`usePptxAgentSession`（实现 `OfficeEditableSession<"pptx">`，支持 `Edit <-> Present` 无缝切换、提案高亮与 `toBytes()` / `saveToLocal()`）。
+- **`@arcships/vue-pdf`**：在 PDFium WASM 运行时上激活批注、表单填写、脱敏与应用、页面/批注展平、`saveAsCopy()` 与经典交叉引用增量更新；导出 `PDF_AGENT_TOOLS`（11 个工具）、`createPdfAgentSession`、`usePdfAgentSession`（实现 `OfficeEditableSession<"pdf">`，`toBytes()` / `saveToLocal()` 支持 `incremental` 与 `rewrite` 模式）及增强后的 `PdfEditor`。

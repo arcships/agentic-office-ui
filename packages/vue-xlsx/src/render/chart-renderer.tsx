@@ -388,7 +388,7 @@ export const MemoChartSvg = /* @__PURE__ */ defineComponent({
           onDblclick={handleDoubleClick}
           onPointerdown={handlePointerDown}
           role="img"
-          style={{ display: "block", fontFamily, height: "100%", pointerEvents: "auto", width: "100%" }}
+          style={{ display: "block", fontFamily, height: "100%", overflow: "hidden", pointerEvents: "auto", width: "100%" }}
           viewBox={`0 0 ${layout.width} ${layout.height}`}
         >
           {renderChartImageFillDefs(chart)}

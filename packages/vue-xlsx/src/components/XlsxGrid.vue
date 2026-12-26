@@ -585,6 +585,10 @@ const resizePreview = ref<{
 
 const isSelecting = ref(false);
 const selectionAnchor = ref<XlsxCellAddress | null>(null);
+// Keeps the starting corner fixed across repeated Shift+Arrow / Shift+Home/End
+// / Shift+PageUp/PageDown / Ctrl+Shift+Arrow presses, even on controllers whose
+// `selectCell` omits `{ extend }` handling.
+let keyboardSelectionAnchor: XlsxCellAddress | null = null;
 // The handle drag keeps the selection as the fill pattern and only previews
 // the range it would cover, so release can hand one range to `fillSelection`.
 const fillDrag = ref<{
@@ -2805,6 +2809,7 @@ function drawCellText(
     && conditional.showValue === false;
   if (value && !sparkline && !conditionalHidesValue) {
     ctx.save();
+    ctx.textBaseline = "alphabetic";
     ctx.beginPath();
     ctx.rect(x + 2, y + 1, Math.max(0, textAreaWidth - 4), Math.max(0, height - 2));
     ctx.clip();
@@ -2927,6 +2932,7 @@ function drawCellText(
     }
   }
   if (conditionalIcon) {
+    ctx.save();
     ctx.fillStyle = conditionalIcon.color;
     ctx.font = `${conditionalIcon.size}px "Segoe UI Symbol", "Apple Symbols", sans-serif`;
     ctx.textAlign = "center";
@@ -2936,6 +2942,7 @@ function drawCellText(
       x + conditionalIcon.iconX + conditionalIcon.size / 2,
       y + height / 2,
     );
+    ctx.restore();
   }
 }
 
@@ -4822,7 +4829,7 @@ function onPointerDown(event: PointerEvent) {
   if (gridRenderMode.value === "dom" && event.altKey) return;
 
   if (event.shiftKey && activeCell.value) {
-    props.controller.selectRange({ start: activeCell.value, end: cell });
+    props.controller.selectCell(cell, { extend: true });
   } else {
     props.controller.selectCell(cell, { extend: event.shiftKey });
   }
@@ -5326,14 +5333,30 @@ function getAdjacentCell(cell: XlsxCellAddress, rowDelta: number, colDelta: numb
   );
 }
 
+function resolveKeyboardExtendAnchor(fallback: XlsxCellAddress): XlsxCellAddress {
+  const currentRange = selection.value;
+  if (
+    keyboardSelectionAnchor
+    && currentRange
+    && isCellInRange(keyboardSelectionAnchor, currentRange)
+    && (currentRange.start.row !== currentRange.end.row || currentRange.start.col !== currentRange.end.col)
+  ) {
+    return keyboardSelectionAnchor;
+  }
+  keyboardSelectionAnchor = { ...fallback };
+  return keyboardSelectionAnchor;
+}
+
 function moveCell(rowDelta: number, colDelta: number, extend: boolean) {
   const current = activeCell.value;
   if (!current) return;
   const cell = getAdjacentCell(current, rowDelta, colDelta);
   if (!cell) return;
   if (extend) {
-    props.controller.selectRange({ start: current, end: cell });
+    const anchor = resolveKeyboardExtendAnchor(current);
+    props.controller.selectRange({ start: anchor, end: cell });
   } else {
+    keyboardSelectionAnchor = null;
     props.controller.selectCell(cell);
   }
   scrollToCell(cell);
@@ -5490,10 +5513,15 @@ function jumpToEdge(key: string, extend: boolean): void {
   moveSelectionTo(target, extend ? current : null);
 }
 
-/** Moves the selection to `target`, extending from `anchor` when one is given. */
+/** Moves the selection to `target`, extending from the fixed selection anchor when one is given. */
 function moveSelectionTo(target: XlsxCellAddress, anchor: XlsxCellAddress | null): void {
-  if (anchor) props.controller.selectRange({ start: anchor, end: target });
-  else props.controller.selectCell(target);
+  if (anchor) {
+    const fixedAnchor = resolveKeyboardExtendAnchor(anchor);
+    props.controller.selectRange({ start: fixedAnchor, end: target });
+  } else {
+    keyboardSelectionAnchor = null;
+    props.controller.selectCell(target);
+  }
   scrollToCell(target);
 }
 

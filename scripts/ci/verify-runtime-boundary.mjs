@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const output = path.resolve(
@@ -64,7 +65,7 @@ if (packScript.includes('"packages/office-runtime"')) {
   failures.push("private runtime was added to the public pack list");
 }
 
-const runtime = await import(path.join(runtimeRoot, "dist", "index.js"));
+const runtime = await import(pathToFileURL(path.join(runtimeRoot, "dist", "index.js")).href);
 const sequenceA = runtime.createOfficeTaskSequence("boundary-a");
 const sequenceB = runtime.createOfficeTaskSequence("boundary-b");
 const instanceIsolation = [sequenceA.next(), sequenceA.next(), sequenceB.next()];

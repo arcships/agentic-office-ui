@@ -1,6 +1,6 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue"
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import {
   ArrowDown01Icon,
   ArrowLeft01Icon,
@@ -22,6 +22,7 @@ import { formatOfficeMessage } from "@arcships/office-interaction"
 import { HugeIcon } from "./HugeIcon"
 import FileSystemFileIcon from "./FileSystemFileIcon.vue"
 import FileSystemFolderIcon from "./FileSystemFolderIcon.vue"
+import { useOfficePortalTarget, useOfficePortalTheme } from "../composables/office-portal"
 import { useOfficeUiLocale, useOfficeUiMessages } from "../i18n"
 import {
   buildFileSystemIndex,
@@ -69,6 +70,8 @@ const VIEW_OPTIONS = [
 
 const m = useOfficeUiMessages()
 const locale = useOfficeUiLocale()
+const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 const copy = computed(() => m.value.vueUi.fileSystem)
 const title = computed(() => props.title ?? copy.value.title)
 
@@ -106,6 +109,8 @@ const expandedFolders = ref<Set<string>>(new Set())
 const columnFolderIds = ref<Array<string | null>>([currentFolderId.value])
 const openedFile = ref<FileSystemItem | null>(null)
 const openedUrl = ref<string | null>(null)
+const lastOpenedId = ref<string | null>(null)
+const contextMenu = ref<{ x: number; y: number; item: FileSystemItem } | null>(null)
 const rootRef = ref<HTMLElement | null>(null)
 
 const history = ref<Array<string | null>>([currentFolderId.value])
@@ -278,6 +283,8 @@ async function openItem(item: FileSystemItem): Promise<void> {
       url = null
     }
   }
+  refreshPortalTheme(rootRef.value)
+  lastOpenedId.value = item.id
   openedFile.value = item
   openedUrl.value = url
 }
@@ -419,9 +426,78 @@ const columnInfo = computed(() =>
 )
 
 function closePreview(): void {
+  const restoreId = lastOpenedId.value
   openedFile.value = null
   openedUrl.value = null
+  lastOpenedId.value = null
+  if (restoreId) focusItem(restoreId)
 }
+
+function closeContextMenu(): void {
+  contextMenu.value = null
+}
+
+function requestDelete(item: FileSystemItem): void {
+  closeContextMenu()
+  if (props.readOnly) return
+  emit("delete-item", item)
+}
+
+function openContextMenu(item: FileSystemItem, event: MouseEvent): void {
+  event.preventDefault()
+  event.stopPropagation()
+  emitSelection(item)
+  const rect = rootRef.value?.getBoundingClientRect()
+  const x = rect ? Math.max(8, Math.min(rect.width - 176, event.clientX - rect.left)) : event.clientX
+  const y = rect ? Math.max(8, Math.min(rect.height - 96, event.clientY - rect.top)) : event.clientY
+  contextMenu.value = { x, y, item }
+}
+
+function contextOpenLabel(item: FileSystemItem): string {
+  return formatOfficeMessage(
+    item.kind === "folder" ? copy.value.openFolder : copy.value.openFile,
+    { name: item.name },
+  )
+}
+
+function contextDeleteLabel(item: FileSystemItem): string {
+  return formatOfficeMessage(copy.value.deleteItem, { name: item.name })
+}
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+  if (event.key !== "Escape") return
+  if (openedFile.value) {
+    event.preventDefault()
+    event.stopPropagation()
+    closePreview()
+    return
+  }
+  if (contextMenu.value) {
+    event.preventDefault()
+    closeContextMenu()
+  }
+}
+
+function onDocumentPointerDown(event: Event): void {
+  if (!contextMenu.value) return
+  const target = event.target as HTMLElement | null
+  if (target?.closest?.('[data-slot="file-system-context-menu"]')) return
+  closeContextMenu()
+}
+
+onMounted(() => {
+  if (typeof document !== "undefined") {
+    document.addEventListener("keydown", onDocumentKeydown, true)
+    document.addEventListener("pointerdown", onDocumentPointerDown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof document !== "undefined") {
+    document.removeEventListener("keydown", onDocumentKeydown, true)
+    document.removeEventListener("pointerdown", onDocumentPointerDown)
+  }
+})
 
 function focusItem(itemId: string | null): void {
   if (!itemId) return
@@ -450,6 +526,11 @@ function selectEdge(edge: "start" | "end"): void {
 }
 
 function onRootKeydown(event: KeyboardEvent): void {
+  if (event.key === "Escape" && contextMenu.value) {
+    event.preventDefault()
+    closeContextMenu()
+    return
+  }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "f") {
     event.preventDefault()
     searchExpanded.value = true
@@ -458,6 +539,16 @@ function onRootKeydown(event: KeyboardEvent): void {
   }
   const target = event.target as HTMLElement | null
   if (target?.closest("input, textarea, select")) return
+  if (
+    !props.readOnly
+    && !openedFile.value
+    && (event.key === "Delete" || event.key === "Backspace")
+    && selectedEntry.value
+  ) {
+    event.preventDefault()
+    requestDelete(selectedEntry.value.item)
+    return
+  }
   if (event.key === "ArrowDown" || event.key === "ArrowRight") {
     event.preventDefault()
     moveActive(1)
@@ -623,6 +714,7 @@ defineExpose({
           data-slot="file-system-item"
           @click="selectItem(node.item)"
           @dblclick="openItem(node.item)"
+          @contextmenu="openContextMenu(node.item, $event)"
           @keydown.enter.prevent="openItem(node.item)"
         >
           <span :class="['fs-tile__visual', { 'is-selected': visibleSelectedId === node.item.id }]">
@@ -652,6 +744,7 @@ defineExpose({
           data-slot="file-system-item"
           @click="selectItem(row.item)"
           @dblclick="openItem(row.item)"
+          @contextmenu="openContextMenu(row.item, $event)"
           @keydown.enter.prevent="openItem(row.item)"
         >
           <span class="fs-list__main" :style="{ paddingInlineStart: `${12 + row.depth * 20}px` }">
@@ -681,6 +774,7 @@ defineExpose({
             :data-item-id="node.item.id"
             @click="node.item.kind === 'folder' ? openFolderColumn(node.item.id) : selectItem(node.item)"
             @dblclick="openItem(node.item)"
+            @contextmenu="openContextMenu(node.item, $event)"
           >
             <FileSystemFolderIcon v-if="node.item.kind === 'folder'" class="fs-column__folder" />
             <FileSystemFileIcon v-else :name="node.item.name" compact class="fs-column__file" />
@@ -728,6 +822,7 @@ defineExpose({
             :data-item-id="node.item.id"
             @click="openGalleryEntry(node.item)"
             @dblclick="openItem(node.item)"
+            @contextmenu="openContextMenu(node.item, $event)"
           >
             <FileSystemFolderIcon v-if="node.item.kind === 'folder'" class="fs-gallery__tile-folder" />
             <FileSystemFileIcon v-else :name="node.item.name" class="fs-gallery__tile-file" />
@@ -741,9 +836,51 @@ defineExpose({
       <span v-if="selectedStatus">· {{ selectedStatus }}</span>
     </div>
 
-    <Teleport to="body">
-      <div v-if="openedFile" class="fs-preview-backdrop" @click.self="closePreview">
-        <div class="fs-preview" role="dialog" aria-modal="true" :aria-label="openedFile.name">
+    <div
+      v-if="contextMenu"
+      class="fs-popover fs-context-menu"
+      :style="{ left: `${contextMenu.x}px`, top: `${contextMenu.y}px` }"
+      role="menu"
+      data-slot="file-system-context-menu"
+      data-testid="file-system-context-menu"
+    >
+      <button
+        type="button"
+        role="menuitem"
+        class="fs-menu-item"
+        data-testid="file-system-context-open"
+        @click="openItem(contextMenu.item); closeContextMenu()"
+      >
+        {{ contextOpenLabel(contextMenu.item) }}
+      </button>
+      <button
+        v-if="!props.readOnly"
+        type="button"
+        role="menuitem"
+        class="fs-menu-item fs-menu-item--destructive"
+        data-testid="file-system-context-delete"
+        @click="requestDelete(contextMenu.item)"
+      >
+        {{ contextDeleteLabel(contextMenu.item) }}
+      </button>
+    </div>
+
+    <Teleport :to="portalTarget ?? 'body'">
+      <div
+        v-if="openedFile"
+        class="fs-preview-backdrop office-ui"
+        :data-office-theme="portalTheme"
+        :data-office-density="portalDensity"
+        @click.self="closePreview"
+        @keydown.esc.stop.prevent="closePreview"
+      >
+        <div
+          class="fs-preview"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="openedFile.name"
+          tabindex="-1"
+        >
           <button type="button" class="fs-preview__close" :aria-label="copy.closePreview" @click="closePreview">
             <HugeIcon :icon="Cancel01Icon" :size="18" />
           </button>
@@ -762,6 +899,7 @@ defineExpose({
 
 <style scoped>
 .file-system {
+  position: relative;
   display: flex;
   block-size: 480px;
   min-block-size: 0;
@@ -945,6 +1083,13 @@ defineExpose({
 .fs-menu-item:hover,
 .fs-menu-item.is-active {
   background: var(--office-accent);
+}
+.fs-menu-item--destructive {
+  color: var(--office-destructive-foreground);
+}
+.fs-context-menu {
+  inset-block-start: auto;
+  z-index: 80;
 }
 .fs-menu-item--sub {
   gap: 8px;

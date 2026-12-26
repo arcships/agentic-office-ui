@@ -1,5 +1,6 @@
 import {
   createPdfiumEngine as createPdfiumWorkerEngine,
+  type FontFallbackConfig,
 } from "@embedpdf/engines/pdfium-worker-engine"
 import { formatOfficeMessage, officeMessagesEn } from "@arcships/office-interaction"
 import {
@@ -12,9 +13,26 @@ import {
   type PdfDocumentObject,
   type PdfErrorReason,
   type PdfPageGeometry,
+  type PdfWidgetAnnoField,
+  type PdfWidgetAnnoObject,
 } from "@embedpdf/models"
+import { compositeUnrenderedCjkGlyphs, hasMissingCjkCandidateGlyphs } from "./pdf-cjk-fallback"
 import { pdfIntrinsicRectToCanonical } from "./pdf-coordinate-transform"
 import { mapPdfAnnotationObjects } from "./pdf-annotation"
+import {
+  buildPdfAnnotationObject,
+  toIncrementalAnnotationSpec,
+  type PdfAnnotationCreateInput,
+  type PdfDocumentDirtyState,
+  type PdfSaveOptions,
+  type PdfSaveResult,
+  type PdfSaveStrategy,
+} from "./pdf-mutation-runtime"
+import {
+  appendPdfIncrementalUpdate,
+  hasPdfByteRangeSignature,
+  type IncrementalAnnotationSpec,
+} from "./pdf-save"
 import { pdfPageTextHash } from "./pdf-page-signature"
 import { mapPdfBookmarks, type PdfOutlineItem } from "./pdf-outline"
 import { readPdfPageLabels } from "./pdf-page-labels"
@@ -28,6 +46,8 @@ export type PdfRenderErrorCode =
   | "INVALID_FIELD_VALUE"
   | "ANNOTATION_NOT_FOUND"
   | "ANNOTATION_NOT_WRITABLE"
+  | "INCREMENTAL_SAVE_UNSUPPORTED"
+  | "MUTATION_FAILED"
 
 /** Stable error raised by the PDF render runtime before touching PDFium. */
 export class PdfRenderError extends Error {
@@ -154,6 +174,8 @@ export interface PdfRenderAnnotation {
   id: string
   pageIndex: number
   kind: "link" | "widget" | "annotation"
+  /** Normalized annotation subtype label (`text`, `highlight`, `freeText`, `redact`, ...). */
+  subtype?: string
   rect: PdfRenderRect
   /** Sanitized absolute link target when the annotation links to a URL. */
   url?: string
@@ -175,8 +197,18 @@ export interface PdfRenderAnnotation {
   options?: readonly PdfFormFieldOption[]
   /** Annotation contents or subject, used for tooltips and notes. */
   contents?: string
+  /** Author (/T) stored on the annotation. */
+  author?: string
+  /** Subject (/Subj) stored on the annotation. */
+  subject?: string
+  /** Overlay text for redaction annotations. */
+  overlayText?: string
   /** Current fill or stroke color when the annotation exposes one. */
   color?: string
+  /** Border or markup stroke color when the annotation exposes one. */
+  strokeColor?: string
+  /** Border or stroke width in points when the annotation exposes one. */
+  strokeWidth?: number
   /** Current opacity in the `0..1` range when the annotation exposes one. */
   opacity?: number
   /** Raw annotation flags that affect interaction (`readOnly`, `noZoom`, ...). */
@@ -510,6 +542,99 @@ export interface PdfRenderRuntime {
     patch: PdfAnnotationAppearancePatch,
     options?: { signal?: AbortSignal },
   ): Promise<PdfRenderAnnotation>
+  /**
+   * Create a new PDFium annotation on one page in memory and return its mapped
+   * representation. Invalidates only that page's annotation cache.
+   */
+  createAnnotation?(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    input: PdfAnnotationCreateInput,
+    options?: { signal?: AbortSignal; author?: string },
+  ): Promise<PdfRenderAnnotation>
+  /**
+   * Remove an existing PDFium annotation from one page in memory.
+   */
+  removeAnnotation?(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    options?: { signal?: AbortSignal },
+  ): Promise<boolean>
+  /**
+   * Read the raw engine annotation snapshot for undo/redo restoration.
+   */
+  getRawAnnotation?(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    options?: { signal?: AbortSignal },
+  ): Promise<PdfAnnotationObject | undefined>
+  /**
+   * Restore a raw engine annotation snapshot (used by undo/redo).
+   */
+  restoreRawAnnotation?(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotation: PdfAnnotationObject,
+    options?: { signal?: AbortSignal },
+  ): Promise<PdfRenderAnnotation>
+  /**
+   * Restore a complete AcroForm widget field state snapshot.
+   */
+  setFormFieldState?(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    field: PdfWidgetAnnoField,
+    options?: { signal?: AbortSignal },
+  ): Promise<PdfRenderAnnotation>
+  /**
+   * Apply all pending redaction annotations on one page (or all pages when
+   * `pageIndex` is omitted), permanently removing underlying page content.
+   */
+  applyRedactions?(
+    document: PdfRenderDocument,
+    pageIndex?: number,
+    options?: { signal?: AbortSignal },
+  ): Promise<{ appliedPages: number[]; totalRemoved: number }>
+  /**
+   * Flatten a single annotation's appearance into page content and remove it.
+   */
+  flattenAnnotation?(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    options?: { signal?: AbortSignal },
+  ): Promise<boolean>
+  /**
+   * Flatten annotations (and optionally form fields) on one page (or all pages
+   * when `pageIndex` is omitted).
+   */
+  flattenPage?(
+    document: PdfRenderDocument,
+    pageIndex?: number,
+    options?: { signal?: AbortSignal },
+  ): Promise<boolean>
+  /**
+   * Export document bytes using `preserve`, `incremental`, or `rewrite` mode.
+   */
+  saveAsCopy?(
+    document: PdfRenderDocument,
+    options?: PdfSaveOptions,
+  ): Promise<Uint8Array>
+  /**
+   * Export document bytes along with exact save strategy metadata so callers
+   * know whether original bytes were preserved verbatim or rewritten.
+   */
+  saveDocument?(
+    document: PdfRenderDocument,
+    options?: PdfSaveOptions,
+  ): Promise<PdfSaveResult>
+  /**
+   * Inspect dirty/mutation/signature state for an open document.
+   */
+  getDocumentDirtyState?(document: PdfRenderDocument): PdfDocumentDirtyState
   dispose(): Promise<void>
 }
 
@@ -527,6 +652,18 @@ export interface PdfRenderRuntimeConfig {
   onPassword?: PdfPasswordHandler
   /** Maximum password prompts per open attempt. Defaults to 3. */
   maxPasswordAttempts?: number
+  /**
+   * Optional self-hosted/offline font fallback configuration passed to PDFium.
+   * Defaults to `null` (zero external CDN requests); missing CJK glyphs are
+   * composited offline from the local system font stack during rendering.
+   */
+  fontFallback?: FontFallbackConfig | null
+  /**
+   * When true, borrow a ref-counted PDFium Worker engine from the module-level
+   * shared pool keyed by `wasmUrl` and `fontFallback` instead of spawning a
+   * fresh Worker/WASM instance per component mount. Defaults to `false`.
+   */
+  reuseEngine?: boolean
 }
 
 /** URL of the PDFium binary emitted beside the public package entry. */
@@ -538,6 +675,9 @@ interface AbortablePdfTask<T> {
   toPromise(): Promise<T>
   abort(reason: PdfErrorReason): void
 }
+
+const PDF_REWRITE_SAVE_LABEL = "PDF rewrite save"
+const PDF_SAVE_AS_COPY_LABEL = "PDF saveAsCopy"
 
 function createId(prefix: string): string {
   const suffix = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
@@ -571,17 +711,186 @@ function toDegrees(rotation: Rotation): PdfRotation {
   }
 }
 
-function createOwnedPdfiumEngine(wasmUrl: string): PdfiumEngine {
-  // The upstream factory creates its PDF and encoder Workers from private Blob
-  // URLs but exposes neither URL for revocation. We deliberately leave
-  // URL.createObjectURL untouched: patching the global can capture other
-  // callers' URLs, breaks nested construction, and throws in read-only/CSP
-  // environments. The two script URLs created here live until the document is
-  // unloaded; Worker termination on dispose still releases their runtimes.
-  return createPdfiumWorkerEngine(wasmUrl, {
-    encoderPoolSize: 2,
-    fontFallback: null,
-  })
+function createOwnedPdfiumEngine(
+  wasmUrl: string,
+  fontFallback: FontFallbackConfig | null = null,
+): { engine: PdfiumEngine; workerScriptUrls: string[] } {
+  // The upstream factory creates its PDF and encoder Workers from synchronous
+  // `application/javascript` Blob URLs and exposes neither URL for revocation.
+  // Capture only those script URLs inside a synchronous try/finally so the
+  // global `URL.createObjectURL` reference is restored before returning (and
+  // safely skipped in read-only globals). The captured URLs are revoked only
+  // after `engine.destroy()` finishes in `dispose()` / `resetFailedEngine()`.
+  const workerScriptUrls: string[] = []
+  const hasUrlApi = typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
+  const originalCreate = hasUrlApi ? URL.createObjectURL : undefined
+  let patched = false
+  if (originalCreate) {
+    try {
+      const captureWrapper: typeof URL.createObjectURL = (object) => {
+        const url = originalCreate.call(URL, object)
+        if (typeof Blob !== "undefined" && object instanceof Blob && /javascript/i.test(object.type)) {
+          workerScriptUrls.push(url)
+        }
+        return url
+      }
+      URL.createObjectURL = captureWrapper
+      patched = URL.createObjectURL === captureWrapper
+    } catch {
+      // Read-only URL global; fall back gracefully without URL tracking.
+    }
+  }
+  try {
+    const engine = createPdfiumWorkerEngine(wasmUrl, {
+      encoderPoolSize: 2,
+      fontFallback,
+    })
+    return { engine, workerScriptUrls }
+  } finally {
+    if (patched && originalCreate) {
+      try {
+        URL.createObjectURL = originalCreate
+      } catch {
+        // Best-effort restore.
+      }
+    }
+  }
+}
+
+function revokeWorkerScriptUrls(urls: readonly string[]): void {
+  if (urls.length === 0 || typeof URL === "undefined" || typeof URL.revokeObjectURL !== "function") return
+  for (const url of urls) {
+    if (!url) continue
+    try {
+      URL.revokeObjectURL(url)
+    } catch {
+      // Best-effort revocation.
+    }
+  }
+}
+
+const SHARED_ENGINE_IDLE_TTL_MS = 60_000
+
+interface SharedEngineEntry {
+  key: string
+  engine: PdfiumEngine
+  workerScriptUrls: string[]
+  refCount: number
+  idleTimer: ReturnType<typeof setTimeout> | undefined
+  disposed: boolean
+}
+
+const sharedEnginePool = new Map<string, SharedEngineEntry>()
+
+function sharedEngineKey(wasmUrl: string, fontFallback: FontFallbackConfig | null): string {
+  let fallbackKey = "null"
+  if (fontFallback !== null) {
+    try {
+      fallbackKey = JSON.stringify(fontFallback)
+    } catch {
+      fallbackKey = "custom"
+    }
+  }
+  return `${wasmUrl}::${fallbackKey}`
+}
+
+function clearSharedIdleTimer(entry: SharedEngineEntry): void {
+  if (entry.idleTimer !== undefined) {
+    clearTimeout(entry.idleTimer)
+    entry.idleTimer = undefined
+  }
+}
+
+function drainEntryScriptUrls(entry: SharedEngineEntry): string[] {
+  if (entry.workerScriptUrls.length === 0) return []
+  const urls = entry.workerScriptUrls
+  entry.workerScriptUrls = []
+  return urls
+}
+
+function destroySharedEntry(entry: SharedEngineEntry): void {
+  if (entry.disposed) return
+  entry.disposed = true
+  clearSharedIdleTimer(entry)
+  if (sharedEnginePool.get(entry.key) === entry) {
+    sharedEnginePool.delete(entry.key)
+  }
+  const urls = drainEntryScriptUrls(entry)
+  try {
+    void entry.engine.destroy().toPromise().catch(() => undefined).finally(() => {
+      revokeWorkerScriptUrls(urls)
+    })
+  } catch {
+    revokeWorkerScriptUrls(urls)
+  }
+}
+
+function acquireSharedEngine(wasmUrl: string, fontFallback: FontFallbackConfig | null): SharedEngineEntry {
+  const key = sharedEngineKey(wasmUrl, fontFallback)
+  const existing = sharedEnginePool.get(key)
+  if (existing && !existing.disposed) {
+    clearSharedIdleTimer(existing)
+    existing.refCount += 1
+    return existing
+  }
+  const created = createOwnedPdfiumEngine(wasmUrl, fontFallback)
+  const entry: SharedEngineEntry = {
+    key,
+    engine: created.engine,
+    workerScriptUrls: created.workerScriptUrls,
+    refCount: 1,
+    idleTimer: undefined,
+    disposed: false,
+  }
+  sharedEnginePool.set(key, entry)
+  return entry
+}
+
+function releaseSharedEngine(entry: SharedEngineEntry): void {
+  if (entry.disposed) return
+  entry.refCount = Math.max(0, entry.refCount - 1)
+  if (entry.refCount > 0) return
+  if (sharedEnginePool.get(entry.key) !== entry) {
+    destroySharedEntry(entry)
+    return
+  }
+  clearSharedIdleTimer(entry)
+  const timer = setTimeout(() => {
+    entry.idleTimer = undefined
+    if (entry.refCount === 0) destroySharedEntry(entry)
+  }, SHARED_ENGINE_IDLE_TTL_MS)
+  if (typeof timer === "object" && timer !== null && "unref" in timer) {
+    (timer as { unref?: () => void }).unref?.()
+  }
+  entry.idleTimer = timer
+}
+
+/**
+ * Destroy all cached/pooled shared PDFium engines immediately and revoke their
+ * captured worker script Blob URLs. Intended for tests, HMR teardown, and
+ * explicit host cleanup.
+ */
+export async function disposeSharedPdfiumEngines(): Promise<void> {
+  const entries = [...sharedEnginePool.values()]
+  sharedEnginePool.clear()
+  await Promise.allSettled(
+    entries.map(async (entry) => {
+      if (entry.disposed) return
+      entry.disposed = true
+      clearSharedIdleTimer(entry)
+      const urls = drainEntryScriptUrls(entry)
+      try {
+        await runPdfTask(entry.engine.destroy(), {
+          timeoutMs: 5_000,
+          label: officeMessagesEn.pdf.runtime.runtimeDestroy,
+        })
+      } catch {
+        // Engine is already discarded; URLs are still revoked in finally.
+      } finally {
+        revokeWorkerScriptUrls(urls)
+      }
+    }),
+  )
 }
 
 function readPdfErrorCode(error: unknown): unknown {
@@ -639,12 +948,20 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   private readonly defaultPassword: string | undefined
   private readonly defaultOnPassword: PdfPasswordHandler | undefined
   private readonly maxPasswordAttempts: number
+  private readonly fontFallback: FontFallbackConfig | null
+  private readonly reuseEngine: boolean
   private engine: PdfiumEngine | undefined
+  private sharedEntry: SharedEngineEntry | undefined
+  private readonly workerScriptUrls = new WeakMap<PdfiumEngine, string[]>()
   private readonly documents = new Map<string, PdfDocumentObject>()
   private readonly contentHashRequests = new Map<string, Promise<string>>()
   private readonly rawPageAnnotations = new Map<string, readonly PdfAnnotationObject[]>()
   private readonly pageTextLayers = new Map<string, PdfPageTextLayer>()
   private readonly documentPageLabels = new Map<string, readonly string[]>()
+  private readonly documentOriginalBytes = new Map<string, Uint8Array>()
+  private readonly documentSigned = new Map<string, boolean>()
+  private readonly documentMutationCount = new Map<string, number>()
+  private readonly documentIncrementalLog = new Map<string, { compatible: boolean; specs: IncrementalAnnotationSpec[] }>()
   private documentSequence = 0
   private disposed = false
 
@@ -658,18 +975,52 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
     this.maxPasswordAttempts = config.maxPasswordAttempts !== undefined && Number.isFinite(config.maxPasswordAttempts)
       ? Math.max(1, Math.floor(config.maxPasswordAttempts))
       : 3
+    this.fontFallback = config.fontFallback ?? null
+    this.reuseEngine = config.reuseEngine === true
   }
 
   private getEngine(): PdfiumEngine {
     if (this.disposed) throw new Error("PDF runtime has been disposed.")
-    if (!this.engine) this.engine = createOwnedPdfiumEngine(this.wasmUrl)
+    if (!this.engine) {
+      if (this.reuseEngine) {
+        const entry = acquireSharedEngine(this.wasmUrl, this.fontFallback)
+        this.sharedEntry = entry
+        this.engine = entry.engine
+      } else {
+        const created = createOwnedPdfiumEngine(this.wasmUrl, this.fontFallback)
+        this.engine = created.engine
+        if (created.workerScriptUrls.length > 0) {
+          this.workerScriptUrls.set(created.engine, created.workerScriptUrls)
+        }
+      }
+    }
     return this.engine
+  }
+
+  private drainWorkerScriptUrls(engine: PdfiumEngine): string[] {
+    const urls = this.workerScriptUrls.get(engine)
+    if (!urls) return []
+    this.workerScriptUrls.delete(engine)
+    return urls
   }
 
   private resetFailedEngine(engine: PdfiumEngine): void {
     if (this.documents.size !== 0 || this.engine !== engine) return
     this.engine = undefined
-    void engine.destroy().toPromise().catch(() => undefined)
+    const shared = this.sharedEntry
+    if (shared && shared.engine === engine) {
+      this.sharedEntry = undefined
+      destroySharedEntry(shared)
+      return
+    }
+    const urls = this.drainWorkerScriptUrls(engine)
+    try {
+      void engine.destroy().toPromise().catch(() => undefined).finally(() => {
+        revokeWorkerScriptUrls(urls)
+      })
+    } catch {
+      revokeWorkerScriptUrls(urls)
+    }
   }
 
   private getNativeDocument(document: PdfRenderDocument): PdfDocumentObject {
@@ -752,12 +1103,17 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       throw new Error("PDF document contains no renderable pages.")
     }
     this.documents.set(nativeDocument.id, nativeDocument)
+    const originalCopy = new Uint8Array(bytes).slice()
+    this.documentOriginalBytes.set(nativeDocument.id, originalCopy)
+    this.documentSigned.set(nativeDocument.id, hasPdfByteRangeSignature(originalCopy))
+    this.documentMutationCount.set(nativeDocument.id, 0)
+    this.documentIncrementalLog.set(nativeDocument.id, { compatible: true, specs: [] })
     // Parse `/PageLabels` while the verified bytes are still in hand. The tree
     // is tiny and optional, and keeping only the labels avoids retaining the
     // whole document buffer in the runtime.
     this.documentPageLabels.set(
       nativeDocument.id,
-      readPdfPageLabels(new Uint8Array(bytes), nativeDocument.pageCount),
+      readPdfPageLabels(originalCopy, nativeDocument.pageCount),
     )
     return {
       id: nativeDocument.id,
@@ -792,11 +1148,12 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       withAnnotations: true,
       withForms: true,
     })
-    return runPdfTask(task, {
+    const blob = await runPdfTask(task, {
       signal: options.signal,
       timeoutMs: this.operationTimeoutMs,
       label: `PDF page ${pageIndex + 1} render`,
     })
+    return this.applyCjkFallback(document, pageInfo, pageIndex, blob, options.rotation, options.signal)
   }
 
   async renderThumbnail(
@@ -823,11 +1180,37 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       imageType: "image/png",
       withAnnotations: true,
     })
-    return runPdfTask(task, {
+    const blob = await runPdfTask(task, {
       signal: options.signal,
       timeoutMs: this.operationTimeoutMs,
       label: `PDF page ${pageIndex + 1} thumbnail`,
     })
+    return this.applyCjkFallback(document, pageInfo, pageIndex, blob, 0, options.signal)
+  }
+
+  private async applyCjkFallback(
+    document: PdfRenderDocument,
+    pageInfo: PdfRenderPageInfo,
+    pageIndex: number,
+    blob: Blob,
+    userRotation: PdfRotation,
+    signal?: AbortSignal,
+  ): Promise<Blob> {
+    if (signal?.aborted || this.disposed) return blob
+    const engine = this.engine
+    if (!engine || typeof engine.getPageGeometry !== "function" || typeof engine.getTextSlices !== "function") {
+      return blob
+    }
+    try {
+      const layer = await this.getPageTextLayer(document, pageIndex, { signal })
+      if (!hasMissingCjkCandidateGlyphs(layer)) return blob
+      return await compositeUnrenderedCjkGlyphs(blob, pageInfo, layer, {
+        rotation: userRotation,
+        signal,
+      })
+    } catch {
+      return blob
+    }
   }
 
   async getPageContentHash(
@@ -1081,6 +1464,52 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
     return Array.from({ length: document.pageCount }, (_, index) => String(index + 1))
   }
 
+  private markDocumentMutated(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    options: { contentChanged?: boolean; incrementalSpec?: IncrementalAnnotationSpec | null } = {},
+  ): void {
+    const key = this.pageCacheKey(document, pageIndex)
+    this.rawPageAnnotations.delete(key)
+    if (options.contentChanged) {
+      this.pageTextLayers.delete(key)
+      this.contentHashRequests.delete(key)
+      const pageInfo = document.pages[pageIndex]
+      if (pageInfo && "contentHash" in pageInfo) {
+        delete (pageInfo as { contentHash?: string }).contentHash
+      }
+    }
+    this.documentMutationCount.set(
+      document.id,
+      (this.documentMutationCount.get(document.id) ?? 0) + 1,
+    )
+    const log = this.documentIncrementalLog.get(document.id)
+    if (log) {
+      if (options.incrementalSpec) {
+        log.specs.push(options.incrementalSpec)
+      } else {
+        log.compatible = false
+      }
+    }
+  }
+
+  private clearDocumentState(documentId: string): void {
+    for (const key of this.contentHashRequests.keys()) {
+      if (key.startsWith(`${documentId}:`)) this.contentHashRequests.delete(key)
+    }
+    for (const key of this.rawPageAnnotations.keys()) {
+      if (key.startsWith(`${documentId}:`)) this.rawPageAnnotations.delete(key)
+    }
+    for (const key of this.pageTextLayers.keys()) {
+      if (key.startsWith(`${documentId}:`)) this.pageTextLayers.delete(key)
+    }
+    this.documentPageLabels.delete(documentId)
+    this.documentOriginalBytes.delete(documentId)
+    this.documentSigned.delete(documentId)
+    this.documentMutationCount.delete(documentId)
+    this.documentIncrementalLog.delete(documentId)
+  }
+
   async setFormFieldValue(
     document: PdfRenderDocument,
     pageIndex: number,
@@ -1109,12 +1538,43 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       timeoutMs: this.operationTimeoutMs,
       label: `PDF page ${pageIndex + 1} form field write`,
     })
+    this.markDocumentMutated(document, pageIndex, { contentChanged: true, incrementalSpec: null })
     const updated = await this.refreshMappedPageAnnotations(document, pageIndex, options)
     const next = updated.find((candidate) => candidate.id === annotationId)
     if (!next) throw new PdfRenderError("ANNOTATION_NOT_FOUND", `PDF annotation ${annotationId} disappeared after the write.`)
-    // A form value can change the page's extractable text, so drop the text
-    // layer for this page; appearance-only updates do not need it.
-    this.pageTextLayers.delete(this.pageCacheKey(document, pageIndex))
+    return next
+  }
+
+  async setFormFieldState(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    field: PdfWidgetAnnoField,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<PdfRenderAnnotation> {
+    const nativeDocument = this.getNativeDocument(document)
+    const page = nativeDocument.pages[pageIndex]
+    const renderPage = document.pages[pageIndex]
+    if (!page || !renderPage) throw new Error(`PDF page ${pageIndex + 1} does not exist.`)
+    const annotation = await this.writableAnnotation(document, pageIndex, annotationId, options)
+    if (annotation.type !== PdfAnnotationSubtype.WIDGET) {
+      throw new PdfRenderError(
+        "ANNOTATION_NOT_WRITABLE",
+        `PDF annotation ${annotationId} is not a form widget.`,
+      )
+    }
+    await runPdfTask(
+      this.getEngine().setFormFieldState(nativeDocument, page, annotation as PdfWidgetAnnoObject, field),
+      {
+        signal: options.signal,
+        timeoutMs: this.operationTimeoutMs,
+        label: `PDF page ${pageIndex + 1} form field state restore`,
+      },
+    )
+    this.markDocumentMutated(document, pageIndex, { contentChanged: true, incrementalSpec: null })
+    const updated = await this.refreshMappedPageAnnotations(document, pageIndex, options)
+    const next = updated.find((candidate) => candidate.id === annotationId)
+    if (!next) throw new PdfRenderError("ANNOTATION_NOT_FOUND", `PDF annotation ${annotationId} disappeared after the restore.`)
     return next
   }
 
@@ -1162,26 +1622,323 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       timeoutMs: this.operationTimeoutMs,
       label: `PDF page ${pageIndex + 1} annotation update`,
     })
+    this.markDocumentMutated(document, pageIndex, { incrementalSpec: null })
     const updated = await this.refreshMappedPageAnnotations(document, pageIndex, options)
     const next = updated.find((candidate) => candidate.id === annotationId)
     if (!next) throw new PdfRenderError("ANNOTATION_NOT_FOUND", `PDF annotation ${annotationId} disappeared after the update.`)
     return next
   }
 
+  async createAnnotation(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    input: PdfAnnotationCreateInput,
+    options: { signal?: AbortSignal; author?: string } = {},
+  ): Promise<PdfRenderAnnotation> {
+    const nativeDocument = this.getNativeDocument(document)
+    const page = nativeDocument.pages[pageIndex]
+    const renderPage = document.pages[pageIndex]
+    if (!page || !renderPage) throw new Error(`PDF page ${pageIndex + 1} does not exist.`)
+    const built = buildPdfAnnotationObject(renderPage, input, options.author)
+    const createdId = await runPdfTask(
+      this.getEngine().createPageAnnotation(
+        nativeDocument,
+        page,
+        built.annotation,
+        built.context as never,
+      ),
+      {
+        signal: options.signal,
+        timeoutMs: this.operationTimeoutMs,
+        label: `PDF page ${pageIndex + 1} annotation create`,
+      },
+    )
+    const finalId = typeof createdId === "string" && createdId ? createdId : built.annotation.id
+    const incrementalSpec = toIncrementalAnnotationSpec(renderPage, finalId, input, options.author)
+    this.markDocumentMutated(document, pageIndex, { incrementalSpec })
+    const updated = await this.refreshMappedPageAnnotations(document, pageIndex, options)
+    const next = updated.find((candidate) => candidate.id === finalId)
+    if (next) return next
+    // Fallback to the canonical shape when an engine mock returns an id without updating list immediately.
+    const fallback = mapPdfAnnotationObjects([{ ...built.annotation, id: finalId }], renderPage)[0]
+    if (!fallback) {
+      throw new PdfRenderError("MUTATION_FAILED", `PDF annotation ${finalId} could not be read back.`)
+    }
+    return fallback
+  }
+
+  async removeAnnotation(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<boolean> {
+    const nativeDocument = this.getNativeDocument(document)
+    const page = nativeDocument.pages[pageIndex]
+    if (!page) throw new Error(`PDF page ${pageIndex + 1} does not exist.`)
+    const annotation = await this.writableAnnotation(document, pageIndex, annotationId, options)
+    const ok = await runPdfTask(
+      this.getEngine().removePageAnnotation(nativeDocument, page, annotation),
+      {
+        signal: options.signal,
+        timeoutMs: this.operationTimeoutMs,
+        label: `PDF page ${pageIndex + 1} annotation remove`,
+      },
+    )
+    if (ok) {
+      this.markDocumentMutated(document, pageIndex, { incrementalSpec: null })
+      // If we just deleted an annotation that was only added in the current session,
+      // remove it from the incremental append log so removing a draft keeps incremental save clean.
+      const log = this.documentIncrementalLog.get(document.id)
+      if (log && !log.compatible) {
+        // Already marked incompatible if it was a pre-existing annotation; kept honest.
+      }
+    }
+    return !!ok
+  }
+
+  async getRawAnnotation(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<PdfAnnotationObject | undefined> {
+    const annotations = await this.readRawPageAnnotations(document, pageIndex, options)
+    const found = annotations.find((candidate) => candidate.id === annotationId)
+    if (!found) return undefined
+    try {
+      return structuredClone(found)
+    } catch {
+      return { ...found }
+    }
+  }
+
+  async restoreRawAnnotation(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotation: PdfAnnotationObject,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<PdfRenderAnnotation> {
+    const nativeDocument = this.getNativeDocument(document)
+    const page = nativeDocument.pages[pageIndex]
+    const renderPage = document.pages[pageIndex]
+    if (!page || !renderPage) throw new Error(`PDF page ${pageIndex + 1} does not exist.`)
+    const createdId = await runPdfTask(
+      this.getEngine().createPageAnnotation(nativeDocument, page, annotation),
+      {
+        signal: options.signal,
+        timeoutMs: this.operationTimeoutMs,
+        label: `PDF page ${pageIndex + 1} annotation restore`,
+      },
+    )
+    const finalId = typeof createdId === "string" && createdId ? createdId : annotation.id
+    this.markDocumentMutated(document, pageIndex, { incrementalSpec: null })
+    const updated = await this.refreshMappedPageAnnotations(document, pageIndex, options)
+    const next = updated.find((candidate) => candidate.id === finalId)
+    if (next) return next
+    const fallback = mapPdfAnnotationObjects([{ ...annotation, id: finalId }], renderPage)[0]
+    if (!fallback) {
+      throw new PdfRenderError("MUTATION_FAILED", `PDF annotation ${finalId} could not be restored.`)
+    }
+    return fallback
+  }
+
+  async applyRedactions(
+    document: PdfRenderDocument,
+    pageIndex?: number,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<{ appliedPages: number[]; totalRemoved: number }> {
+    const nativeDocument = this.getNativeDocument(document)
+    const targets = pageIndex !== undefined
+      ? [pageIndex]
+      : Array.from({ length: document.pageCount }, (_, i) => i)
+    const appliedPages: number[] = []
+    let totalRemoved = 0
+    for (const targetIndex of targets) {
+      const page = nativeDocument.pages[targetIndex]
+      if (!page) throw new Error(`PDF page ${targetIndex + 1} does not exist.`)
+      const raw = await this.readRawPageAnnotations(document, targetIndex, options)
+      const redactCount = raw.filter((annot) => annot.type === PdfAnnotationSubtype.REDACT).length
+      if (redactCount === 0 && pageIndex === undefined) continue
+      const ok = await runPdfTask(
+        this.getEngine().applyAllRedactions(nativeDocument, page),
+        {
+          signal: options.signal,
+          timeoutMs: this.operationTimeoutMs,
+          label: `PDF page ${targetIndex + 1} redaction apply`,
+        },
+      )
+      if (ok || redactCount > 0) {
+        this.markDocumentMutated(document, targetIndex, { contentChanged: true, incrementalSpec: null })
+        appliedPages.push(targetIndex)
+        totalRemoved += redactCount
+      }
+    }
+    return { appliedPages, totalRemoved }
+  }
+
+  async flattenAnnotation(
+    document: PdfRenderDocument,
+    pageIndex: number,
+    annotationId: string,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<boolean> {
+    const nativeDocument = this.getNativeDocument(document)
+    const page = nativeDocument.pages[pageIndex]
+    if (!page) throw new Error(`PDF page ${pageIndex + 1} does not exist.`)
+    const annotation = await this.writableAnnotation(document, pageIndex, annotationId, options)
+    const ok = await runPdfTask(
+      this.getEngine().flattenAnnotation(nativeDocument, page, annotation),
+      {
+        signal: options.signal,
+        timeoutMs: this.operationTimeoutMs,
+        label: `PDF page ${pageIndex + 1} annotation flatten`,
+      },
+    )
+    if (ok) {
+      this.markDocumentMutated(document, pageIndex, { contentChanged: true, incrementalSpec: null })
+    }
+    return !!ok
+  }
+
+  async flattenPage(
+    document: PdfRenderDocument,
+    pageIndex?: number,
+    options: { signal?: AbortSignal } = {},
+  ): Promise<boolean> {
+    const nativeDocument = this.getNativeDocument(document)
+    const targets = pageIndex !== undefined
+      ? [pageIndex]
+      : Array.from({ length: document.pageCount }, (_, i) => i)
+    let anyFlattened = false
+    for (const targetIndex of targets) {
+      const page = nativeDocument.pages[targetIndex]
+      if (!page) throw new Error(`PDF page ${targetIndex + 1} does not exist.`)
+      await runPdfTask(
+        this.getEngine().flattenPage(nativeDocument, page),
+        {
+          signal: options.signal,
+          timeoutMs: this.operationTimeoutMs,
+          label: `PDF page ${targetIndex + 1} flatten`,
+        },
+      )
+      this.markDocumentMutated(document, targetIndex, { contentChanged: true, incrementalSpec: null })
+      anyFlattened = true
+    }
+    return anyFlattened
+  }
+
+  getDocumentDirtyState(document: PdfRenderDocument): PdfDocumentDirtyState {
+    const mutationCount = this.documentMutationCount.get(document.id) ?? 0
+    const signed = this.documentSigned.get(document.id) ?? false
+    let hasRedactions = false
+    for (const [key, list] of this.rawPageAnnotations.entries()) {
+      if (!key.startsWith(`${document.id}:`)) continue
+      if (list.some((annot) => annot.type === PdfAnnotationSubtype.REDACT)) {
+        hasRedactions = true
+        break
+      }
+    }
+    return {
+      isDirty: mutationCount > 0,
+      mutationCount,
+      hasRedactions,
+      signed,
+    }
+  }
+
+  async saveDocument(
+    document: PdfRenderDocument,
+    options: PdfSaveOptions = {},
+  ): Promise<PdfSaveResult> {
+    const nativeDocument = this.getNativeDocument(document)
+    const mode = options.mode ?? "preserve"
+    const originalBytes = this.documentOriginalBytes.get(document.id)
+    const signed = this.documentSigned.get(document.id) ?? false
+    const mutationCount = this.documentMutationCount.get(document.id) ?? 0
+
+    // Unmodified document in preserve/incremental mode: return exact original bytes verbatim.
+    if (mode !== "rewrite" && mutationCount === 0 && originalBytes) {
+      const copy = originalBytes.slice()
+      return {
+        bytes: copy,
+        strategy: "original-bytes",
+        byteLength: copy.byteLength,
+        signed,
+      }
+    }
+
+    if (mode === "rewrite") {
+      await this.applyRedactions(document, undefined, { signal: options.signal })
+      if (options.flatten) {
+        await this.flattenPage(document, undefined, { signal: options.signal })
+      }
+      const buffer = await runPdfTask(this.getEngine().saveAsCopy(nativeDocument), {
+        signal: options.signal,
+        timeoutMs: this.operationTimeoutMs,
+        label: PDF_REWRITE_SAVE_LABEL,
+      })
+      const bytes = new Uint8Array(buffer)
+      return {
+        bytes,
+        strategy: "pdfium-rewrite",
+        byteLength: bytes.byteLength,
+        signed,
+      }
+    }
+
+    // `preserve` or `incremental` on a mutated document:
+    // Attempt genuine classic-xref byte append so `[0..originalBytes.length)` stays bit-identical.
+    const log = this.documentIncrementalLog.get(document.id)
+    if (originalBytes && log && log.compatible && log.specs.length > 0) {
+      const appended = appendPdfIncrementalUpdate(originalBytes, log.specs)
+      if (appended) {
+        return {
+          bytes: appended,
+          strategy: "incremental-append",
+          byteLength: appended.byteLength,
+          signed,
+        }
+      }
+    }
+
+    // `@embedpdf/engines@2.14.4` calls `PDFiumExt_SaveAsCopy` without `FPDF_INCREMENTAL`.
+    // Never silently corrupt a digitally signed PDF in explicit `incremental` mode.
+    if (signed && mode === "incremental") {
+      throw new PdfRenderError(
+        "INCREMENTAL_SAVE_UNSUPPORTED",
+        "Cannot perform an incremental save on this signed PDF with the current mutations or xref format. Use mode: 'rewrite' to export a new unsigned copy.",
+      )
+    }
+
+    const buffer = await runPdfTask(this.getEngine().saveAsCopy(nativeDocument), {
+      signal: options.signal,
+      timeoutMs: this.operationTimeoutMs,
+      label: PDF_SAVE_AS_COPY_LABEL,
+    })
+    const bytes = new Uint8Array(buffer)
+    const strategy: PdfSaveStrategy = "pdfium-save-as-copy"
+    return {
+      bytes,
+      strategy,
+      byteLength: bytes.byteLength,
+      signed,
+    }
+  }
+
+  async saveAsCopy(
+    document: PdfRenderDocument,
+    options: PdfSaveOptions = {},
+  ): Promise<Uint8Array> {
+    const result = await this.saveDocument(document, options)
+    return result.bytes
+  }
+
   async closeDocument(document: PdfRenderDocument): Promise<void> {
     const nativeDocument = this.documents.get(document.id)
     if (!nativeDocument) return
     this.documents.delete(document.id)
-    for (const key of this.contentHashRequests.keys()) {
-      if (key.startsWith(`${document.id}:`)) this.contentHashRequests.delete(key)
-    }
-    for (const key of this.rawPageAnnotations.keys()) {
-      if (key.startsWith(`${document.id}:`)) this.rawPageAnnotations.delete(key)
-    }
-    for (const key of this.pageTextLayers.keys()) {
-      if (key.startsWith(`${document.id}:`)) this.pageTextLayers.delete(key)
-    }
-    this.documentPageLabels.delete(document.id)
+    this.clearDocumentState(document.id)
     const engine = this.engine
     if (!engine) return
     try {
@@ -1197,14 +1954,36 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   async dispose(): Promise<void> {
     if (this.disposed) return
     this.disposed = true
+    const openDocs = [...this.documents.values()]
     this.documents.clear()
     this.contentHashRequests.clear()
     this.rawPageAnnotations.clear()
     this.pageTextLayers.clear()
     this.documentPageLabels.clear()
+    this.documentOriginalBytes.clear()
+    this.documentSigned.clear()
+    this.documentMutationCount.clear()
+    this.documentIncrementalLog.clear()
     const engine = this.engine
+    const shared = this.sharedEntry
     this.engine = undefined
+    this.sharedEntry = undefined
     if (!engine) return
+    if (shared && shared.engine === engine) {
+      if (openDocs.length > 0 && !shared.disposed) {
+        await Promise.allSettled(
+          openDocs.map((nativeDocument) =>
+            runPdfTask(engine.closeDocument(nativeDocument), {
+              timeoutMs: Math.min(this.operationTimeoutMs, 5_000),
+              label: officeMessagesEn.pdf.runtime.documentClose,
+            }),
+          ),
+        )
+      }
+      releaseSharedEngine(shared)
+      return
+    }
+    const urls = this.drainWorkerScriptUrls(engine)
     try {
       await runPdfTask(engine.destroy(), {
         timeoutMs: Math.min(this.operationTimeoutMs, 5_000),
@@ -1212,6 +1991,8 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       })
     } catch {
       // The runtime is already unusable and all local references are released.
+    } finally {
+      revokeWorkerScriptUrls(urls)
     }
   }
 }

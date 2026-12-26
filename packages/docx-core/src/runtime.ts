@@ -12,7 +12,6 @@ import {
 } from "@arcships/office-runtime";
 import {
   DocxImportError,
-  createBundledDocxWorker,
   importDocxBuffer,
   type DocxImportDiagnostic,
   type DocxImportErrorCode,
@@ -187,7 +186,7 @@ export function createDocxRuntime(config: DocxRuntimeConfig = {}): DocxRuntime {
         type: "module",
         name: "@arcships/docx-core-import",
       })
-      : createBundledDocxWorker
+      : undefined
   );
   const coordinators = new Set<LatestTaskCoordinator>();
   let disposed = false;

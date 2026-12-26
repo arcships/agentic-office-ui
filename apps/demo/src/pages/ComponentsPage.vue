@@ -1,24 +1,25 @@
 <template>
-  <div class="page">
-    <h2>🧩 Components — Verification</h2>
-    <p class="desc">Verify SignaturePad, ESignatureFields, FileUpload, FileThumbnail, BoundingBoxCitations, LayoutBlocks, DocumentSplits, Spinner and Tooltip with real fixtures.</p>
+  <OfficeThemeProvider :theme="theme">
+    <div class="page" data-testid="components-page">
+      <h1>🧩 Components — Verification</h1>
+      <p class="desc">Verify SignaturePad, ESignatureFields, FileUpload, FileThumbnail, BoundingBoxCitations, LayoutBlocks, DocumentSplits, Spinner and Tooltip with real fixtures.</p>
 
-    <div class="component-grid">
-      <section>
-        <h3>SignaturePad</h3>
-        <SignaturePad
-          ref="sigRef"
-          :width="400"
-          :height="200"
-          @update:signature="onSignatureUpdate"
-        />
-        <div class="sig-actions">
-          <button @click="sigRef?.clear()">Clear</button>
-          <button @click="emptyStatus = sigRef?.isEmpty() ? 'Empty' : 'Has signature'">Check empty</button>
-        </div>
+      <div class="component-grid product-surface">
+        <section>
+          <h2>SignaturePad</h2>
+          <SignaturePad
+            ref="sigRef"
+            :width="400"
+            :height="200"
+            @update:signature="onSignatureUpdate"
+          />
+          <div class="sig-actions">
+            <button type="button" @click="sigRef?.clear(); sig = null; emptyStatus = 'Empty'">Clear</button>
+            <button type="button" @click="emptyStatus = sigRef?.isEmpty() ? 'Empty' : 'Has signature'">Check empty</button>
+          </div>
         <p class="sig-preview">Status: {{ emptyStatus }}</p>
         <p v-if="sig" class="sig-preview">Signature captured ({{ sig.length }} chars)</p>
-        <h4 class="demo-subhead">Typed signature</h4>
+        <h3 class="demo-subhead">Typed signature</h3>
         <SignaturePad
           mode="typed"
           :model-value="typedSignature"
@@ -32,7 +33,7 @@
       </section>
 
       <section>
-        <h3>ESignatureFields</h3>
+        <h2>ESignatureFields</h2>
         <div class="split">
           <ESignatureFields
             :fields="signatureFields"
@@ -44,7 +45,7 @@
             @export="exportStatus = 'Signed PDF export requested'"
           />
           <div class="side-panel">
-            <h4>State</h4>
+            <h3>State</h3>
             <pre>{{ signatureFields[0]?.imageDataUrl ? "Signed" : "Unsigned" }}</pre>
             <p v-if="exportStatus" class="sig-preview">{{ exportStatus }}</p>
           </div>
@@ -52,10 +53,10 @@
       </section>
 
       <section>
-        <h3>FileUpload</h3>
+        <h2>FileUpload</h2>
         <div class="split">
           <div>
-            <h4>Accepted PDF/DOCX, max 2MB</h4>
+            <h3>Accepted PDF/DOCX, max 2MB</h3>
             <FileUpload
               accept=".pdf,.docx"
               :max-size="2 * 1024 * 1024"
@@ -66,7 +67,7 @@
             <p v-if="uploaded.length" class="result">Uploaded: {{ uploaded.map(f => f.name).join(', ') }}</p>
           </div>
           <div>
-            <h4>Disabled state</h4>
+            <h3>Disabled state</h3>
             <FileUpload
               accept=".xlsx"
               disabled
@@ -78,7 +79,7 @@
       </section>
 
       <section>
-        <h3>FileThumbnail</h3>
+        <h2>FileThumbnail</h2>
         <div class="thumbnail-grid">
           <FileThumbnail
             :file="{ name: 'large-contract.pdf', type: 'application/pdf' }"
@@ -106,7 +107,7 @@
       </section>
 
       <section>
-        <h3>BoundingBoxCitations</h3>
+        <h2>BoundingBoxCitations</h2>
         <div class="split">
           <BoundingBoxCitations
             file="/samples/invoice.png"
@@ -114,34 +115,36 @@
             @field-click="selectedField = $event"
           />
           <div class="side-panel">
-            <h4>Selected field</h4>
+            <h3>Selected field</h3>
             <pre>{{ selectedField ? JSON.stringify(selectedField, null, 2) : 'Click a field box or list row' }}</pre>
-            <h4>Empty state</h4>
+            <h3>Empty state</h3>
             <BoundingBoxCitations file="/samples/invoice.png" :fields="[]" />
           </div>
         </div>
-        <h4 class="demo-subhead">Review mode (Extend HumanReviewPanel)</h4>
-        <div class="split">
-          <BoundingBoxCitations
-            view="split"
-            page-image="/samples/contract-page.png"
-            :review-fields="reviewFields"
-            :active-field-key="activeReviewField"
-            :expected-values="reviewExpected"
-            @field-focus="activeReviewField = $event.key"
-            @update:expected="onReviewExpected"
-          />
+        <h3 class="demo-subhead">Review mode (Extend HumanReviewPanel)</h3>
+        <div class="split split--stack">
+          <div class="review-surface">
+            <BoundingBoxCitations
+              view="split"
+              page-image="/samples/contract-page.png"
+              :review-fields="reviewFields"
+              :active-field-key="activeReviewField"
+              :expected-values="reviewExpected"
+              @field-focus="activeReviewField = $event.key"
+              @update:expected="onReviewExpected"
+            />
+          </div>
           <div class="side-panel">
-            <h4>Active field</h4>
+            <h3>Active field</h3>
             <pre>{{ activeReviewField }}</pre>
-            <h4>Expected draft</h4>
+            <h3>Expected draft</h3>
             <pre>{{ JSON.stringify(reviewExpected, null, 2) }}</pre>
           </div>
         </div>
       </section>
 
       <section>
-        <h3>LayoutBlocks</h3>
+        <h2>LayoutBlocks</h2>
         <div class="split">
           <LayoutBlocks
             file="/samples/contract-page.png"
@@ -149,13 +152,13 @@
             @block-click="selectedBlock = $event"
           />
           <div class="side-panel">
-            <h4>Selected block</h4>
+            <h3>Selected block</h3>
             <pre>{{ selectedBlock ? JSON.stringify(selectedBlock, null, 2) : 'Click an OCR block or list row' }}</pre>
-            <h4>Empty state</h4>
+            <h3>Empty state</h3>
             <LayoutBlocks file="/samples/contract-page.png" :output="emptyOcrOutput" />
           </div>
         </div>
-        <h4 class="demo-subhead">Extend block panel + markdown</h4>
+        <h3 class="demo-subhead">Extend block panel + markdown</h3>
         <LayoutBlocks
           view="panel"
           heading="Layout blocks"
@@ -168,7 +171,7 @@
       </section>
 
       <section>
-        <h3>DocumentSplits</h3>
+        <h2>DocumentSplits</h2>
         <div :style="{ height: '640px', border: '1px solid var(--border)', borderRadius: '10px', overflow: 'hidden' }">
           <DocumentSplits
             :splits="splits"
@@ -182,7 +185,7 @@
       </section>
 
       <section>
-        <h3>Spinner</h3>
+        <h2>Spinner</h2>
         <div class="spinner-row">
           <Spinner />
           <div class="loading-card"><Spinner /> Loading document...</div>
@@ -191,7 +194,7 @@
       </section>
 
       <section>
-        <h3>Tooltip</h3>
+        <h2>Tooltip</h2>
         <div class="tooltip-row">
           <Tooltip content="Tooltip appears on hover after a short delay." :delay-ms="100">
             <button class="button-like">Hover top</button>
@@ -206,6 +209,7 @@
       </section>
     </div>
   </div>
+  </OfficeThemeProvider>
 </template>
 
 <script setup lang="ts">
@@ -217,6 +221,7 @@ import {
   FileThumbnail,
   FileUpload,
   LayoutBlocks,
+  OfficeThemeProvider,
   SignaturePad,
   Spinner,
   Tooltip,
@@ -226,8 +231,12 @@ import {
   type ESignatureField,
   type LayoutBlock,
   type OfficeJsonValue,
+  type OfficeTheme,
   type ParsedOcrOutput,
 } from "@arcships/vue-ui"
+import { readDemoTheme } from "../lib/demo-visual-settings"
+
+const theme = ref<OfficeTheme>(readDemoTheme())
 
 const sigRef = ref<InstanceType<typeof SignaturePad> | null>(null)
 const sig = ref<string | null>(null)
@@ -342,9 +351,9 @@ function onSignatureUpdate(value: string | null) {
 
 <style scoped>
 .page { padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
-h3 { font-size: 16px; margin-bottom: 12px; }
-h4 { font-size: 13px; margin-bottom: 8px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
+h2 { font-size: 16px; margin-bottom: 12px; }
+h3 { font-size: 13px; margin-bottom: 8px; }
 .desc { color: var(--muted-foreground); margin-bottom: 24px; font-size: 14px; }
 .component-grid { display: flex; flex-direction: column; gap: 32px; }
 section { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; background: var(--background); }
@@ -355,6 +364,9 @@ section { border: 1px solid var(--border); border-radius: var(--radius); padding
 .demo-subhead { margin-top: 20px; }
 .thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; min-width: 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 20px; align-items: start; min-width: 0; }
+.split--stack { grid-template-columns: minmax(0, 1fr); }
+.review-surface { width: 100%; min-width: 0; overflow-x: auto; }
+.review-surface :deep(input) { min-width: 0; max-width: 100%; width: 100%; }
 .side-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--muted); }
 .side-panel pre { max-height: 260px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
 .loading-card { display: inline-flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted-foreground); }

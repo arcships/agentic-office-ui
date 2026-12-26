@@ -214,9 +214,9 @@ function onZoomSelect(event: Event): void {
 }
 
 function selectLayout(layout: PdfPageLayout): void {
-  if (props.disabled || props.pageLayoutDisabled || layout === props.pageLayout) return
-  emit("update:pageLayout", layout)
+  if (props.disabled || props.pageLayoutDisabled) return
   closeActions()
+  if (layout !== props.pageLayout) emit("update:pageLayout", layout)
 }
 
 function openSearch(): void {

@@ -435,7 +435,7 @@ test("DOCX and XLSX context menus share focus entry, arrow keys, Escape and focu
   assert.match(menu, /item\.setAttribute\?\.\("tabindex"/);
   assert.match(menu, /function restoreInvokerFocus\(\): void/);
   assert.match(menu, /function close\(\): void \{\s*restoreInvokerFocus\(\)\s*emit\("close"\)/);
-  assert.match(menu, /captureInvoker\(\)\n\s*await nextTick\(\)\n\s*measureMenu\(\)\n\s*focusMenuItem\(0\)/);
+  assert.match(menu, /captureInvoker\(\)\r?\n\s*await nextTick\(\)\r?\n\s*measureMenu\(\)\r?\n\s*focusMenuItem\(0\)/);
 
   // XLSX delegates the whole gesture set to the shared Reka menu primitive.
   const xlsxMenu = read(XLSX_MENU_PATH);
@@ -459,7 +459,7 @@ test("the shared menu keyboard keeps Escape working when focus never enters the 
     "the window fallback must not shadow the menu's own keydown handling",
   );
   assert.match(source, /if \(options\.windowFallback !== false/);
-  assert.match(source, /options\.close\(\)\n    restoreFocus\(\)/, "closing must always return focus");
+  assert.match(source, /options\.close\(\)\r?\n    restoreFocus\(\)/, "closing must always return focus");
 });
 
 test("the shared menu composable focuses items, closes on Escape and returns focus", async (t) => {

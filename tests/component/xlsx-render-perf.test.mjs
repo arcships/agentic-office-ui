@@ -627,7 +627,7 @@ test("XLSX sheet tabs paint previews on hover instead of preloading every sheet"
 });
 
 test("XLSX sheet tabs prefetch the hovered tab and its neighbours on idle only", () => {
-  const source = readFileSync(SHEET_TABS_PATH, "utf8");
+  const source = readFileSync(SHEET_TABS_PATH, "utf8").replace(/\r\n/g, "\n");
   assert.match(
     source,
     /typeof idleHost\.requestIdleCallback === "function"/u,

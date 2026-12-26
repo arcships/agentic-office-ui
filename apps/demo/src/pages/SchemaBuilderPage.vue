@@ -79,7 +79,7 @@ function reset(): void {
       <header v-if="!bare" class="sb-page__header">
         <div>
           <p class="sb-page__eyebrow">@arcships/vue-ui</p>
-          <h2>SchemaBuilder</h2>
+          <h1>SchemaBuilder</h1>
           <p class="sb-page__lead">
             Extraction schema editor: named fields with type, required flag and
             description, nested object/array fields, JSON Schema import/export and
@@ -124,7 +124,7 @@ function reset(): void {
         </div>
 
         <aside v-if="!bare" class="sb-page__panel">
-          <h3>Events</h3>
+          <h2>Events</h2>
           <dl>
             <dt>Last event</dt>
             <dd data-testid="schema-builder-last-event">{{ lastEvent }}</dd>
@@ -167,9 +167,12 @@ function reset(): void {
 
 .sb-page {
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
   gap: 20px;
   padding: 24px;
+  background: var(--office-background);
+  color: var(--office-foreground);
 }
 .sb-page__header {
   display: flex;
@@ -185,7 +188,8 @@ function reset(): void {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.sb-page h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+.sb-page h1,
+.sb-page h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; color: var(--office-foreground); }
 .sb-page__lead { margin: 0; max-width: 720px; color: var(--office-muted-foreground); font-size: 13px; line-height: 1.5; }
 .sb-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; }
 .sb-page__controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--office-muted-foreground); }
@@ -215,13 +219,14 @@ function reset(): void {
 .sb-page__panel {
   border: 1px solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-card);
+  color: var(--office-card-foreground);
   padding: 16px;
 }
-.sb-page__panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 650; }
+.sb-page__panel h2 { margin: 0 0 12px; font-size: 14px; font-weight: 650; color: var(--office-card-foreground); }
 .sb-page__panel dl { display: grid; gap: 4px; margin: 0; }
 .sb-page__panel dt { color: var(--office-muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-.sb-page__panel dd { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
+.sb-page__panel dd { margin: 0 0 10px; font-size: 13px; color: var(--office-card-foreground); overflow-wrap: anywhere; }
 .sb-page__hint { margin: 0; color: var(--office-muted-foreground); font-size: 12px; line-height: 1.5; }
 .sb-page--bare {
   height: 100%;

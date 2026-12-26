@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="shellRef"
     class="pdf-surface-shell"
     :class="{ 'pdf-surface--dark': props.isDark }"
     :data-office-theme="props.isDark ? 'dark' : 'light'"
@@ -82,8 +83,13 @@
       :class="{ 'pdf-surface--dark': props.isDark }"
       data-testid="pdf-surface"
       :data-page-layout="pageLayoutMode"
+      :data-selection-mode="selectionMode"
       tabindex="0"
       @scroll.passive="onScroll"
+      @pointerdown="onScrollSurfacePointerDown"
+      @pointermove="onScrollSurfacePointerMove"
+      @pointerup="onScrollSurfacePointerUp"
+      @pointercancel="onScrollSurfacePointerCancel"
       @pointerleave="onReferencePointerLeave"
       @contextmenu.prevent="onContextMenu"
       @copy="onCopy"
@@ -173,11 +179,19 @@
             v-for="annotation in annotationHitsForPage(pageIndex)"
             :key="`annotation-${annotation.id}`"
             class="pdf-surface__annotation-hit"
-            :class="`pdf-surface__annotation-hit--${annotation.kind}`"
+            :class="[
+              `pdf-surface__annotation-hit--${annotation.kind}`,
+              props.showAnnotationDialog
+                && selectionMode === 'content'
+                && (annotation.kind === 'annotation' || (annotation.kind === 'widget' && !formWritesAvailable))
+                ? 'pdf-surface__annotation-hit--interactive'
+                : '',
+            ]"
             :data-annotation-kind="annotation.kind"
             :data-annotation-page="pageIndex"
             :data-annotation-id="annotation.id"
             :style="displayRectStyle(pageIndex, annotation.rect)"
+            @click.stop="onAnnotationHitClick(pageIndex, annotation, $event)"
           />
           <div
             v-if="objectOutline && objectOutline.pageIndex === pageIndex"
@@ -189,8 +203,9 @@
         </div>
         <div
           class="pdf-surface__interaction"
+          role="group"
           :data-selection-mode="selectionMode"
-          :aria-label="selectionMode === 'region' ? m.pdf.surface.selectionRegion : m.pdf.surface.selectionText"
+          :aria-label="`${selectionMode === 'region' ? m.pdf.surface.selectionRegion : m.pdf.surface.selectionText} (${pageLabelFor(pageIndex)})`"
           :tabindex="selectionMode === 'region' ? 0 : undefined"
           @pointerdown="onSurfacePointerDown($event, pageIndex)"
           @pointermove="onSurfacePointerMove($event, pageIndex)"
@@ -345,7 +360,77 @@
       :description="activeAnnotationDetail"
       content-test-id="pdf-surface-annotation-dialog"
       @update:open="onAnnotationDialogOpen"
-    />
+    >
+      <div
+        v-if="activeAnnotation"
+        class="pdf-surface__annotation-dialog-body"
+        data-testid="pdf-surface-annotation-dialog-body"
+      >
+        <form
+          v-if="canEditActiveAnnotation"
+          class="pdf-surface__annotation-form"
+          @submit.prevent="saveAnnotationDialog"
+        >
+          <label class="pdf-surface__annotation-field">
+            <span class="pdf-surface__annotation-label">{{ m.pdf.editor.dialogs.description }}</span>
+            <textarea
+              v-model="annotationDraftContents"
+              class="pdf-surface__annotation-textarea"
+              data-testid="pdf-surface-annotation-contents-input"
+              rows="3"
+            />
+          </label>
+          <div class="pdf-surface__annotation-row">
+            <label class="pdf-surface__annotation-field pdf-surface__annotation-field--inline">
+              <span class="pdf-surface__annotation-label">Color</span>
+              <input
+                v-model="annotationDraftColor"
+                type="color"
+                class="pdf-surface__annotation-color"
+                data-testid="pdf-surface-annotation-color-input"
+              />
+            </label>
+            <label class="pdf-surface__annotation-field pdf-surface__annotation-field--inline">
+              <span class="pdf-surface__annotation-label">Opacity ({{ Math.round(annotationDraftOpacity * 100) }}%)</span>
+              <input
+                v-model.number="annotationDraftOpacity"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                data-testid="pdf-surface-annotation-opacity-input"
+              />
+            </label>
+          </div>
+          <p v-if="annotationDialogError" class="pdf-surface__annotation-error" role="alert">
+            {{ annotationDialogError }}
+          </p>
+          <div class="pdf-surface__annotation-actions">
+            <OfficeButton
+              variant="outline"
+              size="sm"
+              type="button"
+              data-testid="pdf-surface-annotation-cancel"
+              @click="closeAnnotationDialog"
+            >
+              {{ m.pdf.editor.dialogs.cancel }}
+            </OfficeButton>
+            <OfficeButton
+              variant="default"
+              size="sm"
+              type="submit"
+              :disabled="annotationDialogSaving"
+              data-testid="pdf-surface-annotation-save"
+            >
+              {{ m.pdf.editor.dialogs.save }}
+            </OfficeButton>
+          </div>
+        </form>
+        <p v-else-if="activeAnnotationDetail" class="pdf-surface__annotation-readonly">
+          {{ activeAnnotationDetail }}
+        </p>
+      </div>
+    </OfficeDialog>
   </div>
 </template>
 
@@ -658,6 +743,7 @@ const emit = defineEmits<{
 }>()
 
 // ── Runtime & loading ────────────────────────────────────────────────
+const shellRef = ref<HTMLElement | null>(null)
 const scrollRef = ref<HTMLElement | null>(null)
 const surfaceToolbarRef = ref<InstanceType<typeof PdfViewerToolbar> | null>(null)
 const m = providePdfMessages(() => props.locale, () => props.messages)
@@ -801,7 +887,17 @@ const selectionCopied = ref(false)
  * Surface without one, so the floating cards only mount in a browser.
  */
 const overlaysAvailable = typeof window !== "undefined" && typeof document !== "undefined"
+const NARROW_CONTAINER_BREAKPOINT_PX = 768
 const navOpen = ref(true)
+let navUserToggled = false
+
+function syncNavForContainerWidth(width: number): void {
+  if (!(width > 0) || navUserToggled) return
+  if (width < NARROW_CONTAINER_BREAKPOINT_PX && navOpen.value) {
+    navOpen.value = false
+  }
+}
+
 /** Link under the pointer, resolved from the page annotations. */
 const hoveredLink = ref<{
   pageIndex: number
@@ -813,9 +909,15 @@ const activeAnnotation = ref<{
   pageIndex: number
   annotation: PdfRenderAnnotation
 } | null>(null)
+const annotationDraftContents = ref("")
+const annotationDraftColor = ref("#facc15")
+const annotationDraftOpacity = ref(1)
+const annotationDialogSaving = ref(false)
+const annotationDialogError = ref("")
 const pageAnnotations = reactive<Record<number, readonly PdfRenderAnnotation[]>>({})
 const textLayers = reactive<Record<number, PdfPageTextLayer>>({})
 const formWritesAvailable = ref(false)
+const annotationWritesAvailable = ref(false)
 const annotationRequests = new Map<number, Promise<readonly PdfRenderAnnotation[]>>()
 const textLayerRequests = new Map<number, Promise<PdfPageTextLayer | undefined>>()
 const geometryCache = new Map<number, PdfPageGeometry>()
@@ -1027,12 +1129,13 @@ function pageRegionRect(gesture: RegionGesture, clientX: number, clientY: number
   return { x: x1, y: y1, width: x2 - x1, height: y2 - y1 }
 }
 
-function beginRegion(event: PointerEvent, pageIndex: number): void {
+function beginRegion(event: PointerEvent, pageIndex: number, layerOverride?: HTMLElement): void {
   if (event.button !== 0) return
-  const layer = event.currentTarget as HTMLElement
+  const layer = layerOverride ?? (event.currentTarget as HTMLElement)
   const bounds = layer.getBoundingClientRect()
   const x = bounds.width > 0 ? clampUnit((event.clientX - bounds.left) / bounds.width) : 0
   const y = bounds.height > 0 ? clampUnit((event.clientY - bounds.top) / bounds.height) : 0
+  if (typeof window !== "undefined") window.getSelection?.()?.removeAllRanges?.()
   regionGesture.value = { pointerId: event.pointerId, pageIndex, layer, startX: event.clientX, startY: event.clientY }
   regionPageIndex.value = pageIndex
   regionRect.value = { x, y, width: 0, height: 0 }
@@ -1044,6 +1147,8 @@ function beginRegion(event: PointerEvent, pageIndex: number): void {
 function updateRegion(event: PointerEvent): void {
   const gesture = regionGesture.value
   if (!gesture || gesture.pointerId !== event.pointerId) return
+  const bounds = gesture.layer.getBoundingClientRect()
+  if (bounds.width <= 0 || bounds.height <= 0) return
   regionRect.value = pageRegionRect(gesture, event.clientX, event.clientY)
   emit("regionDraftChange", { phase: "change", region: { space: "page", pageIndex: gesture.pageIndex, rect: regionRect.value } })
 }
@@ -1052,7 +1157,10 @@ function finishRegion(event: PointerEvent, cancelled: boolean): void {
   const gesture = regionGesture.value
   if (!gesture || gesture.pointerId !== event.pointerId) return
   if (gesture.layer.hasPointerCapture?.(event.pointerId)) gesture.layer.releasePointerCapture?.(event.pointerId)
-  const rect = regionRect.value
+  const bounds = gesture.layer.getBoundingClientRect()
+  const rect = !cancelled && bounds.width > 0 && bounds.height > 0 && Number.isFinite(event.clientX) && Number.isFinite(event.clientY)
+    ? pageRegionRect(gesture, event.clientX, event.clientY)
+    : regionRect.value
   regionGesture.value = null
   regionRect.value = null
   regionPageIndex.value = null
@@ -1060,6 +1168,7 @@ function finishRegion(event: PointerEvent, cancelled: boolean): void {
     emit("selectionCancel", { mode: "region", reason: cancelled ? "pointer-cancel" : "programmatic" })
     return
   }
+  emit("regionDraftChange", { phase: "change", region: { space: "page", pageIndex: gesture.pageIndex, rect } })
   const context = referenceContext()
   const pending = ensurePageContentHash(gesture.pageIndex)
   const trigger = event.pointerType === "touch" ? "touch" : "pointer"
@@ -1069,6 +1178,51 @@ function finishRegion(event: PointerEvent, cancelled: boolean): void {
   }
   if (pending) void pending.then(confirmRegion)
   else confirmRegion()
+}
+
+function nearestPageInteractionAt(clientY: number): { pageIndex: number; layer: HTMLElement } | null {
+  const container = scrollRef.value
+  if (!container) return null
+  const slots = [...container.querySelectorAll<HTMLElement>("[data-page-index]")]
+  if (slots.length === 0) return null
+  let best = slots[0]
+  let bestDistance = Number.POSITIVE_INFINITY
+  for (const slot of slots) {
+    const rect = slot.getBoundingClientRect()
+    const distance = clientY < rect.top ? rect.top - clientY : clientY > rect.bottom ? clientY - rect.bottom : 0
+    if (distance < bestDistance) {
+      bestDistance = distance
+      best = slot
+    }
+  }
+  const pageIndex = Number(best.dataset.pageIndex)
+  if (!Number.isSafeInteger(pageIndex) || pageIndex < 0) return null
+  const layer = best.querySelector<HTMLElement>(".pdf-surface__interaction") ?? best
+  return { pageIndex, layer }
+}
+
+function onScrollSurfacePointerDown(event: PointerEvent): void {
+  if (selectionMode.value !== "region" || event.button !== 0 || regionGesture.value) return
+  const target = event.target as HTMLElement | null
+  if (target?.closest?.(".pdf-surface__interaction")) return
+  const resolved = nearestPageInteractionAt(event.clientY)
+  if (!resolved) return
+  beginRegion(event, resolved.pageIndex, resolved.layer)
+}
+
+function onScrollSurfacePointerMove(event: PointerEvent): void {
+  if (selectionMode.value !== "region" || !regionGesture.value) return
+  updateRegion(event)
+}
+
+function onScrollSurfacePointerUp(event: PointerEvent): void {
+  if (selectionMode.value !== "region" || !regionGesture.value) return
+  finishRegion(event, false)
+}
+
+function onScrollSurfacePointerCancel(event: PointerEvent): void {
+  if (selectionMode.value !== "region" || !regionGesture.value) return
+  finishRegion(event, true)
 }
 
 function onSurfacePointerDown(event: PointerEvent, pageIndex: number): void {
@@ -1427,6 +1581,7 @@ async function selectRuntime(): Promise<PdfRenderRuntime> {
       wasmUrl,
       password: props.password,
       onPassword: props.onPassword,
+      reuseEngine: true,
     })
     ownedRuntimeWasmUrl = wasmUrl
   }
@@ -1531,6 +1686,7 @@ async function releaseDocument(): Promise<void> {
   textLayerRequests.clear()
   for (const key of Object.keys(textLayers)) delete textLayers[Number(key)]
   formWritesAvailable.value = false
+  annotationWritesAvailable.value = false
   for (const key of Object.keys(pageAnnotations)) delete pageAnnotations[Number(key)]
   for (const slot of Object.values(pageSlots)) {
     if (slot.url) URL.revokeObjectURL(slot.url)
@@ -1745,6 +1901,7 @@ async function load(): Promise<void> {
     if (openedDocument.pageCount <= 0) throw new Error(m.value.pdf.surface.noPdf)
     runtimeForDocument = selectedRuntime
     formWritesAvailable.value = typeof selectedRuntime.setFormFieldValue === "function"
+    annotationWritesAvailable.value = typeof selectedRuntime.updateAnnotationAppearance === "function"
     renderDocument.value = openedDocument
     revisionCounter.value += 1
     emit("documentRevisionChange", documentRevision.value)
@@ -1850,7 +2007,7 @@ function pageImgStyle(pageIndex: number): Record<string, string> | undefined {
   return {
     width: `${size.width}px`,
     height: `${size.height}px`,
-    maxWidth: "100%",
+    maxWidth: "none",
     display: "block",
   }
 }
@@ -2007,9 +2164,65 @@ const activeAnnotationDetail = computed(() => {
   return parts.join(" · ")
 })
 
+const canEditActiveAnnotation = computed(() =>
+  annotationWritesAvailable.value && activeAnnotation.value?.annotation.kind === "annotation",
+)
+
+function openAnnotationDialog(pageIndex: number, annotation: PdfRenderAnnotation): void {
+  activeAnnotation.value = { pageIndex, annotation }
+  annotationDraftContents.value = annotation.contents ?? ""
+  annotationDraftColor.value = /^#[0-9a-f]{6}$/i.test(annotation.color ?? "")
+    ? (annotation.color as string)
+    : "#facc15"
+  annotationDraftOpacity.value = typeof annotation.opacity === "number" && Number.isFinite(annotation.opacity)
+    ? Math.max(0, Math.min(1, annotation.opacity))
+    : 1
+  annotationDialogError.value = ""
+  annotationDialogOpen.value = true
+}
+
+function onAnnotationHitClick(pageIndex: number, annotation: PdfRenderAnnotation, event: MouseEvent): void {
+  if (!props.showAnnotationDialog || annotation.kind === "link" || selectionMode.value !== "content") return
+  emit("annotationActivate", {
+    pageIndex,
+    annotationId: annotation.id,
+    kind: annotation.kind,
+    clientX: event.clientX,
+    clientY: event.clientY,
+    ...(annotation.fieldName ? { fieldName: annotation.fieldName } : {}),
+    ...(annotation.fieldValue ? { fieldValue: annotation.fieldValue } : {}),
+    ...(annotation.contents ? { contents: annotation.contents } : {}),
+  })
+  openAnnotationDialog(pageIndex, annotation)
+}
+
+async function saveAnnotationDialog(): Promise<void> {
+  const target = activeAnnotation.value
+  if (!target || !canEditActiveAnnotation.value) return
+  annotationDialogSaving.value = true
+  annotationDialogError.value = ""
+  try {
+    const patch: PdfAnnotationAppearancePatch = {
+      contents: annotationDraftContents.value,
+      opacity: annotationDraftOpacity.value,
+      ...(target.annotation.color !== undefined || target.annotation.strokeColor !== undefined
+        ? { color: annotationDraftColor.value }
+        : {}),
+    }
+    const updated = await updateAnnotationAppearance(target.pageIndex, target.annotation.id, patch)
+    if (updated) activeAnnotation.value = { pageIndex: target.pageIndex, annotation: updated }
+    closeAnnotationDialog()
+  } catch (reason) {
+    annotationDialogError.value = reason instanceof Error ? reason.message : String(reason)
+  } finally {
+    annotationDialogSaving.value = false
+  }
+}
+
 function closeAnnotationDialog(): void {
   annotationDialogOpen.value = false
   activeAnnotation.value = null
+  annotationDialogError.value = ""
 }
 
 function onAnnotationDialogOpen(open: boolean): void {
@@ -2698,6 +2911,7 @@ function finalizeSelectionGesture(gesture: NonNullable<typeof selectionGesture>)
 
 function onSelectionPointerDown(event: PointerEvent, pageIndex: number): void {
   if (!event.isPrimary || event.button !== 0) return
+  if (event.pointerType === "touch" && touchGestures.isPinching) return
   const layer = event.currentTarget as HTMLElement
   scrollRef.value?.focus()
   stopSelectionGesture()
@@ -2852,8 +3066,7 @@ async function activateAnnotationAt(event: MouseEvent, pageIndex: number): Promi
     ...(annotation.contents ? { contents: annotation.contents } : {}),
   })
   if (props.showAnnotationDialog) {
-    activeAnnotation.value = { pageIndex, annotation }
-    annotationDialogOpen.value = true
+    openAnnotationDialog(pageIndex, annotation)
   }
 }
 
@@ -3049,20 +3262,32 @@ function controlledZoom(): number | undefined {
     : undefined
 }
 
+function currentGestureZoom(): number {
+  return controlledZoom() ?? zoom.value
+}
+
 const touchGestures = createTouchGestureTracker({
   isEnabled: () => selectionMode.value === "content",
-  isDoubleTapEnabled: () => controlledZoom() !== undefined,
-  getZoom: controlledZoom,
-  onZoom: (zoom, center) => requestGestureZoom(zoom, center.clientX, center.clientY),
+  isDoubleTapEnabled: () => props.enableGestureZoom !== false,
+  getZoom: () => props.enableGestureZoom === false ? undefined : currentGestureZoom(),
+  onZoom: (nextZoom, center) => requestGestureZoom(nextZoom, center.clientX, center.clientY),
   onDoubleTap: (pointer) => {
-    const current = controlledZoom()
-    if (current === undefined) return
-    requestGestureZoom(nextDoubleTapZoom(current), pointer.clientX, pointer.clientY)
+    requestGestureZoom(nextDoubleTapZoom(currentGestureZoom()), pointer.clientX, pointer.clientY)
   },
   onLongPress: (pointer) => emitContextMenuAt(pointer.clientX, pointer.clientY),
 })
 
-function onTouchPointerDown(event: PointerEvent): void { touchGestures.pointerDown(event) }
+function onTouchPointerDown(event: PointerEvent): void {
+  touchGestures.pointerDown(event)
+  if (touchGestures.isPinching && selectionGesture) {
+    const gesture = selectionGesture
+    if (gesture.layer.hasPointerCapture?.(gesture.pointerId)) {
+      gesture.layer.releasePointerCapture?.(gesture.pointerId)
+    }
+    stopSelectionGesture()
+    resetCommittedSelection(true)
+  }
+}
 function onTouchPointerMove(event: PointerEvent): void { touchGestures.pointerMove(event) }
 function onTouchPointerUp(event: PointerEvent): void { touchGestures.pointerUp(event) }
 function onTouchPointerCancel(event: PointerEvent): void { touchGestures.pointerCancel(event) }
@@ -3098,13 +3323,21 @@ async function restoreZoomAnchor(anchor: PageAnchor & { token: number }): Promis
 }
 
 function requestGestureZoom(nextZoom: number, clientX: number, clientY: number): void {
-  const current = controlledZoom()
-  if (current === undefined || nextZoom === (pendingZoom ?? current)) return
+  const clamped = clampSurfaceZoom(nextZoom)
+  const current = currentGestureZoom()
+  if (clamped === (pendingZoom ?? current)) return
   const token = ++gestureToken
   const anchor = captureZoomAnchor(clientX, clientY)
-  pendingZoom = nextZoom
-  pendingAnchor = anchor ? { ...anchor, requestedZoom: nextZoom, token } : undefined
-  emit("update:zoom", nextZoom)
+  pendingZoom = clamped
+  pendingAnchor = anchor ? { ...anchor, requestedZoom: clamped, token } : undefined
+  if (props.zoom === undefined) {
+    internalZoom.value = clamped
+    void restoreZoomAnchor(pendingAnchor!)
+    pendingAnchor = undefined
+    pendingZoom = undefined
+  } else {
+    emit("update:zoom", clamped)
+  }
 }
 
 function onZoomWheel(event: WheelEvent): void {
@@ -3193,9 +3426,26 @@ onMounted(() => {
   measureViewportHeight()
   stopDprWatch = watchDevicePixelRatio((next) => { renderDpr.value = next })
   const ResizeObserverConstructor = globalThis.ResizeObserver
+  const shell = shellRef.value
   if (typeof ResizeObserverConstructor === "function") {
-    resizeObserver = new ResizeObserverConstructor(() => onSurfaceResize())
+    resizeObserver = new ResizeObserverConstructor((entries) => {
+      const shellEntry = shell && Array.isArray(entries)
+        ? entries.find((entry) => entry?.target === shell)
+        : undefined
+      if (shellEntry) {
+        syncNavForContainerWidth(shellEntry.contentRect?.width ?? shell!.clientWidth)
+      } else if (shell) {
+        syncNavForContainerWidth(shell.clientWidth)
+      }
+      onSurfaceResize()
+    })
     resizeObserver.observe(element)
+    if (shell) {
+      syncNavForContainerWidth(shell.clientWidth)
+      resizeObserver.observe(shell)
+    }
+  } else if (shell) {
+    syncNavForContainerWidth(shell.clientWidth)
   }
   if (renderDocument.value) scheduleVisibleRender(0)
 })
@@ -3244,6 +3494,7 @@ function rotateSurfaceBy(direction: 1 | -1): void {
 
 function toggleSurfaceSidebar(): void {
   if (!navigationVisible.value) return
+  navUserToggled = true
   navOpen.value = !navOpen.value
 }
 
@@ -3251,6 +3502,20 @@ function toggleSurfaceSidebar(): void {
 function onToolbarEscape(): void {
   if (navMode.value !== "overlay" || !navigationVisible.value) return
   navOpen.value = false
+}
+
+const pendingDownloadRevokes = new Map<string, ReturnType<typeof setTimeout>>()
+
+function flushDownloadRevokes(): void {
+  for (const [url, timer] of pendingDownloadRevokes) {
+    clearTimeout(timer)
+    try {
+      URL.revokeObjectURL(url)
+    } catch {
+      // Best-effort revocation.
+    }
+  }
+  pendingDownloadRevokes.clear()
 }
 
 function downloadSurfaceDocument(): void {
@@ -3268,7 +3533,15 @@ function downloadSurfaceDocument(): void {
     body.append(anchor)
     anchor.click()
     anchor.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 0)
+    const timer = setTimeout(() => {
+      pendingDownloadRevokes.delete(url)
+      try {
+        URL.revokeObjectURL(url)
+      } catch {
+        // Best-effort revocation.
+      }
+    }, 0)
+    pendingDownloadRevokes.set(url, timer)
   } catch {
     // Download is best-effort: sandboxed hosts keep the source bytes and a
     // working toolbar instead of receiving an unhandled exception.
@@ -3472,6 +3745,7 @@ onBeforeUnmount(async () => {
   }
   resizeObserver?.disconnect()
   resizeObserver = undefined
+  flushDownloadRevokes()
   touchGestures.reset()
   const element = scrollRef.value
   element?.removeEventListener("wheel", onZoomWheel)
@@ -3494,12 +3768,17 @@ onBeforeUnmount(async () => {
 
 <style scoped>
 .pdf-surface-shell {
+  container: pdf-surface / inline-size;
   display: flex;
   flex-direction: column;
   flex: 1;
   align-items: stretch;
   min-height: 0;
   min-width: 0;
+}
+.pdf-surface-shell > :deep(.pdf-toolbar) {
+  position: relative;
+  z-index: 2;
 }
 /* Rail + scroll surface row; the status bar (when enabled) stacks below it. */
 .pdf-surface__body {
@@ -3527,7 +3806,7 @@ onBeforeUnmount(async () => {
 .pdf-surface__nav {
   --office-ui-sidebar-width: 10rem;
 }
-.pdf-surface--dark .pdf-surface__nav {
+.pdf-surface-shell.pdf-surface--dark .pdf-surface__nav {
   --pdf-fg: #e5e7eb;
   --pdf-link: #93c5fd;
   --pdf-muted: #94a3b8;
@@ -3536,6 +3815,13 @@ onBeforeUnmount(async () => {
   --pdf-control-border: #475569;
   --pdf-panel-bg: #0f172a;
   --pdf-page-filter: var(--pdf-dark-page-filter, invert(1) hue-rotate(180deg));
+}
+.pdf-surface-shell.pdf-surface--dark .pdf-surface__nav :deep(.thumbnail__img) {
+  filter: var(--pdf-dark-page-filter, invert(1) hue-rotate(180deg));
+}
+.pdf-surface-shell.pdf-surface--dark .pdf-surface__nav :deep(.thumbnail__placeholder) {
+  background: #0f172a;
+  color: #94a3b8;
 }
 .pdf-surface__thumbnails-skeleton { padding: 0; }
 .pdf-surface--dark {
@@ -3548,7 +3834,12 @@ onBeforeUnmount(async () => {
 .pdf-surface__loading,
 .pdf-surface__error {
   flex: 1 1 auto;
-  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
 }
 .pdf-surface__status-bar { flex: 0 0 auto; }
 /* Floating selection toolbar and link hover card: the zero-size fixed anchors
@@ -3610,7 +3901,25 @@ onBeforeUnmount(async () => {
   position: relative;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
-.pdf-surface__page-img { display: block; filter: var(--pdf-surface-page-filter); }
+.pdf-surface__page-img {
+  display: block;
+  filter: var(--pdf-surface-page-filter);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+.pdf-surface[data-selection-mode="region"],
+.pdf-surface[data-selection-mode="object"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pdf-surface[data-selection-mode="region"] .pdf-surface__text-layer,
+.pdf-surface[data-selection-mode="region"] .pdf-surface__text-glyph,
+.pdf-surface[data-selection-mode="object"] .pdf-surface__text-layer,
+.pdf-surface[data-selection-mode="object"] .pdf-surface__text-glyph {
+  user-select: none;
+  -webkit-user-select: none;
+}
 .pdf-surface--dark .pdf-surface__page-slot { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7); }
 /* Real DOM text over the bitmap: transparent, positioned per glyph and
    transformed once per page; pointer events stay on the interaction layer. */
@@ -3660,8 +3969,73 @@ onBeforeUnmount(async () => {
 .pdf-surface__selection-hit { background: rgba(37, 99, 235, .34); }
 /* Invisible link/widget hit rectangles; the Surface hit-tests them on click. */
 .pdf-surface__annotation-hit { box-sizing: border-box; position: absolute; pointer-events: none; }
-/* Native AcroForm controls sit above the interaction layer so typing wins over text selection. */
-.pdf-surface__form-layer { inset: 0; position: absolute; z-index: 4; pointer-events: none; }
+.pdf-surface__annotation-hit--interactive { pointer-events: auto; cursor: pointer; }
+.pdf-surface__overlay:has(.pdf-surface__annotation-hit--interactive) { z-index: 4; }
+.pdf-surface__annotation-dialog-body,
+.pdf-surface__annotation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pdf-surface__annotation-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--office-text-sm, 13px);
+  color: var(--office-foreground, #111827);
+}
+.pdf-surface__annotation-field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+.pdf-surface__annotation-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.pdf-surface__annotation-label {
+  font-weight: 500;
+}
+.pdf-surface__annotation-textarea {
+  width: 100%;
+  min-height: 72px;
+  padding: 6px 8px;
+  border: 1px solid var(--office-border, #d1d5db);
+  border-radius: var(--office-radius-md, 6px);
+  background: var(--office-background, #ffffff);
+  color: var(--office-foreground, #111827);
+  font: inherit;
+  box-sizing: border-box;
+  resize: vertical;
+}
+.pdf-surface__annotation-color {
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--office-border, #d1d5db);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.pdf-surface__annotation-error {
+  margin: 0;
+  font-size: var(--office-text-xs, 12px);
+  color: #dc2626;
+}
+.pdf-surface__annotation-readonly {
+  margin: 0;
+  font-size: var(--office-text-sm);
+  color: var(--office-muted-foreground);
+}
+.pdf-surface__annotation-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* Native AcroForm controls sit above annotation overlays so typing wins over selection/dialogs. */
+.pdf-surface__form-layer { inset: 0; position: absolute; z-index: 5; pointer-events: none; }
 .pdf-surface__form-control {
   box-sizing: border-box;
   margin: 0;
@@ -3670,10 +4044,10 @@ onBeforeUnmount(async () => {
   position: absolute;
 }
 .pdf-surface__form-control--text {
-  background: rgb(255 255 255 / 0.92);
-  border: 1px solid rgb(37 99 235 / 0.45);
-  border-radius: 2px;
-  color: #111827;
+  background: color-mix(in srgb, var(--office-background) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--office-info) 45%, transparent);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   font: inherit;
   padding: 0 2px;
 }
@@ -3682,11 +4056,11 @@ onBeforeUnmount(async () => {
 .pdf-surface__page-error,
 .pdf-surface__page-placeholder {
   display: flex; align-items: center; justify-content: center;
-  background: #fff; min-height: 200px; min-width: 200px;
-  font-size: 12px; color: #6b7280;
+  background: var(--office-background); min-height: 200px; min-width: 200px;
+  font-size: var(--office-text-xs); color: var(--office-muted-foreground);
   box-sizing: border-box; width: 100%; height: 100%;
 }
-.pdf-surface__page-error { color: #ef4444; }
+.pdf-surface__page-error { color: var(--office-destructive-foreground); }
 
 @media print {
   .pdf-surface-shell { display: block !important; }
@@ -3695,7 +4069,7 @@ onBeforeUnmount(async () => {
   .pdf-surface__status-bar { display: none !important; }
   .pdf-surface {
     overflow: visible !important;
-    background: #fff !important;
+    background: white !important;
   }
   .pdf-surface__interaction { display: none !important; }
   .pdf-surface__interaction,
@@ -3724,8 +4098,8 @@ onBeforeUnmount(async () => {
 }
 
 .pdf-surface__object-outline {
-  border: 2px solid #2563eb;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75);
+  border: 2px solid var(--office-info);
+  outline: 1px solid color-mix(in srgb, var(--office-background) 75%, transparent);
   box-sizing: border-box;
   pointer-events: none;
   position: absolute;
@@ -3733,10 +4107,10 @@ onBeforeUnmount(async () => {
 }
 
 .pdf-surface__object-outline-label {
-  background: #2563eb;
-  border-radius: 2px;
-  color: #fff;
-  font-size: 11px;
+  background: var(--office-info-foreground);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-background);
+  font-size: 0.6875rem;
   left: -2px;
   max-width: 280px;
   overflow: hidden;

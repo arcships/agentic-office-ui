@@ -67,29 +67,51 @@ function onChartElementDoubleClick(selection: XlsxChartElementSelection): void {
 
 <style scoped>
 .xlsx-chartsheet {
-  background: #f4f4f5;
+  background: var(--office-muted, #f4f4f5);
   box-sizing: border-box;
   display: flex;
   flex: 1;
   min-height: 0;
   min-width: 0;
-  overflow: auto;
+  overflow: hidden;
   padding: 16px;
 }
 .xlsx-chartsheet__surface {
-  background: #fff;
-  border: 1px solid #d4d4d8;
+  background: var(--office-background, #fff);
+  border: 1px solid var(--office-border, #d4d4d8);
   border-radius: 12px;
   box-sizing: border-box;
   display: grid;
   flex: 1;
   gap: 16px;
+  grid-auto-rows: minmax(0, 1fr);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  min-height: 0;
   min-width: 0;
+  overflow: hidden;
   padding: 16px;
 }
-.xlsx-chartsheet__chart { aspect-ratio: 16 / 9; min-height: 0; min-width: 0; overflow: hidden; position: relative; }
-.xlsx-chartsheet__chart :deep(svg) { height: 100%; max-height: 440px; width: 100%; }
+.xlsx-chartsheet__chart {
+  align-items: center;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  margin: auto;
+  max-height: 100%;
+  max-width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+.xlsx-chartsheet__chart :deep(svg) {
+  display: block;
+  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
+  width: 100%;
+}
 .xlsx-chartsheet__loading,
 .xlsx-chartsheet__empty {
   align-items: center;

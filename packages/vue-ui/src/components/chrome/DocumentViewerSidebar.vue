@@ -79,6 +79,7 @@ const viewportInline = ref(true)
 const internalOpen = ref(props.defaultOpen)
 const transitionsReady = ref(false)
 let mounted = false
+let userInteractedOpen = false
 let firstFrame = 0
 let secondFrame = 0
 
@@ -112,6 +113,9 @@ const style = computed(
 )
 
 watch(resolvedMode, (mode) => {
+  if (props.open === undefined && mode === "overlay" && !userInteractedOpen) {
+    internalOpen.value = false
+  }
   if (mounted) emit("mode-change", mode)
 })
 watch(isOpen, (open) => {
@@ -124,6 +128,7 @@ function measureContainer(): void {
 
 function requestClose(): void {
   if (!isOpen.value) return
+  userInteractedOpen = true
   if (props.open === undefined) internalOpen.value = false
   emit("update:open", false)
 }
@@ -148,6 +153,14 @@ onMounted(() => {
     ).matches
   }
   measureContainer()
+  if (
+    props.open === undefined
+    && props.mode === "auto"
+    && !inline.value
+    && !userInteractedOpen
+  ) {
+    internalOpen.value = false
+  }
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
     document.addEventListener("keydown", onDocumentKeydown)
   }

@@ -43,6 +43,17 @@
         :viewport-width="gridViewport.width"
         :viewport-height="gridViewport.height"
       />
+      <XlsxProposalOverlay
+        v-if="activeProposals.length > 0"
+        :controller="controller"
+        :proposals="activeProposals"
+        :scroll-left="gridViewport.scrollLeft"
+        :scroll-top="gridViewport.scrollTop"
+        :viewport-width="gridViewport.width"
+        :viewport-height="gridViewport.height"
+        @accept="onProposalAccept"
+        @reject="onProposalReject"
+      />
       <div v-if="objectOutline" class="xlsx-sheet-surface__object-outline" :style="objectOutline.style">
         <span class="xlsx-sheet-surface__object-outline-label">{{ objectOutline.label }}</span>
       </div>
@@ -163,6 +174,9 @@ import {
 } from "@arcships/office-interaction"
 import XlsxGrid from "./XlsxGrid.vue"
 import XlsxRangeHighlightLayer from "./XlsxRangeHighlightLayer.vue"
+import XlsxProposalOverlay from "./XlsxProposalOverlay.vue"
+import type { OfficeEditProposal } from "@arcships/xlsx-core"
+import type { XlsxAgentSession } from "../composables/useXlsxAgentSession"
 import XlsxChartOverlay from "./XlsxChartOverlay.vue"
 import XlsxImageLayer from "./XlsxImageLayer.vue"
 import XlsxDrawingLayer from "./XlsxDrawingLayer.vue"
@@ -205,6 +219,10 @@ const props = withDefaults(
     /** Overrides the number/date locale; defaults to `locale`. */
     documentLocale?: string
     messages?: import("@arcships/office-interaction").OfficeMessagesOverride
+    /** Optional L1 Agent session for rendering pending proposal diff overlays. */
+    agentSession?: XlsxAgentSession | null
+    /** Optional raw pending proposals list when not using `agentSession`. */
+    proposals?: readonly OfficeEditProposal[]
   }>(),
   {
     getCellStyle: null,
@@ -220,6 +238,8 @@ const props = withDefaults(
     locale: "en",
     documentLocale: undefined,
     messages: undefined,
+    agentSession: null,
+    proposals: undefined,
   },
 )
 
@@ -243,6 +263,8 @@ const emit = defineEmits<{
   selectionCancel: [event: { mode: OfficeSelectionMode; reason: "escape" | "pointer-cancel" | "programmatic" }]
   referenceResolve: [event: { referenceId: string; result: ResolveReferenceResult }]
   referenceError: [error: OfficeReferenceError]
+  proposalAccept: [proposalId: string]
+  proposalReject: [proposalId: string]
 }>()
 
 type GridInstance = InstanceType<typeof XlsxGrid>
@@ -283,6 +305,21 @@ function openAuthoring(kind: XlsxAuthoringDialogKind) {
   authoringKind.value = kind
 }
 const effectiveReadOnly = computed(() => props.readOnly || props.controller.isEditingLocked === true || props.controller.readOnly)
+const activeProposals = computed<readonly OfficeEditProposal[]>(() =>
+  props.agentSession ? props.agentSession.pendingProposals.value : (props.proposals ?? []),
+)
+function onProposalAccept(proposalId: string) {
+  if (props.agentSession) {
+    props.agentSession.acceptProposal(proposalId)
+  }
+  emit("proposalAccept", proposalId)
+}
+function onProposalReject(proposalId: string) {
+  if (props.agentSession) {
+    props.agentSession.rejectProposal(proposalId)
+  }
+  emit("proposalReject", proposalId)
+}
 const selectionMode = computed(() => props.selectionMode)
 const gridElement = computed<HTMLElement | null>(() => gridRef.value?.scrollContainer ?? null)
 const generatedDocumentId = `xlsx-surface-${typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`

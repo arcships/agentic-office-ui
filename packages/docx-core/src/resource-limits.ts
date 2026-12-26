@@ -43,7 +43,7 @@ export const DEFAULT_DOCX_RUNTIME_LIMITS: Readonly<DocxRuntimeLimits> = Object.f
   maxXmlBytes: 256 * MIB,
   maxSingleXmlBytes: 200 * MIB,
   maxXmlDepth: 256,
-  maxXmlAttributeBytes: 1 * MIB,
+  maxXmlAttributeBytes: 4 * MIB,
   maxTextNodeBytes: 16 * MIB,
   maxRelationships: 100_000,
   maxSingleImageBytes: 25 * MIB,

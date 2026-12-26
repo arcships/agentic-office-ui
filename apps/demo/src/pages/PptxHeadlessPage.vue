@@ -2,7 +2,7 @@
   <div class="pptx-headless-demo">
     <header class="pptx-headless-demo__header">
       <div>
-        <h2>PowerPoint 最小组合验证</h2>
+        <h1>PowerPoint 最小组合验证</h1>
         <p>本页不使用 PptxViewer，只组合文档、播放和舞台三个公开接口。</p>
       </div>
       <label class="pptx-headless-demo__upload">
@@ -124,7 +124,7 @@ async function onStageClick(event: MouseEvent): Promise<void> {
 <style scoped>
 .pptx-headless-demo { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; padding: 18px 24px 24px; }
 .pptx-headless-demo__header { align-items: center; display: flex; gap: 24px; justify-content: space-between; }
-.pptx-headless-demo__header h2 { font-size: 20px; margin: 0 0 4px; }
+.pptx-headless-demo__header h1 { font-size: 20px; margin: 0 0 4px; }
 .pptx-headless-demo__header p,
 .pptx-headless-demo__status { color: var(--muted-foreground); font-size: 13px; margin: 0; }
 .pptx-headless-demo__upload { background: var(--primary); border-radius: 8px; color: var(--primary-foreground); cursor: pointer; font-size: 13px; font-weight: 600; padding: 8px 12px; }
@@ -134,8 +134,28 @@ async function onStageClick(event: MouseEvent): Promise<void> {
 .pptx-headless-demo__controls button:disabled { cursor: default; opacity: 0.45; }
 .pptx-headless-demo__stage-wrap { align-items: center; background: #18181b; border-radius: 10px; display: flex; flex: 1; justify-content: center; min-height: 480px; overflow: hidden; }
 .pptx-headless-demo__stage { inline-size: min(100%, 1280px); max-block-size: 100%; padding: 0; }
-.pptx-headless-demo__second { align-items: center; background: #27272a; display: flex; gap: 10px; min-height: 220px; padding: 10px; }
-.pptx-headless-demo__second .pptx-headless-demo__stage { flex: 1; max-block-size: 240px; }
+.pptx-headless-demo__second {
+  align-items: center;
+  background: #27272a;
+  border-radius: 10px;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  height: 240px;
+  max-height: 240px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 10px;
+}
+.pptx-headless-demo__second .pptx-headless-demo__stage {
+  aspect-ratio: 16 / 9;
+  block-size: 100%;
+  flex: 0 1 auto;
+  inline-size: auto;
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
 @media (max-width: 640px) {
   .pptx-headless-demo { padding: 12px; }
   .pptx-headless-demo__header { align-items: flex-start; flex-direction: column; }

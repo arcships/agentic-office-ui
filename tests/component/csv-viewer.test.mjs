@@ -455,9 +455,10 @@ test("empty, recoverable parse, fatal parse and loading match the reference stat
     onError: (error) => recoveredErrors.push(error),
   });
   try {
-    assert.equal(recovered.component.value.getState().status, "ready");
-    assert.equal(recoveredErrors.length, 0, "Papa recovery keeps rows visible");
-    assert.equal(cellAt(recovered.host, 0, 0)?.getAttribute("title"), "unclosed,2");
+    assert.ok(byTestId(recovered.host, "csv-error"));
+    assert.equal(recovered.component.value.getState().status, "error");
+    assert.equal(recovered.component.value.getState().error.code, "PARSE_ERROR");
+    assert.equal(recoveredErrors.at(-1)?.code, "PARSE_ERROR");
   } finally {
     recovered.cleanup();
   }

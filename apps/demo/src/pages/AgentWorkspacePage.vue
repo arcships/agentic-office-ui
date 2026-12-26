@@ -1,0 +1,1281 @@
+<template>
+  <div class="workspace" data-testid="agent-workspace-page">
+    <header class="workspace__header">
+      <div class="workspace__title">
+        <h1>Agentic Office Workspace</h1>
+        <p>统一四格式工作台：可视化对象引用、L1 内存 Agent 工具调用、修订差异审阅、手动编辑与本地字节无损往返验证。</p>
+      </div>
+      <div class="workspace__header-actions">
+        <div class="workspace__tabs" role="tablist" aria-label="Document format">
+          <button
+            v-for="tab in formatTabs"
+            :key="tab.id"
+            type="button"
+            role="tab"
+            :aria-selected="activeFormat === tab.id"
+            :class="['workspace__tab', { 'workspace__tab--active': activeFormat === tab.id }]"
+            :data-testid="`workspace-tab-${tab.id}`"
+            @click="switchFormat(tab.id)"
+          >
+            {{ tab.label }}
+          </button>
+        </div>
+        <label class="workspace__upload">
+          <span>打开本地文件</span>
+          <input
+            type="file"
+            :accept="activeAccept"
+            data-testid="workspace-file-input"
+            @change="onLocalFileChange"
+          />
+        </label>
+      </div>
+    </header>
+
+    <div class="workspace__status-strip">
+      <span><strong>格式：</strong><code data-testid="workspace-active-format">{{ activeFormat.toUpperCase() }}</code></span>
+      <span><strong>文件：</strong><span data-testid="workspace-active-file">{{ activeFileName }}</span></span>
+      <span><strong>状态：</strong><span data-testid="workspace-status" role="status">{{ statusMessage }}</span></span>
+      <span v-if="lastSavedInfo" data-testid="workspace-saved-info">
+        <strong>最近导出：</strong>{{ lastSavedInfo.byteLength }} bytes · <code>{{ lastSavedInfo.hash }}</code>
+      </span>
+      <span class="workspace__ref-chip" data-testid="workspace-active-ref">
+        <strong>引用目标：</strong>{{ activeRefLabel }}
+      </span>
+    </div>
+
+    <div class="workspace__body">
+      <section class="workspace__canvas product-surface" aria-label="Document workspace canvas" data-testid="workspace-canvas">
+        <DocxEditorViewer
+          v-if="activeFormat === 'docx'"
+          :editor="docxEditor"
+          :editable="true"
+          revision-display="inline"
+          :show-toolbar="true"
+          :show-find="true"
+          :show-comment-tools="true"
+          :is-dark="isDark"
+          style="height: 100%;"
+        />
+
+        <XlsxViewer
+          v-else-if="activeFormat === 'xlsx' && xlsxController"
+          :key="xlsxMountKey"
+          :controller="xlsxController"
+          :agent-session="xlsxAgent"
+          :is-dark="isDark"
+          chrome-variant="editor"
+          :show-default-toolbar="true"
+          :show-ribbon="true"
+          :show-formula-bar="true"
+          :show-status-bar="true"
+          height="100%"
+        />
+
+        <PptxEditor
+          v-else-if="activeFormat === 'pptx'"
+          ref="pptxEditorRef"
+          :key="pptxMountKey"
+          :source="pptxSource"
+          :file-name="pptxFileName"
+          :is-dark="isDark"
+          height="100%"
+          :initial-zoom="0.68"
+          @save="onPptxSave"
+          @error="onChildError"
+        />
+
+        <PdfEditor
+          v-else-if="activeFormat === 'pdf' && pdfSrc"
+          ref="pdfEditorRef"
+          :key="pdfMountKey"
+          :src="pdfSrc"
+          :url-policy="pdfUrlPolicy"
+          :file-name="pdfFileName"
+          default-zoom="fit-width"
+          default-mode="annotate"
+          annotation-author="Agent Workspace"
+          :is-dark="isDark"
+          class="workspace__pdf-editor"
+          @document-load-success="onPdfLoaded"
+          @document-load-error="onPdfError"
+        />
+
+        <div v-else class="workspace__loading">正在初始化 {{ activeFormat.toUpperCase() }} 编辑器…</div>
+      </section>
+
+      <aside class="workspace__sidebar" aria-label="Agent Console and Proposal Review">
+        <section class="workspace__panel">
+          <div class="workspace__panel-head">
+            <h2>Agent 审阅与历史</h2>
+            <span class="workspace__badge" data-testid="workspace-pending-count">
+              {{ activePendingProposals.length }} pending
+            </span>
+          </div>
+          <div class="workspace__mode-row">
+            <label>
+              <span>应用模式</span>
+              <select v-model="applyMode" data-testid="workspace-apply-mode">
+                <option value="review">Review (提案审阅)</option>
+                <option value="immediate">Immediate (直接应用)</option>
+              </select>
+            </label>
+            <div class="workspace__btn-group">
+              <button
+                type="button"
+                class="workspace__btn"
+                :disabled="!activeCanUndo"
+                data-testid="workspace-undo"
+                @click="handleUndo"
+              >
+                撤销
+              </button>
+              <button
+                type="button"
+                class="workspace__btn"
+                :disabled="!activeCanRedo"
+                data-testid="workspace-redo"
+                @click="handleRedo"
+              >
+                重做
+              </button>
+            </div>
+          </div>
+          <div class="workspace__btn-group">
+            <button
+              type="button"
+              class="workspace__btn workspace__btn--primary"
+              :disabled="activePendingProposals.length === 0"
+              data-testid="workspace-accept-all"
+              @click="handleAcceptAll"
+            >
+              全部接受
+            </button>
+            <button
+              type="button"
+              class="workspace__btn"
+              :disabled="activePendingProposals.length === 0"
+              data-testid="workspace-reject-all"
+              @click="handleRejectAll"
+            >
+              全部拒绝
+            </button>
+          </div>
+        </section>
+
+        <section class="workspace__panel">
+          <div class="workspace__panel-head">
+            <h2>引用目标选择器</h2>
+            <button
+              type="button"
+              class="workspace__btn workspace__btn--xs"
+              data-testid="workspace-clear-ref"
+              @click="clearReference"
+            >
+              清除
+            </button>
+          </div>
+          <div class="workspace__quick-grid">
+            <button
+              v-for="preset in currentRefPresets"
+              :key="preset.label"
+              type="button"
+              class="workspace__chip"
+              :class="{ 'workspace__chip--active': activeRefLabel === preset.label }"
+              :data-testid="`workspace-ref-${preset.id}`"
+              @click="pinReference(preset.label, preset.tool, preset.args)"
+            >
+              {{ preset.label }}
+            </button>
+          </div>
+        </section>
+
+        <section class="workspace__panel">
+          <div class="workspace__panel-head">
+            <h2>快捷 L1 Agent 动作</h2>
+          </div>
+          <div class="workspace__quick-grid">
+            <button
+              v-for="action in currentQuickActions"
+              :key="action.id"
+              type="button"
+              class="workspace__btn workspace__btn--xs"
+              :disabled="isRunningTool"
+              :data-testid="`workspace-quick-${action.id}`"
+              @click="runQuickAction(action)"
+            >
+              {{ action.label }}
+            </button>
+          </div>
+        </section>
+
+        <section class="workspace__panel">
+          <div class="workspace__panel-head">
+            <h2>工具 / 脚本控制台</h2>
+          </div>
+          <label class="workspace__field">
+            <span>工具名称</span>
+            <select v-model="selectedToolName" data-testid="workspace-tool-select" @change="applyToolTemplate">
+              <option v-for="tool in activeToolDefinitions" :key="tool.name" :value="tool.name">
+                {{ tool.name }}{{ tool.readOnly ? " (read)" : "" }}
+              </option>
+            </select>
+          </label>
+          <label class="workspace__field">
+            <span>参数 JSON</span>
+            <textarea
+              v-model="toolArgsJson"
+              rows="5"
+              spellcheck="false"
+              data-testid="workspace-tool-args"
+            />
+          </label>
+          <button
+            type="button"
+            class="workspace__btn workspace__btn--primary"
+            :disabled="isRunningTool || !selectedToolName"
+            data-testid="workspace-run-tool"
+            @click="runConsoleTool"
+          >
+            {{ isRunningTool ? "执行中…" : "执行 L1 Agent 工具" }}
+          </button>
+        </section>
+
+        <section class="workspace__panel workspace__panel--scroll">
+          <div class="workspace__panel-head">
+            <h2>待审阅提案</h2>
+          </div>
+          <div v-if="activePendingProposals.length === 0" class="workspace__empty">
+            暂无待审阅提案。执行任意修改类 Agent 工具后可在此处逐项接受或拒绝回滚。
+          </div>
+          <article
+            v-for="proposal in activePendingProposals"
+            :key="proposal.id"
+            class="workspace__proposal"
+            :data-testid="`workspace-proposal-${proposal.id}`"
+          >
+            <div class="workspace__proposal-summary">{{ proposal.summary }}</div>
+            <div v-if="proposal.beforePreview || proposal.afterPreview" class="workspace__proposal-diff">
+              <span class="workspace__diff-before">{{ proposal.beforePreview || "—" }}</span>
+              <span>→</span>
+              <span class="workspace__diff-after">{{ proposal.afterPreview || "—" }}</span>
+            </div>
+            <div class="workspace__btn-group">
+              <button
+                type="button"
+                class="workspace__btn workspace__btn--xs workspace__btn--primary"
+                data-testid="workspace-proposal-accept"
+                @click="handleAcceptProposal(proposal.id)"
+              >
+                接受
+              </button>
+              <button
+                type="button"
+                class="workspace__btn workspace__btn--xs"
+                data-testid="workspace-proposal-reject"
+                @click="handleRejectProposal(proposal.id)"
+              >
+                拒绝
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="workspace__panel">
+          <div class="workspace__panel-head">
+            <h2>持久化与字节往返验证</h2>
+          </div>
+          <div class="workspace__btn-group">
+            <button
+              type="button"
+              class="workspace__btn"
+              :disabled="isRunningTool"
+              data-testid="workspace-save-local"
+              @click="handleSaveLocal"
+            >
+              Save to Local
+            </button>
+            <button
+              type="button"
+              class="workspace__btn workspace__btn--primary"
+              :disabled="isRunningTool"
+              data-testid="workspace-reload-saved"
+              @click="handleReloadSavedBytes"
+            >
+              Reload Saved Bytes
+            </button>
+          </div>
+          <div v-if="lastToolOutput" class="workspace__log" data-testid="workspace-tool-output">
+            <pre>{{ lastToolOutput }}</pre>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
+import { useRoute } from "vue-router"
+import type {
+  OfficeAgentToolDefinition,
+  OfficeEditApplyMode,
+  OfficeEditProposal,
+  OfficeEditableSession,
+  OfficeFormat,
+} from "@arcships/office-interaction"
+import { createBlankDocumentModel } from "@arcships/docx-core"
+import { DocxEditorViewer, useDocxAgentSession, useDocxEditor } from "@arcships/vue-docx"
+import {
+  useXlsxAgentSession,
+  useXlsxViewerController,
+  XlsxViewer,
+  type XlsxAgentSession,
+} from "@arcships/vue-xlsx"
+import type { XlsxViewerController } from "@arcships/xlsx-core"
+import { PptxEditor } from "@arcships/vue-pptx"
+import { PdfEditor } from "@arcships/vue-pdf"
+import { readDemoTheme } from "../lib/demo-visual-settings"
+
+interface QuickAction {
+  id: string
+  label: string
+  tool: string
+  args: Record<string, unknown>
+}
+
+interface RefPreset {
+  id: string
+  label: string
+  tool: string
+  args: Record<string, unknown>
+}
+
+const DEFAULT_SAMPLES: Record<OfficeFormat, { path: string; name: string; accept: string }> = {
+  docx: {
+    path: "/samples/invoice-table.docx",
+    name: "invoice-table.docx",
+    accept: ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  },
+  xlsx: {
+    path: "/samples/sales-table.xlsx",
+    name: "sales-table.xlsx",
+    accept: ".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  },
+  pptx: {
+    path: "/samples/deck-structure.pptx",
+    name: "deck-structure.pptx",
+    accept: ".pptx,.pptm,application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  },
+  pdf: {
+    path: "/samples/pdf-acroform-annotations.pdf",
+    name: "pdf-acroform-annotations.pdf",
+    accept: ".pdf,application/pdf",
+  },
+}
+
+const formatTabs: Array<{ id: OfficeFormat; label: string }> = [
+  { id: "docx", label: "DOCX" },
+  { id: "xlsx", label: "XLSX" },
+  { id: "pptx", label: "PPTX" },
+  { id: "pdf", label: "PDF" },
+]
+
+const REF_PRESETS: Record<OfficeFormat, RefPreset[]> = {
+  docx: [
+    { id: "p0", label: "Paragraph #0", tool: "replace_paragraph_text", args: { nodeIndex: 0, text: "[Agent Revised] Invoice Summary" } },
+    { id: "t0", label: "Table #0", tool: "read_table", args: { tableIndex: 0 } },
+  ],
+  xlsx: [
+    { id: "a1d5", label: "Range A1:D5", tool: "read_range", args: { range: "A1:D5" } },
+    { id: "f2", label: "Cell F2", tool: "write_cells", args: { cells: [{ cell: "F2", value: "=SUM(B2:B5)" }] } },
+  ],
+  pptx: [
+    { id: "slide1", label: "Slide 1", tool: "read_slide", args: { slideIndex: 0 } },
+    { id: "audit", label: "Deck Audit", tool: "audit_layout", args: {} },
+  ],
+  pdf: [
+    { id: "p1", label: "Page 1 Text", tool: "read_page_text", args: { pageIndex: 0 } },
+    { id: "fields", label: "Form Fields", tool: "list_form_fields", args: {} },
+  ],
+}
+
+const QUICK_ACTIONS: Record<OfficeFormat, QuickAction[]> = {
+  docx: [
+    { id: "outline", label: "读取大纲", tool: "read_document_outline", args: {} },
+    { id: "read-p0", label: "读取段落 0", tool: "read_paragraphs", args: { startIndex: 0, count: 3 } },
+    { id: "replace-p0", label: "修订段落 0", tool: "replace_paragraph_text", args: { nodeIndex: 0, text: "Updated by Agent Workspace" } },
+    { id: "format-bold", label: "加粗段落 0", tool: "format_text_range", args: { nodeIndex: 0, bold: true } },
+    { id: "comment", label: "添加批注", tool: "add_comment", args: { nodeIndex: 0, text: "Please double-check totals." } },
+    { id: "insert-p", label: "插入段落", tool: "insert_paragraph", args: { afterNodeIndex: 0, text: "Inserted note from L1 Agent." } },
+  ],
+  xlsx: [
+    { id: "summary", label: "工作簿摘要", tool: "read_workbook_summary", args: {} },
+    { id: "read-a1", label: "读取 A1:D5", tool: "read_range", args: { range: "A1:D5" } },
+    { id: "write-formula", label: "写入公式", tool: "write_cells", args: { cells: [{ cell: "G1", value: "Agent Total" }, { cell: "G2", formula: "=SUM(B2:B5)" }] } },
+    { id: "format-hdr", label: "表头加粗", tool: "format_range", args: { range: "G1:G1", bold: true } },
+    { id: "freeze", label: "冻结首行", tool: "set_freeze_panes", args: { row: 1, col: 0 } },
+    { id: "comment", label: "添加批注", tool: "add_comment", args: { cell: "G2", text: "Auto-computed by Agent" } },
+  ],
+  pptx: [
+    { id: "outline", label: "读取大纲", tool: "read_deck_outline", args: {} },
+    { id: "audit", label: "布局审计", tool: "audit_layout", args: {} },
+    { id: "add-slide", label: "新增幻灯片", tool: "add_slide", args: { backgroundColor: "#F8FAFC", speakerNotes: "Added by Agent Workspace" } },
+    { id: "add-text", label: "添加文本框", tool: "add_textbox", args: { slideId: "", text: "Key Highlight: +24% YoY", box: { x: 762000, y: 1524000, width: 4572000, height: 914400 }, fontSize: 24, bold: true } },
+    {
+      id: "land-pages",
+      label: "生成 2 页",
+      tool: "land_generated_pages",
+      args: {
+        pages: [
+          {
+            elements: [
+              { type: "textbox", text: "Agenda", box: { x: 609600, y: 457200, width: 7924800, height: 685800 }, fontSize: 32, bold: true, role: "title" },
+              { type: "textbox", text: "Context · Metrics · Next steps", box: { x: 609600, y: 1371600, width: 7924800, height: 1371600 }, fontSize: 18 },
+            ],
+          },
+          {
+            elements: [
+              { type: "textbox", text: "Metrics", box: { x: 609600, y: 457200, width: 7924800, height: 685800 }, fontSize: 32, bold: true, role: "title" },
+              { type: "textbox", text: "500/500 readable · Zero eval sandbox", box: { x: 609600, y: 1371600, width: 7924800, height: 1371600 }, fontSize: 18 },
+            ],
+          },
+        ],
+      },
+    },
+    { id: "script", label: "运行布局脚本", tool: "run_layout_script", args: { slideId: "", script: "const els = findElements({}); if (els.length > 0) { moveBy(els[0].id, 0, 0); }" } },
+  ],
+  pdf: [
+    { id: "outline", label: "读取大纲", tool: "read_pdf_outline", args: {} },
+    { id: "fields", label: "读取表单域", tool: "list_form_fields", args: {} },
+    { id: "annots", label: "列出批注", tool: "list_annotations", args: { pageIndex: 0 } },
+    { id: "comment", label: "添加审阅注记", tool: "add_review_comment", args: { pageIndex: 0, x: 72, y: 72, contents: "Agent review note" } },
+    { id: "freetext", label: "添加文本框", tool: "insert_free_text", args: { pageIndex: 0, rect: { x: 72, y: 110, width: 220, height: 34 }, contents: "Approved in workspace" } },
+    { id: "redact", label: "标记脱敏", tool: "mark_redaction", args: { pageIndex: 0, rect: { x: 72, y: 160, width: 140, height: 22 }, overlayText: "REDACTED" } },
+  ],
+}
+
+const route = useRoute()
+const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  const nextDark = readDemoTheme() === "dark"
+  if (isDark.value !== nextDark) {
+    isDark.value = nextDark
+    docxEditor.setDocumentTheme(nextDark ? "dark" : "light")
+  }
+})
+const activeFormat = ref<OfficeFormat>("docx")
+const applyMode = ref<OfficeEditApplyMode>("review")
+const statusMessage = ref("正在初始化工作台…")
+const activeRefLabel = ref("未选择")
+const selectedToolName = ref("")
+const toolArgsJson = ref("{}")
+const lastToolOutput = ref("")
+const isRunningTool = ref(false)
+const lastSavedInfo = ref<{ byteLength: number; hash: string } | null>(null)
+const stateTick = ref(0)
+
+// Format-specific editor & session state
+const docxSourceBytes = shallowRef<Uint8Array | undefined>(undefined)
+const docxFileName = ref(DEFAULT_SAMPLES.docx.name)
+const docxEditor = useDocxEditor({
+  starterModel: createBlankDocumentModel(),
+  initialFileName: DEFAULT_SAMPLES.docx.name,
+  initialDocumentTheme: isDark.value ? "dark" : "light",
+  initialShowTrackedChanges: true,
+  initialRevisionDisplay: "inline",
+})
+const docxAgent = useDocxAgentSession(docxEditor, {
+  sourceBytes: () => docxSourceBytes.value,
+  fileName: docxFileName.value,
+  defaultMode: "review",
+  defaultAuthor: "Agent",
+})
+
+const xlsxMountKey = ref(0)
+const xlsxFileName = ref(DEFAULT_SAMPLES.xlsx.name)
+const xlsxBuffer = shallowRef<ArrayBuffer | undefined>(undefined)
+const xlsxController = shallowRef<XlsxViewerController | null>(null)
+const xlsxAgent = shallowRef<XlsxAgentSession | null>(null)
+
+const pptxMountKey = ref(0)
+const pptxSource = shallowRef<File | Uint8Array | null>(null)
+const pptxFileName = ref(DEFAULT_SAMPLES.pptx.name)
+const pptxEditorRef = ref<InstanceType<typeof PptxEditor> | null>(null)
+
+const pdfMountKey = ref(0)
+const pdfSrc = ref<string | null>(null)
+const pdfFileName = ref(DEFAULT_SAMPLES.pdf.name)
+const pdfEditorRef = ref<InstanceType<typeof PdfEditor> | null>(null)
+const pdfUrlPolicy = {
+  baseUrl: globalThis.location.href,
+  allowRelativeUrl: true,
+  allowedProtocols: [globalThis.location.protocol, "blob:"],
+  allowedOrigins: [globalThis.location.origin],
+  allowHttpOnLocalhost: true,
+}
+let activePdfObjectUrl: string | null = null
+
+const activeAccept = computed(() => DEFAULT_SAMPLES[activeFormat.value].accept)
+const activeFileName = computed(() => {
+  if (activeFormat.value === "docx") return docxFileName.value
+  if (activeFormat.value === "xlsx") return xlsxFileName.value
+  if (activeFormat.value === "pptx") return pptxFileName.value
+  return pdfFileName.value
+})
+const currentRefPresets = computed(() => REF_PRESETS[activeFormat.value])
+const currentQuickActions = computed(() => QUICK_ACTIONS[activeFormat.value])
+
+function getActiveSession(): OfficeEditableSession<OfficeFormat> | null {
+  if (activeFormat.value === "docx") return docxAgent as OfficeEditableSession<OfficeFormat>
+  if (activeFormat.value === "xlsx") return (xlsxAgent.value as OfficeEditableSession<OfficeFormat> | null)
+  if (activeFormat.value === "pptx") return (pptxEditorRef.value?.agentSession as OfficeEditableSession<OfficeFormat> | undefined) ?? null
+  if (activeFormat.value === "pdf") return (pdfEditorRef.value?.agentSession as OfficeEditableSession<OfficeFormat> | undefined) ?? null
+  return null
+}
+
+let sessionUnsub: (() => void) | null = null
+function resubscribeActiveSession(): void {
+  sessionUnsub?.()
+  sessionUnsub = null
+  const session = getActiveSession()
+  if (session) {
+    sessionUnsub = session.subscribe(() => {
+      stateTick.value += 1
+    })
+  }
+  stateTick.value += 1
+  syncToolSelection()
+}
+
+const activeSessionState = computed(() => {
+  void stateTick.value
+  const session = getActiveSession()
+  return session?.getState() ?? {
+    format: activeFormat.value,
+    isDirty: false,
+    canUndo: false,
+    canRedo: false,
+    pendingProposals: [] as readonly OfficeEditProposal[],
+  }
+})
+
+const activePendingProposals = computed<readonly OfficeEditProposal[]>(() => activeSessionState.value.pendingProposals)
+const activeCanUndo = computed(() => activeSessionState.value.canUndo)
+const activeCanRedo = computed(() => activeSessionState.value.canRedo)
+
+const activeToolDefinitions = computed<readonly OfficeAgentToolDefinition[]>(() => {
+  void stateTick.value
+  return getActiveSession()?.getAgentTools() ?? []
+})
+
+function syncToolSelection(): void {
+  const tools = activeToolDefinitions.value
+  if (tools.length === 0) return
+  if (!tools.some((t) => t.name === selectedToolName.value)) {
+    const firstQuick = QUICK_ACTIONS[activeFormat.value][0]
+    selectedToolName.value = firstQuick?.tool ?? tools[0].name
+    toolArgsJson.value = JSON.stringify(firstQuick?.args ?? {}, null, 2)
+  }
+}
+
+function applyToolTemplate(): void {
+  const match = QUICK_ACTIONS[activeFormat.value].find((a) => a.tool === selectedToolName.value)
+  const templateArgs = match ? resolveActionArgs(match.tool, match.args) : resolveActionArgs(selectedToolName.value, {})
+  toolArgsJson.value = JSON.stringify(templateArgs, null, 2)
+}
+
+function mountXlsxFromBuffer(buffer: ArrayBuffer, fileName: string): void {
+  xlsxBuffer.value = buffer
+  xlsxFileName.value = fileName
+  const ctrl = useXlsxViewerController({
+    file: buffer,
+    fileName,
+    useWorker: false,
+    readOnly: false,
+    urlPolicy: {
+      baseUrl: globalThis.location.href,
+      allowedProtocols: ["https:"],
+      allowedOrigins: [globalThis.location.origin],
+      allowHttpOnLocalhost: true,
+    },
+  })
+  const agent = useXlsxAgentSession(ctrl, { fileName })
+  xlsxController.value = ctrl
+  xlsxAgent.value = agent
+  xlsxMountKey.value += 1
+  if (activeFormat.value === "xlsx") {
+    resubscribeActiveSession()
+  }
+}
+
+function setPdfBlobUrl(bytes: Uint8Array, fileName: string): void {
+  if (activePdfObjectUrl) {
+    URL.revokeObjectURL(activePdfObjectUrl)
+    activePdfObjectUrl = null
+  }
+  const exactCopy = new Uint8Array(bytes.byteLength)
+  exactCopy.set(bytes)
+  const blob = new Blob([exactCopy.buffer], { type: "application/pdf" })
+  activePdfObjectUrl = URL.createObjectURL(blob)
+  pdfFileName.value = fileName
+  pdfSrc.value = activePdfObjectUrl
+  pdfMountKey.value += 1
+}
+
+async function fetchSampleBytes(format: OfficeFormat): Promise<Uint8Array> {
+  const sample = DEFAULT_SAMPLES[format]
+  const response = await fetch(sample.path)
+  if (!response.ok) throw new Error(`HTTP ${response.status} loading ${sample.path}`)
+  return new Uint8Array(await response.arrayBuffer())
+}
+
+async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, fileName: string): Promise<void> {
+  const copy = new Uint8Array(bytes.byteLength)
+  copy.set(bytes)
+  if (format === "docx") {
+    docxSourceBytes.value = copy
+    docxFileName.value = fileName
+    const file = new File([copy.buffer], fileName, {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    })
+    await docxEditor.importDocxFile(file)
+    docxEditor.setShowTrackedChanges(true)
+    docxEditor.setRevisionDisplay("inline")
+    docxAgent.syncFromController()
+  } else if (format === "xlsx") {
+    mountXlsxFromBuffer(copy.buffer, fileName)
+  } else if (format === "pptx") {
+    pptxFileName.value = fileName
+    pptxSource.value = new File([copy.buffer], fileName, {
+      type: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    })
+    pptxMountKey.value += 1
+  } else {
+    setPdfBlobUrl(copy, fileName)
+  }
+  stateTick.value += 1
+}
+
+const loadedFormats = new Set<OfficeFormat>()
+async function ensureFormatLoaded(format: OfficeFormat): Promise<void> {
+  if (loadedFormats.has(format)) {
+    resubscribeActiveSession()
+    return
+  }
+  statusMessage.value = `正在加载示例 ${DEFAULT_SAMPLES[format].name}…`
+  try {
+    const bytes = await fetchSampleBytes(format)
+    await loadBytesIntoFormat(format, bytes, DEFAULT_SAMPLES[format].name)
+    loadedFormats.add(format)
+    statusMessage.value = `已就绪：${DEFAULT_SAMPLES[format].name}`
+  } catch (error) {
+    statusMessage.value = `加载失败：${error instanceof Error ? error.message : String(error)}`
+  } finally {
+    setTimeout(resubscribeActiveSession, 50)
+  }
+}
+
+function switchFormat(format: OfficeFormat): void {
+  activeFormat.value = format
+  activeRefLabel.value = "未选择"
+  lastSavedInfo.value = null
+  lastToolOutput.value = ""
+  selectedToolName.value = ""
+  void ensureFormatLoaded(format)
+}
+
+async function onLocalFileChange(event: Event): Promise<void> {
+  const file = (event.target as HTMLInputElement).files?.[0]
+  if (!file) return
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    await loadBytesIntoFormat(activeFormat.value, bytes, file.name)
+    loadedFormats.add(activeFormat.value)
+    statusMessage.value = `已打开本地文件 ${file.name}（${bytes.byteLength} 字节）`
+    setTimeout(resubscribeActiveSession, 50)
+  } catch (error) {
+    statusMessage.value = `打开失败：${error instanceof Error ? error.message : String(error)}`
+  }
+}
+
+function pinReference(label: string, tool: string, args: Record<string, unknown>): void {
+  activeRefLabel.value = label
+  selectedToolName.value = tool
+  toolArgsJson.value = JSON.stringify(args, null, 2)
+  statusMessage.value = `已固定引用目标：${label}`
+}
+
+function clearReference(): void {
+  activeRefLabel.value = "未选择"
+}
+
+async function executeTool(tool: string, args: Record<string, unknown>): Promise<void> {
+  const session = getActiveSession()
+  if (!session) {
+    statusMessage.value = "当前编辑器尚未就绪"
+    return
+  }
+  isRunningTool.value = true
+  try {
+    const result = await session.applyAgentTransaction(
+      { calls: [{ tool, args }], description: `Workspace: ${tool}` },
+      { mode: applyMode.value, author: "Agent" },
+    )
+    lastToolOutput.value = JSON.stringify(result, null, 2)
+    const first = result.results[0]
+    if (first?.ok) {
+      const pendingProposals = result.proposals.filter((proposal) => proposal.status === "pending")
+      statusMessage.value = applyMode.value === "review" && pendingProposals.length > 0
+        ? `${tool} 已生成 ${pendingProposals.length} 条待审阅提案`
+        : `${tool} 执行成功（${applyMode.value}）`
+    } else {
+      statusMessage.value = `${tool} 失败：${first?.error ?? "unknown error"}`
+    }
+    stateTick.value += 1
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    statusMessage.value = `工具异常：${message}`
+    lastToolOutput.value = JSON.stringify({ ok: false, error: message }, null, 2)
+  } finally {
+    isRunningTool.value = false
+  }
+}
+
+function resolveActionArgs(tool: string, baseArgs: Record<string, unknown>): Record<string, unknown> {
+  const args = JSON.parse(JSON.stringify(baseArgs)) as Record<string, unknown>
+  if (activeFormat.value === "pptx" && (tool === "add_textbox" || tool === "add_shape" || tool === "add_table" || tool === "run_layout_script")) {
+    const activeSlideId =
+      pptxEditorRef.value?.editor.activeSlide.value?.id ??
+      pptxEditorRef.value?.getDeck().slides[0]?.id
+    if (activeSlideId && !args.slideId) {
+      args.slideId = activeSlideId
+    }
+  }
+  return args
+}
+
+function runQuickAction(action: QuickAction): void {
+  const resolvedArgs = resolveActionArgs(action.tool, action.args)
+  selectedToolName.value = action.tool
+  toolArgsJson.value = JSON.stringify(resolvedArgs, null, 2)
+  void executeTool(action.tool, resolvedArgs)
+}
+
+function runConsoleTool(): void {
+  try {
+    const parsed = JSON.parse(toolArgsJson.value || "{}")
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("参数必须是 JSON 对象")
+    }
+    const resolvedArgs = resolveActionArgs(selectedToolName.value, parsed as Record<string, unknown>)
+    toolArgsJson.value = JSON.stringify(resolvedArgs, null, 2)
+    void executeTool(selectedToolName.value, resolvedArgs)
+  } catch (error) {
+    statusMessage.value = `JSON 解析失败：${error instanceof Error ? error.message : String(error)}`
+  }
+}
+
+function handleAcceptProposal(proposalId: string): void {
+  const ok = getActiveSession()?.acceptProposal(proposalId)
+  statusMessage.value = ok ? `已接受提案 ${proposalId}` : `无法接受提案 ${proposalId}`
+  stateTick.value += 1
+}
+
+function handleRejectProposal(proposalId: string): void {
+  const ok = getActiveSession()?.rejectProposal(proposalId)
+  statusMessage.value = ok ? `已拒绝并回滚提案 ${proposalId}` : `无法拒绝提案 ${proposalId}`
+  stateTick.value += 1
+}
+
+function handleAcceptAll(): void {
+  const count = getActiveSession()?.acceptAllProposals() ?? 0
+  statusMessage.value = `已接受 ${count} 条提案`
+  stateTick.value += 1
+}
+
+function handleRejectAll(): void {
+  const count = getActiveSession()?.rejectAllProposals() ?? 0
+  statusMessage.value = `已拒绝并回滚 ${count} 条提案`
+  stateTick.value += 1
+}
+
+function handleUndo(): void {
+  const ok = getActiveSession()?.undo()
+  statusMessage.value = ok ? "已撤销" : "没有可撤销的操作"
+  stateTick.value += 1
+}
+
+function handleRedo(): void {
+  const ok = getActiveSession()?.redo()
+  statusMessage.value = ok ? "已重做" : "没有可重做的操作"
+  stateTick.value += 1
+}
+
+async function sha256Short(bytes: Uint8Array): Promise<string> {
+  if (!globalThis.crypto?.subtle) return `${bytes.byteLength}b`
+  const copy = new Uint8Array(bytes.byteLength)
+  copy.set(bytes)
+  const digest = await globalThis.crypto.subtle.digest("SHA-256", copy.buffer)
+  return Array.from(new Uint8Array(digest).slice(0, 4))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")
+}
+
+async function handleSaveLocal(): Promise<void> {
+  const session = getActiveSession()
+  if (!session) return
+  isRunningTool.value = true
+  try {
+    const res = await session.saveToLocal({ fileName: activeFileName.value })
+    const bytes = await session.toBytes()
+    const hash = await sha256Short(bytes)
+    lastSavedInfo.value = { byteLength: res.byteLength, hash }
+    statusMessage.value = `已保存 ${res.fileName}（${res.byteLength} bytes, ${res.method}）`
+  } catch (error) {
+    statusMessage.value = `保存失败：${error instanceof Error ? error.message : String(error)}`
+  } finally {
+    isRunningTool.value = false
+  }
+}
+
+async function handleReloadSavedBytes(): Promise<void> {
+  const session = getActiveSession()
+  if (!session) return
+  isRunningTool.value = true
+  try {
+    const format = activeFormat.value
+    const bytes = await session.toBytes({
+      mode: format === "pdf" ? "rewrite" : "preserve",
+    })
+    const hash = await sha256Short(bytes)
+    lastSavedInfo.value = { byteLength: bytes.byteLength, hash }
+    await loadBytesIntoFormat(format, bytes, activeFileName.value)
+    statusMessage.value = `已重新加载保存后的字节（${bytes.byteLength} bytes · sha256:${hash}）`
+    setTimeout(resubscribeActiveSession, 80)
+  } catch (error) {
+    statusMessage.value = `往返验证失败：${error instanceof Error ? error.message : String(error)}`
+  } finally {
+    isRunningTool.value = false
+  }
+}
+
+function onPptxSave(result: { method: string; byteLength: number; fileName: string }): void {
+  statusMessage.value = `PPTX 已导出 ${result.fileName}（${result.byteLength} bytes, ${result.method}）`
+}
+
+function onChildError(error: Error): void {
+  statusMessage.value = `错误：${error.message}`
+}
+
+function onPdfLoaded(info: { numPages: number }): void {
+  statusMessage.value = `PDF 已就绪（${info.numPages} 页）`
+  resubscribeActiveSession()
+}
+
+function onPdfError(message: string): void {
+  statusMessage.value = `PDF 加载失败：${message}`
+}
+
+watch(pptxEditorRef, () => {
+  if (activeFormat.value === "pptx") resubscribeActiveSession()
+})
+
+watch(pdfEditorRef, () => {
+  if (activeFormat.value === "pdf") resubscribeActiveSession()
+})
+
+onMounted(() => {
+  void ensureFormatLoaded("docx")
+})
+
+onBeforeUnmount(() => {
+  sessionUnsub?.()
+  if (activePdfObjectUrl) {
+    URL.revokeObjectURL(activePdfObjectUrl)
+    activePdfObjectUrl = null
+  }
+})
+</script>
+
+<style scoped>
+.workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  height: calc(100dvh - 88px);
+  max-height: calc(100dvh - 88px);
+  min-height: 540px;
+  overflow: hidden;
+  padding: 12px 18px 14px;
+}
+
+.workspace__header {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: space-between;
+}
+
+.workspace__title h1 {
+  font-size: 20px;
+  margin: 0 0 2px;
+}
+
+.workspace__title p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  margin: 0;
+}
+
+.workspace__header-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workspace__tabs {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+}
+
+.workspace__tab {
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+}
+
+.workspace__tab--active {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.workspace__upload {
+  background: var(--primary);
+  border-radius: var(--radius);
+  color: var(--primary-foreground);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+}
+
+.workspace__upload input {
+  display: none;
+}
+
+.workspace__status-strip {
+  align-items: center;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 8px 16px;
+  padding: 7px 12px;
+}
+
+.workspace__status-strip code {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--foreground);
+  padding: 1px 5px;
+}
+
+.workspace__ref-chip {
+  color: var(--foreground);
+  margin-left: auto;
+}
+
+.workspace__body {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace__canvas {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Keep canvas-level proposal highlights unobtrusive and prevent adjacent
+   floating cards from overlapping each other or covering slide/cell text.
+   Full proposal details & Accept/Reject buttons stay always visible in the
+   sidebar list, and expand inline when hovering or focusing a highlight. */
+.workspace__canvas :deep(.xlsx-proposal-overlay__box) {
+  z-index: 1;
+}
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:hover),
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:focus-within) {
+  z-index: 40;
+}
+.workspace__canvas :deep(.xlsx-proposal-overlay__card) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  z-index: 41;
+}
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:hover .xlsx-proposal-overlay__card),
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:focus-within .xlsx-proposal-overlay__card),
+.workspace__canvas :deep(.xlsx-proposal-overlay__card--expanded) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.workspace__canvas :deep(.pptx-editor-proposal-badge) {
+  max-inline-size: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  z-index: 40;
+}
+.workspace__canvas :deep([data-proposal-pending="true"]:hover > .pptx-editor-proposal-badge),
+.workspace__canvas :deep([data-proposal-pending="true"]:focus-within > .pptx-editor-proposal-badge),
+.workspace__canvas :deep(.pptx-editor-proposal-badge:hover),
+.workspace__canvas :deep(.pptx-editor-proposal-badge:focus-within) {
+  max-inline-size: 320px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.workspace__pdf-editor {
+  height: 100%;
+}
+
+.workspace__loading {
+  align-items: center;
+  color: var(--muted-foreground);
+  display: flex;
+  height: 100%;
+  justify-content: center;
+}
+
+.workspace__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.workspace__panel {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.workspace__panel--scroll {
+  flex: 0 0 auto;
+  max-height: 320px;
+  min-height: 110px;
+  overflow: auto;
+}
+
+.workspace__panel-head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.workspace__panel-head h2 {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.workspace__badge {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+.workspace__mode-row {
+  align-items: flex-end;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.workspace__mode-row label,
+.workspace__field {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.workspace__field select,
+.workspace__field textarea,
+.workspace__mode-row select {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 7px;
+}
+
+.workspace__field textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+}
+
+.workspace__btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.workspace__quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.workspace__btn,
+.workspace__chip {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  color: var(--foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 10px;
+}
+
+.workspace__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.workspace__btn--xs,
+.workspace__chip {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+.workspace__btn--primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.workspace__chip--active {
+  background: var(--muted);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+.workspace__empty {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.workspace__proposal {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+
+.workspace__proposal-summary {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.workspace__proposal-diff {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.workspace__diff-before {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.workspace__diff-after {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.workspace__log {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  max-height: 120px;
+  overflow: auto;
+  padding: 6px;
+}
+
+.workspace__log pre {
+  font-size: 11px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 1080px) {
+  .workspace {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .workspace__body {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .workspace__canvas {
+    height: 600px;
+  }
+
+  .workspace__sidebar {
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+</style>
