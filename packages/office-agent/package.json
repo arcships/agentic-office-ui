@@ -1,0 +1,96 @@
+{
+  "name": "@arcships/office-agent",
+  "version": "0.10.0",
+  "license": "Apache-2.0",
+  "description": "Browser-native headless Office Agent runtime, JSON-RPC/MCP bridge, LLM tool adapters, and multi-transport connectors for DOCX, XLSX, PPTX, PDF, and OFD",
+  "keywords": [
+    "office",
+    "agent",
+    "mcp",
+    "webmcp",
+    "json-rpc",
+    "docx",
+    "xlsx",
+    "pptx",
+    "pdf",
+    "ofd",
+    "browser"
+  ],
+  "homepage": "https://github.com/arcships/agentic-office-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arcships/agentic-office-ui.git",
+    "directory": "packages/office-agent"
+  },
+  "bugs": {
+    "url": "https://github.com/arcships/agentic-office-ui/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "import": "./dist/protocol.js",
+      "default": "./dist/protocol.js"
+    },
+    "./transports": {
+      "types": "./dist/transports.d.ts",
+      "import": "./dist/transports.js",
+      "default": "./dist/transports.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "prepack": "pnpm run build",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit"
+  },
+  "dependencies": {
+    "@arcships/office-interaction": "^0.10.0"
+  },
+  "peerDependencies": {
+    "@arcships/docx-core": "^0.10.0",
+    "@arcships/xlsx-core": "^0.10.0",
+    "@arcships/pptx-core": "^0.10.0",
+    "@arcships/ofd-core": "^0.10.0",
+    "@arcships/vue-pdf": "^0.10.0"
+  },
+  "peerDependenciesMeta": {
+    "@arcships/docx-core": {
+      "optional": true
+    },
+    "@arcships/xlsx-core": {
+      "optional": true
+    },
+    "@arcships/pptx-core": {
+      "optional": true
+    },
+    "@arcships/ofd-core": {
+      "optional": true
+    },
+    "@arcships/vue-pdf": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
