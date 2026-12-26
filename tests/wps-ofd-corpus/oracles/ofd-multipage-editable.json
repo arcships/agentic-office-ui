@@ -1,0 +1,48 @@
+{
+  "id": "ofd-multipage-editable",
+  "oracleSource": "spec-analytical",
+  "pageCount": 3,
+  "pages": [
+    {
+      "pageIndex": 0,
+      "widthMm": 210,
+      "heightMm": 297,
+      "texts": [
+        "第1页：无签章可编辑正文（支持原位改字）",
+        "原始条款：本项目交付周期为 30 个工作日。"
+      ],
+      "pathCount": 0,
+      "imageCount": 1
+    },
+    {
+      "pageIndex": 1,
+      "widthMm": 210,
+      "heightMm": 297,
+      "texts": [
+        "第2页：贝塞尔矢量图形演示"
+      ],
+      "pathCount": 1,
+      "imageCount": 0
+    },
+    {
+      "pageIndex": 2,
+      "widthMm": 210,
+      "heightMm": 297,
+      "texts": [
+        "第3页：结论与批注验证页"
+      ],
+      "pathCount": 0,
+      "imageCount": 0
+    }
+  ],
+  "seals": [],
+  "expectedAnnotations": [
+    {
+      "id": "AN_1",
+      "type": "Highlight",
+      "pageIndex": 0,
+      "remark": "请核对交付周期条款"
+    }
+  ],
+  "allowDirectTextEdit": true
+}

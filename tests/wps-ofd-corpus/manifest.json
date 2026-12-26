@@ -1,0 +1,1042 @@
+{
+  "version": 1,
+  "root": "tests/wps-ofd-corpus/files",
+  "oracleRoot": "tests/wps-ofd-corpus/oracles",
+  "containsSensitiveData": false,
+  "generator": "scripts/fixtures/generate-wps-ofd-corpus.py",
+  "seed": 20261226,
+  "entries": [
+    {
+      "id": "ofd-einvoice-vat",
+      "file": "ofd-einvoice-vat.ofd",
+      "category": "ofd",
+      "kind": "positive",
+      "bytes": 5093,
+      "sha256": "09d96c5dc0ccf6067e338bd9212a88c1ad3bb191555c83fc93742c4a49d95821",
+      "declaredExtension": ".ofd",
+      "actualContainer": "zip-ofd",
+      "expectedDetection": {
+        "family": "ofd",
+        "format": "ofd"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "ofd",
+      "oracleFile": "ofd-einvoice-vat.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ofd:gbt-33190",
+        "ofd:custom-tags",
+        "ofd:cgtransform",
+        "ofd:seseal-png"
+      ],
+      "alternateStandardExport": "pdf"
+    },
+    {
+      "id": "ofd-gov-redheader-sealed",
+      "file": "ofd-gov-redheader-sealed.ofd",
+      "category": "ofd",
+      "kind": "positive",
+      "bytes": 5999,
+      "sha256": "ca38be2d32349158fc1b0a15293840706508672f215f7a728bb06692d1cca5dd",
+      "declaredExtension": ".ofd",
+      "actualContainer": "zip-ofd",
+      "expectedDetection": {
+        "family": "ofd",
+        "format": "ofd"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "ofd",
+      "oracleFile": "ofd-gov-redheader-sealed.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ofd:gbt-33190",
+        "ofd:template-page",
+        "ofd:red-header",
+        "ofd:outlines",
+        "ofd:attachments",
+        "ofd:seseal-sub-ofd"
+      ],
+      "alternateStandardExport": "pdf"
+    },
+    {
+      "id": "ofd-multipage-editable",
+      "file": "ofd-multipage-editable.ofd",
+      "category": "ofd",
+      "kind": "positive",
+      "bytes": 4022,
+      "sha256": "1fe7299c4eb0d8c325af77519b81a5102d8a8b56298aacd0847ac2ddaf5636e2",
+      "declaredExtension": ".ofd",
+      "actualContainer": "zip-ofd",
+      "expectedDetection": {
+        "family": "ofd",
+        "format": "ofd"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "ofd",
+      "oracleFile": "ofd-multipage-editable.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ofd:unsigned-editable",
+        "ofd:image-png",
+        "ofd:bezier-path",
+        "ofd:annotations"
+      ],
+      "alternateStandardExport": "pdf"
+    },
+    {
+      "id": "ofd-ctm-transform-stress",
+      "file": "ofd-ctm-transform-stress.ofd",
+      "category": "ofd",
+      "kind": "positive",
+      "bytes": 1469,
+      "sha256": "69bbcd982baa51bf73a9db396bf7f032f705e05134e337bf62d480d73898e792",
+      "declaredExtension": ".ofd",
+      "actualContainer": "zip-ofd",
+      "expectedDetection": {
+        "family": "ofd",
+        "format": "ofd"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "ofd",
+      "oracleFile": "ofd-ctm-transform-stress.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ofd:ctm-scale-translate",
+        "ofd:ctm-rotation",
+        "ofd:clips"
+      ],
+      "alternateStandardExport": "pdf"
+    },
+    {
+      "id": "wps-xlsx-dispimg-catalog",
+      "file": "wps-xlsx-dispimg-catalog.xlsx",
+      "category": "wps-ooxml",
+      "kind": "positive",
+      "bytes": 7737,
+      "sha256": "4d06f9edef7dea2b306e441207dcf78b81bbc4b8236752e4287ffa3de78fc82f",
+      "declaredExtension": ".xlsx",
+      "actualContainer": "zip-ooxml-xlsx",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "xlsx"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "wps-xlsx-dispimg-catalog.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "wps:cellimages-xml",
+        "wps:dispimg",
+        "xlsx:formulas",
+        "xlsx:merged-cells",
+        "xlsx:floating-image"
+      ]
+    },
+    {
+      "id": "wps-docx-gov-official",
+      "file": "wps-docx-gov-official.docx",
+      "category": "wps-ooxml",
+      "kind": "positive",
+      "bytes": 3084,
+      "sha256": "feba1151b30c0e7f6c676560cd779fd83e5c56996447b3572e4dbbe3ab9f3d35",
+      "declaredExtension": ".docx",
+      "actualContainer": "zip-ooxml-docx",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "docx"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "wps-docx-gov-official.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "wps:kso-build-ver",
+        "docx:gbt-9704-redheader",
+        "docx:docgrid-22x28",
+        "docx:vml-line",
+        "wps:txbx"
+      ]
+    },
+    {
+      "id": "wps-docx-shapes-group",
+      "file": "wps-docx-shapes-group.docx",
+      "category": "wps-ooxml",
+      "kind": "positive",
+      "bytes": 3291,
+      "sha256": "0bbc805a966f0bd5c89f9252b8a34b4c67f0105c4b03625c9e01b9bc110ed225",
+      "declaredExtension": ".docx",
+      "actualContainer": "zip-ooxml-docx",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "docx"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "wps-docx-shapes-group.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "wps:kso-build-ver",
+        "wps:wgp-group-shape",
+        "docx:table",
+        "docx:comments"
+      ]
+    },
+    {
+      "id": "wps-pptx-kso-smartlayout",
+      "file": "wps-pptx-kso-smartlayout.pptx",
+      "category": "wps-ooxml",
+      "kind": "positive",
+      "bytes": 8300,
+      "sha256": "a261758ab3630028c39b8cc9b472c12d11205fafe6d62e7d0e7a21660f0ba7f4",
+      "declaredExtension": ".pptx",
+      "actualContainer": "zip-ooxml-pptx",
+      "expectedDetection": {
+        "family": "pptx",
+        "format": "pptx"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "pptx",
+      "oracleFile": "wps-pptx-kso-smartlayout.json",
+      "oracleSource": "powerpoint-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "wps:kso-build-ver",
+        "pptx:timing-animation",
+        "pptx:table",
+        "pptx:image"
+      ]
+    },
+    {
+      "id": "legacy-wps-finance",
+      "file": "legacy-wps-finance.et",
+      "category": "legacy-et",
+      "kind": "positive",
+      "bytes": 26624,
+      "sha256": "3619af02c26ad098c0e840b4dd1a29a64350c42c0eb549e6ec31697334830669",
+      "declaredExtension": ".et",
+      "actualContainer": "ole2-cfb-biff8",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "et"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "legacy-wps-finance.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:biff8",
+        "wps:ext-et",
+        "xlsx:formulas",
+        "xlsx:cjk-text"
+      ]
+    },
+    {
+      "id": "legacy-wps-template",
+      "file": "legacy-wps-template.ett",
+      "category": "legacy-et",
+      "kind": "positive",
+      "bytes": 25600,
+      "sha256": "f2861d18867ac7a68c58065d55f5da985681956f69a96521a4c77a6c5680f21c",
+      "declaredExtension": ".ett",
+      "actualContainer": "ole2-cfb-biff8",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "ett"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "legacy-wps-template.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:biff8",
+        "wps:ext-ett",
+        "xlsx:formulas",
+        "xlsx:cjk-text"
+      ]
+    },
+    {
+      "id": "legacy-wps-notice",
+      "file": "legacy-wps-notice.wps",
+      "category": "legacy-wps",
+      "kind": "positive",
+      "bytes": 29696,
+      "sha256": "9a01885828263cfe596f3bac7d48657ea04b28659e78b2d1fe0fc4babd80758d",
+      "declaredExtension": ".wps",
+      "actualContainer": "ole2-cfb-msdoc",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "wps"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "legacy-wps-notice.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:ms-doc",
+        "wps:ext-wps",
+        "docx:table",
+        "docx:cjk-text"
+      ]
+    },
+    {
+      "id": "legacy-wps-letterhead",
+      "file": "legacy-wps-letterhead.wpt",
+      "category": "legacy-wps",
+      "kind": "positive",
+      "bytes": 29184,
+      "sha256": "d08f30889efdba322daa0f85ef24d775bdf810c4c696e8a50324155c7de6fd3f",
+      "declaredExtension": ".wpt",
+      "actualContainer": "ole2-cfb-msdoc",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "wpt"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "legacy-wps-letterhead.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:ms-doc",
+        "wps:ext-wpt",
+        "docx:table",
+        "docx:cjk-text"
+      ]
+    },
+    {
+      "id": "legacy-wps-roadmap",
+      "file": "legacy-wps-roadmap.dps",
+      "category": "legacy-dps",
+      "kind": "positive",
+      "bytes": 305152,
+      "sha256": "9d6b9dfad6ae40330be43d3d69651132dbc91d7e1ff86e27f2dca6f454983ad5",
+      "declaredExtension": ".dps",
+      "actualContainer": "ole2-cfb-msppt",
+      "expectedDetection": {
+        "family": "pptx",
+        "format": "dps"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "pptx",
+      "oracleFile": "legacy-wps-roadmap.json",
+      "oracleSource": "powerpoint-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:ms-ppt",
+        "wps:ext-dps",
+        "pptx:shapes",
+        "pptx:cjk-text"
+      ]
+    },
+    {
+      "id": "legacy-wps-pitch",
+      "file": "legacy-wps-pitch.dpt",
+      "category": "legacy-dps",
+      "kind": "positive",
+      "bytes": 306176,
+      "sha256": "1b7d765643add4d901c2b914ffe9ea24ed20933c694352934d0e11f622198e32",
+      "declaredExtension": ".dpt",
+      "actualContainer": "ole2-cfb-msppt",
+      "expectedDetection": {
+        "family": "pptx",
+        "format": "dpt"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "pptx",
+      "oracleFile": "legacy-wps-pitch.json",
+      "oracleSource": "powerpoint-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:ms-ppt",
+        "wps:ext-dpt",
+        "pptx:shapes",
+        "pptx:cjk-text"
+      ]
+    },
+    {
+      "id": "disguised-ooxml-as-wps",
+      "file": "disguised-ooxml-as-wps.wps",
+      "category": "disguised-and-negative",
+      "kind": "disguised",
+      "bytes": 2381,
+      "sha256": "dc64160739f26261a0b7b6d760dd6f1b23809bb6307da0174895419d9d9139b4",
+      "declaredExtension": ".wps",
+      "actualContainer": "zip-ooxml-docx",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "docx"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "disguised-ooxml-as-wps.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "zip:ooxml-docx"
+      ]
+    },
+    {
+      "id": "disguised-ooxml-as-et",
+      "file": "disguised-ooxml-as-et.et",
+      "category": "disguised-and-negative",
+      "kind": "disguised",
+      "bytes": 7728,
+      "sha256": "89aea338a0f304417f32ff59370f3f5f04553309dca10081e2f036cb11170079",
+      "declaredExtension": ".et",
+      "actualContainer": "zip-ooxml-xlsx",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "xlsx"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "disguised-ooxml-as-et.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "wps:dispimg",
+        "wps:cellimages-xml"
+      ]
+    },
+    {
+      "id": "disguised-ole2-as-xlsx",
+      "file": "disguised-ole2-as-xlsx.xlsx",
+      "category": "disguised-and-negative",
+      "kind": "disguised",
+      "bytes": 25600,
+      "sha256": "a2e13aa8737d07f7e9c6543282615666dff5c6028e3a7851b6662d4db386ce47",
+      "declaredExtension": ".xlsx",
+      "actualContainer": "ole2-cfb-biff8",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "xls"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "disguised-ole2-as-xlsx.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "ole2:biff8"
+      ]
+    },
+    {
+      "id": "negative-wps-cloud-pointer",
+      "file": "negative-wps-cloud-pointer.kdoc",
+      "category": "disguised-and-negative",
+      "kind": "negative",
+      "bytes": 203,
+      "sha256": "9515e74cbe1fae7d1e2cfd69686d4628d0bba0cb0c8cc7ab4f43e573dbaa6082",
+      "declaredExtension": ".kdoc",
+      "actualContainer": "wps-cloud-json",
+      "expectedDetection": null,
+      "expectedErrorCode": "WPS_CLOUD_POINTER",
+      "targetStandardExport": null,
+      "oracleFile": "negative-wps-cloud-pointer.json",
+      "oracleSource": "synthetic-negative",
+      "gates": [
+        "G0",
+        "G5"
+      ],
+      "features": [
+        "negative:cloud-pointer"
+      ]
+    },
+    {
+      "id": "negative-ole2-encrypted",
+      "file": "negative-ole2-encrypted.wps",
+      "category": "disguised-and-negative",
+      "kind": "negative",
+      "bytes": 9728,
+      "sha256": "e7cb291a8a250221a478d0e5dd334cdb5427135869ef5a886a864301d1a47626",
+      "declaredExtension": ".wps",
+      "actualContainer": "ole2-cfb-encrypted",
+      "expectedDetection": null,
+      "expectedErrorCode": "PASSWORD_REQUIRED",
+      "targetStandardExport": null,
+      "oracleFile": "negative-ole2-encrypted.json",
+      "oracleSource": "synthetic-negative",
+      "gates": [
+        "G0",
+        "G5"
+      ],
+      "features": [
+        "negative:encrypted-cfb"
+      ]
+    },
+    {
+      "id": "negative-cfb-fat-loop",
+      "file": "negative-cfb-fat-loop.et",
+      "category": "disguised-and-negative",
+      "kind": "negative",
+      "bytes": 3072,
+      "sha256": "13c3aed70d6a4ec8de71c3237abff97746e68906b5eb58009a671191b3b14193",
+      "declaredExtension": ".et",
+      "actualContainer": "ole2-cfb-corrupt",
+      "expectedDetection": null,
+      "expectedErrorCode": "CORRUPT_CFB",
+      "targetStandardExport": null,
+      "oracleFile": "negative-cfb-fat-loop.json",
+      "oracleSource": "synthetic-negative",
+      "gates": [
+        "G0",
+        "G5"
+      ],
+      "features": [
+        "negative:cyclic-fat-chain"
+      ]
+    },
+    {
+      "id": "legacy-ms-word97",
+      "file": "legacy-ms-word97.doc",
+      "category": "legacy-ms-97",
+      "kind": "positive",
+      "bytes": 29696,
+      "sha256": "e8bd166abdb7d96468e704d15394c401e9b0f7bb9a833302a1461dc14c5e27b9",
+      "declaredExtension": ".doc",
+      "actualContainer": "ole2-cfb-msdoc",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "doc"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "legacy-ms-word97.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:ms-doc",
+        "docx:table",
+        "docx:image"
+      ]
+    },
+    {
+      "id": "legacy-ms-powerpoint97",
+      "file": "legacy-ms-powerpoint97.ppt",
+      "category": "legacy-ms-97",
+      "kind": "positive",
+      "bytes": 304128,
+      "sha256": "e738c10384344e1867fb869cdc4207f193c0fa295ee6a0fafa4754130319b901",
+      "declaredExtension": ".ppt",
+      "actualContainer": "ole2-cfb-msppt",
+      "expectedDetection": {
+        "family": "pptx",
+        "format": "ppt"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "pptx",
+      "oracleFile": "legacy-ms-powerpoint97.json",
+      "oracleSource": "powerpoint-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "ole2:ms-ppt",
+        "pptx:image"
+      ]
+    },
+    {
+      "id": "office-rtf-contract",
+      "file": "office-rtf-contract.rtf",
+      "category": "rtf-and-erp",
+      "kind": "positive",
+      "bytes": 92825,
+      "sha256": "692d5513a79b9adaba51815bd0b9cdd986ebbe7673f37cce7d13b63baeeb0b1f",
+      "declaredExtension": ".rtf",
+      "actualContainer": "text-rtf",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "rtf"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "office-rtf-contract.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "rtf:cjk-gbk",
+        "rtf:table",
+        "rtf:pict"
+      ]
+    },
+    {
+      "id": "disguised-rtf-as-doc",
+      "file": "disguised-rtf-as-doc.doc",
+      "category": "rtf-and-erp",
+      "kind": "disguised",
+      "bytes": 53771,
+      "sha256": "5df6755f29153495ee3289e1abf819176d2b347a244e6786273fee74c64b92e5",
+      "declaredExtension": ".doc",
+      "actualContainer": "text-rtf",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "rtf"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "disguised-rtf-as-doc.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "rtf:cjk-gbk"
+      ]
+    },
+    {
+      "id": "disguised-html-table-as-xls",
+      "file": "disguised-html-table-as-xls.xls",
+      "category": "rtf-and-erp",
+      "kind": "disguised",
+      "bytes": 870,
+      "sha256": "265aa6371810bd599eb8ec5253a208562580a3ca8a66b715c14cbee162374c1a",
+      "declaredExtension": ".xls",
+      "actualContainer": "text-html-excel",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "html-xls"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "disguised-html-table-as-xls.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "erp:html-table",
+        "xlsx:formulas"
+      ]
+    },
+    {
+      "id": "disguised-mhtml-as-doc",
+      "file": "disguised-mhtml-as-doc.doc",
+      "category": "rtf-and-erp",
+      "kind": "disguised",
+      "bytes": 78126,
+      "sha256": "c02675b3aead0712a438441322e421e184d10b5c40541808312a24b5094d0a77",
+      "declaredExtension": ".doc",
+      "actualContainer": "text-mhtml",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "mhtml"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "disguised-mhtml-as-doc.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "erp:mhtml",
+        "docx:table",
+        "docx:image"
+      ]
+    },
+    {
+      "id": "disguised-word2003xml-as-doc",
+      "file": "disguised-word2003xml-as-doc.doc",
+      "category": "rtf-and-erp",
+      "kind": "disguised",
+      "bytes": 35498,
+      "sha256": "c52a652f6eae468177378fd44b163ae5a43b39ad79a57116b85e939e3e48d101",
+      "declaredExtension": ".doc",
+      "actualContainer": "xml-word-2003",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "word-xml-2003"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "disguised-word2003xml-as-doc.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "xml:word-2003",
+        "docx:table"
+      ]
+    },
+    {
+      "id": "disguised-excel2003xml-as-xls",
+      "file": "disguised-excel2003xml-as-xls.xls",
+      "category": "rtf-and-erp",
+      "kind": "disguised",
+      "bytes": 2762,
+      "sha256": "2e5b590a6240d9772551cceaef48452b2e2184cdb21f4811165204668bbd44c1",
+      "declaredExtension": ".xls",
+      "actualContainer": "xml-excel-2003",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "excel-xml-2003"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "disguised-excel2003xml-as-xls.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "sniff:disguised-extension",
+        "xml:excel-2003",
+        "xlsx:r1c1-formula"
+      ]
+    },
+    {
+      "id": "odf-text-editable",
+      "file": "odf-text-editable.odt",
+      "category": "odf-suite",
+      "kind": "positive",
+      "bytes": 6503,
+      "sha256": "fbe46bf532cbc8d10c6405d1c3bdabbbb07cdfbb9036c2d8f68f2fb0e00ed168",
+      "declaredExtension": ".odt",
+      "actualContainer": "zip-odf-text",
+      "expectedDetection": {
+        "family": "docx",
+        "format": "odt"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "docx",
+      "oracleFile": "odf-text-editable.json",
+      "oracleSource": "word-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "odf:odt",
+        "docx:editable-upgrade"
+      ]
+    },
+    {
+      "id": "odf-spreadsheet-budget",
+      "file": "odf-spreadsheet-budget.ods",
+      "category": "odf-suite",
+      "kind": "positive",
+      "bytes": 3299,
+      "sha256": "0a7bfe0d0f7a06ca0f5ad0f5d58dea06552880651d8b12a574dc7ab869ccf9a7",
+      "declaredExtension": ".ods",
+      "actualContainer": "zip-odf-spreadsheet",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "ods"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "odf-spreadsheet-budget.json",
+      "oracleSource": "excel-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "odf:ods",
+        "odf:openformula",
+        "xlsx:merged-cells"
+      ]
+    },
+    {
+      "id": "odf-presentation-deck",
+      "file": "odf-presentation-deck.odp",
+      "category": "odf-suite",
+      "kind": "positive",
+      "bytes": 28020,
+      "sha256": "3e38a0c54cb24da76613ac1d12c7565cf9b0d040adafea2b9fb5ea934005ec11",
+      "declaredExtension": ".odp",
+      "actualContainer": "zip-odf-presentation",
+      "expectedDetection": {
+        "family": "pptx",
+        "format": "odp"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "pptx",
+      "oracleFile": "odf-presentation-deck.json",
+      "oracleSource": "powerpoint-com-16.0",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "odf:odp",
+        "pptx:image"
+      ]
+    },
+    {
+      "id": "tabular-metrics-export",
+      "file": "tabular-metrics-export.tsv",
+      "category": "odf-suite",
+      "kind": "positive",
+      "bytes": 191,
+      "sha256": "f67fd54f915fdc7456a94d0a83e13b789fdd57ef39ed9d740cbb4d888fe3190c",
+      "declaredExtension": ".tsv",
+      "actualContainer": "text-tsv",
+      "expectedDetection": {
+        "family": "xlsx",
+        "format": "tsv"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "xlsx",
+      "oracleFile": "tabular-metrics-export.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "tabular:tsv",
+        "tabular:quoted-tab"
+      ]
+    },
+    {
+      "id": "iwork-pages-with-preview",
+      "file": "iwork-pages-with-preview.pages",
+      "category": "iwork",
+      "kind": "positive",
+      "bytes": 983,
+      "sha256": "4ce2bf7b1c95d3f0ff6ef14fa5ff36c7230f9b4e51df9c3ac40eaf30a6639b57",
+      "declaredExtension": ".pages",
+      "actualContainer": "zip-iwork-preview",
+      "expectedDetection": {
+        "family": "pdf",
+        "format": "pages"
+      },
+      "expectedErrorCode": null,
+      "targetStandardExport": "pdf",
+      "oracleFile": "iwork-pages-with-preview.json",
+      "oracleSource": "spec-analytical",
+      "gates": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "features": [
+        "iwork:pages",
+        "iwork:quicklook-pdf"
+      ]
+    },
+    {
+      "id": "negative-iwork-no-preview",
+      "file": "negative-iwork-no-preview.numbers",
+      "category": "iwork",
+      "kind": "negative",
+      "bytes": 474,
+      "sha256": "3838b3b129b8a0ac5caf982e8db6c8c729ff75b47bde1eb584e559a538bd6d5a",
+      "declaredExtension": ".numbers",
+      "actualContainer": "zip-iwork-no-preview",
+      "expectedDetection": null,
+      "expectedErrorCode": "IWORK_PREVIEW_PDF_MISSING",
+      "targetStandardExport": null,
+      "oracleFile": "negative-iwork-no-preview.json",
+      "oracleSource": "synthetic-negative",
+      "gates": [
+        "G0",
+        "G5"
+      ],
+      "features": [
+        "negative:iwork-missing-preview"
+      ]
+    }
+  ]
+}

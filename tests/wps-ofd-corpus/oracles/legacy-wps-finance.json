@@ -1,0 +1,55 @@
+{
+  "id": "legacy-wps-finance",
+  "oracleSource": "excel-com-16.0",
+  "formulaCount": 7,
+  "sheets": [
+    {
+      "cells": {
+        "A1": {
+          "formula": null,
+          "displayText": "2026 年度营收明细（合成测试）",
+          "value": "2026 年度营收明细（合成测试）"
+        },
+        "D3": {
+          "formula": "=SUM(B3:C3)",
+          "displayText": "273,000.75",
+          "value": 273000.75
+        },
+        "D4": {
+          "formula": "=SUM(B4:C4)",
+          "displayText": "198,500.00",
+          "value": 198500
+        },
+        "D5": {
+          "formula": "=SUM(D3:D4)",
+          "displayText": "471,500.75",
+          "value": 471500.75
+        }
+      },
+      "name": "营收明细",
+      "mergedRanges": [
+        "A1:D1"
+      ]
+    },
+    {
+      "cells": {
+        "B3": {
+          "formula": "=(营收明细!C5-营收明细!B5)/营收明细!B5",
+          "displayText": "23.46%",
+          "value": 0.23459542
+        },
+        "B2": {
+          "formula": "=营收明细!D5",
+          "displayText": "#######",
+          "value": 471500.75
+        }
+      },
+      "name": "季度汇总",
+      "mergedRanges": []
+    }
+  ],
+  "sheetNames": [
+    "营收明细",
+    "季度汇总"
+  ]
+}

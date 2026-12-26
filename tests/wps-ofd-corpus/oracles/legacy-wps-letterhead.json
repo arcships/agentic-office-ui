@@ -1,0 +1,33 @@
+{
+  "id": "legacy-wps-letterhead",
+  "oracleSource": "word-com-16.0",
+  "pageCount": 1,
+  "paragraphs": [
+    "工作备忘录模板",
+    "1. 第一事项：核验魔数识别。",
+    "2. 第二事项：核验标准 .docx 导出。",
+    "拟稿人",
+    "测试员 A",
+    "日期",
+    "2026-12-26"
+  ],
+  "headerText": "星航示例模板页眉（.wpt）",
+  "tables": [
+    {
+      "cols": 2,
+      "rows": 2,
+      "cells": [
+        [
+          "拟稿人",
+          "测试员 A"
+        ],
+        [
+          "日期",
+          "2026-12-26"
+        ]
+      ]
+    }
+  ],
+  "imageCount": 0,
+  "footerText": "合成测试文档 · 内部评估"
+}

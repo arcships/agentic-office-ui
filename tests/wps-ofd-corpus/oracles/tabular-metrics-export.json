@@ -1,0 +1,12 @@
+{
+  "id": "tabular-metrics-export",
+  "oracleSource": "spec-analytical",
+  "rowCount": 4,
+  "columnCount": 4,
+  "headers": [
+    "指标ID",
+    "指标名称",
+    "数值",
+    "说明"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "disguised-ooxml-as-wps",
+  "oracleSource": "spec-analytical",
+  "expectedContainer": "zip-ooxml-docx",
+  "expectedText": [
+    "伪装后缀测试：实为标准 OOXML DOCX",
+    "此文件扩展名为 .wps，但底层为标准 PK ZIP WordprocessingML 文档。"
+  ]
+}

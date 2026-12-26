@@ -1,0 +1,17 @@
+{
+  "id": "wps-docx-shapes-group",
+  "oracleSource": "word-com-16.0",
+  "tableCount": 1,
+  "commentCount": 1,
+  "paragraphs": [
+    "WPS 组合图形与批注兼容样本",
+    "下方包含 wpg:wgp 组合流程图形、双列映射表与审阅批注。",
+    "/",
+    "输入格式",
+    "标准输出",
+    ".wps / .doc",
+    ".docx"
+  ],
+  "pageCount": 1,
+  "hasGroupedShapes": true
+}

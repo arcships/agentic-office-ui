@@ -1,0 +1,54 @@
+{
+  "id": "ofd-einvoice-vat",
+  "oracleSource": "spec-analytical",
+  "pageCount": 1,
+  "pages": [
+    {
+      "pageIndex": 0,
+      "widthMm": 210,
+      "heightMm": 140,
+      "texts": [
+        "电子发票（增值税专用发票）",
+        "发票号码：26112000000000123456",
+        "开票日期：2026年12月26日",
+        "购买方名称：示例云端软件股份有限公司（合成测试）",
+        "销售方名称：星航示例科技有限公司（合成测试）",
+        "软件服务 企业版年费 1项 ¥10000.00",
+        "价税合计（大写）：壹万零陆佰元整    （小写）¥10600.00"
+      ],
+      "pathCount": 1,
+      "imageCount": 0,
+      "cgTransformCount": 1
+    }
+  ],
+  "customTags": {
+    "InvoiceNo": "26112000000000123456",
+    "IssueDate": "2026-12-26",
+    "TotalExclTax": "10000.00",
+    "TaxAmount": "600.00",
+    "TotalInclTax": "10600.00"
+  },
+  "seals": [
+    {
+      "signId": "Sign_0",
+      "pictureType": "png",
+      "pageIndex": 0,
+      "boundaryMm": {
+        "x": 85,
+        "y": 6,
+        "width": 40,
+        "height": 28
+      },
+      "sealName": "星航示例科技有限公司发票专用章"
+    }
+  ],
+  "immutablePartSha256": {
+    "OFD.xml": "4f229bf0d27da516c7a16bc9ee67ea548c50534cc2f0e37c7c9852aa6f3b9b8c",
+    "Doc_0/Document.xml": "c8c307dc7250c9d12e277663974b8238f5ddfe52566225463eae43354805bc16",
+    "Doc_0/Pages/Page_0/Content.xml": "16aa820eb29d034141e51ca64935963da6d6d3be7b656961876b8e46753560c3",
+    "Doc_0/Signs/Signatures.xml": "c9d1d35f7f8622eea89a0326a3c6372224906722d11951bc5fe4c4263aff4b7d",
+    "Doc_0/Signs/Sign_0/Signature.xml": "bc808e04f93f28fa892f7d5818f2d96f6774467085fb1d32dd755839ccae19e5",
+    "Doc_0/Signs/Sign_0/Seal.esl": "964a929b6c032394ff45054e0c23909f810a0d0757113fdc8ecc59676c2c43af",
+    "Doc_0/Signs/Sign_0/SignedValue.dat": "cae83ce8a3233c58c5f0e0015d63cbd44e83ca4c05c4d2c9967735675d04f3a1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "negative-wps-cloud-pointer",
+  "oracleSource": "synthetic-negative",
+  "expectedErrorCode": "WPS_CLOUD_POINTER",
+  "maxDetectionMs": 200,
+  "attackVector": "cloud-pointer-json"
+}

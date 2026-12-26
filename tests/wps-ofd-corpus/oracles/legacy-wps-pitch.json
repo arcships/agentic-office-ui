@@ -1,0 +1,39 @@
+{
+  "id": "legacy-wps-pitch",
+  "oracleSource": "powerpoint-com-16.0",
+  "slideSizePt": {
+    "height": 405,
+    "width": 720
+  },
+  "slideCount": 2,
+  "slides": [
+    {
+      "shapes": [
+        {
+          "name": "Rounded Rectangle 1",
+          "text": "商业汇报模板（.dpt -> .pptx）",
+          "heightPt": 120,
+          "topPt": 80,
+          "widthPt": 600,
+          "leftPt": 60
+        }
+      ],
+      "imageCount": 0,
+      "index": 0
+    },
+    {
+      "shapes": [
+        {
+          "name": "TextBox 1",
+          "text": "第 2 页：关键里程碑与验收指标",
+          "heightPt": 31.5,
+          "topPt": 100,
+          "widthPt": 600,
+          "leftPt": 60
+        }
+      ],
+      "imageCount": 0,
+      "index": 1
+    }
+  ]
+}

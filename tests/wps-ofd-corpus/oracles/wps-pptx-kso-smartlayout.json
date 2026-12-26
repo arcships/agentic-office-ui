@@ -1,0 +1,96 @@
+{
+  "id": "wps-pptx-kso-smartlayout",
+  "oracleSource": "powerpoint-com-16.0",
+  "slideSizePt": {
+    "height": 540,
+    "width": 960
+  },
+  "slideCount": 3,
+  "slides": [
+    {
+      "hasTimingXml": true,
+      "shapes": [
+        {
+          "name": "Title",
+          "text": "WPS 演示兼容评测（动画保留）",
+          "heightPt": 70.87,
+          "topPt": 54,
+          "widthPt": 816,
+          "leftPt": 72
+        },
+        {
+          "name": "Body",
+          "text": "第 1 页包含入场 p:timing 动画时间树",
+          "heightPt": 110.24,
+          "topPt": 149.61,
+          "widthPt": 433.07,
+          "leftPt": 72
+        }
+      ],
+      "imageCount": 0,
+      "index": 0
+    },
+    {
+      "hasTimingXml": false,
+      "shapes": [
+        {
+          "name": "Title",
+          "text": "跨格式标准输出矩阵",
+          "heightPt": 70.87,
+          "topPt": 54,
+          "widthPt": 816,
+          "leftPt": 72
+        },
+        {
+          "name": "Body",
+          "text": "第 2 页包含原生表格",
+          "heightPt": 110.24,
+          "topPt": 149.61,
+          "widthPt": 433.07,
+          "leftPt": 72
+        },
+        {
+          "name": "SummaryTable",
+          "text": "",
+          "heightPt": 141.73,
+          "topPt": 267.72,
+          "widthPt": 816,
+          "leftPt": 72
+        }
+      ],
+      "imageCount": 0,
+      "index": 1
+    },
+    {
+      "hasTimingXml": false,
+      "shapes": [
+        {
+          "name": "Title",
+          "text": "架构图示页",
+          "heightPt": 70.87,
+          "topPt": 54,
+          "widthPt": 816,
+          "leftPt": 72
+        },
+        {
+          "name": "Body",
+          "text": "第 3 页包含内嵌 PNG 图片",
+          "heightPt": 110.24,
+          "topPt": 149.61,
+          "widthPt": 433.07,
+          "leftPt": 72
+        },
+        {
+          "name": "ArchDiagram",
+          "text": "",
+          "heightPt": 198.43,
+          "topPt": 165.35,
+          "widthPt": 330.71,
+          "leftPt": 535.43
+        }
+      ],
+      "imageCount": 1,
+      "index": 2
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "odf-presentation-deck",
+  "oracleSource": "powerpoint-com-16.0",
+  "slideSizePt": {
+    "height": 405,
+    "width": 720
+  },
+  "slideCount": 2
+}

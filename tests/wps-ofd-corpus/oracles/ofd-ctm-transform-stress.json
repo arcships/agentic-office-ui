@@ -1,0 +1,55 @@
+{
+  "id": "ofd-ctm-transform-stress",
+  "oracleSource": "spec-analytical",
+  "pageCount": 1,
+  "pages": [
+    {
+      "pageIndex": 0,
+      "widthMm": 210,
+      "heightMm": 297,
+      "texts": [
+        "CONFIDENTIAL CTM TEST"
+      ],
+      "pathCount": 1,
+      "imageCount": 0
+    }
+  ],
+  "seals": [],
+  "ctmChecks": [
+    {
+      "objectId": "11",
+      "ctm": [
+        2,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "boundaryMm": {
+        "x": 20,
+        "y": 30,
+        "width": 60,
+        "height": 40
+      },
+      "expectedCanvasRectPx96": {
+        "x": 75.59,
+        "y": 113.39,
+        "width": 226.77,
+        "height": 151.18
+      }
+    },
+    {
+      "objectId": "12",
+      "ctm": [
+        0.866025,
+        0.5,
+        -0.5,
+        0.866025,
+        10,
+        5
+      ],
+      "rotationDeg": 30.0
+    }
+  ]
+}

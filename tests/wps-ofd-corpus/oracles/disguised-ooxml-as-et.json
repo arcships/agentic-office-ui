@@ -1,0 +1,44 @@
+{
+  "id": "disguised-ooxml-as-et",
+  "oracleSource": "spec-analytical",
+  "sheetNames": [
+    "产品目录"
+  ],
+  "cellImages": [
+    {
+      "id": "ID_DISG_001",
+      "mediaPath": "xl/media/image1.png",
+      "formulaCells": [
+        "B3"
+      ],
+      "mode": 1
+    },
+    {
+      "id": "ID_DISG_002",
+      "mediaPath": "xl/media/image2.png",
+      "formulaCells": [
+        "B4"
+      ],
+      "mode": 0
+    },
+    {
+      "id": "ID_DISG_003",
+      "mediaPath": "xl/media/image3.png",
+      "formulaCells": [
+        "B5"
+      ],
+      "mode": 1
+    }
+  ],
+  "expectedFormulas": {
+    "E3": 1600.0,
+    "E4": 600.0,
+    "E5": 425.0,
+    "C6": 19,
+    "E6": 2625.0
+  },
+  "mergedRanges": [
+    "A1:E1"
+  ],
+  "floatingImageCount": 1
+}

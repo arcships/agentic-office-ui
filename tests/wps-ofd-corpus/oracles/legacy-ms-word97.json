@@ -1,0 +1,27 @@
+{
+  "id": "legacy-ms-word97",
+  "oracleSource": "word-com-16.0",
+  "tables": [
+    {
+      "rows": 3,
+      "cols": 3
+    }
+  ],
+  "paragraphs": [
+    "Microsoft Word 97-2003 测试文档",
+    "第一条：正文与表格",
+    "本文件为真实 Word COM 保存的标准 .doc 格式（OLE2 [MS-DOC]）。",
+    "列A",
+    "列B",
+    "列C",
+    "项1",
+    "100",
+    "通过",
+    "项2",
+    "200",
+    "通过",
+    "\u0001"
+  ],
+  "pageCount": 1,
+  "imageCount": 1
+}

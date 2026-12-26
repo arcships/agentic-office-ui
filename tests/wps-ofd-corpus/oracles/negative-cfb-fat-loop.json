@@ -1,0 +1,11 @@
+{
+  "id": "negative-cfb-fat-loop",
+  "oracleSource": "synthetic-negative",
+  "expectedErrorCode": "CORRUPT_CFB",
+  "maxDetectionMs": 50,
+  "attackVector": "cyclic-fat-chain",
+  "cycleSectors": [
+    0,
+    1
+  ]
+}
