@@ -80,7 +80,7 @@ function formatCustomPreview(pattern: string): string {
   // Strip bracketed locale/color tokens like `[$-407]` or `[Red]`.
   const cleaned = primarySection.replace(/\[[^\]]*\]/g, "");
   // Extract literal quoted chunks as placeholders so numeric token matching
-  // does not get confused by characters inside quotes (e.g. `" 元"`).
+  // does not get confused by characters inside quotes (e.g. `" USD"`).
   const literals: string[] = [];
   const tokenized = cleaned.replace(/"([^"]*)"/g, (_match, text: string) => {
     const idx = literals.length;
@@ -114,7 +114,7 @@ function formatCustomPreview(pattern: string): string {
 /**
  * Renders a representative value with the chosen format, for the dialog's
  * preview line. Custom numeric patterns format a representative sample value
- * (e.g. `#,##0.00" 元"` -> `1,234.50 元`) instead of repeating the raw code.
+ * (e.g. `#,##0.00" USD"` -> `1,234.50 USD`) instead of repeating the raw code.
  */
 export function buildNumberFormatPreview(options: XlsxNumberFormatOptions) {
   const decimals = clampNumberFormatDecimals(options.decimals);

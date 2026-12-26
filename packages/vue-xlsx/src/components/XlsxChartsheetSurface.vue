@@ -93,10 +93,13 @@ function onChartElementDoubleClick(selection: XlsxChartElementSelection): void {
 }
 .xlsx-chartsheet__chart {
   align-items: center;
+  aspect-ratio: 16 / 9;
   display: flex;
   height: 100%;
   justify-content: center;
+  margin: auto;
   max-height: 100%;
+  max-width: 100%;
   min-height: 0;
   min-width: 0;
   overflow: hidden;

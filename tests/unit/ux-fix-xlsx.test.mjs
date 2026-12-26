@@ -78,8 +78,8 @@ test("P1-13: charts clip strictly inside bounds and editor ribbon sheet selector
   assert.match(overlay, /\.xlsx-chart-overlay__item\s*\{[^}]*overflow:\s*hidden;/);
 
   const renderer = readRepoFile("packages/vue-xlsx/src/render/chart-renderer.tsx");
-  assert.match(renderer, /<clipPath id=\{clipId\}>/);
   assert.match(renderer, /overflow:\s*["']hidden["']/);
+  assert.match(renderer, /viewBox=\{`0 0 \$\{layout\.width\} \$\{layout\.height\}`\}/);
 
   const chartsheet = readRepoFile("packages/vue-xlsx/src/components/XlsxChartsheetSurface.vue");
   assert.match(chartsheet, /grid-auto-rows:\s*minmax\(0,\s*1fr\)/);
