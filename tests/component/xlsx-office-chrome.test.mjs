@@ -436,8 +436,8 @@ test("sheet tabs resolve their palette from the shared theme and tokens", async 
     );
     assert.match(
       SHEET_TABS_SOURCE,
-      /\.xlsx-sheettabs__list \{[^}]*color: color-mix\(in oklab, var\(--office-muted-foreground\) 72%/,
-      "inactive tabs use the muted token at the reference alpha",
+      /\.xlsx-sheettabs__list \{[^}]*color: var\(--office-muted-foreground\);/,
+      "inactive tabs use the full muted-foreground token for WCAG AA contrast",
     );
     tabs.at(-1).props.onClick();
     await vue.nextTick();

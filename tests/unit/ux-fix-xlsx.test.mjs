@@ -175,3 +175,51 @@ test("P2: linear fill-handle helpers, custom format preview, editor pressed stat
     /hasIncompleteWorkerChartSnapshot\(snapshot\)\)\s*\{\s*revokeWorkerSnapshotObjectUrls\(snapshot\);/,
   );
 });
+
+test("Polish: Shift+Arrow preserves selection anchor for full 2x3 -> 3x2 Transpose", () => {
+  const grid = readRepoFile("packages/vue-xlsx/src/components/XlsxGrid.vue");
+  assert.match(
+    grid,
+    /function resolveKeyboardExtendAnchor\(/,
+    "XlsxGrid must retain a fixed anchor across repeated Shift+Arrow presses",
+  );
+  assert.match(
+    grid,
+    /function moveCell\([\s\S]*?const anchor = resolveKeyboardExtendAnchor\(current\);[\s\S]*?props\.controller\.selectRange\(\{ start: anchor, end: cell \}\);/,
+    "moveCell must extend from the fixed anchor across repeated Shift+Arrow presses (e.g. A1 -> C2)",
+  );
+  assert.match(
+    grid,
+    /function moveSelectionTo\([\s\S]*?const fixedAnchor = resolveKeyboardExtendAnchor\(anchor\);[\s\S]*?props\.controller\.selectRange\(\{ start: fixedAnchor, end: target \}\);/,
+    "moveSelectionTo must extend from the fixed selection anchor instead of resetting start to activeCell",
+  );
+});
+
+test("Polish: Clipboard read/readText are guarded against NotAllowedError pageerrors", () => {
+  const clipboard = readRepoFile("packages/vue-xlsx/src/composables/clipboard.ts");
+  const readMatches = [...clipboard.matchAll(/navigator\.clipboard\.read\(\)/g)];
+  const readTextMatches = [...clipboard.matchAll(/navigator\.clipboard\.readText\(\)/g)];
+  assert.ok(readMatches.length >= 2);
+  assert.ok(readTextMatches.length >= 2);
+  for (const match of [...readMatches, ...readTextMatches]) {
+    const preceding = clipboard.slice(Math.max(0, match.index - 220), match.index);
+    assert.match(preceding, /\btry\s*\{/, `clipboard call at index ${match.index} must be inside try/catch`);
+  }
+});
+
+test("Polish: range highlight layer exposes formula refs, context menu honors size overrides, cross-sheet chart paste defaults to A1", () => {
+  const highlightLayer = readRepoFile("packages/vue-xlsx/src/components/XlsxRangeHighlightLayer.vue");
+  assert.match(highlightLayer, /useFormulaReferenceEditing/);
+  assert.match(highlightLayer, /formulaEditingHighlights/);
+
+  const contextMenu = readRepoFile("packages/vue-xlsx/src/components/XlsxContextMenu.vue");
+  assert.match(contextMenu, /colWidthOverridesPx/);
+  assert.match(contextMenu, /rowHeightOverridesPx/);
+  assert.match(contextMenu, /if \(!insideSelection\)/);
+
+  const drawingClipboard = readRepoFile("packages/vue-xlsx/src/composables/drawing-clipboard.ts");
+  assert.match(
+    drawingClipboard,
+    /const targetCell = ctx\.activeCell\.value \?\? ctx\.selection\.value\?\.start \?\? \{ row: 0, col: 0 \};/,
+  );
+});

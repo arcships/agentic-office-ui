@@ -37,6 +37,12 @@ import {
   rangeHighlightStyle,
   type RangeHighlightSegment,
 } from "./range-highlight-geometry";
+import { collectFormulaReferences } from "../composables/formula-reference-highlight";
+import {
+  createNamedRangeResolver,
+  isReferenceOnActiveSheet,
+  useFormulaReferenceEditing,
+} from "../composables/useFormulaReferenceEditing";
 import { rangeToA1 } from "../composables/selection";
 
 const props = defineProps<{
@@ -48,6 +54,8 @@ const props = defineProps<{
 }>();
 
 const layerStyle = gridBodyLayerStyle;
+const formulaReferenceEditing = useFormulaReferenceEditing(props.controller);
+const resolveFormulaReferenceName = createNamedRangeResolver(props.controller);
 
 const layout = computed(() => createRangeHighlightLayout(
   props.controller.activeSheet,
@@ -58,8 +66,32 @@ const layout = computed(() => createRangeHighlightLayout(
 
 const activeSheetIndex = computed(() => props.controller.activeSheetIndex);
 
+const formulaEditingHighlights = computed<XlsxRangeHighlight[]>(() => {
+  if (!formulaReferenceEditing.session.active.value) return [];
+  const activeSheet = props.controller.activeSheet;
+  const sheetName = activeSheet?.name ?? null;
+  const sheetIndex = activeSheetIndex.value;
+  const collection = collectFormulaReferences(
+    formulaReferenceEditing.session.text.value,
+    formulaReferenceEditing.session.caret.value,
+    { activeSheetName: sheetName, resolveName: resolveFormulaReferenceName },
+  );
+  return collection.references
+    .filter((reference) => isReferenceOnActiveSheet(reference, sheetName))
+    .map((reference, index) => ({
+      color: reference.color,
+      id: `formula-ref-${index}`,
+      range: reference.range,
+      role: "custom" as const,
+      sheetIndex,
+    }));
+});
+
 const activeHighlights = computed(() => {
-  const highlights = props.controller.highlightedRanges ?? [];
+  const highlights = [
+    ...(props.controller.highlightedRanges ?? []),
+    ...formulaEditingHighlights.value,
+  ];
   const sheetIndex = activeSheetIndex.value;
   return highlights.filter((highlight) => (highlight.sheetIndex ?? sheetIndex) === sheetIndex);
 });
