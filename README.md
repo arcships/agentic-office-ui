@@ -25,7 +25,7 @@ Agentic Office UI is an open-source component library for displaying DOCX, XLSX,
 
 It sits between a person and an agent. The library owns preview and selection; your application owns the conversation, the agent, the document tool, and the product workflow.
 
-> **Release status:** `0.9.1` is the current npm stable release. It aligns all nine public packages, ships the DOCX textarea-mirror editor and natural line metrics, XLSX editing/merge fixes with a bundled patched duke-sheets runtime, PPTX video, PDF chrome, and bare block routes. Screenshot capture, annotation editing, and automatic diff review are not built in yet.
+> **Release status:** `0.10.0` is the current release line. It aligns all eleven public packages (adding `@arcships/ofd-core` and `@arcships/vue-ofd`), ships full-format WPS/OFD/legacy/ODF/iWork support, unified Agent editing sessions, DOCX reflow anchor re-resolution, OFD CA hook & optional TTF PDF embedding, and UX/a11y/perf polish. Screenshot capture and automatic diff review remain outside the core preview surface.
 
 ## Why this exists
 
@@ -66,6 +66,7 @@ The reference says **what the user means**. Natural language says **what the use
 | XLSX | Sheets, formulas, charts, images, range selection, editing, comments, hyperlinks, tables, conditional formatting, data validation, freeze panes, undo/redo | Worksheet, cell, range, row, column, chart, and sheet region |
 | PPTX | Continuous preview, thumbnails, search, object events, playback, transitions, media, fullscreen | Slide, exact object text, visible object, group hierarchy, and slide region |
 | PDF | PDFium rendering, page navigation, zoom, rotation, thumbnails, search, glyph selection, download | Exact character range, page, and page region |
+| OFD | GB/T 33190-2016 parsing, GB/T 38540-2020 electronic seal metadata, annotations, in-place editing, incremental/rewrite export, PDF export | Document outlines, custom tags, pages, and annotations |
 
 Stage one deliberately starts with targets that can be located and validated reliably. Paragraph objects, chart internals, richer document layers, and invisible behaviors such as animations are later selection layers—not claims made by the current release.
 
@@ -78,6 +79,7 @@ pnpm add @arcships/vue-docx @arcships/docx-core
 pnpm add @arcships/vue-xlsx @arcships/xlsx-core
 pnpm add @arcships/vue-pdf
 pnpm add @arcships/vue-pptx @arcships/pptx-core
+pnpm add @arcships/vue-ofd @arcships/ofd-core
 ```
 
 Render a complete viewer and import its public stylesheet:
@@ -99,7 +101,7 @@ Equivalent high-level entries are available as `DocxViewer`, `XlsxViewer`, and `
 
 ## Turn a selection into a reference
 
-The unified reference API below is available in `0.9.1`. Applications that import shared types or utilities directly should declare `@arcships/office-interaction` as a direct dependency.
+The unified reference API below is available in `0.10.0`. Applications that import shared types or utilities directly should declare `@arcships/office-interaction` as a direct dependency.
 
 ```vue
 <script setup lang="ts">
@@ -158,8 +160,10 @@ See the [reference selection guide](docs/guide/reference-selection.md) for `cont
 | [`@arcships/pptx-core`](packages/pptx-core/README.md) | PPTX preview/playback model, object identity, reference adapter, and browser controller |
 | [`@arcships/vue-pptx`](packages/vue-pptx/README.md) | PPTX Stage, Viewer, thumbnails, Surface events, and playback composables |
 | [`@arcships/vue-ui`](packages/vue-ui/README.md) | Office selection primitives plus upload, signature, thumbnail, citation, layout, and CSV viewer components |
+| [`@arcships/ofd-core`](packages/ofd-core/README.md) | GB/T 33190-2016 OFD & GB/T 38540-2020 seal parser, editing model, incremental saver, and PDF exporter |
+| [`@arcships/vue-ofd`](packages/vue-ofd/README.md) | Vue 3 OFD viewer, editor, page canvas, and Agent session composables |
 
-The nine public packages share one release train. The current npm stable and source line are `0.9.1`. PPTX packages became public in `0.3.0`, and `0.4.0` added their minimal composable interface.
+The eleven public packages share one release train. The current source and release line are `0.10.0`. PPTX packages became public in `0.3.0`, and `0.4.0` added their minimal composable interface. OFD packages joined the public release set in `0.10.0`.
 
 `@arcships/xlsx-core` bundles the patched duke-sheets 0.1.24 WASM as a private asset; there is no separate public `@arcships/duke-sheets-wasm` package.
 
@@ -206,7 +210,7 @@ Every release candidate is checked through the public package boundary—not onl
 - unit and component behavior;
 - real-browser black-box and stress workflows;
 - deterministic builds in two isolated copies;
-- nine real npm archives installed in an external consumer;
+- eleven real npm archives installed in an external consumer;
 - Vue and browser compatibility matrices;
 - documentation contracts and release-readiness checks.
 

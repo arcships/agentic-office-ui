@@ -52,7 +52,9 @@ jobs:
             @arcships/vue-pdf \
             @arcships/vue-ui \
             @arcships/pptx-core \
-            @arcships/vue-pptx; do
+            @arcships/vue-pptx \
+            @arcships/ofd-core \
+            @arcships/vue-ofd; do
             echo "Promoting $pkg@$VERSION -> $DIST_TAG"
             npm dist-tag add "$pkg@$VERSION" "$DIST_TAG"
           done
@@ -113,7 +115,7 @@ jobs:
           RELEASE_EXPECTED_TAG: ${{ github.ref_name }}
         run: node candidate/prepare-release-artifact.mjs verify candidate
 
-      - name: Publish the eight packages and promote them to latest
+      - name: Publish the eleven packages and promote them to latest
         env:
           RELEASE_EXPECTED_COMMIT: ${{ github.sha }}
           RELEASE_EXPECTED_TAG: ${{ github.ref_name }}

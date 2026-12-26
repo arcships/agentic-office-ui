@@ -1,6 +1,6 @@
 {
   "name": "@arcships/vue-ofd",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "license": "Apache-2.0",
   "description": "Pure browser Vue 3 OFD viewer and editor (GB/T 33190-2016 + GB/T 38540-2020 electronic seals) with Agentic session support",
   "keywords": [
@@ -52,9 +52,9 @@
     "typecheck": "vue-tsc -p tsconfig.typecheck.json --noEmit"
   },
   "dependencies": {
-    "@arcships/ofd-core": "^0.9.1",
-    "@arcships/office-interaction": "^0.9.1",
-    "@arcships/vue-ui": "^0.9.1"
+    "@arcships/ofd-core": "^0.10.0",
+    "@arcships/office-interaction": "^0.10.0",
+    "@arcships/vue-ui": "^0.10.0"
   },
   "peerDependencies": {
     "vue": ">=3.2.25 <4"

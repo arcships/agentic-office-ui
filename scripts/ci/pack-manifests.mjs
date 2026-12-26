@@ -22,6 +22,8 @@ const packageDirs = [
   "packages/vue-ui",
   "packages/pptx-core",
   "packages/vue-pptx",
+  "packages/ofd-core",
+  "packages/vue-ofd",
 ];
 
 rmSync(output, { recursive: true, force: true });

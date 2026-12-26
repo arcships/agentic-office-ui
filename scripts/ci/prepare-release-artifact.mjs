@@ -27,6 +27,8 @@ const expectedPackages = [
   "@arcships/vue-ui",
   "@arcships/pptx-core",
   "@arcships/vue-pptx",
+  "@arcships/ofd-core",
+  "@arcships/vue-ofd",
 ];
 const requiredSuites = [
   "unit",
@@ -383,7 +385,7 @@ function verify(candidateDir, options = {}) {
     fail(`candidate version v${manifest.version} does not match tag ${expectedTag}`);
   }
   if (!Array.isArray(manifest.archives) || manifest.archives.length !== expectedPackages.length) {
-    fail("candidate must contain exactly six archives");
+    fail(`candidate must contain exactly ${expectedPackages.length} archives`);
   }
   const names = manifest.archives.map((entry) => entry.package);
   if (new Set(names).size !== expectedPackages.length || expectedPackages.some((name) => !names.includes(name))) {

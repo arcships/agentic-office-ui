@@ -1,6 +1,6 @@
 {
   "name": "@arcships/ofd-core",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "license": "Apache-2.0",
   "description": "Clean-room pure browser GB/T 33190-2016 OFD and GB/T 38540-2020 electronic seal parser, renderer model, incremental/rewrite saver, and PDF exporter",
   "keywords": [
@@ -54,7 +54,7 @@
     "typecheck": "tsc -p tsconfig.typecheck.json --noEmit"
   },
   "dependencies": {
-    "@arcships/office-interaction": "^0.9.1",
+    "@arcships/office-interaction": "^0.10.0",
     "@xmldom/xmldom": "0.9.10",
     "fast-png": "^8.0.0",
     "fflate": "^0.8.2",
