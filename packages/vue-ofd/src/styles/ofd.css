@@ -45,9 +45,17 @@
   border-radius: var(--office-radius-md);
   background: var(--office-card);
   color: var(--office-foreground);
+  box-shadow: var(--office-shadow-xs);
   font-size: var(--office-text-xs);
+  font-weight: 500;
   line-height: var(--office-leading-xs);
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.ofd-btn:focus-visible {
+  outline: var(--office-ring-width) solid var(--office-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .ofd-btn:hover:not(:disabled) {
@@ -122,7 +130,7 @@
 .ofd-sidebar {
   display: flex;
   flex-direction: column;
-  width: 11.5rem;
+  width: 8.5rem;
   flex-shrink: 0;
   border-right: 1px solid var(--office-border);
   background: var(--office-sidebar);
@@ -168,6 +176,8 @@
 
 .ofd-page-frame {
   position: relative;
+  flex-shrink: 0;
+  max-width: none;
   background: var(--office-card);
   box-shadow: var(--office-shadow-md);
   border: 1px solid var(--office-border);
@@ -194,7 +204,8 @@
 .ofd-inspector {
   display: flex;
   flex-direction: column;
-  width: 18rem;
+  width: 17.5rem;
+  max-width: 34%;
   flex-shrink: 0;
   border-left: 1px solid var(--office-border);
   background: var(--office-card);
@@ -204,18 +215,24 @@
 
 .ofd-inspector-tabs {
   display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
   border-bottom: 1px solid var(--office-border);
   padding: 0.25rem 0.5rem 0;
   gap: 0.25rem;
 }
 
 .ofd-inspector-tab {
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 0.375rem 0.5rem;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
   cursor: pointer;
 }
 
