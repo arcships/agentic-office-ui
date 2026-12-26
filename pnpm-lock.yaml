@@ -46,12 +46,18 @@ importers:
       '@arcships/docx-core':
         specifier: workspace:*
         version: link:../../packages/docx-core
+      '@arcships/ofd-core':
+        specifier: workspace:*
+        version: link:../../packages/ofd-core
       '@arcships/pptx-core':
         specifier: workspace:*
         version: link:../../packages/pptx-core
       '@arcships/vue-docx':
         specifier: workspace:*
         version: link:../../packages/vue-docx
+      '@arcships/vue-ofd':
+        specifier: workspace:*
+        version: link:../../packages/vue-ofd
       '@arcships/vue-pdf':
         specifier: workspace:*
         version: link:../../packages/vue-pdf
@@ -302,6 +308,9 @@ importers:
       '@hugeicons/core-free-icons':
         specifier: 4.4.0
         version: 4.4.0
+      fflate:
+        specifier: ^0.8.2
+        version: 0.8.3
     devDependencies:
       '@embedpdf/engines':
         specifier: 2.14.4
