@@ -1,7 +1,7 @@
 /**
  * Clean-room `[MS-PPT]` (PowerPoint 97-2003 / WPS `.dps` / `.dpt`) binary reader.
  *
- * Uses `@arcships/office-runtime/cfb` (`openCfb`) to read the `PowerPoint Document`
+ * Uses the shared CFB reader (`openCfb`) to read the `PowerPoint Document`
  * and optional `Pictures` streams, iteratively walks 8-byte record headers with
  * strict bounds checks, and converts slides, text runs, shape geometry/fills/strokes,
  * and embedded PNG/JPEG/DIB/GIF BLIPs into an `EditablePptxDeck` plus a standard

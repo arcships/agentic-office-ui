@@ -1,7 +1,7 @@
 /**
  * Unified dynamic presentation loader routing OOXML (`.pptx`/`.ppsx`/`.potx`/macro),
  * legacy OLE2 `[MS-PPT]` (`.dps`/`.dpt`/`.ppt`/`.pps`/`.pot`), and ODF (`.odp`/`.otp`)
- * using magic-first detection from `@arcships/office-runtime/source-format`.
+ * using magic-first container detection.
  *
  * Legacy and ODF readers are loaded lazily via dynamic `import()` so the initial
  * bundle size does not grow for standard `.pptx` workflows.
