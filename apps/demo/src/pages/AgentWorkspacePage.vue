@@ -55,7 +55,7 @@
     </div>
 
     <div
-      v-if="legacyBannerText"
+      v-if="legacyBannerText && !formatLoadFailed"
       class="workspace__alert workspace__alert--legacy"
       role="status"
       data-testid="workspace-legacy-banner"
@@ -64,8 +64,8 @@
     </div>
 
     <div class="workspace__status-strip">
-      <span><strong>格式：</strong><code data-testid="workspace-active-format">{{ activeFormat.toUpperCase() }}</code></span>
-      <span><strong>文件：</strong><span data-testid="workspace-active-file">{{ activeFileName }}</span></span>
+      <span><strong>格式：</strong><code data-testid="workspace-active-format">{{ activeFormatLabel }}</code></span>
+      <span><strong>文件：</strong><span data-testid="workspace-active-file">{{ displayedFileName }}</span></span>
       <span><strong>状态：</strong><span data-testid="workspace-status" role="status">{{ statusMessage }}</span></span>
       <span v-if="lastSavedInfo" data-testid="workspace-saved-info">
         <strong>最近导出：</strong>{{ lastSavedInfo.byteLength }} bytes · <code>{{ lastSavedInfo.hash }}</code>
@@ -77,8 +77,18 @@
 
     <div class="workspace__body">
       <section class="workspace__canvas product-surface" aria-label="Document workspace canvas" data-testid="workspace-canvas">
+        <div v-if="formatLoadFailed" class="workspace__canvas-error" role="alert" data-testid="workspace-canvas-error">
+          <strong>{{ formatErrorBanner?.code ?? "LOAD_ERROR" }}</strong>
+          <p>{{ formatErrorBanner?.message ?? statusMessage }}</p>
+        </div>
+
+        <div v-else-if="isLoadingDocument" class="workspace__loading" data-testid="workspace-loading">
+          正在加载文档…
+        </div>
+
         <DocxEditorViewer
-          v-if="activeFormat === 'docx'"
+          v-else-if="activeFormat === 'docx'"
+          :key="docxMountKey"
           :editor="docxEditor"
           :editable="true"
           revision-display="inline"
@@ -110,8 +120,9 @@
           :source="pptxSource"
           :file-name="pptxFileName"
           :is-dark="isDark"
+          :default-inspector-open="false"
           height="100%"
-          :initial-zoom="0.68"
+          :initial-zoom="pptxInitialZoom"
           @save="onPptxSave"
           @error="onChildError"
         />
@@ -573,10 +584,15 @@ const isRunningTool = ref(false)
 const lastSavedInfo = ref<{ byteLength: number; hash: string } | null>(null)
 const stateTick = ref(0)
 const formatErrorBanner = ref<{ code: string; message: string } | null>(null)
+const formatLoadFailed = ref(false)
+const lastErrorFileName = ref("")
+const isLoadingDocument = ref(false)
 const uploadedSourceFormat = ref<string | null>(null)
 const uploadedIsLegacy = ref(false)
+let activeLoadSeq = 0
 
 // Format-specific editor & session state
+const docxMountKey = ref(0)
 const docxSourceBytes = shallowRef<Uint8Array | undefined>(undefined)
 const docxFileName = ref(DEFAULT_SAMPLES.docx.name)
 const docxEditor = useDocxEditor({
@@ -602,6 +618,7 @@ const xlsxAgent = shallowRef<XlsxAgentSession | null>(null)
 const pptxMountKey = ref(0)
 const pptxSource = shallowRef<File | Uint8Array | null>(null)
 const pptxFileName = ref(DEFAULT_SAMPLES.pptx.name)
+const pptxInitialZoom = ref(0.56)
 const pptxEditorRef = ref<InstanceType<typeof PptxEditor> | null>(null)
 
 const pdfMountKey = ref(0)
@@ -632,6 +649,12 @@ const activeFileName = computed(() => {
   if (activeFormat.value === "ofd") return ofdFileName.value
   return pdfFileName.value
 })
+const displayedFileName = computed(() =>
+  formatLoadFailed.value ? (lastErrorFileName.value || "—") : activeFileName.value,
+)
+const activeFormatLabel = computed(() =>
+  formatLoadFailed.value ? "ERROR" : activeFormat.value.toUpperCase(),
+)
 const currentRefPresets = computed(() => REF_PRESETS[activeFormat.value])
 const currentQuickActions = computed(() => QUICK_ACTIONS[activeFormat.value])
 
@@ -767,9 +790,13 @@ async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, file
       type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     })
     await docxEditor.importDocxFile(file)
+    if (docxEditor.importError) {
+      throw docxEditor.importError
+    }
     docxEditor.setShowTrackedChanges(true)
     docxEditor.setRevisionDisplay("inline")
     docxAgent.syncFromController()
+    docxMountKey.value += 1
   } else if (format === "xlsx") {
     mountXlsxFromBuffer(copy.buffer, fileName)
   } else if (format === "pptx") {
@@ -791,33 +818,53 @@ async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, file
 const loadedFormats = new Set<OfficeFormat>()
 async function ensureFormatLoaded(format: OfficeFormat): Promise<void> {
   if (loadedFormats.has(format)) {
+    formatLoadFailed.value = false
+    isLoadingDocument.value = false
     resubscribeActiveSession()
     return
   }
+  const seq = ++activeLoadSeq
+  isLoadingDocument.value = true
+  formatLoadFailed.value = false
   statusMessage.value = `正在加载示例 ${DEFAULT_SAMPLES[format].name}…`
   try {
     const bytes = format === "ofd"
       ? createDemoOfdSampleBytes()
       : await fetchSampleBytes(format)
+    if (seq !== activeLoadSeq) return
     await loadBytesIntoFormat(format, bytes, DEFAULT_SAMPLES[format].name)
+    if (seq !== activeLoadSeq) return
     loadedFormats.add(format)
+    activeFormat.value = format
     statusMessage.value = `已就绪：${DEFAULT_SAMPLES[format].name}`
   } catch (error) {
+    if (seq !== activeLoadSeq) return
+    formatLoadFailed.value = true
+    lastErrorFileName.value = DEFAULT_SAMPLES[format].name
     statusMessage.value = `加载失败：${error instanceof Error ? error.message : String(error)}`
   } finally {
-    setTimeout(resubscribeActiveSession, 50)
+    if (seq === activeLoadSeq) {
+      isLoadingDocument.value = false
+      setTimeout(resubscribeActiveSession, 50)
+    }
   }
 }
 
-function switchFormat(format: OfficeFormat): void {
-  activeFormat.value = format
+function resetTransientWorkspaceState(): void {
   activeRefLabel.value = "未选择"
   lastSavedInfo.value = null
   lastToolOutput.value = ""
   selectedToolName.value = ""
   formatErrorBanner.value = null
+  formatLoadFailed.value = false
+  lastErrorFileName.value = ""
   uploadedSourceFormat.value = null
   uploadedIsLegacy.value = false
+}
+
+function switchFormat(format: OfficeFormat): void {
+  resetTransientWorkspaceState()
+  activeFormat.value = format
   void ensureFormatLoaded(format)
 }
 
@@ -830,9 +877,12 @@ async function onLocalFileChange(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement
   const file = input.files?.[0]
   if (!file) return
-  formatErrorBanner.value = null
+  const seq = ++activeLoadSeq
+  resetTransientWorkspaceState()
+  isLoadingDocument.value = true
   try {
     const bytes = new Uint8Array(await file.arrayBuffer())
+    if (seq !== activeLoadSeq) return
     const detected = validateAndDetectSourceFormat({
       bytes,
       fileName: file.name,
@@ -840,17 +890,18 @@ async function onLocalFileChange(event: Event): Promise<void> {
     })
     const targetFormat: OfficeFormat = detected?.family ?? activeFormat.value
     const sourceFmt = detected?.format ?? targetFormat
-    uploadedSourceFormat.value = sourceFmt
-    uploadedIsLegacy.value = Boolean(detected && detected.format !== detected.family)
+    const isLegacy = Boolean(detected && detected.format !== detected.family)
 
     // For Apple iWork packages (.pages/.numbers/.key), extract QuickLook/Preview.pdf lazily.
     let loadBytes = bytes
     let loadName = file.name
+    let finalLegacy = isLegacy
     if (
       targetFormat === "pdf" &&
       (sourceFmt === "pages" || sourceFmt === "numbers" || sourceFmt === "key")
     ) {
       const { extractIworkPreviewPdf } = await import("@arcships/vue-pdf")
+      if (seq !== activeLoadSeq) return
       const extracted = extractIworkPreviewPdf(bytes, {
         fileName: file.name,
         detectedFormat: sourceFmt,
@@ -858,15 +909,25 @@ async function onLocalFileChange(event: Event): Promise<void> {
       })
       loadBytes = extracted.pdfBytes
       loadName = file.name.replace(/\.(pages|numbers|key)$/i, ".pdf")
-      uploadedIsLegacy.value = true
+      finalLegacy = true
     }
 
-    activeFormat.value = targetFormat
     await loadBytesIntoFormat(targetFormat, loadBytes, loadName)
+    if (seq !== activeLoadSeq) return
+
+    uploadedSourceFormat.value = sourceFmt
+    uploadedIsLegacy.value = finalLegacy
     loadedFormats.add(targetFormat)
+    activeFormat.value = targetFormat
     statusMessage.value = `已打开本地文件 ${file.name}（${bytes.byteLength} 字节 · ${sourceFmt.toUpperCase()} → ${targetFormat.toUpperCase()}）`
     setTimeout(resubscribeActiveSession, 50)
   } catch (error) {
+    if (seq !== activeLoadSeq) return
+    uploadedSourceFormat.value = null
+    uploadedIsLegacy.value = false
+    lastSavedInfo.value = null
+    formatLoadFailed.value = true
+    lastErrorFileName.value = file.name
     if (error instanceof OfficeLoadError) {
       const friendly = formatErrorMessageForCode(error.code, error.message)
       formatErrorBanner.value = { code: error.code, message: friendly }
@@ -877,6 +938,9 @@ async function onLocalFileChange(event: Event): Promise<void> {
       statusMessage.value = `打开失败：${msg}`
     }
   } finally {
+    if (seq === activeLoadSeq) {
+      isLoadingDocument.value = false
+    }
     input.value = ""
   }
 }
@@ -1275,6 +1339,40 @@ onBeforeUnmount(() => {
 .workspace__pdf-editor,
 .workspace__ofd-editor {
   height: 100%;
+}
+
+.workspace__canvas :deep(.pptx-editor__stage-wrap) {
+  align-items: safe center;
+  justify-content: safe center;
+  overflow: auto;
+}
+
+.workspace__canvas-error {
+  align-items: center;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.workspace__canvas-error strong {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+:global(:root[data-theme="dark"]) .workspace__canvas-error strong {
+  color: #fca5a5;
+}
+
+.workspace__canvas-error p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  margin: 0;
+  max-width: 520px;
 }
 
 .workspace__alert {
