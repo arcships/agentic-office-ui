@@ -281,7 +281,35 @@ test("G4: incremental SHA-256 preservation, rewrite text/redaction export, and P
     assert.ok(pdfBytes.byteLength > 200, `${id} PDF output unexpectedly small`)
     assert.equal(String.fromCharCode(...pdfBytes.subarray(0, 5)), "%PDF-", `${id} PDF magic header`)
 
-    const loadingTask = pdfjs.getDocument({ data: pdfBytes.slice(), verbosity: 0 })
+    // DEF-W1b: never pair unembedded /STSong-Light with /Identity-H (causes ASCII->wrong CIDs like QUPP...)
+    const pdfLatin1 = Buffer.from(pdfBytes).toString("latin1")
+    if (pdfLatin1.includes("/BaseFont /STSong-Light")) {
+      assert.equal(
+        pdfLatin1.includes("/Encoding /Identity-H"),
+        false,
+        `${id} must NOT pair unembedded /STSong-Light with /Identity-H`,
+      )
+      assert.equal(
+        pdfLatin1.includes("/Encoding /UniGB-UTF16-H"),
+        true,
+        `${id} must use predefined /Encoding /UniGB-UTF16-H for CJK`,
+      )
+    }
+    if (id === "ofd-einvoice-vat") {
+      assert.equal(
+        pdfLatin1.includes("(26112000000000123456) Tj"),
+        true,
+        "e-invoice number must be emitted on Helvetica /F1 stream",
+      )
+      assert.equal(
+        pdfLatin1.includes("(\\24510600.00) Tj"),
+        true,
+        "e-invoice ¥10600.00 must be emitted on Helvetica /F1 WinAnsiEncoding stream",
+      )
+    }
+
+    const cMapUrl = `${resolve(repoRoot, "node_modules/pdfjs-dist/cmaps").replaceAll("\\", "/")}/`
+    const loadingTask = pdfjs.getDocument({ data: pdfBytes.slice(), verbosity: 0, cMapUrl, cMapPacked: true })
     const pdfDoc = await loadingTask.promise
     try {
       assert.equal(pdfDoc.numPages, oracle.pageCount, `${id} PDF pageCount`)
