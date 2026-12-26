@@ -239,6 +239,8 @@ export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
   },
 ]
 
+const DEFAULT_PDF_AGENT_AUTHOR = "Agent"
+
 function createId(prefix: string): string {
   return createOfficeTransactionId(prefix)
 }
@@ -901,7 +903,7 @@ export function createPdfAgentSession(
   ): Promise<OfficeAgentTransactionResult> => {
     const batchId = txn.id?.trim() || createId("pdf-batch")
     const mode = txOptions.mode ?? options.defaultMode ?? "review"
-    const author = txOptions.author ?? host.author?.() ?? options.defaultAuthor ?? "Agent"
+    const author = txOptions.author ?? host.author?.() ?? options.defaultAuthor ?? DEFAULT_PDF_AGENT_AUTHOR
     const results: OfficeAgentToolCallResult[] = []
     const createdProposals: OfficeEditProposal[] = []
     let applied = false
