@@ -866,10 +866,10 @@ onBeforeUnmount(() => {
 }
 
 .office-region-annotator__footer {
-  color: var(--office-muted-foreground, #71717a);
+  color: var(--office-muted-foreground);
   display: flex;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   gap: 6px 16px;
 }
 

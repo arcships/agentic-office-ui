@@ -254,3 +254,23 @@ test("Peak: right-clicking inside a multi-cell selection preserves D1:F2 across 
     "openAt must preserve reversed or normalized multi-cell selections when the clicked cell is inside",
   );
 });
+
+test("Clean: proposal overlay and shape presets are localized and annotator uses CSS tokens", () => {
+  const overlay = readRepoFile("packages/vue-xlsx/src/components/XlsxProposalOverlay.vue");
+  assert.match(overlay, /useXlsxMessages/);
+  assert.match(overlay, /formatOfficeMessage\(m\.xlsx\.proposal\.acceptAria/);
+  assert.match(overlay, /formatOfficeMessage\(m\.xlsx\.proposal\.rejectAria/);
+  assert.match(overlay, /m\.xlsx\.proposal\.accept/);
+  assert.match(overlay, /m\.xlsx\.proposal\.reject/);
+
+  const geometry = readRepoFile("packages/vue-pptx/src/editor-geometry.ts");
+  assert.match(geometry, /officeMessagesEn\.pptx\.shapes\.rect/);
+  assert.doesNotMatch(geometry, /label:\s*"Rectangle"/);
+
+  const pptxEditor = readRepoFile("packages/vue-pptx/src/PptxEditor.vue");
+  assert.match(pptxEditor, /usePptxMessages/);
+  assert.match(pptxEditor, /m\.value\.pptx\.shapes/);
+
+  const annotator = readRepoFile("packages/vue-ui/src/components/OfficeRegionAnnotator.vue");
+  assert.match(annotator, /\.office-region-annotator__footer\s*\{[\s\S]*?color:\s*var\(--office-muted-foreground\);[\s\S]*?font-size:\s*var\(--office-text-xs\);/);
+});

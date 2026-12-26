@@ -1,3 +1,4 @@
+import { officeMessagesEn } from "@arcships/office-interaction"
 import {
   emuToPx,
   type EditablePptxElement,
@@ -272,15 +273,15 @@ export function buildPieSlicePath(
 }
 
 export const PPTX_SHAPE_PRESETS: ReadonlyArray<{ preset: PptxShapePreset; label: string }> = [
-  { preset: "rect", label: "Rectangle" },
-  { preset: "roundRect", label: "Rounded Rectangle" },
-  { preset: "ellipse", label: "Ellipse" },
-  { preset: "triangle", label: "Triangle" },
-  { preset: "diamond", label: "Diamond" },
-  { preset: "rightArrow", label: "Right Arrow" },
-  { preset: "calloutRect", label: "Callout" },
-  { preset: "star5", label: "Star" },
-  { preset: "line", label: "Line" },
+  { preset: "rect", label: officeMessagesEn.pptx.shapes.rect },
+  { preset: "roundRect", label: officeMessagesEn.pptx.shapes.roundRect },
+  { preset: "ellipse", label: officeMessagesEn.pptx.shapes.ellipse },
+  { preset: "triangle", label: officeMessagesEn.pptx.shapes.triangle },
+  { preset: "diamond", label: officeMessagesEn.pptx.shapes.diamond },
+  { preset: "rightArrow", label: officeMessagesEn.pptx.shapes.rightArrow },
+  { preset: "calloutRect", label: officeMessagesEn.pptx.shapes.calloutRect },
+  { preset: "star5", label: officeMessagesEn.pptx.shapes.star5 },
+  { preset: "line", label: officeMessagesEn.pptx.shapes.line },
 ]
 
 export const PPTX_FONT_FAMILIES: readonly string[] = [

@@ -22,7 +22,7 @@
           @click="void setMode('edit')"
         >
           <OfficeIcon name="x" />
-          <span>Exit Present</span>
+          <span>{{ m.pptx.editor.exitPresent }}</span>
         </OfficeButton>
       </div>
       <div class="pptx-editor__present-stage">
@@ -43,7 +43,7 @@
           @update:mode="onViewerModeUpdate"
         />
         <div v-else class="pptx-editor__present-loading">
-          Preparing presentation…
+          {{ m.pptx.editor.preparingPresentation }}
         </div>
       </div>
     </div>
@@ -61,7 +61,7 @@
               @click="void setMode('present')"
             >
               <OfficeIcon name="play" />
-              <span>Present</span>
+              <span>{{ m.pptx.editor.present }}</span>
             </OfficeButton>
           </OfficeToolbarGroup>
 
@@ -96,17 +96,17 @@
               @click="editor.addSlide()"
             >
               <OfficeIcon name="plus" />
-              <span>Slide</span>
+              <span>{{ m.pptx.editor.slide }}</span>
             </OfficeButton>
             <OfficeButton
               size="sm"
               variant="ghost"
-              title="Insert Textbox"
+              :title="m.pptx.editor.insertTextbox"
               data-testid="pptx-editor-insert-textbox"
               @click="editor.addTextbox()"
             >
               <OfficeIcon name="file-text" />
-              <span>Text</span>
+              <span>{{ m.pptx.editor.text }}</span>
             </OfficeButton>
             <OfficeDropdownMenu
               :items="shapeMenuItems"
@@ -149,7 +149,7 @@
               :model-value="activeFontFamily"
               :options="fontFamilyOptions"
               size="sm"
-              aria-label="Font family"
+              :aria-label="m.pptx.editor.fontFamily"
               :disabled="!primarySelected"
               @update:model-value="applyFontFamily"
             />
@@ -158,7 +158,7 @@
               type="number"
               size="sm"
               :model-value="activeFontSize"
-              aria-label="Font size (pt)"
+              :aria-label="m.pptx.editor.fontSizePt"
               :disabled="!primarySelected"
               @update:model-value="applyFontSize"
             />
@@ -186,13 +186,13 @@
               :disabled="!primarySelected"
               @click="toggleTextFlag('underline')"
             />
-            <label class="pptx-editor__color-chip" title="Text color">
+            <label class="pptx-editor__color-chip" :title="m.pptx.editor.textColor">
               <span class="pptx-editor__color-chip-label">A</span>
               <input
                 type="color"
                 :value="activeTextColor"
                 :disabled="!primarySelected"
-                aria-label="Text color"
+                :aria-label="m.pptx.editor.textColor"
                 @input="onTextColorInput"
               />
             </label>
@@ -220,23 +220,23 @@
               :disabled="!primarySelected"
               @click="applyAlign('right')"
             />
-            <label class="pptx-editor__color-chip" title="Fill color">
+            <label class="pptx-editor__color-chip" :title="m.pptx.editor.fillColor">
               <span class="pptx-editor__color-chip-swatch" :style="{ background: activeFillColor }" />
               <input
                 type="color"
                 :value="activeFillColor"
                 :disabled="!primarySelected"
-                aria-label="Fill color"
+                :aria-label="m.pptx.editor.fillColor"
                 @input="onFillColorInput"
               />
             </label>
-            <label class="pptx-editor__color-chip" title="Stroke color">
+            <label class="pptx-editor__color-chip" :title="m.pptx.editor.strokeColor">
               <span class="pptx-editor__color-chip-ring" :style="{ borderColor: activeStrokeColor }" />
               <input
                 type="color"
                 :value="activeStrokeColor"
                 :disabled="!primarySelected"
-                aria-label="Stroke color"
+                :aria-label="m.pptx.editor.strokeColor"
                 @input="onStrokeColorInput"
               />
             </label>
@@ -744,6 +744,8 @@ import {
   pptxFillToCss,
   pptxHexToCss,
 } from "./editor-geometry"
+import { usePptxMessages } from "./i18n"
+import { formatOfficeMessage } from "@arcships/office-interaction"
 
 export type PptxEditorMode = "edit" | "present"
 
@@ -829,19 +831,19 @@ const rootStyle = computed(() => ({
 }))
 
 const inspectorTabs = computed<Array<{ value: string; label: string }>>(() => [
-  { value: "properties", label: "Props" },
-  { value: "notes", label: "Notes" },
+  { value: "properties", label: m.value.pptx.editor.props },
+  { value: "notes", label: m.value.pptx.editor.notes },
   {
     value: "proposals",
     label: agentSession.pendingProposals.value.length > 0
-      ? `Proposals (${agentSession.pendingProposals.value.length})`
-      : "Proposals",
+      ? formatOfficeMessage(m.value.pptx.editor.proposalsCount, { count: agentSession.pendingProposals.value.length })
+      : m.value.pptx.editor.proposals,
   },
   {
     value: "audit",
     label: editor.auditIssues.value.length > 0
-      ? `Audit (${editor.auditIssues.value.length})`
-      : "Audit",
+      ? formatOfficeMessage(m.value.pptx.editor.auditCount, { count: editor.auditIssues.value.length })
+      : m.value.pptx.editor.audit,
   },
 ])
 
@@ -850,16 +852,19 @@ const fontFamilyOptions: OfficeSelectOption[] = PPTX_FONT_FAMILIES.map((family) 
   label: family,
 }))
 
-const shapeMenuItems = computed<OfficeMenuEntry[]>(() =>
-  PPTX_SHAPE_PRESETS.map((item) => ({
+const m = usePptxMessages()
+
+const shapeMenuItems = computed<OfficeMenuEntry[]>(() => {
+  const shapeLabels = m.value.pptx.shapes
+  return PPTX_SHAPE_PRESETS.map((item) => ({
     type: "item" as const,
     id: `shape-${item.preset}`,
-    label: item.label,
+    label: shapeLabels[item.preset as keyof typeof shapeLabels] ?? item.label,
     onSelect: () => {
       editor.addShape(item.preset as PptxShapePreset)
     },
-  })),
-)
+  }))
+})
 
 const primarySelected = computed<EditablePptxElement | undefined>(() => editor.selectedElements.value[0])
 

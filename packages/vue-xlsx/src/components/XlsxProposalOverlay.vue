@@ -63,19 +63,19 @@
               type="button"
               class="xlsx-proposal-overlay__btn xlsx-proposal-overlay__btn--accept"
               data-testid="xlsx-proposal-accept"
-              :aria-label="`Accept proposal: ${item.proposal.summary}`"
+              :aria-label="formatOfficeMessage(m.xlsx.proposal.acceptAria, { summary: item.proposal.summary })"
               @click.stop="onAccept(item.proposal.id)"
             >
-              Accept
+              {{ m.xlsx.proposal.accept }}
             </button>
             <button
               type="button"
               class="xlsx-proposal-overlay__btn xlsx-proposal-overlay__btn--reject"
               data-testid="xlsx-proposal-reject"
-              :aria-label="`Reject proposal: ${item.proposal.summary}`"
+              :aria-label="formatOfficeMessage(m.xlsx.proposal.rejectAria, { summary: item.proposal.summary })"
               @click.stop="onReject(item.proposal.id)"
             >
-              Reject
+              {{ m.xlsx.proposal.reject }}
             </button>
           </div>
         </div>
@@ -86,6 +86,7 @@
 
 <script setup lang="ts">
 import { computed, ref, type CSSProperties } from "vue";
+import { formatOfficeMessage } from "@arcships/office-interaction";
 import {
   parseA1RangeReference,
   rangeToA1,
@@ -93,6 +94,7 @@ import {
   type XlsxCellRange,
   type XlsxViewerController,
 } from "@arcships/xlsx-core";
+import { useXlsxMessages } from "../i18n";
 import { gridBodyLayerStyle } from "./grid-metrics";
 import {
   createRangeHighlightLayout,
@@ -114,6 +116,7 @@ const emit = defineEmits<{
 }>();
 
 const hoveredProposalId = ref<string | null>(null);
+const m = useXlsxMessages();
 const layerStyle = gridBodyLayerStyle;
 
 function extractProposalRange(proposal: OfficeEditProposal): XlsxCellRange | null {
