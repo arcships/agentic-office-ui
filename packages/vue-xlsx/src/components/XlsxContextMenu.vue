@@ -274,6 +274,8 @@ function cellMenuItems(): OfficeMenuEntry[] {
         testId: "xlsx-context-paste-special",
         contentTestId: "xlsx-context-paste-special-menu",
         label: m.value.xlsx.contextMenu.pasteSpecial,
+        side: "right",
+        align: "start",
         items: [
           commandItem(m.value.xlsx.contextMenu.pasteAll, "xlsx-context-paste-all", () => onPasteSpecial({ mode: "all" })),
           commandItem(m.value.xlsx.contextMenu.pasteValues, "xlsx-context-paste-values", () => onPasteSpecial({ mode: "values" })),
@@ -525,7 +527,17 @@ function openAt(clientX: number, clientY: number, eventTarget?: unknown): boolea
   if (cell) {
     menuKind.value = "cell";
     headerIndex.value = cell.row;
-    props.controller.selectCell(cell);
+    const currentSelection = props.controller.selection;
+    const insideSelection = Boolean(
+      currentSelection
+      && cell.row >= Math.min(currentSelection.start.row, currentSelection.end.row)
+      && cell.row <= Math.max(currentSelection.start.row, currentSelection.end.row)
+      && cell.col >= Math.min(currentSelection.start.col, currentSelection.end.col)
+      && cell.col <= Math.max(currentSelection.start.col, currentSelection.end.col),
+    );
+    if (!insideSelection) {
+      props.controller.selectCell(cell);
+    }
     const table = props.controller.tables.find((candidate) => {
       const headerRows = Math.max(1, candidate.headerRowCount);
       return cell.row >= candidate.start.row &&

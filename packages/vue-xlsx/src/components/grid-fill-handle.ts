@@ -77,3 +77,38 @@ export function resolveFillHandleBox(
     top: (Number.isFinite(cornerY) ? cornerY : 0) - safeSize / 2,
   };
 }
+
+/**
+ * Returns the constant arithmetic step when `values` holds 2+ finite numbers
+ * forming a linear sequence (e.g. `[1, 2]` → `1`, `[10, 5, 0]` → `-5`), or
+ * `null` when the series is non-numeric or non-linear.
+ */
+export function resolveLinearFillStep(values: readonly unknown[]): number | null {
+  if (values.length < 2) return null;
+  const nums: number[] = [];
+  for (const value of values) {
+    if (typeof value !== "number" || !Number.isFinite(value)) return null;
+    nums.push(value);
+  }
+  const step = nums[1] - nums[0];
+  const tolerance = 1e-9 * Math.max(1, Math.abs(nums[0]), Math.abs(nums[1]));
+  for (let index = 2; index < nums.length; index += 1) {
+    if (Math.abs((nums[index] - nums[index - 1]) - step) > tolerance) {
+      return null;
+    }
+  }
+  return step;
+}
+
+/**
+ * Extrapolates a numeric value along a linear series from `startValue` at
+ * index `0` with constant `step`, rounding away tiny IEEE-754 drift.
+ */
+export function extrapolateLinearFillValue(
+  startValue: number,
+  step: number,
+  offsetFromStart: number,
+): number {
+  const raw = startValue + step * offsetFromStart;
+  return Number.parseFloat(raw.toPrecision(12));
+}

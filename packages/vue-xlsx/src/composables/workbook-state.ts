@@ -686,8 +686,19 @@ function macroLossWarning(fileName: string) {
     : null;
 }
 
-function escapeCsvField(value: string) {
-  return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+const CSV_FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
+
+export interface EscapeCsvFieldOptions {
+  /** Neutralizes leading formula-injection characters (`=`, `+`, `-`, `@`, `\t`, `\r`) with a leading apostrophe. Defaults to `true`. */
+  neutralizeFormulas?: boolean;
+}
+
+export function escapeCsvField(value: string, options: EscapeCsvFieldOptions = {}) {
+  const neutralizeFormulas = options.neutralizeFormulas !== false;
+  const safeValue = neutralizeFormulas && CSV_FORMULA_PREFIX_RE.test(value)
+    ? `'${value}`
+    : value;
+  return /[",\r\n]/.test(safeValue) ? `"${safeValue.replace(/"/g, '""')}"` : safeValue;
 }
 
 /** Serializes one worksheet the same way the WASM CSV writer does, for any sheet index. */

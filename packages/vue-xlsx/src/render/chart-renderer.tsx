@@ -382,32 +382,41 @@ export const MemoChartSvg = /* @__PURE__ */ defineComponent({
         );
       }
 
+      const clipId = `xlsx-chart-clip-${String(chart.id || "chart").replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+
       return (
         <svg
           aria-label={resolveChartAriaLabel(chart, labels.value)}
           onDblclick={handleDoubleClick}
           onPointerdown={handlePointerDown}
           role="img"
-          style={{ display: "block", fontFamily, height: "100%", pointerEvents: "auto", width: "100%" }}
+          style={{ display: "block", fontFamily, height: "100%", overflow: "hidden", pointerEvents: "auto", width: "100%" }}
           viewBox={`0 0 ${layout.width} ${layout.height}`}
         >
+          <defs>
+            <clipPath id={clipId}>
+              <rect height={Math.max(0, layout.height)} width={Math.max(0, layout.width)} x={0} y={0} />
+            </clipPath>
+          </defs>
           {renderChartImageFillDefs(chart)}
-          {hideBackgroundRect
-            ? null
-            : <rect fill={background} height={layout.height} stroke={borderColor} stroke-width={1} width={layout.width} x={0} y={0} />}
-          {plotAreaFillImage
-            ? <rect
-                fill={plotAreaFillImage}
-                height={layout.plot.height}
-                width={layout.plot.width}
-                x={layout.plot.left}
-                y={layout.plot.top}
-              />
-            : null}
-          {renderTitle(chart, layout, palette)}
-          {renderLegend(chart, layout, palette)}
-          {renderChartPlot(chart, palette, layout, renderChartType, selectedChartElement, labels.value)}
-          {renderChartUserShapes(chart, layout, palette)}
+          <g clip-path={`url(#${clipId})`}>
+            {hideBackgroundRect
+              ? null
+              : <rect fill={background} height={layout.height} stroke={borderColor} stroke-width={1} width={layout.width} x={0} y={0} />}
+            {plotAreaFillImage
+              ? <rect
+                  fill={plotAreaFillImage}
+                  height={layout.plot.height}
+                  width={layout.plot.width}
+                  x={layout.plot.left}
+                  y={layout.plot.top}
+                />
+              : null}
+            {renderTitle(chart, layout, palette)}
+            {renderLegend(chart, layout, palette)}
+            {renderChartPlot(chart, palette, layout, renderChartType, selectedChartElement, labels.value)}
+            {renderChartUserShapes(chart, layout, palette)}
+          </g>
         </svg>
       );
     };

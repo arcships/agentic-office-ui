@@ -306,10 +306,10 @@
           </OfficeIconButton>
           <OfficeSelect
             size="sm"
-            :model-value="String(controller.activeSheetIndex)"
+            :model-value="activeTabSelectValue"
             :options="sheetOptions"
             :aria-label="m.xlsx.toolbar.activeSheet"
-            :disabled="!hasWorkbook"
+            :disabled="!hasWorkbook && controller.tabs.length === 0"
             align-item-with-trigger
             content-class="xlsx-editor-ribbon__sheet-content"
             class="xlsx-editor-ribbon__select xlsx-editor-ribbon__select--sheet"
@@ -854,15 +854,36 @@ const mergeMenuItems = computed<OfficeMenuEntry[]>(() => [
   },
 ]);
 
-const sheetOptions = computed<OfficeSelectOption[]>(() => props.controller.sheets.map((sheet, index) => ({
-  value: String(index),
-  label: sheet.name,
-})));
+const activeTabSelectValue = computed(() => {
+  if (props.controller.tabs.length > 0 && Number.isInteger(props.controller.activeTabIndex) && props.controller.activeTabIndex >= 0) {
+    return String(props.controller.activeTabIndex);
+  }
+  return String(props.controller.activeSheetIndex);
+});
+
+const sheetOptions = computed<OfficeSelectOption[]>(() => {
+  if (props.controller.tabs.length > 0) {
+    return props.controller.tabs.map((tab, index) => ({
+      value: String(index),
+      label: tab.name,
+    }));
+  }
+  return props.controller.sheets.map((sheet, index) => ({
+    value: String(index),
+    label: sheet.name,
+  }));
+});
 
 function selectSheet(value: string): void {
-  const sheetIndex = Number(value);
-  if (!Number.isFinite(sheetIndex)) return;
-  const tabIndex = props.controller.tabs.findIndex((tab) => tab.kind === "sheet" && tab.sheetIndex === sheetIndex);
+  const index = Number(value);
+  if (!Number.isFinite(index)) return;
+  if (props.controller.tabs.length > 0) {
+    if (index >= 0 && index < props.controller.tabs.length) {
+      props.controller.setActiveTabIndex(index);
+    }
+    return;
+  }
+  const tabIndex = props.controller.tabs.findIndex((tab) => tab.kind === "sheet" && tab.sheetIndex === index);
   if (tabIndex >= 0) props.controller.setActiveTabIndex(tabIndex);
 }
 </script>
@@ -927,6 +948,13 @@ function selectSheet(value: string): void {
   inline-size: var(--office-ui-height-sm);
   block-size: var(--office-ui-height-sm);
   padding-inline: 0;
+}
+
+.xlsx-editor-ribbon :deep(.xlsx-editor-ribbon__toggle.office-toggle[data-state="on"]),
+.xlsx-editor-ribbon :deep(.xlsx-editor-ribbon__toggle.office-toggle[aria-pressed="true"]) {
+  background: color-mix(in oklab, var(--office-primary) 14%, transparent);
+  color: var(--office-foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--office-primary) 26%, transparent);
 }
 
 .xlsx-editor-ribbon__select-icon {

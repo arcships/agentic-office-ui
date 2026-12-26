@@ -2805,6 +2805,7 @@ function drawCellText(
     && conditional.showValue === false;
   if (value && !sparkline && !conditionalHidesValue) {
     ctx.save();
+    ctx.textBaseline = "alphabetic";
     ctx.beginPath();
     ctx.rect(x + 2, y + 1, Math.max(0, textAreaWidth - 4), Math.max(0, height - 2));
     ctx.clip();
@@ -2927,6 +2928,7 @@ function drawCellText(
     }
   }
   if (conditionalIcon) {
+    ctx.save();
     ctx.fillStyle = conditionalIcon.color;
     ctx.font = `${conditionalIcon.size}px "Segoe UI Symbol", "Apple Symbols", sans-serif`;
     ctx.textAlign = "center";
@@ -2936,6 +2938,7 @@ function drawCellText(
       x + conditionalIcon.iconX + conditionalIcon.size / 2,
       y + height / 2,
     );
+    ctx.restore();
   }
 }
 

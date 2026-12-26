@@ -447,6 +447,9 @@ export function createClipboardDomain(ctx: XlsxControllerContext) {
       ?? (ctx.activeCell.value ? { end: ctx.activeCell.value, start: ctx.activeCell.value } : null);
     const sheetIndex = ctx.activeSheet.value?.workbookSheetIndex ?? -1;
     const cutRange = cut && range && sheetIndex >= 0 ? normalizeRange(range) : null;
+    // Copying a cell range supersedes any previously stored drawing so a later
+    // Paste / Paste special applies to cells instead of repeating an old shape.
+    drawingClipboard.clear();
     storedClipboard = {
       cutRange,
       payload,
@@ -690,17 +693,31 @@ export function createClipboardDomain(ctx: XlsxControllerContext) {
     if ((options.mode ?? "all") === "formats") {
       return false;
     }
-    return pasteText(text);
+    return pasteText(text, options);
   }
 
-  function pasteText(text: string) {
+  function transposeTextGrid(grid: string[][]): string[][] {
+    const maxCols = Math.max(0, ...grid.map((row) => row.length));
+    if (maxCols === 0) return [];
+    const transposed: string[][] = Array.from({ length: maxCols }, () => []);
+    for (let r = 0; r < grid.length; r += 1) {
+      const row = grid[r] ?? [];
+      for (let c = 0; c < maxCols; c += 1) {
+        transposed[c][r] = row[c] ?? "";
+      }
+    }
+    return transposed;
+  }
+
+  function pasteText(text: string, options: XlsxPasteSpecialOptions = {}) {
     const worksheet = ctx.getActiveWorksheet();
     const targetCell = ctx.activeCell.value ?? ctx.selection.value?.start ?? null;
     if (ctx.isEditingLocked.value || !worksheet || !ctx.workbook.value || !targetCell || !text) {
       return false;
     }
 
-    const grid = parseClipboardText(text);
+    const rawGrid = parseClipboardText(text);
+    const grid = options.transpose === true ? transposeTextGrid(rawGrid) : rawGrid;
     if (grid.length === 0 || grid.every((row) => row.length === 0)) {
       return false;
     }

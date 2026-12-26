@@ -18,6 +18,7 @@
         :aria-expanded="isEditorChrome ? undefined : showNameBoxList ? 'true' : 'false'"
         :aria-autocomplete="isEditorChrome ? undefined : 'list'"
         :role="isEditorChrome ? undefined : 'combobox'"
+        :aria-label="m.xlsx.formulaBar.goToName"
         :title="m.xlsx.formulaBar.goToName"
         @blur="onNameBoxBlur"
         @focus="onNameBoxFocus"
@@ -354,7 +355,7 @@ const formulaReferences = computed<FormulaReferenceCollection>(() => {
   });
 });
 const showReferenceHighlight = computed(() =>
-  !isEditorChrome.value && formulaReferences.value.references.length > 0 && !isFormulaComposing.value,
+  formulaReferences.value.references.length > 0 && !isFormulaComposing.value,
 );
 const formulaReferenceRanges = computed(() => formulaReferences.value.references);
 const formulaReferenceRangeList = computed(() =>
@@ -372,16 +373,18 @@ const referenceSegments = computed(() =>
 );
 const referenceLayerStyle = computed<CSSProperties>(() => ({
   alignItems: "center",
-  border: "1px solid transparent",
+  border: isEditorChrome.value ? "0" : "1px solid transparent",
   boxSizing: "border-box",
   color: props.isDark ? "#e4e4e7" : "#18181b",
   display: "flex",
-  fontFamily: '"SF Mono", "Menlo", "Monaco", monospace',
-  fontSize: "12px",
-  height: "28px",
+  fontFamily: isEditorChrome.value ? "inherit" : '"SF Mono", "Menlo", "Monaco", monospace',
+  fontSize: isEditorChrome.value ? "var(--office-text-sm)" : "12px",
+  height: isEditorChrome.value ? "var(--xlsx-formula-editor-field-block-size)" : "28px",
   inset: "0",
+  lineHeight: isEditorChrome.value ? "1.875rem" : undefined,
+  marginInlineStart: isEditorChrome.value ? "var(--office-border-width)" : undefined,
   overflow: "hidden",
-  padding: "0 8px",
+  padding: isEditorChrome.value ? "0 11px" : "0 8px",
   pointerEvents: "none",
   position: "absolute",
   whiteSpace: "pre",

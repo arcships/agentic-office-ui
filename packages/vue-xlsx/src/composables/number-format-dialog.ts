@@ -71,10 +71,50 @@ export function resolveNumberFormatInput(
   return { formatString: buildNumberFormatPattern(options), formatType: "custom" };
 }
 
+function formatCustomPreview(pattern: string): string {
+  const trimmed = pattern.trim();
+  if (!trimmed) return GENERAL_FORMAT_CODE;
+  if (/^general$/i.test(trimmed)) return "1234.5";
+  if (trimmed === "@") return TEXT_FORMAT_CODE;
+  const primarySection = trimmed.split(";")[0] ?? trimmed;
+  // Strip bracketed locale/color tokens like `[$-407]` or `[Red]`.
+  const cleaned = primarySection.replace(/\[[^\]]*\]/g, "");
+  // Extract literal quoted chunks as placeholders so numeric token matching
+  // does not get confused by characters inside quotes (e.g. `" 元"`).
+  const literals: string[] = [];
+  const tokenized = cleaned.replace(/"([^"]*)"/g, (_match, text: string) => {
+    const idx = literals.length;
+    literals.push(text);
+    return `\u0000${idx}\u0000`;
+  });
+  const numberMatch = /([#,0]+(?:\.[0#]+)?)(%)?/.exec(tokenized);
+  if (!numberMatch) {
+    return trimmed;
+  }
+  const [fullToken, numericMask, percentSign] = numberMatch;
+  const isPercent = Boolean(percentSign);
+  const useGrouping = numericMask.includes(",");
+  const decimalPart = numericMask.split(".")[1] ?? "";
+  const minDecimals = (decimalPart.match(/0/g) ?? []).length;
+  const maxDecimals = decimalPart.length;
+  const sample = isPercent ? 0.12345 : 1234.5;
+  const formattedNumber = new Intl.NumberFormat("en-US", {
+    maximumFractionDigits: maxDecimals,
+    minimumFractionDigits: minDecimals,
+    style: isPercent ? "percent" : "decimal",
+    useGrouping,
+  }).format(sample);
+  return tokenized
+    .replace(fullToken, formattedNumber)
+    .replace(/\u0000(\d+)\u0000/g, (_match, idx: string) => literals[Number(idx)] ?? "")
+    .replace(/\\(.)/g, "$1")
+    .trim();
+}
+
 /**
  * Renders a representative value with the chosen format, for the dialog's
- * preview line. Custom codes fall back to the raw code so the user still sees
- * what will be written.
+ * preview line. Custom numeric patterns format a representative sample value
+ * (e.g. `#,##0.00" 元"` -> `1,234.50 元`) instead of repeating the raw code.
  */
 export function buildNumberFormatPreview(options: XlsxNumberFormatOptions) {
   const decimals = clampNumberFormatDecimals(options.decimals);
@@ -99,7 +139,7 @@ export function buildNumberFormatPreview(options: XlsxNumberFormatOptions) {
     case "text":
       return TEXT_FORMAT_CODE;
     case "custom":
-      return options.customPattern?.trim() || GENERAL_FORMAT_CODE;
+      return formatCustomPreview(options.customPattern ?? "");
     case "number":
     default:
       return new Intl.NumberFormat("en-US", {

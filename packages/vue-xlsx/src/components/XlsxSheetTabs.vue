@@ -1238,7 +1238,7 @@ onUnmounted(() => {
   flex: 0 0 auto;
   padding: 8px 12px;
   border-block-start: 1px solid var(--office-border);
-  background: color-mix(in oklab, var(--office-muted) 40%, transparent);
+  background: color-mix(in oklab, var(--office-muted) 40%, var(--office-background));
   user-select: none;
 }
 
@@ -1312,7 +1312,7 @@ onUnmounted(() => {
   padding: 2px;
   border-radius: var(--office-radius-lg);
   background: var(--office-muted);
-  color: color-mix(in oklab, var(--office-muted-foreground) 72%, transparent);
+  color: var(--office-muted-foreground);
   scroll-behavior: smooth;
 }
 
@@ -1389,7 +1389,10 @@ onUnmounted(() => {
 
 .xlsx-sheettabs__tab--active {
   color: var(--office-foreground);
-  background: light-dark(var(--office-background), var(--office-input));
+  background: light-dark(
+    var(--office-background),
+    color-mix(in oklab, var(--office-foreground) 12%, var(--office-background))
+  );
   background-clip: border-box;
   box-shadow:
     0 1px 3px 0 color-mix(in srgb, black 5%, transparent),

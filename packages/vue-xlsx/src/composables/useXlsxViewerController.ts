@@ -1115,6 +1115,7 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
           return;
         }
         if (!effectiveSkipXmlParsing && hasIncompleteWorkerChartSnapshot(snapshot)) {
+          revokeWorkerSnapshotObjectUrls(snapshot);
           // Treat this as a Worker defect, not a workbook failure: the catch
           // below reports a diagnostic and retries on the main thread.
           throw new XlsxWorkerError(

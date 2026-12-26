@@ -1143,12 +1143,12 @@ function deleteColumn(): void {
   accent-color: var(--office-primary);
 }
 
-/* Tablet/narrow hosts: wrapped clusters stay scrollable (about four rows)
- * instead of eating the grid height. */
+/* Tablet/narrow hosts: let wrapped clusters expand fully instead of slicing
+ * controls mid-row on 390px mobile viewports. */
 @container xlsx-viewer (max-width: 900px) {
   .xlsx-ribbon {
-    max-block-size: 132px;
-    overflow-y: auto;
+    max-block-size: none;
+    overflow-y: visible;
   }
 }
 

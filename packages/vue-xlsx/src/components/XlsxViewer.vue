@@ -757,7 +757,7 @@ const viewerStyle = computed<CSSProperties>(() => ({
   overflow: "clip",
   position: "relative",
   width: "100%",
-  backgroundColor: props.isDark ? "var(--office-background)" : "#ffffff",
+  backgroundColor: props.isDark ? "#0f0f10" : "#ffffff",
   color: props.isDark ? "#e4e4e7" : "#18181b",
   outline: isDragOver.value ? FILE_DROP_OUTLINE : "none",
 }));

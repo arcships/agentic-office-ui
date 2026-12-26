@@ -26,7 +26,7 @@ import { summarizeSelectionValues } from "./selection-stats";
 import type { XlsxSelectionStatsQuery, XlsxSelectionSummary } from "./selection-stats";
 import { normalizeTypedDateCells } from "./typed-dates";
 import { trackXlsxWorkbookLifetime } from "./workbook-lifetime";
-import { getSheetsWasmModule, setWasmSource, type WorkerWasmSource } from "./wasm";
+import { getSheetsWasmModule, setWasmSource, type WorkerWasmSource } from "./worker-wasm";
 import type {
   XlsxAutoFilterSnapshot,
   XlsxChart,
