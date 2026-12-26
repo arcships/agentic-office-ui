@@ -202,7 +202,7 @@ test("[P1-17] PdfViewer spread mode computes side-by-side auto-fit scaling, cent
   assert.match(viewerSrc, /const effectiveZoom = computed<number>/);
   assert.match(viewerSrc, /const availableWidth = Math\.max\(1, width - 52\)/);
   assert.match(viewerSrc, /const round = pageLayoutMode\.value === "spread" \? Math\.floor : Math\.round/);
-  assert.match(viewerSrc, /width: `\$\{Math\.max\(0, metrics\.maxRowWidthPx\)\}px`/);
+  assert.match(viewerSrc, /width: stackWidth/);
   assert.match(viewerSrc, /\.pdf-page-stage--stacked\s*\{[^}]*overflow:\s*hidden;/);
   assert.match(viewerSrc, /:data-spread-scale="pageLayoutMode === 'spread' \? effectiveZoom : undefined"/);
   assert.match(viewerSrc, /scale:\s*effectiveZoom\.value/);
@@ -323,6 +323,111 @@ test("[P2-leak] pdf-render-runtime captures and revokes upstream worker script B
     await new Promise((resolve) => setTimeout(resolve, 10));
     assert.deepEqual(revokedOnReset, ["blob:failed-pdfium", "blob:failed-encoder"]);
   } finally {
+    URL.revokeObjectURL = origRevoke;
+  }
+});
+
+test("[peak-perf] shared ref-counted PDFium engine pool reuses across mounts, evicts on failure, and disposes cleanly", async () => {
+  const viewerSrc = readPdfFile("src/components/PdfViewer.vue");
+  const surfaceSrc = readPdfFile("src/components/PdfSurface.vue");
+  assert.match(viewerSrc, /createPdfRenderRuntime\(\{[\s\S]*?reuseEngine:\s*true/);
+  assert.match(surfaceSrc, /createPdfRenderRuntime\(\{[\s\S]*?reuseEngine:\s*true/);
+
+  const origWorker = globalThis.Worker;
+  const origCreate = URL.createObjectURL;
+  const origRevoke = URL.revokeObjectURL;
+  const createdUrls = [];
+  const revokedUrls = [];
+  let workerCount = 0;
+  let terminatedCount = 0;
+  let nextUrlId = 1;
+
+  class FakeWorker {
+    constructor(url) {
+      this.url = url;
+      this.listeners = new Map();
+      this.terminated = false;
+      workerCount += 1;
+      // Signal worker ready asynchronously isn't required since we don't await WASM init.
+    }
+    addEventListener(type, fn) {
+      if (!this.listeners.has(type)) this.listeners.set(type, new Set());
+      this.listeners.get(type).add(fn);
+    }
+    removeEventListener(type, fn) {
+      this.listeners.get(type)?.delete(fn);
+    }
+    postMessage() {}
+    terminate() {
+      if (!this.terminated) {
+        this.terminated = true;
+        terminatedCount += 1;
+      }
+    }
+  }
+
+  globalThis.Worker = FakeWorker;
+  URL.createObjectURL = (obj) => {
+    const url = `blob:pool-test-${nextUrlId++}`;
+    createdUrls.push({ url, type: obj?.type ?? "" });
+    return url;
+  };
+  URL.revokeObjectURL = (url) => {
+    revokedUrls.push(url);
+  };
+
+  try {
+    // 1. Two runtimes with reuseEngine: true share the exact same engine & workers.
+    const r1 = pdf.createPdfRenderRuntime({ runtimeId: "pool-1", wasmUrl: "https://test.local/pdfium.wasm", reuseEngine: true });
+    const r2 = pdf.createPdfRenderRuntime({ runtimeId: "pool-2", wasmUrl: "https://test.local/pdfium.wasm", reuseEngine: true });
+    const e1 = r1.getEngine();
+    const e2 = r2.getEngine();
+    assert.equal(e1, e2, "two runtimes with identical key share one PDFium engine");
+    assert.equal(r1.sharedEntry, r2.sharedEntry);
+    assert.equal(r1.sharedEntry.refCount, 2);
+    assert.equal(createdUrls.length, 2, "only 1 PDFium + 1 encoder script Blob URL created");
+    assert.equal(URL.createObjectURL !== origCreate, true, "test spy active");
+
+    // 2. Disposing r1 keeps shared engine alive while r2 holds a ref.
+    await r1.dispose();
+    assert.equal(r2.sharedEntry.refCount, 1);
+    assert.equal(r2.sharedEntry.disposed, false);
+    assert.equal(revokedUrls.length, 0, "worker Blob URLs must stay live while r2 is active");
+
+    // 3. Disposing r2 parks the engine idle (not immediately revoked) with unref'd timer.
+    await r2.dispose();
+    assert.equal(revokedUrls.length, 0, "idle engine stays warm for TTL reuse");
+
+    // 4. Re-acquiring while idle reuses the exact same parked engine.
+    const r3 = pdf.createPdfRenderRuntime({ runtimeId: "pool-3", wasmUrl: "https://test.local/pdfium.wasm", reuseEngine: true });
+    const e3 = r3.getEngine();
+    assert.equal(e3, e1, "warm idle engine is reused on remount");
+    assert.equal(createdUrls.length, 2, "no extra Blob URLs allocated on remount");
+    assert.equal(r3.sharedEntry.idleTimer, undefined, "idle timer cleared on re-acquire");
+
+    // 5. Failure eviction removes broken engine from pool and revokes its Blob URLs.
+    const brokenEntry = r3.sharedEntry;
+    brokenEntry.engine.destroy = () => ({ abort() {}, async toPromise() { return true; } });
+    r3.resetFailedEngine(e3);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.equal(brokenEntry.disposed, true);
+    assert.equal(revokedUrls.length, 2, "failure eviction revokes both captured worker Blob URLs");
+    await r3.dispose();
+
+    // 6. Fresh runtime after failure gets a new engine; disposeSharedPdfiumEngines() clears it to 0.
+    const r4 = pdf.createPdfRenderRuntime({ runtimeId: "pool-4", wasmUrl: "https://test.local/pdfium.wasm", reuseEngine: true });
+    const e4 = r4.getEngine();
+    assert.notEqual(e4, e1, "new runtime after failure eviction creates a fresh engine");
+    assert.equal(createdUrls.length, 4);
+    e4.destroy = () => ({ abort() {}, async toPromise() { return true; } });
+    await r4.dispose();
+    await pdf.disposeSharedPdfiumEngines();
+    assert.equal(revokedUrls.length, 4, "disposeSharedPdfiumEngines revokes all remaining idle worker Blob URLs");
+    assert.equal(createdUrls.length - revokedUrls.length, 0, "net unrevoked worker Blob URLs is strictly 0");
+  } finally {
+    await pdf.disposeSharedPdfiumEngines();
+    globalThis.Worker = origWorker;
+    URL.createObjectURL = origCreate;
     URL.revokeObjectURL = origRevoke;
   }
 });

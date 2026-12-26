@@ -388,9 +388,11 @@ const isStackedLayout = computed(() =>
 const pageStackStyle = computed<Record<string, string> | undefined>(() => {
   if (!isStackedLayout.value) return undefined
   const metrics = viewerLayoutMetrics.value
+  const stackWidth = `${Math.max(0, metrics.maxRowWidthPx)}px`
   return {
     height: `${Math.max(0, metrics.totalHeightPx)}px`,
-    width: `${Math.max(0, metrics.maxRowWidthPx)}px`,
+    minWidth: stackWidth,
+    width: stackWidth,
     position: "relative",
   }
 })
@@ -1320,6 +1322,7 @@ async function selectRuntime(): Promise<PdfRenderRuntime> {
       wasmUrl,
       password: props.password,
       onPassword: props.onPassword,
+      reuseEngine: true,
     })
     ownedRuntimeWasmUrl = wasmUrl
   }

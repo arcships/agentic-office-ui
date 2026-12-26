@@ -658,6 +658,12 @@ export interface PdfRenderRuntimeConfig {
    * composited offline from the local system font stack during rendering.
    */
   fontFallback?: FontFallbackConfig | null
+  /**
+   * When true, borrow a ref-counted PDFium Worker engine from the module-level
+   * shared pool keyed by `wasmUrl` and `fontFallback` instead of spawning a
+   * fresh Worker/WASM instance per component mount. Defaults to `false`.
+   */
+  reuseEngine?: boolean
 }
 
 /** URL of the PDFium binary emitted beside the public package entry. */
@@ -760,6 +766,130 @@ function revokeWorkerScriptUrls(urls: readonly string[]): void {
   }
 }
 
+const SHARED_ENGINE_IDLE_TTL_MS = 60_000
+
+interface SharedEngineEntry {
+  key: string
+  engine: PdfiumEngine
+  workerScriptUrls: string[]
+  refCount: number
+  idleTimer: ReturnType<typeof setTimeout> | undefined
+  disposed: boolean
+}
+
+const sharedEnginePool = new Map<string, SharedEngineEntry>()
+
+function sharedEngineKey(wasmUrl: string, fontFallback: FontFallbackConfig | null): string {
+  let fallbackKey = "null"
+  if (fontFallback !== null) {
+    try {
+      fallbackKey = JSON.stringify(fontFallback)
+    } catch {
+      fallbackKey = "custom"
+    }
+  }
+  return `${wasmUrl}::${fallbackKey}`
+}
+
+function clearSharedIdleTimer(entry: SharedEngineEntry): void {
+  if (entry.idleTimer !== undefined) {
+    clearTimeout(entry.idleTimer)
+    entry.idleTimer = undefined
+  }
+}
+
+function drainEntryScriptUrls(entry: SharedEngineEntry): string[] {
+  if (entry.workerScriptUrls.length === 0) return []
+  const urls = entry.workerScriptUrls
+  entry.workerScriptUrls = []
+  return urls
+}
+
+function destroySharedEntry(entry: SharedEngineEntry): void {
+  if (entry.disposed) return
+  entry.disposed = true
+  clearSharedIdleTimer(entry)
+  if (sharedEnginePool.get(entry.key) === entry) {
+    sharedEnginePool.delete(entry.key)
+  }
+  const urls = drainEntryScriptUrls(entry)
+  try {
+    void entry.engine.destroy().toPromise().catch(() => undefined).finally(() => {
+      revokeWorkerScriptUrls(urls)
+    })
+  } catch {
+    revokeWorkerScriptUrls(urls)
+  }
+}
+
+function acquireSharedEngine(wasmUrl: string, fontFallback: FontFallbackConfig | null): SharedEngineEntry {
+  const key = sharedEngineKey(wasmUrl, fontFallback)
+  const existing = sharedEnginePool.get(key)
+  if (existing && !existing.disposed) {
+    clearSharedIdleTimer(existing)
+    existing.refCount += 1
+    return existing
+  }
+  const created = createOwnedPdfiumEngine(wasmUrl, fontFallback)
+  const entry: SharedEngineEntry = {
+    key,
+    engine: created.engine,
+    workerScriptUrls: created.workerScriptUrls,
+    refCount: 1,
+    idleTimer: undefined,
+    disposed: false,
+  }
+  sharedEnginePool.set(key, entry)
+  return entry
+}
+
+function releaseSharedEngine(entry: SharedEngineEntry): void {
+  if (entry.disposed) return
+  entry.refCount = Math.max(0, entry.refCount - 1)
+  if (entry.refCount > 0) return
+  if (sharedEnginePool.get(entry.key) !== entry) {
+    destroySharedEntry(entry)
+    return
+  }
+  clearSharedIdleTimer(entry)
+  const timer = setTimeout(() => {
+    entry.idleTimer = undefined
+    if (entry.refCount === 0) destroySharedEntry(entry)
+  }, SHARED_ENGINE_IDLE_TTL_MS)
+  if (typeof timer === "object" && timer !== null && "unref" in timer) {
+    (timer as { unref?: () => void }).unref?.()
+  }
+  entry.idleTimer = timer
+}
+
+/**
+ * Destroy all cached/pooled shared PDFium engines immediately and revoke their
+ * captured worker script Blob URLs. Intended for tests, HMR teardown, and
+ * explicit host cleanup.
+ */
+export async function disposeSharedPdfiumEngines(): Promise<void> {
+  const entries = [...sharedEnginePool.values()]
+  sharedEnginePool.clear()
+  await Promise.allSettled(
+    entries.map(async (entry) => {
+      if (entry.disposed) return
+      entry.disposed = true
+      clearSharedIdleTimer(entry)
+      const urls = drainEntryScriptUrls(entry)
+      try {
+        await runPdfTask(entry.engine.destroy(), {
+          timeoutMs: 5_000,
+          label: officeMessagesEn.pdf.runtime.runtimeDestroy,
+        })
+      } catch {
+        // Engine is already discarded; URLs are still revoked in finally.
+      } finally {
+        revokeWorkerScriptUrls(urls)
+      }
+    }),
+  )
+}
+
 function readPdfErrorCode(error: unknown): unknown {
   if (!error || typeof error !== "object") return undefined
   const reason = (error as { reason?: unknown }).reason
@@ -816,7 +946,9 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   private readonly defaultOnPassword: PdfPasswordHandler | undefined
   private readonly maxPasswordAttempts: number
   private readonly fontFallback: FontFallbackConfig | null
+  private readonly reuseEngine: boolean
   private engine: PdfiumEngine | undefined
+  private sharedEntry: SharedEngineEntry | undefined
   private readonly workerScriptUrls = new WeakMap<PdfiumEngine, string[]>()
   private readonly documents = new Map<string, PdfDocumentObject>()
   private readonly contentHashRequests = new Map<string, Promise<string>>()
@@ -841,15 +973,22 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       ? Math.max(1, Math.floor(config.maxPasswordAttempts))
       : 3
     this.fontFallback = config.fontFallback ?? null
+    this.reuseEngine = config.reuseEngine === true
   }
 
   private getEngine(): PdfiumEngine {
     if (this.disposed) throw new Error("PDF runtime has been disposed.")
     if (!this.engine) {
-      const created = createOwnedPdfiumEngine(this.wasmUrl, this.fontFallback)
-      this.engine = created.engine
-      if (created.workerScriptUrls.length > 0) {
-        this.workerScriptUrls.set(created.engine, created.workerScriptUrls)
+      if (this.reuseEngine) {
+        const entry = acquireSharedEngine(this.wasmUrl, this.fontFallback)
+        this.sharedEntry = entry
+        this.engine = entry.engine
+      } else {
+        const created = createOwnedPdfiumEngine(this.wasmUrl, this.fontFallback)
+        this.engine = created.engine
+        if (created.workerScriptUrls.length > 0) {
+          this.workerScriptUrls.set(created.engine, created.workerScriptUrls)
+        }
       }
     }
     return this.engine
@@ -865,6 +1004,12 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   private resetFailedEngine(engine: PdfiumEngine): void {
     if (this.documents.size !== 0 || this.engine !== engine) return
     this.engine = undefined
+    const shared = this.sharedEntry
+    if (shared && shared.engine === engine) {
+      this.sharedEntry = undefined
+      destroySharedEntry(shared)
+      return
+    }
     const urls = this.drainWorkerScriptUrls(engine)
     try {
       void engine.destroy().toPromise().catch(() => undefined).finally(() => {
@@ -1806,6 +1951,7 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   async dispose(): Promise<void> {
     if (this.disposed) return
     this.disposed = true
+    const openDocs = [...this.documents.values()]
     this.documents.clear()
     this.contentHashRequests.clear()
     this.rawPageAnnotations.clear()
@@ -1816,8 +1962,24 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
     this.documentMutationCount.clear()
     this.documentIncrementalLog.clear()
     const engine = this.engine
+    const shared = this.sharedEntry
     this.engine = undefined
+    this.sharedEntry = undefined
     if (!engine) return
+    if (shared && shared.engine === engine) {
+      if (openDocs.length > 0 && !shared.disposed) {
+        await Promise.allSettled(
+          openDocs.map((nativeDocument) =>
+            runPdfTask(engine.closeDocument(nativeDocument), {
+              timeoutMs: Math.min(this.operationTimeoutMs, 5_000),
+              label: officeMessagesEn.pdf.runtime.documentClose,
+            }),
+          ),
+        )
+      }
+      releaseSharedEngine(shared)
+      return
+    }
     const urls = this.drainWorkerScriptUrls(engine)
     try {
       await runPdfTask(engine.destroy(), {
