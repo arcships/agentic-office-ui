@@ -16,8 +16,25 @@ const FONT_FAMILY_ALIASES: Readonly<Record<string, string>> = {
   "黑体": "simhei",
   "楷体": "kaiti",
   "kaiti_gb2312": "kaiti",
+  "楷体_gb2312": "kaiti",
+  "方正楷体_gbk": "kaiti",
+  "方正楷体简体": "kaiti",
   "仿宋": "fangsong",
   "fangsong_gb2312": "fangsong",
+  "仿宋_gb2312": "fangsong",
+  "方正仿宋_gbk": "fangsong",
+  "方正仿宋简体": "fangsong",
+  "方正小标宋简体": "simsun",
+  "方正小标宋_gbk": "simsun",
+  "小标宋": "simsun",
+  "华文中宋": "simsun",
+  "stzhongsong": "simsun",
+  "方正黑体_gbk": "simhei",
+  "方正黑体简体": "simhei",
+  "方正书宋_gbk": "simsun",
+  "方正书宋简体": "simsun",
+  "思源宋体": "simsun",
+  "思源黑体": "simhei",
   "微软雅黑": "microsoft yahei",
   "ms yahei": "microsoft yahei",
   "微软正黑体": "microsoft jhenghei",
@@ -195,4 +212,34 @@ export function gdiFontVerticalMetricsPx(
     lineGapPx,
     lineHeightPx: Math.round((ascentPx + descentPx + lineGapPx) * 100) / 100,
   };
+}
+
+/** Traditional Chinese typographic point sizes (`初号`..`八号`, GB/T 9704). */
+export const CHINESE_FONT_SIZE_PT: Readonly<Record<string, number>> = Object.freeze({
+  "初号": 42,
+  "小初": 36,
+  "一号": 26,
+  "小一": 24,
+  "二号": 22,
+  "小二": 18,
+  "三号": 16,
+  "小三": 15,
+  "四号": 14,
+  "小四": 12,
+  "五号": 10.5,
+  "小五": 9,
+  "六号": 7.5,
+  "小六": 6.5,
+  "七号": 5.5,
+  "八号": 5,
+});
+
+/** Resolves a Chinese font-size label (e.g. `"三号"`) or numeric string to points. */
+export function resolveChineseFontSizePt(label: string | undefined): number | undefined {
+  if (!label) return undefined;
+  const trimmed = label.trim();
+  const mapped = CHINESE_FONT_SIZE_PT[trimmed];
+  if (mapped !== undefined) return mapped;
+  const parsed = Number.parseFloat(trimmed.replace(/pt$/i, ""));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
 }

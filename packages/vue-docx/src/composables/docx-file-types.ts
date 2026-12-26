@@ -39,15 +39,39 @@ export const OPEN_DOCUMENT_FILE_MIME_TYPES = [
   "application/vnd.oasis.opendocument.text-flat-xml",
 ] as const
 
+/** Legacy, WPS, RTF, MHTML, and Word template formats converted to editable `.docx`. */
+export const LEGACY_DOCUMENT_FILE_EXTENSIONS = [
+  ".wps",
+  ".wpt",
+  ".doc",
+  ".dot",
+  ".rtf",
+  ".mht",
+  ".mhtml",
+] as const
+
+export const LEGACY_DOCUMENT_FILE_MIME_TYPES = [
+  "application/msword",
+  "application/vnd.ms-works",
+  "application/wps-office.wps",
+  "application/wps-office.wpt",
+  "application/rtf",
+  "text/rtf",
+  "message/rfc822",
+  "multipart/related",
+] as const
+
 /** Every extension the DOCX viewer and editor accept. */
 export const SUPPORTED_DOCUMENT_FILE_EXTENSIONS = [
   ...DOCX_FILE_EXTENSIONS,
+  ...LEGACY_DOCUMENT_FILE_EXTENSIONS,
   ...OPEN_DOCUMENT_FILE_EXTENSIONS,
 ] as const
 
 /** Every MIME type the DOCX viewer and editor accept. */
 export const SUPPORTED_DOCUMENT_FILE_MIME_TYPES = [
   ...DOCX_FILE_MIME_TYPES,
+  ...LEGACY_DOCUMENT_FILE_MIME_TYPES,
   ...OPEN_DOCUMENT_FILE_MIME_TYPES,
 ] as const
 
@@ -87,12 +111,23 @@ export function isOpenDocumentTextFileName(fileName: string): boolean {
     (OPEN_DOCUMENT_FILE_EXTENSIONS as readonly string[]).includes(extension)
 }
 
+/** True for a legacy/WPS/RTF/MHTML document file name converted to `.docx`. */
+export function isLegacyDocumentFileName(fileName: string): boolean {
+  const extension = docxFileExtension(fileName)
+  return extension !== undefined &&
+    (LEGACY_DOCUMENT_FILE_EXTENSIONS as readonly string[]).includes(extension)
+}
+
 /**
  * File names the viewer opens. The parser decides the format from the bytes;
  * a `.docx` name holding OpenDocument bytes is still handled as OpenDocument.
  */
 export function isSupportedDocumentFileName(fileName: string): boolean {
-  return isWordFileName(fileName) || isOpenDocumentTextFileName(fileName)
+  return (
+    isWordFileName(fileName) ||
+    isLegacyDocumentFileName(fileName) ||
+    isOpenDocumentTextFileName(fileName)
+  )
 }
 
 /** Backwards-compatible name for {@link isSupportedDocumentFileName}. */
@@ -114,6 +149,9 @@ export function docxExportFileName(fileName: string): string {
     (DOCX_FILE_EXTENSIONS as readonly string[]).includes(extension)
   ) {
     return `${trimmed.slice(0, -extension.length)}-edited${extension}`
+  }
+  if (extension !== undefined && trimmed.length > extension.length) {
+    return `${trimmed.slice(0, -extension.length)}-edited.docx`
   }
   return "edited.docx"
 }

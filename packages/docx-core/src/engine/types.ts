@@ -835,6 +835,12 @@ export interface DocModel {
      * presence of that value is what makes such a model view-only.
      */
     sourcePartNames?: Record<string, string>;
+    /** Sniffed input format (e.g. `"wps"`, `"wpt"`, `"doc"`, `"rtf"`, `"mhtml"`, `"word-xml-2003"`, `"odt"`, `"docx"`). */
+    sourceFormat?: string;
+    /** Target export format when saving back to local storage. */
+    defaultExportFormat?: "docx";
+    /** True when the document was converted into an editable starter `.docx` from a legacy/non-OOXML format. */
+    isConvertedFromLegacy?: boolean;
     warnings: string[];
     documentPageCount?: number;
     documentOpenTag?: string;

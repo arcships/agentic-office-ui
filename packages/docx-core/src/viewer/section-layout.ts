@@ -337,7 +337,9 @@ export function parseSectionLayout(
   // A bare <w:docGrid w:linePitch="..."/> (type "default") stores the pitch
   // but applies no grid, and Word writes that boilerplate into most documents.
   const docGridType = readStringAttribute(docGridTag, "w:type")?.toLowerCase();
-  const docGridLinePitchTwips = readTwipsAttribute(docGridTag, "w:linePitch");
+  const docGridLinePitchTwips =
+    readTwipsAttribute(docGridTag, "w:linePitch") ??
+    readTwipsAttribute(docGridTag, "w:line-pitch");
   const docGridLinePitchPx =
     docGridType === "lines" ||
     docGridType === "linesandchars" ||
