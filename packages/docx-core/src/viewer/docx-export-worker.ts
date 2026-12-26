@@ -27,6 +27,8 @@ function serializeError(error: unknown): {
   return { code: "EXPORT_FAILED", message };
 }
 
+let workerWasmSourceConfigured = false;
+
 self.addEventListener(
   "message",
   async (event: MessageEvent<DocxExportWorkerRequest>) => {
@@ -39,8 +41,9 @@ self.addEventListener(
     }
 
     try {
-      if (request.wasmSource !== undefined) {
+      if (request.wasmSource !== undefined && !workerWasmSourceConfigured) {
         setWasmSource(request.wasmSource);
+        workerWasmSourceConfigured = true;
       }
       const progress: DocxExportWorkerResponse = {
         id: request.id,

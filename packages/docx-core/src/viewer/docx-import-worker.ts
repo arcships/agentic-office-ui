@@ -80,6 +80,8 @@ function serializeError(error: unknown): {
   };
 }
 
+let workerWasmSourceConfigured = false;
+
 self.addEventListener(
   "message",
   async (event: MessageEvent<DocxImportWorkerRequest>) => {
@@ -89,8 +91,9 @@ self.addEventListener(
     }
 
     try {
-      if (request.wasmSource !== undefined) {
+      if (request.wasmSource !== undefined && !workerWasmSourceConfigured) {
         setWasmSource(request.wasmSource);
+        workerWasmSourceConfigured = true;
       }
       const startedAt = performanceNow();
       const converted = await tryImportNonOoxmlDocument(request.buffer, request.limits, {
