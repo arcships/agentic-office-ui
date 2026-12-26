@@ -4026,8 +4026,8 @@ onBeforeUnmount(async () => {
 }
 .pdf-surface__annotation-readonly {
   margin: 0;
-  font-size: var(--office-text-sm, 13px);
-  color: var(--office-muted-foreground, #64748b);
+  font-size: var(--office-text-sm);
+  color: var(--office-muted-foreground);
 }
 .pdf-surface__annotation-actions {
   display: flex;
@@ -4044,10 +4044,10 @@ onBeforeUnmount(async () => {
   position: absolute;
 }
 .pdf-surface__form-control--text {
-  background: rgb(255 255 255 / 0.92);
-  border: 1px solid rgb(37 99 235 / 0.45);
-  border-radius: 2px;
-  color: #111827;
+  background: color-mix(in srgb, var(--office-background) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--office-info) 45%, transparent);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   font: inherit;
   padding: 0 2px;
 }
@@ -4056,11 +4056,11 @@ onBeforeUnmount(async () => {
 .pdf-surface__page-error,
 .pdf-surface__page-placeholder {
   display: flex; align-items: center; justify-content: center;
-  background: #fff; min-height: 200px; min-width: 200px;
-  font-size: 12px; color: #6b7280;
+  background: var(--office-background); min-height: 200px; min-width: 200px;
+  font-size: var(--office-text-xs); color: var(--office-muted-foreground);
   box-sizing: border-box; width: 100%; height: 100%;
 }
-.pdf-surface__page-error { color: #ef4444; }
+.pdf-surface__page-error { color: var(--office-destructive-foreground); }
 
 @media print {
   .pdf-surface-shell { display: block !important; }
@@ -4069,7 +4069,7 @@ onBeforeUnmount(async () => {
   .pdf-surface__status-bar { display: none !important; }
   .pdf-surface {
     overflow: visible !important;
-    background: #fff !important;
+    background: white !important;
   }
   .pdf-surface__interaction { display: none !important; }
   .pdf-surface__interaction,
@@ -4098,8 +4098,8 @@ onBeforeUnmount(async () => {
 }
 
 .pdf-surface__object-outline {
-  border: 2px solid #2563eb;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75);
+  border: 2px solid var(--office-info);
+  outline: 1px solid color-mix(in srgb, var(--office-background) 75%, transparent);
   box-sizing: border-box;
   pointer-events: none;
   position: absolute;
@@ -4107,10 +4107,10 @@ onBeforeUnmount(async () => {
 }
 
 .pdf-surface__object-outline-label {
-  background: #2563eb;
-  border-radius: 2px;
-  color: #fff;
-  font-size: 11px;
+  background: var(--office-info-foreground);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-background);
+  font-size: 0.6875rem;
   left: -2px;
   max-width: 280px;
   overflow: hidden;

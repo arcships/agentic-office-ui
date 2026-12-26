@@ -676,6 +676,9 @@ interface AbortablePdfTask<T> {
   abort(reason: PdfErrorReason): void
 }
 
+const PDF_REWRITE_SAVE_LABEL = "PDF rewrite save"
+const PDF_SAVE_AS_COPY_LABEL = "PDF saveAsCopy"
+
 function createId(prefix: string): string {
   const suffix = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
     ? crypto.randomUUID()
@@ -1873,7 +1876,7 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       const buffer = await runPdfTask(this.getEngine().saveAsCopy(nativeDocument), {
         signal: options.signal,
         timeoutMs: this.operationTimeoutMs,
-        label: "PDF rewrite save",
+        label: PDF_REWRITE_SAVE_LABEL,
       })
       const bytes = new Uint8Array(buffer)
       return {
@@ -1911,7 +1914,7 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
     const buffer = await runPdfTask(this.getEngine().saveAsCopy(nativeDocument), {
       signal: options.signal,
       timeoutMs: this.operationTimeoutMs,
-      label: "PDF saveAsCopy",
+      label: PDF_SAVE_AS_COPY_LABEL,
     })
     const bytes = new Uint8Array(buffer)
     const strategy: PdfSaveStrategy = "pdfium-save-as-copy"
