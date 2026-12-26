@@ -1386,8 +1386,12 @@ function onGestureChange(event: WebKitGestureEvent): void {
 }
 
 const touchGestures = createTouchGestureTracker({
-  isEnabled: () => selectionMode.value === "content" && !props.editable,
-  isDoubleTapEnabled: () => controlledZoom() !== undefined,
+  isEnabled: () =>
+    props.enableGestureZoom !== false &&
+    selectionMode.value === "content" &&
+    !props.editable,
+  isDoubleTapEnabled: () =>
+    props.enableGestureZoom !== false && controlledZoom() !== undefined,
   getZoom: controlledZoom,
   onZoom: (zoom, center) => requestGestureZoom(zoom, center.clientX, center.clientY),
   onDoubleTap: (pointer) => {
@@ -1401,6 +1405,19 @@ function onTouchPointerDown(event: PointerEvent): void { touchGestures.pointerDo
 function onTouchPointerMove(event: PointerEvent): void { touchGestures.pointerMove(event) }
 function onTouchPointerUp(event: PointerEvent): void { touchGestures.pointerUp(event) }
 function onTouchPointerCancel(event: PointerEvent): void { touchGestures.pointerCancel(event) }
+function onMultiTouchPreventPan(event: TouchEvent): void {
+  if (
+    props.enableGestureZoom === false ||
+    selectionMode.value !== "content" ||
+    props.editable ||
+    controlledZoom() === undefined
+  ) {
+    return
+  }
+  if (event.touches.length >= 2) {
+    event.preventDefault()
+  }
+}
 
 function attachGestureListeners(): void {
   cleanupGestureListeners?.()
@@ -1411,6 +1428,8 @@ function attachGestureListeners(): void {
   element.addEventListener("gesturestart", onGestureStart, { passive: false })
   element.addEventListener("gesturechange", onGestureChange as EventListener, { passive: false })
   element.addEventListener("gestureend", onGestureEnd)
+  element.addEventListener("touchstart", onMultiTouchPreventPan, { passive: false })
+  element.addEventListener("touchmove", onMultiTouchPreventPan, { passive: false })
   element.addEventListener("pointerdown", onTouchPointerDown, { passive: true })
   element.addEventListener("pointermove", onTouchPointerMove, { passive: true })
   element.addEventListener("pointerup", onTouchPointerUp)
@@ -1439,6 +1458,8 @@ function attachGestureListeners(): void {
     element.removeEventListener("gesturestart", onGestureStart)
     element.removeEventListener("gesturechange", onGestureChange as EventListener)
     element.removeEventListener("gestureend", onGestureEnd)
+    element.removeEventListener("touchstart", onMultiTouchPreventPan)
+    element.removeEventListener("touchmove", onMultiTouchPreventPan)
     element.removeEventListener("pointerdown", onTouchPointerDown)
     element.removeEventListener("pointermove", onTouchPointerMove)
     element.removeEventListener("pointerup", onTouchPointerUp)
@@ -1447,6 +1468,14 @@ function attachGestureListeners(): void {
     element.removeEventListener("click", onCursorClick)
   }
 }
+
+watch(
+  () => viewerRootRef.value?.scrollContainer,
+  () => {
+    attachGestureListeners()
+  },
+  { flush: "post" },
+)
 
 watch(() => props.zoom, (next) => {
   if (pendingAnchor && typeof next === "number" && clampSurfaceZoom(next) === pendingAnchor.requestedZoom) {

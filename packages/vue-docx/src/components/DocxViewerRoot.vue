@@ -2,6 +2,7 @@
   <div
     ref="scrollContainerRef"
     class="docx-viewer-root"
+    tabindex="0"
     :data-docx-page-count="pageCount"
     :data-docx-paragraph-count="documentParagraphCount"
     :data-docx-active-node-index="activeParagraphNodeIndex"
@@ -911,14 +912,20 @@ const fitZoom = computed(() => {
   if (!baseDocumentLayout.value) return 1
   const pageWidth = baseDocumentLayout.value.pageWidthPx
   if (!pageWidth || pageWidth <= 0) return 1
+  // In spread mode, fit both pages plus the gap and any column gutters side by
+  // side so neither page clips behind the thumbnail rail or past the right edge.
+  const isSpread = viewMode.value === "spread"
+  const footprintWidth = isSpread
+    ? pageWidth * 2 + SPREAD_COLUMN_GAP + gutterScreenWidthPx.value * 2
+    : pageWidth + gutterScreenWidthPx.value
   // The annotation gutter is part of the horizontal footprint; reserve its
   // screen-space width so fit-width does not introduce a horizontal scrollbar
   // when it is visible.
   const available = Math.max(
     200,
-    containerWidth.value - FIT_ZOOM_SIDE_PAD - gutterScreenWidthPx.value
+    containerWidth.value - FIT_ZOOM_SIDE_PAD
   )
-  return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, available / pageWidth))
+  return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, available / footprintWidth))
 })
 
 // "Fit page" keeps the whole sheet in view: the tighter of the width and the
@@ -1609,11 +1616,15 @@ function pageWrapperStyle(entry: VisiblePageEntry): Record<string, string | numb
   const offsetPx = row && position >= 0
     ? Math.round(row.pageLeftsPx[position] + row.pageWidthsPx[position] / 2 - row.widthPx / 2)
     : 0
-  // When the paper is wider than the scroll viewport, the reference centres
-  // it on the viewport (negative overflow), not on the min-width spacer.
+  // When the paper (or two-page spread) overflows the scroll viewport, keep it
+  // anchored to the spacer instead of applying a negative delta that shifts
+  // the left page past scrollLeft = 0 (behind the thumbnail sidebar).
   const spacerWidthPx = Math.max(containerWidth.value, viewLayout.value.maxRowWidthPx + PAGE_SIDE_PADDING)
+  const overflowsViewport = viewLayout.value.maxRowWidthPx + PAGE_SIDE_PADDING > containerWidth.value
   const viewportClientWidthPx = containerWidth.value + 32
-  const centeringDeltaPx = Math.round((viewportClientWidthPx - spacerWidthPx) / 2 - 16)
+  const centeringDeltaPx = overflowsViewport || viewMode.value === "spread"
+    ? 0
+    : Math.round((viewportClientWidthPx - spacerWidthPx) / 2 - 16)
   const leftPx = offsetPx + centeringDeltaPx
   return {
     position: "absolute",
@@ -1744,7 +1755,19 @@ function scrollPageIntoView(pageIndex: number, behavior: ScrollBehavior = "smoot
   // final offset immediately keeps virtualization in step with the scroll.
   scrollTop.value = top
   scrollContainerTo(container, top, behavior)
+  void nextTick(updateVisibleRange)
 }
+
+watch(
+  () => props.viewMode,
+  () => {
+    const container = scrollContainerRef.value
+    if (container && viewMode.value === "spread") {
+      container.scrollLeft = 0
+    }
+    void nextTick(updateVisibleRange)
+  },
+)
 
 function scheduleBookmarkHighlightClear(): void {
   if (bookmarkHighlightTimer !== undefined) clearTimeout(bookmarkHighlightTimer)

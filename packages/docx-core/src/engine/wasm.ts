@@ -1,4 +1,5 @@
-import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync } from "fflate";
+import { ensureCompressedDocxZip, zipDocxArchive } from "./zip-compress";
 import type { InitInput, InitOutput } from "./generated/docx_wasm.js";
 import wasmInit, {
   build_doc_model_from_bytes,
@@ -227,7 +228,7 @@ export function normalizeUsAsciiXmlDeclarations(bytes: Uint8Array): Uint8Array |
     }
   }
   if (!changed) return undefined;
-  return zipSync(archive);
+  return zipDocxArchive(archive);
 }
 
 export function isUsAsciiEncodingError(error: unknown): boolean {
@@ -286,7 +287,8 @@ export async function wasmSerializeDocx(
   await initWasm();
   const modelJson = docModelToWasmJson(model);
   const bytes = serialize_docx_from_json_wasm(modelJson, basePackage ?? null);
-  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  const raw = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  return ensureCompressedDocxZip(raw);
 }
 
 export async function wasmModelToDocumentXml(

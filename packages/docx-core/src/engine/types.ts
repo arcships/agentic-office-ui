@@ -628,6 +628,8 @@ export interface TableStyle {
    */
   collapsedGridColumns?: number[];
   borders?: TableBorderSet;
+  /** OOXML `w:tblPr/w:bidiVisual` — right-to-left visual column order. */
+  bidiVisual?: boolean;
   floating?: {
     xTwips?: number;
     yTwips?: number;

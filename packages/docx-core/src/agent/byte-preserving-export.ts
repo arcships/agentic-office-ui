@@ -1,4 +1,5 @@
-import { unzipSync, zipSync } from "fflate";
+import { unzipSync } from "fflate";
+import { zipDocxArchive } from "../engine/zip-compress";
 import {
   buildDocumentSourceGraph,
   type DocumentSourceGraph,
@@ -551,6 +552,9 @@ function serializeTableBlockXml(table: TableNode, originalSliceXml?: string): st
     if (table.style?.styleId) {
       tblPrParts.push(`<w:tblStyle w:val="${escapeXmlAttr(table.style.styleId)}"/>`);
     }
+    if (table.style?.bidiVisual) {
+      tblPrParts.push("<w:bidiVisual/>");
+    }
     if (table.style?.widthTwips !== undefined) {
       tblPrParts.push(`<w:tblW w:w="${Math.round(table.style.widthTwips)}" w:type="dxa"/>`);
     }
@@ -584,6 +588,19 @@ function serializeTableBlockXml(table: TableNode, originalSliceXml?: string): st
   }
 
   const rowsXml = table.rows.map((row) => serializeTableRowXml(row)).join("");
+  if (table.style?.bidiVisual && !/<w:bidiVisual\b/i.test(headerXml)) {
+    if (/<w:tblPr\b[^>]*\/>/i.test(headerXml)) {
+      headerXml = headerXml.replace(
+        /<w:tblPr\b([^>]*)\/>/i,
+        "<w:tblPr$1><w:bidiVisual/></w:tblPr>",
+      );
+    } else if (/<w:tblPr\b[^>]*>/i.test(headerXml)) {
+      headerXml = headerXml.replace(
+        /<w:tblPr\b([^>]*)>/i,
+        "<w:tblPr$1><w:bidiVisual/>",
+      );
+    }
+  }
   return `<w:tbl>${headerXml}${rowsXml}</w:tbl>`;
 }
 
@@ -812,7 +829,7 @@ export async function exportDocxBytePreservingDetailed(
   }
 
   return {
-    bytes: zipSync(nextArchive),
+    bytes: zipDocxArchive(nextArchive),
     strategy: "byte-preserving",
     splicedBlockCount: replacements.length,
     preservedPartCount,

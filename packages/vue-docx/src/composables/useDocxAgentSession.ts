@@ -106,6 +106,7 @@ interface ProposalRollbackRecord {
 }
 
 interface SessionUndoEntry {
+  kind: "session" | "controller"
   beforeModel: DocModel
   afterModel: DocModel
   beforeDirty: number[]
@@ -255,12 +256,73 @@ export function useDocxAgentSession(
     lastObservedControllerModel = controller.model
   }
 
+  let isApplyingControllerHistory = false
+
+  function recordExternalDirtyNodes(previousModel: DocModel, nextModel: DocModel): void {
+    isDirtyFlag = true
+    if (previousModel.nodes.length !== nextModel.nodes.length) {
+      hasStructuralChange = true
+      requiresPackageFallback = true
+      return
+    }
+    for (let i = 0; i < nextModel.nodes.length; i += 1) {
+      if (nextModel.nodes[i] !== previousModel.nodes[i]) {
+        dirtySet.add(i)
+      }
+    }
+    syncDirtyRef()
+  }
+
+  function recordControllerEdit(previousModel: DocModel, nextModel: DocModel): void {
+    const beforeDirty = [...dirtySet]
+    const beforeStructural = hasStructuralChange
+    const beforePackageFallback = requiresPackageFallback
+    recordExternalDirtyNodes(previousModel, nextModel)
+    const afterDirty = [...dirtySet]
+    const top = undoStack[undoStack.length - 1]
+    // Keep one controller marker for consecutive manual edits (such as a
+    // typing burst coalesced by DocxEditor's history stack). When `undo()` runs,
+    // we step `controller.undo()` and keep the marker until `controller.model`
+    // reaches `top.beforeModel`.
+    if (top && top.kind === "controller") {
+      top.afterModel = nextModel
+      top.afterDirty = afterDirty
+      top.afterStructural = hasStructuralChange
+      top.afterPackageFallback = requiresPackageFallback
+      top.afterProposals = proposalStore.getAll()
+      top.afterRollbackTargets = snapshotRollbackTargets()
+      redoStack.length = 0
+    } else {
+      const snapshotProposals = proposalStore.getAll()
+      const snapshotTargets = snapshotRollbackTargets()
+      pushUndoEntry({
+        kind: "controller",
+        beforeModel: previousModel,
+        afterModel: nextModel,
+        beforeDirty,
+        afterDirty,
+        beforeStructural,
+        afterStructural: hasStructuralChange,
+        beforePackageFallback,
+        afterPackageFallback: requiresPackageFallback,
+        beforeProposals: snapshotProposals,
+        afterProposals: snapshotProposals,
+        beforeRollbackTargets: snapshotTargets,
+        afterRollbackTargets: snapshotTargets,
+      })
+    }
+    modelRef.value = nextModel
+    revisionCounter += 1
+  }
+
   function syncExternalModelIfChanged(): boolean {
+    if (isApplyingControllerHistory) return false
     const currentControllerModel = controller.model
     if (currentControllerModel !== lastObservedControllerModel) {
+      const previousModel = lastObservedControllerModel
       lastObservedControllerModel = currentControllerModel
       if (currentControllerModel !== modelRef.value) {
-        modelRef.value = currentControllerModel
+        recordControllerEdit(previousModel, currentControllerModel)
         return true
       }
     }
@@ -271,10 +333,12 @@ export function useDocxAgentSession(
     watch(
       () => controller.model,
       (nextControllerModel) => {
+        if (isApplyingControllerHistory) return
         if (nextControllerModel === lastObservedControllerModel) return
+        const previousModel = lastObservedControllerModel
         lastObservedControllerModel = nextControllerModel
         if (nextControllerModel !== modelRef.value) {
-          modelRef.value = nextControllerModel
+          recordControllerEdit(previousModel, nextControllerModel)
           emitState()
         }
       },
@@ -744,6 +808,7 @@ export function useDocxAgentSession(
         packageFallback: txnPackageFallback,
       })
       pushUndoEntry({
+        kind: "session",
         beforeModel,
         afterModel: workingModel,
         beforeDirty,
@@ -789,6 +854,7 @@ export function useDocxAgentSession(
       applyModelState(outcome.model, {})
     }
     pushUndoEntry({
+      kind: "session",
       beforeModel,
       afterModel: modelRef.value,
       beforeDirty,
@@ -824,6 +890,7 @@ export function useDocxAgentSession(
       applyModelState(outcome.model, {})
     }
     pushUndoEntry({
+      kind: "session",
       beforeModel,
       afterModel: modelRef.value,
       beforeDirty,
@@ -870,6 +937,7 @@ export function useDocxAgentSession(
       applyModelState(workingModel, {})
     }
     pushUndoEntry({
+      kind: "session",
       beforeModel,
       afterModel: modelRef.value,
       beforeDirty,
@@ -918,6 +986,7 @@ export function useDocxAgentSession(
       applyModelState(workingModel, {})
     }
     pushUndoEntry({
+      kind: "session",
       beforeModel,
       afterModel: modelRef.value,
       beforeDirty,
@@ -936,6 +1005,80 @@ export function useDocxAgentSession(
   }
 
   function undo(): boolean {
+    syncExternalModelIfChanged()
+    const top = undoStack[undoStack.length - 1]
+    if (top?.kind === "controller") {
+      const preUndoModel = modelRef.value
+      const preUndoDirty = [...dirtySet]
+      const preUndoStructural = hasStructuralChange
+      const preUndoPackageFallback = requiresPackageFallback
+      const preUndoProposals = proposalStore.getAll()
+      const preUndoTargets = snapshotRollbackTargets()
+
+      if (controller.canUndo) {
+        isApplyingControllerHistory = true
+        try {
+          controller.undo()
+        } finally {
+          isApplyingControllerHistory = false
+        }
+        const nextModel = controller.model
+        lastObservedControllerModel = nextModel
+        modelRef.value = nextModel
+        revisionCounter += 1
+
+        // Only pop the grouped controller marker once we have walked back to
+        // (or past) its pre-edit model.
+        if (nextModel === top.beforeModel || !controller.canUndo) {
+          undoStack.pop()
+          dirtySet.clear()
+          for (const idx of top.beforeDirty) dirtySet.add(idx)
+          hasStructuralChange = top.beforeStructural
+          requiresPackageFallback = top.beforePackageFallback
+          syncDirtyRef()
+        }
+        redoStack.push({
+          kind: "controller",
+          beforeModel: nextModel,
+          afterModel: preUndoModel,
+          beforeDirty: [...dirtySet],
+          afterDirty: preUndoDirty,
+          beforeStructural: hasStructuralChange,
+          afterStructural: preUndoStructural,
+          beforePackageFallback: requiresPackageFallback,
+          afterPackageFallback: preUndoPackageFallback,
+          beforeProposals: proposalStore.getAll(),
+          afterProposals: preUndoProposals,
+          beforeRollbackTargets: snapshotRollbackTargets(),
+          afterRollbackTargets: preUndoTargets,
+        })
+        options.onModelChange?.(nextModel, {
+          dirtyNodeIndexes: dirtyNodes.value,
+          structuralChange: hasStructuralChange,
+        })
+        emitState()
+        return true
+      }
+
+      // Fallback if controller history was externally cleared.
+      undoStack.pop()
+      redoStack.push(top)
+      dirtySet.clear()
+      for (const idx of top.beforeDirty) dirtySet.add(idx)
+      hasStructuralChange = top.beforeStructural
+      requiresPackageFallback = top.beforePackageFallback
+      syncDirtyRef()
+      modelRef.value = top.beforeModel
+      revisionCounter += 1
+      pushModelToHost(top.beforeModel)
+      options.onModelChange?.(top.beforeModel, {
+        dirtyNodeIndexes: dirtyNodes.value,
+        structuralChange: hasStructuralChange,
+      })
+      emitState()
+      return true
+    }
+
     const entry = undoStack.pop()
     if (entry) {
       redoStack.push(entry)
@@ -957,7 +1100,12 @@ export function useDocxAgentSession(
       return true
     }
     if (controller.canUndo) {
-      controller.undo()
+      isApplyingControllerHistory = true
+      try {
+        controller.undo()
+      } finally {
+        isApplyingControllerHistory = false
+      }
       modelRef.value = controller.model
       lastObservedControllerModel = controller.model
       emitState()
@@ -968,6 +1116,66 @@ export function useDocxAgentSession(
 
   function redo(): boolean {
     const entry = redoStack.pop()
+    if (entry?.kind === "controller") {
+      if (controller.canRedo) {
+        isApplyingControllerHistory = true
+        try {
+          controller.redo()
+        } finally {
+          isApplyingControllerHistory = false
+        }
+        const nextModel = controller.model
+        lastObservedControllerModel = nextModel
+        modelRef.value = nextModel
+        revisionCounter += 1
+        dirtySet.clear()
+        for (const idx of entry.afterDirty) dirtySet.add(idx)
+        hasStructuralChange = entry.afterStructural
+        requiresPackageFallback = entry.afterPackageFallback
+        syncDirtyRef()
+        const top = undoStack[undoStack.length - 1]
+        if (top?.kind === "controller") {
+          top.afterModel = nextModel
+          top.afterDirty = [...dirtySet]
+          top.afterStructural = hasStructuralChange
+          top.afterPackageFallback = requiresPackageFallback
+        } else {
+          undoStack.push({ ...entry, afterModel: nextModel })
+        }
+        options.onModelChange?.(nextModel, {
+          dirtyNodeIndexes: dirtyNodes.value,
+          structuralChange: hasStructuralChange,
+        })
+        emitState()
+        return true
+      }
+
+      // Fallback when controller redo stack no longer holds this entry.
+      const top = undoStack[undoStack.length - 1]
+      if (top?.kind === "controller") {
+        top.afterModel = entry.afterModel
+        top.afterDirty = [...entry.afterDirty]
+        top.afterStructural = entry.afterStructural
+        top.afterPackageFallback = entry.afterPackageFallback
+      } else {
+        undoStack.push(entry)
+      }
+      dirtySet.clear()
+      for (const idx of entry.afterDirty) dirtySet.add(idx)
+      hasStructuralChange = entry.afterStructural
+      requiresPackageFallback = entry.afterPackageFallback
+      syncDirtyRef()
+      modelRef.value = entry.afterModel
+      revisionCounter += 1
+      pushModelToHost(entry.afterModel)
+      options.onModelChange?.(entry.afterModel, {
+        dirtyNodeIndexes: dirtyNodes.value,
+        structuralChange: hasStructuralChange,
+      })
+      emitState()
+      return true
+    }
+
     if (entry) {
       undoStack.push(entry)
       dirtySet.clear()
@@ -988,7 +1196,12 @@ export function useDocxAgentSession(
       return true
     }
     if (controller.canRedo) {
-      controller.redo()
+      isApplyingControllerHistory = true
+      try {
+        controller.redo()
+      } finally {
+        isApplyingControllerHistory = false
+      }
       modelRef.value = controller.model
       lastObservedControllerModel = controller.model
       emitState()

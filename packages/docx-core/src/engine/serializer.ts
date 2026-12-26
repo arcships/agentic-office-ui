@@ -1,4 +1,5 @@
-import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync } from "fflate";
+import { ensureCompressedDocxZip, zipDocxArchive } from "./zip-compress";
 import type { DocModel } from "./types";
 import type { OoxmlPackage } from "./ooxml-core";
 import {
@@ -281,7 +282,7 @@ function patchSerializedDocxBytes(
   const needsFloating = modelNeedsTableFloatingSerialization(model);
   const needsDrawingObjects = modelNeedsDrawingObjectSerialization(model);
   if (!needsDocumentPatch && !needsComments && !needsSectionParts) {
-    return bytes;
+    return ensureCompressedDocxZip(bytes);
   }
 
   const archive = unzipSync(new Uint8Array(bytes));
@@ -361,10 +362,10 @@ function patchSerializedDocxBytes(
     changed = true;
   }
   if (!changed) {
-    return bytes;
+    return ensureCompressedDocxZip(bytes);
   }
 
-  const zipped = zipSync(archive);
+  const zipped = zipDocxArchive(archive);
   return zipped.buffer.slice(
     zipped.byteOffset,
     zipped.byteOffset + zipped.byteLength
