@@ -393,6 +393,12 @@ export interface EditablePptxDeck {
   structureDirty?: boolean
   /** True when `deck` originated from `parseEditablePptxDeck`. */
   readonly hasSourceArchive: boolean
+  /** Detected source container format (e.g. `"pptx"`, `"dps"`, `"dpt"`, `"ppt"`, `"odp"`). */
+  sourceFormat?: string
+  /** Standard export target format for this session. */
+  defaultExportFormat?: "pptx"
+  /** True when loaded from a non-OOXML legacy/ODF format converted into editable PPTX AST. */
+  isConvertedFromLegacy?: boolean
 }
 
 export interface PptxElementLookupResult {

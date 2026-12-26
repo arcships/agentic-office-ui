@@ -156,6 +156,9 @@ export function usePptxAgentSession(
   function buildState(): OfficeEditableSessionState {
     return {
       format: "pptx",
+      sourceFormat: editor.sourceFormat.value,
+      defaultExportFormat: "pptx",
+      isConvertedFromLegacy: editor.isConvertedFromLegacy.value,
       isDirty: editor.isDirty.value,
       canUndo: editor.canUndo.value,
       canRedo: editor.canRedo.value,
@@ -242,6 +245,9 @@ export function usePptxAgentSession(
 
   const state = computed<OfficeEditableSessionState>(() => ({
     format: "pptx",
+    sourceFormat: editor.sourceFormat.value,
+    defaultExportFormat: "pptx",
+    isConvertedFromLegacy: editor.isConvertedFromLegacy.value,
     isDirty: editor.isDirty.value,
     canUndo: editor.canUndo.value,
     canRedo: editor.canRedo.value,
@@ -417,6 +423,13 @@ export function usePptxAgentSession(
 
   return {
     format: "pptx",
+    get sourceFormat(): string {
+      return editor.sourceFormat.value
+    },
+    defaultExportFormat: "pptx",
+    get isConvertedFromLegacy(): boolean {
+      return editor.isConvertedFromLegacy.value
+    },
     proposals,
     pendingProposals,
     pendingByElementId,

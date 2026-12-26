@@ -14,3 +14,8 @@ export * from "./script-sandbox"
 export * from "./layout-audit"
 export * from "./exporter"
 export * from "./agent-tools"
+export {
+  loadPptxPresentation,
+  type LoadPptxPresentationOptions,
+  type LoadedPptxPresentation,
+} from "../load-presentation"
