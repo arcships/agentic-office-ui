@@ -304,17 +304,24 @@ function buildFromFlatXml(
   return buildOpenDocumentModelFromDocuments({ contentDocument: document, images })
 }
 
+export interface OpenDocumentImportOptions {
+  /**
+   * Upgrade the imported OpenDocument model into an editable starter OOXML
+   * `.docx` package (unlocking editing, Agent revisions, and `.docx` export).
+   */
+  convertToStarterOoxml?: boolean
+}
+
 /**
- * Parses OpenDocument text bytes into a display-only `DocModel` and the empty
- * package DOCX consumers expect for a model without a Word source package.
- *
- * `isOpenDocumentBytes()` is the binary format check; callers should use it
- * before invoking this reader so OOXML bytes keep going through the WASM path.
+ * Parses OpenDocument text bytes into a `DocModel`. When
+ * `options.convertToStarterOoxml` is true, dynamically loads `starter-ooxml`
+ * to emit an editable `.docx` `OoxmlPackage` instead of the legacy empty package.
  */
 export async function importOpenDocumentBuffer(
   input: ArrayBuffer | Uint8Array,
   limits: Readonly<DocxRuntimeLimits>,
   signal?: AbortSignal,
+  options?: OpenDocumentImportOptions,
 ): Promise<OpenDocumentImportResult> {
   if (signal?.aborted) {
     throw new OfficeLoadError({
@@ -330,6 +337,23 @@ export async function importOpenDocumentBuffer(
     result = buildFromZip(bytes, limits, signal)
   } else {
     result = buildFromFlatXml(decodeUtf8(bytes), bytes.byteLength, limits)
+  }
+  if (options?.convertToStarterOoxml) {
+    const { createStarterOoxmlPackage } = await import("./starter-ooxml")
+    const pkg = createStarterOoxmlPackage(result.model)
+    result.model.metadata.sourceParts = pkg.parts.size
+    result.model.metadata.sourcePartNames = {
+      document: "word/document.xml",
+      origin: "content.xml",
+    }
+    result.model.metadata.sourceFormat = "odt"
+    result.model.metadata.defaultExportFormat = "docx"
+    result.model.metadata.isConvertedFromLegacy = true
+    return {
+      package: pkg,
+      model: normalizeDocModel(result.model),
+      warnings: result.warnings,
+    }
   }
   const model = normalizeDocModel(result.model)
   return {

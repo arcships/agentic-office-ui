@@ -131,21 +131,35 @@ export async function buildDocModel(pkg: OoxmlPackage): Promise<DocModel> {
 
 export async function buildDocModelFromBytes(
   bytes: ArrayBuffer | Uint8Array,
-): Promise<{ package: OoxmlPackage; model: DocModel }> {
+  options?: { fileName?: string },
+): Promise<{
+  package: OoxmlPackage;
+  model: DocModel;
+  sourceFormat?: string;
+  defaultExportFormat?: "docx";
+  isConvertedFromLegacy?: boolean;
+}> {
   const payload = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   const buffer = payload.buffer.slice(
     payload.byteOffset,
     payload.byteOffset + payload.byteLength,
   ) as ArrayBuffer;
-  // OpenDocument text has no OOXML package. Keep the root helper usable for
-  // both families, matching the upstream `buildDocModelFromBytes` contract.
-  const openDocument = await import("../viewer/open-document");
-  if (openDocument.isOpenDocumentBytes(buffer)) {
-    const imported = await openDocument.importOpenDocumentBuffer(
-      buffer,
-      resolveDocxRuntimeLimits(undefined),
-    );
-    return { package: imported.package, model: imported.model };
+  // Route non-OOXML formats (.odt, .wps, .wpt, .doc, .dot, .rtf, .mht, Word 2003 XML)
+  // through lazily imported clean-room converters producing editable starter `.docx`.
+  const dispatch = await import("../viewer/format-dispatch");
+  const converted = await dispatch.tryImportNonOoxmlDocument(
+    buffer,
+    resolveDocxRuntimeLimits(undefined),
+    { fileName: options?.fileName },
+  );
+  if (converted) {
+    return {
+      package: converted.package,
+      model: converted.model,
+      sourceFormat: converted.sourceFormat,
+      defaultExportFormat: converted.defaultExportFormat,
+      isConvertedFromLegacy: converted.isConvertedFromLegacy,
+    };
   }
   const pkg = await parseDocx(buffer);
   const model = await buildDocModel(pkg);

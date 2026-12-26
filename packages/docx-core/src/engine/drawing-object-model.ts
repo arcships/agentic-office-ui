@@ -221,7 +221,10 @@ function drawingNodeFromXml(
       ? parseDrawingShapeStyle(sourceXml)
       : undefined;
   const ole = kind === "oleObject" ? oleObjectInfo(sourceXml) : undefined;
-  const textBox = kind === "textBox" ? parseTextBoxContent(sourceXml) : undefined;
+  const textBox =
+    kind === "textBox" || kind === "group" || kind === "shape"
+      ? parseTextBoxContent(sourceXml)
+      : undefined;
 
   return {
     type: "drawing",
@@ -277,7 +280,13 @@ function withTextBoxContent(image: ImageRunNode): ImageRunNode {
   if (!image.syntheticTextBox && !/<w:txbxContent\b/i.test(image.sourceXml) && !/<v:textbox\b/i.test(image.sourceXml)) {
     return image;
   }
-  const textBox = image.textBox ?? parseTextBoxContent(image.sourceXml);
+  const parsedTextBox = parseTextBoxContent(image.sourceXml);
+  const existingCount = image.textBox?.paragraphs?.length ?? 0;
+  const parsedCount = parsedTextBox?.paragraphs?.length ?? 0;
+  const textBox =
+    parsedTextBox && parsedCount > existingCount
+      ? parsedTextBox
+      : image.textBox ?? parsedTextBox;
   const textBoxSourceXml = image.textBoxSourceXml ?? image.sourceXml;
   if (textBox === image.textBox && textBoxSourceXml === image.textBoxSourceXml) {
     return image;
