@@ -55,8 +55,8 @@
         "setWasmSource"
       ],
       "rootDeclarationFingerprint": {
-        "count": 1722,
-        "sha256": "8710a037604f8638b2938e7e98e74cbb7889b9ac6f33987abb03976fdc876586"
+        "count": 1723,
+        "sha256": "13bdb3e9fad1768591a0fed657ae08192d91ec6d8a2621a7b13a294ae3d80137"
       }
     },
     {
@@ -294,8 +294,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 0,
-        "sha256": "PLACEHOLDER_REFRESH_AFTER_MERGE_AND_BUILD"
+        "count": 78,
+        "sha256": "9399373b80a453eb7b07d2b8f32ea24e4d048ce74d26a283c4c6e75eaf2e943a"
       }
     },
     {
@@ -311,8 +311,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 0,
-        "sha256": "PLACEHOLDER_REFRESH_AFTER_MERGE_AND_BUILD"
+        "count": 25,
+        "sha256": "61659c1d841edf8cfc939e34fac0f10562a3f52bb678cc2b9780e4b58a1f6ab5"
       }
     }
   ],
