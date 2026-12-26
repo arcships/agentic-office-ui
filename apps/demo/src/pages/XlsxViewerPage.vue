@@ -408,7 +408,8 @@ h2 { margin-bottom: 4px; }
 .policy-panel input:not([type="checkbox"]) { min-width: 180px; }
 .error { color: #dc2626; font-size: 13px; margin: 0 0 12px; }
 .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); font-size: 13px; }
-.worker-note { grid-column: 1 / -1; color: #b45309; }
+.worker-note { grid-column: 1 / -1; color: #92400e; }
+:global(:root[data-theme="dark"]) .worker-note { color: #fbbf24; }
 .viewer-container {
   border: 1px solid var(--border);
   border-radius: var(--radius);

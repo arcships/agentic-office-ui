@@ -45,7 +45,7 @@
     </div>
 
     <div class="workspace__body">
-      <main class="workspace__canvas product-surface" data-testid="workspace-canvas">
+      <section class="workspace__canvas product-surface" aria-label="Document workspace canvas" data-testid="workspace-canvas">
         <DocxEditorViewer
           v-if="activeFormat === 'docx'"
           :editor="docxEditor"
@@ -102,7 +102,7 @@
         />
 
         <div v-else class="workspace__loading">正在初始化 {{ activeFormat.toUpperCase() }} 编辑器…</div>
-      </main>
+      </section>
 
       <aside class="workspace__sidebar" aria-label="Agent Console and Proposal Review">
         <section class="workspace__panel">
