@@ -219,7 +219,7 @@ test("shell asks for the full state coverage on reference surfaces", () => {
 test("vendored Extend CSS keeps the pinned upstream body", () => {
   const css = read("tools/extend-reference/src/styles/extend-globals.css");
   const marker = sources.bodyMarker;
-  const body = css.slice(css.indexOf(marker));
+  const body = css.slice(css.indexOf(marker)).replace(/\r\n/g, "\n");
   const digest = createHash("sha256").update(body).digest("hex");
   assert.equal(digest, sources.bodySha256, "vendored globals.css body changed");
   assert.equal(

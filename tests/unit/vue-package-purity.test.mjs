@@ -5,6 +5,7 @@ import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const script = path.join(ROOT, "scripts/ci/verify-vue-package-purity.mjs");
@@ -12,7 +13,7 @@ const {
   formatViolation,
   isForbiddenReactSpecifier,
   verifyVuePackagePurity,
-} = await import(script);
+} = await import(pathToFileURL(script).href);
 
 function fixture({ manifest = {}, source = "", config = null, files = {}, withSrc = true } = {}) {
   const root = mkdtempSync(path.join(tmpdir(), "vue-purity-"));

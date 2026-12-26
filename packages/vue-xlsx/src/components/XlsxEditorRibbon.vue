@@ -954,7 +954,8 @@ function selectSheet(value: string): void {
 .xlsx-editor-ribbon :deep(.xlsx-editor-ribbon__toggle.office-toggle[aria-pressed="true"]) {
   background: color-mix(in oklab, var(--office-primary) 14%, transparent);
   color: var(--office-foreground);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--office-primary) 26%, transparent);
+  outline: 1px solid color-mix(in oklab, var(--office-primary) 26%, transparent);
+  outline-offset: -1px;
 }
 
 .xlsx-editor-ribbon__select-icon {
