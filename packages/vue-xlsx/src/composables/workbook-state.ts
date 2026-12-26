@@ -867,7 +867,7 @@ export function createHistoryDomain(ctx: XlsxControllerContext) {
       if (calculation.calculated) {
         ctx.resumeAutoCalculate();
       }
-      nextImageAssets = loadWorkbookImageAssets(entry.bytes, nextWorkbook);
+      nextImageAssets = loadWorkbookImageAssets(entry.bytes, nextWorkbook, ctx.skipXmlParsing);
       const nextSheets = buildSheetList(
         nextWorkbook,
         nextImageAssets.sheetStatesByWorkbookSheetIndex,

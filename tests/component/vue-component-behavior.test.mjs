@@ -296,7 +296,7 @@ test("DOCX export keeps macro and template container names and MIME types", asyn
     ["macro.docm", "macro-edited.docm", "application/vnd.ms-word.document.macroEnabled.12"],
     ["template.dotx", "template-edited.dotx", "application/vnd.openxmlformats-officedocument.wordprocessingml.template"],
     ["template.dotm", "template-edited.dotm", "application/vnd.ms-word.template.macroEnabled.12"],
-    ["legacy.doc", "edited.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+    ["legacy.doc", "legacy-edited.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
   ]) {
     const mounted = await mountEditorController(inputName);
     const environment = installDownloadEnvironment(t);
