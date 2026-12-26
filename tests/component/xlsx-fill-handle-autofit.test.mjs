@@ -339,8 +339,8 @@ test("dragging the handle fills the pattern in one undoable edit", async (t) => 
       { row: 2, col: 0 },
       { row: 3, col: 0 },
     ]),
-    ["1", "2", "1", "2"],
-    "the fill tiles the source pattern down the dragged range",
+    ["1", "2", "3", "4"],
+    "the fill extrapolates the numeric sequence down the dragged range",
   );
   assert.deepEqual(
     controller.selection,
