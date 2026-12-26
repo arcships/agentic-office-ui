@@ -1976,9 +1976,12 @@ async function revealBookmark(name: string): Promise<DocxBookmarkRevealResult> {
 // ── Page measurement ───────────────────────────────────────────────
 function onPageMeasure(pageIndex: number, event: PageMeasureEvent): void {
   if (Number.isFinite(event.heightPx) && event.heightPx > 0) {
+    const layoutKey = pageLayoutKey(pageIndex)
+    const prev = measuredPageHeights.value[pageIndex]
+    if (prev && prev.heightPx === event.heightPx && prev.layoutKey === layoutKey) return
     measuredPageHeights.value = {
       ...measuredPageHeights.value,
-      [pageIndex]: { heightPx: event.heightPx, layoutKey: pageLayoutKey(pageIndex) },
+      [pageIndex]: { heightPx: event.heightPx, layoutKey },
     }
   }
 }
@@ -2095,11 +2098,15 @@ function onTableRowMeasure(
 
 function onPageContentMeasure(pageIndex: number, heightPx: number): void {
   if (!Number.isFinite(heightPx) || heightPx <= 0) return
+  const rounded = Math.round(heightPx)
+  const identityKey = pageIdentityKey(pageIndex)
+  const prev = measuredPageContentHeights.value[pageIndex]
+  if (prev && prev.heightPx === rounded && prev.identityKey === identityKey) return
   measuredPageContentHeights.value = {
     ...measuredPageContentHeights.value,
     [pageIndex]: {
-      heightPx: Math.round(heightPx),
-      identityKey: pageIdentityKey(pageIndex),
+      heightPx: rounded,
+      identityKey,
     },
   }
   schedulePaginationMeasurementFlush()
@@ -2330,7 +2337,9 @@ watch(
     }
     if (paraDirty) measuredParagraphHeightsPxByNodeIndex.value = nextPara
     if (tableDirty) measuredTableRowHeightsPxByNodeIndex.value = nextTable
-    measuredPageContentHeights.value = {}
+    if (Object.keys(measuredPageContentHeights.value).length > 0) {
+      measuredPageContentHeights.value = {}
+    }
   }
 )
 

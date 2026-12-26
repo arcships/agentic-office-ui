@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire, register } from "node:module";
 import { dirname, resolve } from "node:path";
 import test from "node:test";
@@ -92,15 +92,35 @@ function contrastRatio(hexA, hexB) {
 }
 
 // ── [P1-22] Semver alignment ───────────────────────────────────────
-test("[P1-22] docx-core version aligns with vue-docx 0.9.1 dependency", () => {
+test("[P1-22] docx-core version aligns with vue-docx dependency and all public packages share version", () => {
   const corePkg = JSON.parse(
     readFileSync(resolve(rootDir, "packages/docx-core/package.json"), "utf8"),
   );
   const vuePkg = JSON.parse(
     readFileSync(resolve(rootDir, "packages/vue-docx/package.json"), "utf8"),
   );
-  assert.equal(corePkg.version, "0.9.1");
-  assert.equal(vuePkg.dependencies["@arcships/docx-core"], "^0.9.1");
+  assert.equal(vuePkg.dependencies["@arcships/docx-core"], `^${corePkg.version}`);
+
+  const packagesDir = resolve(rootDir, "packages");
+  const publicPackages = readdirSync(packagesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => {
+      try {
+        return JSON.parse(readFileSync(resolve(packagesDir, entry.name, "package.json"), "utf8"));
+      } catch {
+        return null;
+      }
+    })
+    .filter((pkg) => pkg && pkg.private !== true);
+
+  assert.equal(publicPackages.length, 11, `expected 11 public packages, got ${publicPackages.length}`);
+  for (const pkg of publicPackages) {
+    assert.equal(
+      pkg.version,
+      corePkg.version,
+      `${pkg.name} version (${pkg.version}) must match @arcships/docx-core (${corePkg.version})`,
+    );
+  }
 });
 
 // ── [P1-1] Export Worker structured clone / proxy stripping ────────

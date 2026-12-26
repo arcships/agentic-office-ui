@@ -824,7 +824,7 @@ const imageInputRef = ref<HTMLInputElement | null>(null)
 const dragSlideIndex = ref<number | null>(null)
 const dragOverSlideIndex = ref<number | null>(null)
 
-const displayFileName = computed(() => props.fileName?.trim() || editor.fileName.value)
+const displayFileName = computed(() => props.fileName?.trim() || editor.fileName.value?.trim() || "Untitled.pptx")
 
 const rootStyle = computed(() => ({
   height: props.height,
