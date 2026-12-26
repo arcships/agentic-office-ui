@@ -77,6 +77,23 @@ export interface OfficeSaveLocalOptions extends OfficeExportBytesOptions {
   mimeType?: string
   preferFileSystemAccess?: boolean
   fileHandle?: unknown
+  /**
+   * When `true`, fall back to `<a download>` (or `headless-noop`) if
+   * `showSaveFilePicker` throws a non-signal `AbortError`.
+   *
+   * When `false`, always invoke `showSaveFilePicker` when available and
+   * propagate `AbortError` even in automated browsers.
+   *
+   * When omitted, native `showSaveFilePicker` is bypassed only in automated
+   * browsers (`navigator.webdriver === true`) to avoid headless dialog stalls,
+   * while interactive user cancellations still propagate `AbortError`.
+   */
+  fallbackOnAbort?: boolean
+  /**
+   * Optional timeout in milliseconds for `showSaveFilePicker`. When exceeded
+   * without `signal` aborting, falls back to `<a download>` (or `headless-noop`).
+   */
+  pickerTimeoutMs?: number
 }
 
 export interface OfficeSaveLocalResult {
@@ -523,6 +540,100 @@ function isAbortError(error: unknown): boolean {
   return error !== null && typeof error === "object" && "name" in error && error.name === "AbortError"
 }
 
+/**
+ * Returns `true` when an error represents an aborted/cancelled save operation
+ * (for example, `AbortError` from `AbortSignal` or `showSaveFilePicker`).
+ */
+export function isOfficeSaveCancelledError(error: unknown): boolean {
+  return isAbortError(error)
+}
+
+function isNativeFunction(value: unknown): boolean {
+  if (typeof value !== "function") return false
+  try {
+    return /\{\s*\[native code\]\s*\}/u.test(Function.prototype.toString.call(value))
+  } catch {
+    return false
+  }
+}
+
+function isAutomatedBrowser(): boolean {
+  const nav = (globalThis as { navigator?: { webdriver?: boolean } }).navigator
+  return Boolean(nav && nav.webdriver === true)
+}
+
+async function invokeSaveFilePicker(
+  picker: (pickerOptions?: { suggestedName?: string }) => Promise<unknown>,
+  fileName: string,
+  options: { signal?: AbortSignal; timeoutMs?: number },
+): Promise<unknown> {
+  const timeoutMs =
+    typeof options.timeoutMs === "number" && Number.isFinite(options.timeoutMs) && options.timeoutMs > 0
+      ? options.timeoutMs
+      : undefined
+  const signal = options.signal
+
+  if (timeoutMs === undefined && !signal) {
+    return picker({ suggestedName: fileName })
+  }
+
+  return new Promise<unknown>((resolve, reject) => {
+    let settled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+
+    const cleanup = () => {
+      if (timer !== undefined) {
+        clearTimeout(timer)
+        timer = undefined
+      }
+      if (signal) {
+        signal.removeEventListener("abort", onAbort)
+      }
+    }
+
+    const onAbort = () => {
+      if (settled) return
+      settled = true
+      cleanup()
+      reject(createAbortError())
+    }
+
+    if (signal) {
+      if (signal.aborted) {
+        onAbort()
+        return
+      }
+      signal.addEventListener("abort", onAbort, { once: true })
+    }
+
+    if (timeoutMs !== undefined) {
+      timer = setTimeout(() => {
+        if (settled) return
+        settled = true
+        cleanup()
+        reject(new Error("Save file picker timed out."))
+      }, timeoutMs)
+    }
+
+    Promise.resolve()
+      .then(() => picker({ suggestedName: fileName }))
+      .then(
+        (value) => {
+          if (settled) return
+          settled = true
+          cleanup()
+          resolve(value)
+        },
+        (error) => {
+          if (settled) return
+          settled = true
+          cleanup()
+          reject(error)
+        },
+      )
+  })
+}
+
 function isWritableFileHandle(value: unknown): value is FileSystemWritableHandleLike {
   return (
     value !== null &&
@@ -585,9 +696,16 @@ export async function saveBytesToLocal(
     const picker = (globalThis as {
       showSaveFilePicker?: (pickerOptions?: { suggestedName?: string }) => Promise<unknown>
     }).showSaveFilePicker
-    if (typeof picker === "function") {
+    const skipAutomatedNativePicker =
+      options.fallbackOnAbort !== false &&
+      isAutomatedBrowser() &&
+      isNativeFunction(picker)
+    if (typeof picker === "function" && !skipAutomatedNativePicker) {
       try {
-        const picked = await picker({ suggestedName: fileName })
+        const picked = await invokeSaveFilePicker(picker, fileName, {
+          signal: options.signal,
+          timeoutMs: options.pickerTimeoutMs,
+        })
         if (options.signal?.aborted) {
           throw createAbortError()
         }
@@ -599,8 +717,9 @@ export async function saveBytesToLocal(
           return { method: "file-system-access", byteLength, fileName: handleName }
         }
       } catch (error) {
-        if (isAbortError(error)) throw error
-        // Fall through to download-link / headless-noop if picker is unavailable or denied.
+        if (options.signal?.aborted) throw createAbortError()
+        if (isAbortError(error) && options.fallbackOnAbort !== true) throw error
+        // Fall through to download-link / headless-noop if picker is unavailable, timed out, denied, or aborted with fallback enabled.
       }
     }
   }
