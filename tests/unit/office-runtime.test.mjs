@@ -391,10 +391,11 @@ test("source format detection uses signatures for PDF and legacy XLS", () => {
       { family: "docx", format, confidence: "medium" },
     );
   }
-  assert.equal(
-    runtime.detectSourceFormat({ fileName: "sheet.ods" }),
-    undefined,
-    "ODF spreadsheet names stay outside the DOCX family",
+  const odsDetected = runtime.detectSourceFormat({ fileName: "sheet.ods" });
+  assert.deepEqual(
+    { family: odsDetected?.family, format: odsDetected?.format, confidence: odsDetected?.confidence },
+    { family: "xlsx", format: "ods", confidence: "low" },
+    "ODF spreadsheet names route to the XLSX family in v2.0",
   );
 });
 
