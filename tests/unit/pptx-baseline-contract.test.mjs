@@ -280,7 +280,10 @@ test("PPTX baseline capture rebuilds every stored snapshot and detects drift", (
     input: snapshotScript,
     encoding: "utf8",
   });
-  if (result.error?.code === "ENOENT") {
+  if (
+    result.error?.code === "ENOENT" ||
+    (result.status !== 0 && /Python was not found|not recognized/i.test(String(result.stderr || "")))
+  ) {
     t.skip("python3 is not available");
     return;
   }

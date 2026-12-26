@@ -27,6 +27,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   PINNED_UPSTREAM_COMMIT,
   matchParityLiterals,
@@ -35,7 +36,7 @@ import {
 } from "../../scripts/ci/style-parity-allowlist.mjs";
 
 const ROOT_URL = new URL("../../", import.meta.url);
-const rootPath = path.resolve(new URL(".", ROOT_URL).pathname);
+const rootPath = fileURLToPath(new URL(".", ROOT_URL));
 const today = "2026-11-21";
 
 function readJson(relativePath) {

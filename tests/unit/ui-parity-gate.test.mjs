@@ -19,9 +19,10 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 const ROOT = new URL("../../", import.meta.url);
-const rootPath = path.resolve(new URL(".", ROOT).pathname);
+const rootPath = fileURLToPath(new URL(".", ROOT));
 
 function read(relativePath) {
   return readFileSync(new URL(relativePath, ROOT), "utf8");

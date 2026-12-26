@@ -406,19 +406,34 @@ function findDisplayIndexAtOffset(sizes: number[], offset: number): number {
   return -1;
 }
 
+function resolveDisplayRows(sheet: XlsxSheetData): { displayRows: number[] | undefined; baseIndexByActual: Map<number, number> | null } {
+  const rows = sheet.visibleRows;
+  if (!rows?.length) return { displayRows: rows, baseIndexByActual: null };
+  const hidden = new Set(props.controller.hiddenAutoFilterRows ?? []);
+  const displayRows = hidden.size === 0 ? rows : rows.filter((row) => !hidden.has(row));
+  const baseIndexByActual = new Map(rows.map((row, index) => [row, index]));
+  return { displayRows, baseIndexByActual };
+}
+
 function resolveAxisSizes(sheet: XlsxSheetData, zoomScale: number) {
   const zoom = Math.max(0.01, zoomScale / 100);
+  const { displayRows, baseIndexByActual } = resolveDisplayRows(sheet);
   const colCount = Math.max(sheet.colWidths.length, MIN_DISPLAY_COLS);
-  const rowCount = Math.max(sheet.rowHeights.length, MIN_DISPLAY_ROWS);
+  const rowCount = Math.max(displayRows?.length ?? sheet.rowHeights.length, MIN_DISPLAY_ROWS);
   return {
     colCount,
-    colWidths: Array.from({ length: colCount }, (_, index) =>
-      (sheet.colWidths[index] || sheet.colWidthOverridesPx?.[index] || sheet.defaultColWidthPx || DEFAULT_COL_WIDTH) * zoom,
-    ),
+    colWidths: Array.from({ length: colCount }, (_, index) => {
+      const actualCol = sheet.visibleCols?.[index] ?? index;
+      return (sheet.colWidths[index] || sheet.colWidthOverridesPx?.[actualCol] || sheet.defaultColWidthPx || DEFAULT_COL_WIDTH) * zoom;
+    }),
     rowCount,
-    rowHeights: Array.from({ length: rowCount }, (_, index) =>
-      (sheet.rowHeights[index] || sheet.rowHeightOverridesPx?.[index] || sheet.defaultRowHeightPx || DEFAULT_ROW_HEIGHT) * zoom,
-    ),
+    rowHeights: Array.from({ length: rowCount }, (_, index) => {
+      const actualRow = displayRows?.[index] ?? sheet.visibleRows?.[index] ?? index;
+      const baseIndex = baseIndexByActual ? baseIndexByActual.get(actualRow) : index;
+      const storedHeight = baseIndex === undefined ? undefined : sheet.rowHeights[baseIndex];
+      return (storedHeight || sheet.rowHeightOverridesPx?.[actualRow] || sheet.defaultRowHeightPx || DEFAULT_ROW_HEIGHT) * zoom;
+    }),
+    displayRows,
   };
 }
 
@@ -443,13 +458,13 @@ function resolveGridCell(
   const x = paneAxisContentOffset(mirroredX, target.scrollLeft, frozenExtent(sheet, "column", zoomScale));
   const y = paneAxisContentOffset(localY, target.scrollTop, frozenExtent(sheet, "row", zoomScale));
 
-  const { colCount, colWidths, rowCount, rowHeights } = resolveAxisSizes(sheet, zoomScale);
+  const { colCount, colWidths, rowCount, rowHeights, displayRows } = resolveAxisSizes(sheet, zoomScale);
   const displayCol = findDisplayIndexAtOffset(colWidths, x);
   const displayRow = findDisplayIndexAtOffset(rowHeights, y);
   if (displayCol < 0 || displayRow < 0) return null;
 
   const col = resolveDisplayIndices(sheet.visibleCols, colCount)[displayCol];
-  const row = resolveDisplayIndices(sheet.visibleRows, rowCount)[displayRow];
+  const row = resolveDisplayIndices(displayRows, rowCount)[displayRow];
   return col === undefined || row === undefined ? null : { col, row };
 }
 
@@ -468,7 +483,7 @@ function resolveHeaderHit(
   if (localX <= ROW_HEADER_WIDTH && localY <= HEADER_HEIGHT) {
     return { index: 0, kind: "corner" };
   }
-  const { colCount, colWidths, rowCount, rowHeights } = resolveAxisSizes(sheet, zoomScale);
+  const { colCount, colWidths, rowCount, rowHeights, displayRows } = resolveAxisSizes(sheet, zoomScale);
   if (localY <= HEADER_HEIGHT) {
     const mirroredX = sheet.rightToLeft === true
       ? Math.max(0, rect.width - ROW_HEADER_WIDTH) - (localX - ROW_HEADER_WIDTH)
@@ -481,7 +496,7 @@ function resolveHeaderHit(
   if (localX <= ROW_HEADER_WIDTH) {
     const y = paneAxisContentOffset(localY - HEADER_HEIGHT, target.scrollTop, frozenExtent(sheet, "row", zoomScale));
     const displayRow = findDisplayIndexAtOffset(rowHeights, y);
-    const row = resolveDisplayIndices(sheet.visibleRows, rowCount)[displayRow];
+    const row = resolveDisplayIndices(displayRows, rowCount)[displayRow];
     return row === undefined ? null : { index: row, kind: "row" };
   }
   return null;

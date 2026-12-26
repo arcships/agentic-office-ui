@@ -223,3 +223,34 @@ test("Polish: range highlight layer exposes formula refs, context menu honors si
     /const targetCell = ctx\.activeCell\.value \?\? ctx\.selection\.value\?\.start \?\? \{ row: 0, col: 0 \};/,
   );
 });
+
+test("Peak: right-clicking inside a multi-cell selection preserves D1:F2 across overrides and filtered rows", () => {
+  const grid = readRepoFile("packages/vue-xlsx/src/components/XlsxGrid.vue");
+  assert.match(
+    grid,
+    /function onPointerDown\(event: PointerEvent\)\s*\{[\s\S]*?if \(event\.button !== 0\) return/,
+    "XlsxGrid must ignore non-left clicks in onPointerDown so right-clicking keeps the active selection",
+  );
+
+  const contextMenu = readRepoFile("packages/vue-xlsx/src/components/XlsxContextMenu.vue");
+  assert.match(
+    contextMenu,
+    /const actualCol = sheet\.visibleCols\?\.\[index\] \?\? index;[\s\S]*?sheet\.colWidthOverridesPx\?\.\[actualCol\]/,
+    "XlsxContextMenu must index column overrides by actual sheet column",
+  );
+  assert.match(
+    contextMenu,
+    /const actualRow = displayRows\?\.\[index\] \?\? sheet\.visibleRows\?\.\[index\] \?\? index;[\s\S]*?sheet\.rowHeightOverridesPx\?\.\[actualRow\]/,
+    "XlsxContextMenu must index row overrides by actual sheet row",
+  );
+  assert.match(
+    contextMenu,
+    /hiddenAutoFilterRows/,
+    "XlsxContextMenu must exclude AutoFilter-hidden rows when hit-testing right-click coordinates",
+  );
+  assert.match(
+    contextMenu,
+    /cell\.row >= Math\.min\(currentSelection\.start\.row, currentSelection\.end\.row\)[\s\S]*?cell\.col <= Math\.max\(currentSelection\.start\.col, currentSelection\.end\.col\)/,
+    "openAt must preserve reversed or normalized multi-cell selections when the clicked cell is inside",
+  );
+});
