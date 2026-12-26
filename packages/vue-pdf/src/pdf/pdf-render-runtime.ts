@@ -702,17 +702,62 @@ function toDegrees(rotation: Rotation): PdfRotation {
   }
 }
 
-function createOwnedPdfiumEngine(wasmUrl: string, fontFallback: FontFallbackConfig | null = null): PdfiumEngine {
-  // The upstream factory creates its PDF and encoder Workers from private Blob
-  // URLs but exposes neither URL for revocation. We deliberately leave
-  // URL.createObjectURL untouched: patching the global can capture other
-  // callers' URLs, breaks nested construction, and throws in read-only/CSP
-  // environments. The two script URLs created here live until the document is
-  // unloaded; Worker termination on dispose still releases their runtimes.
-  return createPdfiumWorkerEngine(wasmUrl, {
-    encoderPoolSize: 2,
-    fontFallback,
-  })
+function createOwnedPdfiumEngine(
+  wasmUrl: string,
+  fontFallback: FontFallbackConfig | null = null,
+): { engine: PdfiumEngine; workerScriptUrls: string[] } {
+  // The upstream factory creates its PDF and encoder Workers from synchronous
+  // `application/javascript` Blob URLs and exposes neither URL for revocation.
+  // Capture only those script URLs inside a synchronous try/finally so the
+  // global `URL.createObjectURL` reference is restored before returning (and
+  // safely skipped in read-only globals). The captured URLs are revoked only
+  // after `engine.destroy()` finishes in `dispose()` / `resetFailedEngine()`.
+  const workerScriptUrls: string[] = []
+  const hasUrlApi = typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
+  const originalCreate = hasUrlApi ? URL.createObjectURL : undefined
+  let patched = false
+  if (originalCreate) {
+    try {
+      const captureWrapper: typeof URL.createObjectURL = (object) => {
+        const url = originalCreate.call(URL, object)
+        if (typeof Blob !== "undefined" && object instanceof Blob && /javascript/i.test(object.type)) {
+          workerScriptUrls.push(url)
+        }
+        return url
+      }
+      URL.createObjectURL = captureWrapper
+      patched = URL.createObjectURL === captureWrapper
+    } catch {
+      // Read-only URL global; fall back gracefully without URL tracking.
+    }
+  }
+  try {
+    const engine = createPdfiumWorkerEngine(wasmUrl, {
+      encoderPoolSize: 2,
+      fontFallback,
+    })
+    return { engine, workerScriptUrls }
+  } finally {
+    if (patched && originalCreate) {
+      try {
+        URL.createObjectURL = originalCreate
+      } catch {
+        // Best-effort restore.
+      }
+    }
+  }
+}
+
+function revokeWorkerScriptUrls(urls: readonly string[]): void {
+  if (urls.length === 0 || typeof URL === "undefined" || typeof URL.revokeObjectURL !== "function") return
+  for (const url of urls) {
+    if (!url) continue
+    try {
+      URL.revokeObjectURL(url)
+    } catch {
+      // Best-effort revocation.
+    }
+  }
 }
 
 function readPdfErrorCode(error: unknown): unknown {
@@ -772,6 +817,7 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   private readonly maxPasswordAttempts: number
   private readonly fontFallback: FontFallbackConfig | null
   private engine: PdfiumEngine | undefined
+  private readonly workerScriptUrls = new WeakMap<PdfiumEngine, string[]>()
   private readonly documents = new Map<string, PdfDocumentObject>()
   private readonly contentHashRequests = new Map<string, Promise<string>>()
   private readonly rawPageAnnotations = new Map<string, readonly PdfAnnotationObject[]>()
@@ -799,14 +845,34 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
 
   private getEngine(): PdfiumEngine {
     if (this.disposed) throw new Error("PDF runtime has been disposed.")
-    if (!this.engine) this.engine = createOwnedPdfiumEngine(this.wasmUrl, this.fontFallback)
+    if (!this.engine) {
+      const created = createOwnedPdfiumEngine(this.wasmUrl, this.fontFallback)
+      this.engine = created.engine
+      if (created.workerScriptUrls.length > 0) {
+        this.workerScriptUrls.set(created.engine, created.workerScriptUrls)
+      }
+    }
     return this.engine
+  }
+
+  private drainWorkerScriptUrls(engine: PdfiumEngine): string[] {
+    const urls = this.workerScriptUrls.get(engine)
+    if (!urls) return []
+    this.workerScriptUrls.delete(engine)
+    return urls
   }
 
   private resetFailedEngine(engine: PdfiumEngine): void {
     if (this.documents.size !== 0 || this.engine !== engine) return
     this.engine = undefined
-    void engine.destroy().toPromise().catch(() => undefined)
+    const urls = this.drainWorkerScriptUrls(engine)
+    try {
+      void engine.destroy().toPromise().catch(() => undefined).finally(() => {
+        revokeWorkerScriptUrls(urls)
+      })
+    } catch {
+      revokeWorkerScriptUrls(urls)
+    }
   }
 
   private getNativeDocument(document: PdfRenderDocument): PdfDocumentObject {
@@ -1752,6 +1818,7 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
     const engine = this.engine
     this.engine = undefined
     if (!engine) return
+    const urls = this.drainWorkerScriptUrls(engine)
     try {
       await runPdfTask(engine.destroy(), {
         timeoutMs: Math.min(this.operationTimeoutMs, 5_000),
@@ -1759,6 +1826,8 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       })
     } catch {
       // The runtime is already unusable and all local references are released.
+    } finally {
+      revokeWorkerScriptUrls(urls)
     }
   }
 }

@@ -343,7 +343,7 @@ const spreadAutoFitScale = computed<number | null>(() => {
   if (pair.length === 0) return null
   const pairWidth = pair.reduce((sum, idx) => sum + viewerPageBaseSize(idx).width, 0)
     + PDF_VIEWER_COLUMN_GAP_PX * Math.max(0, pair.length - 1)
-  const availableWidth = Math.max(1, width - 48)
+  const availableWidth = Math.max(1, width - 52)
   if (!(pairWidth > 0)) return null
   return Math.max(MIN_ZOOM_LIMIT, Math.min(MAX_ZOOM_LIMIT, availableWidth / pairWidth))
 })
@@ -360,9 +360,10 @@ const effectiveZoom = computed<number>(() => {
 /** On-screen size of a page at the current effective zoom and user rotation. */
 function viewerPageSize(pageIndex: number): { width: number; height: number } {
   const base = viewerPageBaseSize(pageIndex)
+  const round = pageLayoutMode.value === "spread" ? Math.floor : Math.round
   return {
-    width: Math.max(1, Math.round(base.width * effectiveZoom.value)),
-    height: Math.max(1, Math.round(base.height * effectiveZoom.value)),
+    width: Math.max(1, round(base.width * effectiveZoom.value)),
+    height: Math.max(1, round(base.height * effectiveZoom.value)),
   }
 }
 
@@ -389,9 +390,8 @@ const pageStackStyle = computed<Record<string, string> | undefined>(() => {
   const metrics = viewerLayoutMetrics.value
   return {
     height: `${Math.max(0, metrics.totalHeightPx)}px`,
-    minWidth: `${Math.max(0, metrics.maxRowWidthPx)}px`,
+    width: `${Math.max(0, metrics.maxRowWidthPx)}px`,
     position: "relative",
-    width: "100%",
   }
 })
 
@@ -2308,7 +2308,7 @@ defineExpose({
 .pdf-page-stack { display: contents; }
 .pdf-page-stack--stacked { display: block; margin: 0 auto; }
 .pdf-page-stage { display: flex; min-width: min-content; min-height: 100%; align-items: flex-start; justify-content: center; position: relative; }
-.pdf-page-stage--stacked { min-height: 0; min-width: 0; }
+.pdf-page-stage--stacked { min-height: 0; min-width: 0; overflow: hidden; }
 /* Sized page boxes: the active stage and the spread's facing page. */
 .pdf-page-box {
   align-items: center;

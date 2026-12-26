@@ -203,9 +203,9 @@
         </div>
         <div
           class="pdf-surface__interaction"
-          role="region"
+          role="group"
           :data-selection-mode="selectionMode"
-          :aria-label="selectionMode === 'region' ? m.pdf.surface.selectionRegion : m.pdf.surface.selectionText"
+          :aria-label="`${selectionMode === 'region' ? m.pdf.surface.selectionRegion : m.pdf.surface.selectionText} (${pageLabelFor(pageIndex)})`"
           :tabindex="selectionMode === 'region' ? 0 : undefined"
           @pointerdown="onSurfacePointerDown($event, pageIndex)"
           @pointermove="onSurfacePointerMove($event, pageIndex)"

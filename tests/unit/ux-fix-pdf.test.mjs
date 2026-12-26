@@ -193,16 +193,26 @@ test("[P1-11] PdfSurface region mode disables native selection, handles margin d
   assert.match(surfaceSrc, /confirmDraft\(createPdfRegionReferenceDraft\(context, \{ space: "page", pageIndex: gesture\.pageIndex, rect \}\), trigger\)/);
 });
 
-test("[P1-17] PdfViewer spread mode computes side-by-side auto-fit scaling inside viewport width", () => {
+test("[P1-17] PdfViewer spread mode computes side-by-side auto-fit scaling, centers both pages, and closes actions menu on active layout click", () => {
   const viewerSrc = readPdfFile("src/components/PdfViewer.vue");
+  const toolbarSrc = readPdfFile("src/components/PdfViewerToolbar.vue");
 
   assert.match(viewerSrc, /const viewerViewportWidth = ref\(0\)/);
   assert.match(viewerSrc, /const spreadAutoFitScale = computed<number \| null>/);
   assert.match(viewerSrc, /const effectiveZoom = computed<number>/);
-  assert.match(viewerSrc, /const availableWidth = Math\.max\(1, width - 48\)/);
+  assert.match(viewerSrc, /const availableWidth = Math\.max\(1, width - 52\)/);
+  assert.match(viewerSrc, /const round = pageLayoutMode\.value === "spread" \? Math\.floor : Math\.round/);
+  assert.match(viewerSrc, /width: `\$\{Math\.max\(0, metrics\.maxRowWidthPx\)\}px`/);
+  assert.match(viewerSrc, /\.pdf-page-stage--stacked\s*\{[^}]*overflow:\s*hidden;/);
   assert.match(viewerSrc, /:data-spread-scale="pageLayoutMode === 'spread' \? effectiveZoom : undefined"/);
   assert.match(viewerSrc, /scale:\s*effectiveZoom\.value/);
   assert.match(viewerSrc, /pageBitmapStyle\(facingPageNumber,\s*effectiveZoom\)/);
+
+  // Clicking the already-active layout radio item must still close the actions menu
+  assert.match(
+    toolbarSrc,
+    /function selectLayout\(layout: PdfPageLayout\): void \{\s*if \(props\.disabled \|\| props\.pageLayoutDisabled\) return\s*closeActions\(\)\s*if \(layout !== props\.pageLayout\) emit\("update:pageLayout", layout\)\s*\}/,
+  );
 });
 
 test("[P1-20] PdfSurface & PdfViewer touch pinch zoom handles narrow containers and async frame mount", () => {
@@ -229,8 +239,9 @@ test("[P1-21] A11y, dark mode thumbnails, centered error state, thumbnail auto-s
   const editorSrc = readPdfFile("src/components/PdfEditor.vue");
   const thumbSrc = readPdfFile("src/components/PdfThumbnailStrip.vue");
 
-  // aria-prohibited-attr: role="region" on labeled interaction/selection layers
-  assert.match(surfaceSrc, /class="pdf-surface__interaction"\s+role="region"/);
+  // aria-prohibited-attr & landmark-unique: role="group" + unique per-page label on interaction layers
+  assert.match(surfaceSrc, /class="pdf-surface__interaction"\s+role="group"/);
+  assert.match(surfaceSrc, /:aria-label="`\$\{selectionMode === 'region' \? m\.pdf\.surface\.selectionRegion : m\.pdf\.surface\.selectionText\} \(\$\{pageLabelFor\(pageIndex\)\}\)`"/);
   assert.match(viewerSrc, /class="pdf-viewer__selection-layer"\s+data-testid="pdf-selection-layer"\s+role="region"/);
 
   // scrollable-region-focusable & no nested <main> landmark inside PdfViewer
@@ -264,4 +275,54 @@ test("[P1-21] A11y, dark mode thumbnails, centered error state, thumbnail auto-s
   assert.match(surfaceSrc, /data-testid="pdf-surface-annotation-contents-input"/);
   assert.match(surfaceSrc, /data-testid="pdf-surface-annotation-save"/);
   assert.match(surfaceSrc, /updateAnnotationAppearance\(target\.pageIndex, target\.annotation\.id, patch\)/);
+});
+
+test("[P2-leak] pdf-render-runtime captures and revokes upstream worker script Blob URLs on dispose and resetFailedEngine", async () => {
+  const runtimeSrc = readPdfFile("src/pdf/pdf-render-runtime.ts");
+  assert.match(runtimeSrc, /private readonly workerScriptUrls = new WeakMap<PdfiumEngine, string\[\]>\(\)/);
+  assert.match(runtimeSrc, /URL\.createObjectURL = captureWrapper/);
+  assert.match(runtimeSrc, /finally\s*\{\s*if \(patched && originalCreate\)/);
+  assert.match(runtimeSrc, /revokeWorkerScriptUrls\(urls\)/);
+
+  // Behavioral check: runtime drains & revokes tracked worker Blob URLs on dispose
+  const revoked = [];
+  const origRevoke = URL.revokeObjectURL;
+  URL.revokeObjectURL = (url) => {
+    revoked.push(url);
+  };
+  try {
+    const runtime = pdf.createPdfRenderRuntime({ runtimeId: "worker-url-leak" });
+    const fakeEngine = {
+      destroy() {
+        return { abort() {}, async toPromise() { return true; } };
+      },
+    };
+    runtime.engine = fakeEngine;
+    runtime.workerScriptUrls.set(fakeEngine, ["blob:fake-pdfium-worker", "blob:fake-encoder-worker"]);
+    await runtime.dispose();
+    assert.deepEqual(revoked, ["blob:fake-pdfium-worker", "blob:fake-encoder-worker"]);
+  } finally {
+    URL.revokeObjectURL = origRevoke;
+  }
+
+  // Also verify resetFailedEngine revokes worker Blob URLs after failed engine destroy
+  const revokedOnReset = [];
+  URL.revokeObjectURL = (url) => {
+    revokedOnReset.push(url);
+  };
+  try {
+    const runtime = pdf.createPdfRenderRuntime({ runtimeId: "worker-url-reset" });
+    const fakeEngine = {
+      destroy() {
+        return { abort() {}, async toPromise() { return true; } };
+      },
+    };
+    runtime.engine = fakeEngine;
+    runtime.workerScriptUrls.set(fakeEngine, ["blob:failed-pdfium", "blob:failed-encoder"]);
+    runtime.resetFailedEngine(fakeEngine);
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.deepEqual(revokedOnReset, ["blob:failed-pdfium", "blob:failed-encoder"]);
+  } finally {
+    URL.revokeObjectURL = origRevoke;
+  }
 });
