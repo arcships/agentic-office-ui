@@ -1,4 +1,5 @@
 <template>
+  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'">
   <div class="page" data-testid="ofd-editor-page">
     <h1>OFD Editor</h1>
     <p class="desc">GB/T 33190-2016 OFD 编辑器：支持批注、图章、脱敏、无签章原位改字、增量导出与标准 PDF 转换。</p>
@@ -39,16 +40,26 @@
       </div>
     </section>
   </div>
+  </OfficeThemeProvider>
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, ref, shallowRef } from "vue"
+import { defineAsyncComponent, ref, shallowRef, watch } from "vue"
+import { useRoute } from "vue-router"
+import { OfficeThemeProvider } from "@arcships/vue-ui"
 import { createDemoOfdSampleBytes } from "../lib/demo-ofd-sample"
+import { readDemoTheme } from "../lib/demo-visual-settings"
 import { readRouteCapture } from "../lib/route-capture"
 
 const OfdEditor = defineAsyncComponent(() =>
   import("@arcships/vue-ofd").then((mod) => mod.OfdEditor),
 )
+
+const route = useRoute()
+const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  isDark.value = readDemoTheme() === "dark"
+})
 
 const routeCapture = readRouteCapture()
 const locale = routeCapture.locale ?? "zh-CN"
