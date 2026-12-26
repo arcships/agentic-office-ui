@@ -134,8 +134,28 @@ async function onStageClick(event: MouseEvent): Promise<void> {
 .pptx-headless-demo__controls button:disabled { cursor: default; opacity: 0.45; }
 .pptx-headless-demo__stage-wrap { align-items: center; background: #18181b; border-radius: 10px; display: flex; flex: 1; justify-content: center; min-height: 480px; overflow: hidden; }
 .pptx-headless-demo__stage { inline-size: min(100%, 1280px); max-block-size: 100%; padding: 0; }
-.pptx-headless-demo__second { align-items: center; background: #27272a; display: flex; gap: 10px; min-height: 220px; padding: 10px; }
-.pptx-headless-demo__second .pptx-headless-demo__stage { flex: 1; max-block-size: 240px; }
+.pptx-headless-demo__second {
+  align-items: center;
+  background: #27272a;
+  border-radius: 10px;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  height: 240px;
+  max-height: 240px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 10px;
+}
+.pptx-headless-demo__second .pptx-headless-demo__stage {
+  aspect-ratio: 16 / 9;
+  block-size: 100%;
+  flex: 0 1 auto;
+  inline-size: auto;
+  max-block-size: 100%;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
 @media (max-width: 640px) {
   .pptx-headless-demo { padding: 12px; }
   .pptx-headless-demo__header { align-items: flex-start; flex-direction: column; }

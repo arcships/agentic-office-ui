@@ -63,12 +63,13 @@
       </div>
     </section>
 
-    <section class="surface">
+    <section class="surface product-surface">
       <DocxViewer
         v-if="format === 'docx' && fileBuffer"
         :key="`docx-${generation}`"
         :file="fileBuffer"
         :runtime="docxRuntime"
+        default-fit-mode="width"
         @load-start="state = 'loading'"
         @load-success="onDocxSuccess"
         @load-error="onLoadError"
@@ -368,10 +369,10 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.page { max-width: 1100px; margin: 0 auto; padding: 24px; }
-.panel { display: grid; gap: 8px; margin: 12px 0; }
-label { display: grid; gap: 4px; }
-textarea, select, button, input { font: inherit; padding: 6px; }
+.page { width: 100%; min-width: 0; max-width: 1100px; margin: 0 auto; padding: 24px; }
+.panel { display: grid; gap: 8px; margin: 12px 0; min-width: 0; }
+.panel label { display: grid; gap: 4px; }
+.panel :is(textarea, select, button, input) { font: inherit; padding: 6px; }
 pre { overflow: auto; white-space: pre-wrap; }
-.surface { min-height: 120px; border: 1px solid var(--border); padding: 8px; }
+.surface { width: 100%; min-width: 0; min-height: 120px; border: 1px solid var(--border); padding: 8px; overflow: hidden; }
 </style>

@@ -17,6 +17,7 @@
       <PdfEditor
         v-if="source"
         ref="editor"
+        :key="selectedSample"
         :src="source"
         :file-name="selectedSample"
         default-zoom="fit-width"
@@ -34,21 +35,31 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue"
+import { computed, ref, watch } from "vue"
+import { useRoute } from "vue-router"
 import { PdfEditor } from "@arcships/vue-pdf"
 import "@fontsource-variable/geist"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 import { readRouteCapture } from "../lib/route-capture"
 
-const routeCapture = readRouteCapture()
-const selectedSample = routeCapture.sample ?? "sample.pdf"
-const viewerLocale = routeCapture.locale ?? "en"
-const source = `/samples/${selectedSample}`
-const isDark = readDemoTheme() === "dark"
+const route = useRoute()
+const routeCapture = ref(readRouteCapture())
+const selectedSample = computed(() => routeCapture.value.sample ?? "sample.pdf")
+const viewerLocale = computed(() => routeCapture.value.locale ?? "en")
+const source = computed(() => `/samples/${selectedSample.value}`)
+const isDark = ref(readDemoTheme() === "dark")
 const pageState = ref<"loading" | "ready" | "error">("loading")
 const numPages = ref(0)
 const activePage = ref(1)
 const editor = ref<InstanceType<typeof PdfEditor> | null>(null)
+
+watch(() => route.fullPath, () => {
+  routeCapture.value = readRouteCapture()
+  isDark.value = readDemoTheme() === "dark"
+  pageState.value = "loading"
+  numPages.value = 0
+  activePage.value = 1
+})
 
 function onLoadSuccess(info: { numPages: number }): void {
   numPages.value = info.numPages

@@ -16,7 +16,7 @@
       <label class="inline"><input v-model="readOnly" data-testid="xlsx-read-only" type="checkbox" /> 只读</label>
       </div>
     </header>
-    <input ref="fileInputRef" class="visually-hidden" data-testid="xlsx-file-input" type="file" accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv" @change="onFileChange" />
+    <input ref="fileInputRef" class="visually-hidden" data-testid="xlsx-file-input" type="file" aria-label="上传 Excel 或 CSV 文件" accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv" @change="onFileChange" />
 
     <div v-if="pageError" class="error" data-testid="load-error" :data-error-code="pageError.code">
       {{ pageError.code }}: {{ pageError.message }}

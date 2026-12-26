@@ -78,7 +78,7 @@
       {{ pageError.code }}: {{ pageError.message }}
     </div>
 
-    <div class="viewer-container" data-route-region="viewer" data-testid="pdf-viewer-region">
+    <div class="viewer-container product-surface" data-route-region="viewer" data-testid="pdf-viewer-region">
       <PdfViewer
         v-if="source"
         :source="source"
@@ -127,7 +127,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, shallowRef } from "vue"
+import { computed, ref, shallowRef, watch } from "vue"
+import { useRoute } from "vue-router"
 import { PdfViewer, type PdfDiagnostic, type PdfLoadError, type PdfSource, type PdfUrlPolicy } from "@arcships/vue-pdf"
 import "@fontsource-variable/geist"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -170,7 +171,11 @@ const maxFileSizeDraft = ref(String(DEFAULT_MAX_FILE_SIZE))
 const maxFileSizeInputError = ref("")
 const pdfPassword = ref("")
 const pageState = ref<"idle" | "loading" | "ready" | "error">("idle")
-const isDark = readDemoTheme() === "dark"
+const route = useRoute()
+const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  isDark.value = readDemoTheme() === "dark"
+})
 const pageError = ref<PdfLoadError | null>(null)
 const numPages = ref(0)
 const activePage = ref(1)

@@ -38,18 +38,20 @@
 
       <span class="sep" />
 
-      <OfficeFindBar
-        :query="searchQuery"
-        :status="documentApi.searchState.value.status"
-        :active-index="documentApi.searchState.value.activeIndex"
-        :result-count="documentApi.searchState.value.matches.length"
-        :disabled="state !== 'ready'"
-        placeholder="搜索幻灯片"
-        @update:query="onSearchQuery"
-        @previous="void documentApi.searchPrevious()"
-        @next="void documentApi.searchNext()"
-        @close="closeSearch"
-      />
+      <div class="surface-find-wrap product-surface">
+        <OfficeFindBar
+          :query="searchQuery"
+          :status="documentApi.searchState.value.status"
+          :active-index="documentApi.searchState.value.activeIndex"
+          :result-count="documentApi.searchState.value.matches.length"
+          :disabled="state !== 'ready'"
+          placeholder="搜索幻灯片"
+          @update:query="onSearchQuery"
+          @previous="void documentApi.searchPrevious()"
+          @next="void documentApi.searchNext()"
+          @close="closeSearch"
+        />
+      </div>
     </div>
 
     <div ref="stageContainer" class="stage-container" :class="{ 'stage-container--dark': true }">
@@ -162,8 +164,9 @@ h2 { margin-bottom: 4px; }
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--background); flex-shrink: 0;
 }
-.ctrl { display: flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; }
-.ctrl input[type="file"] { font-size: 12px; }
+.ctrl { display: flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; min-width: 0; max-width: 100%; }
+.ctrl input[type="file"] { font-size: 12px; max-width: 100%; min-width: 0; }
+.surface-find-wrap { max-width: 100%; min-width: 0; }
 .toolbar-zone button {
   padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
   background: var(--background); cursor: pointer; font-size: 13px;
@@ -171,6 +174,12 @@ h2 { margin-bottom: 4px; }
 .toolbar-zone button:disabled { opacity: .4; cursor: default; }
 .page-value, .zoom-value { min-width: 60px; text-align: center; font-variant-numeric: tabular-nums; }
 .sep { width: 1px; height: 20px; background: var(--border); }
+@media (max-width: 640px) {
+  .toolbar-zone { padding: 8px; gap: 6px; }
+  .ctrl { flex-wrap: wrap; white-space: normal; }
+  .surface-find-wrap { width: 100%; }
+  .sep { display: none; }
+}
 
 .stage-container {
   flex: 1; min-height: 0; overflow: auto;

@@ -68,18 +68,20 @@
 
       <span class="sep" />
 
-      <OfficeFindBar
-        :query="searchQuery"
-        :status="searchState.status"
-        :active-index="searchState.activeIndex"
-        :result-count="searchState.matches.length"
-        :disabled="!ready"
-        placeholder="搜索文档"
-        @update:query="searchQuery = $event"
-        @previous="void surfaceRef?.searchPrevious()"
-        @next="void surfaceRef?.searchNext()"
-        @close="closeSearch"
-      />
+      <div class="surface-find-wrap product-surface">
+        <OfficeFindBar
+          :query="searchQuery"
+          :status="searchState.status"
+          :active-index="searchState.activeIndex"
+          :result-count="searchState.matches.length"
+          :disabled="!ready"
+          placeholder="搜索文档"
+          @update:query="searchQuery = $event"
+          @previous="void surfaceRef?.searchPrevious()"
+          @next="void surfaceRef?.searchNext()"
+          @close="closeSearch"
+        />
+      </div>
     </div>
 
     <p v-if="error" class="error" data-testid="docx-surface-error">{{ error }}</p>
@@ -475,10 +477,18 @@ h2 { margin-bottom: 4px; }
   border: 1px solid var(--border); border-radius: var(--radius);
   background: var(--background);
 }
-.ctrl { display: flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; }
-.ctrl input[type="text"] { width: 120px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; }
-.ctrl select { padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; }
+.ctrl { display: flex; align-items: center; gap: 4px; font-size: 13px; white-space: nowrap; min-width: 0; max-width: 100%; }
+.ctrl input[type="text"] { width: 120px; max-width: 100%; min-width: 0; padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; }
+.ctrl select { padding: 4px 8px; border: 1px solid var(--border); border-radius: 4px; max-width: 100%; min-width: 0; }
+.surface-find-wrap { max-width: 100%; min-width: 0; }
 .sep { width: 1px; height: 20px; background: var(--border); }
+@media (max-width: 640px) {
+  .toolbar-zone { padding: 8px; gap: 6px; }
+  .ctrl { flex-wrap: wrap; white-space: normal; }
+  .ctrl select { flex: 1 1 140px; width: 100%; }
+  .surface-find-wrap { width: 100%; }
+  .sep { display: none; }
+}
 .toolbar-zone button {
   padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px;
   background: var(--background); cursor: pointer; font-size: 13px;

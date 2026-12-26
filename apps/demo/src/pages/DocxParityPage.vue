@@ -31,13 +31,13 @@
     <div v-if="model" class="parity-grid">
       <section>
         <h3>DocxViewer</h3>
-        <div ref="viewerHost" class="parity-surface" data-testid="parity-viewer">
-          <DocxViewer :model="model" :show-toolbar="false" :is-dark="isDark" />
+        <div ref="viewerHost" class="parity-surface product-surface" data-testid="parity-viewer">
+          <DocxViewer :model="model" :show-toolbar="false" default-fit-mode="width" :is-dark="isDark" />
         </div>
       </section>
       <section>
         <h3>DocxEditor（只读、无工具栏）</h3>
-        <div ref="editorHost" class="parity-surface" data-testid="parity-editor">
+        <div ref="editorHost" class="parity-surface product-surface" data-testid="parity-editor">
           <DocxEditor
             :model="model"
             :editable="false"
@@ -446,7 +446,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.page { max-width: 1720px; margin: 0 auto; padding: 24px; }
+.page { width: 100%; min-width: 0; max-width: 1720px; margin: 0 auto; padding: 24px; }
 .description { color: var(--muted-foreground); }
 .controls, .status-grid { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
 .controls label { display: flex; gap: 8px; align-items: center; }
@@ -454,10 +454,11 @@ onBeforeUnmount(() => {
 .status-grid > div { border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; }
 [data-testid="parity-status"][data-state="PASS"] { color: #166534; }
 [data-testid="parity-status"][data-state="FAIL"], .error { color: #b91c1c; }
-.parity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.parity-grid section { min-width: 0; }
-.parity-surface { height: 720px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #f3f4f6; }
-.parity-surface :deep(.docx-viewer), .parity-surface :deep(.docx-editor-viewer), .parity-surface :deep(.docx-viewer-root) { height: 100%; }
+.parity-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; width: 100%; }
+.parity-grid section { min-width: 0; width: 100%; }
+.parity-surface { width: 100%; min-width: 0; height: 720px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: #f3f4f6; }
+.parity-surface :deep(.docx-viewer), .parity-surface :deep(.docx-editor-viewer), .parity-surface :deep(.docx-viewer-root) { width: 100%; height: 100%; }
+.parity-surface :deep(.docx-viewer-root) { overflow: auto; }
 details { margin-top: 14px; }
 pre { max-height: 420px; overflow: auto; padding: 12px; background: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 1100px) { .parity-grid { grid-template-columns: 1fr; } }

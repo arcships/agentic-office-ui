@@ -178,7 +178,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, shallowRef } from "vue"
+import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue"
 import { useRoute } from "vue-router"
 import type { DocxRevisionDisplay } from "@arcships/docx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -251,6 +251,9 @@ const showUpload = ref(true)
 const showDownload = ref(true)
 const defaultThumbnailsOpen = ref(false)
 const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  isDark.value = readDemoTheme() === "dark"
+})
 const defaultZoom = ref(100)
 const viewMode = ref<import("@arcships/vue-docx").DocxViewMode>("continuous")
 const zoomOptions = [50, 75, 100, 125, 150, 175, 200]
@@ -341,7 +344,13 @@ function createPageRuntime() {
 const runtime = shallowRef(createPageRuntime())
 const viewerKey = computed(() => `${displayName.value}-${loadCounter.value}-${String(defaultThumbnailsOpen.value)}`)
 
-function setError(message: string, code: string): void {
+function setError(message: string, code: string, options?: { clearBuffer?: boolean }): void {
+  if (options?.clearBuffer) {
+    fileBuffer.value = null
+    displayName.value = ""
+    sourceKind.value = "pending"
+    sourceGraph.value = null
+  }
   error.value = message
   errorCode.value = code
   pageState.value = "error"
@@ -397,7 +406,10 @@ async function loadSelectedSample(): Promise<void> {
     if (!isCurrentPageLoad(request)) return
     if (!response.ok) {
       activePageLoad = undefined
-      setError(`Sample file not found: ${fileName}`, "FETCH_FAILED")
+      const message = response.status === 404
+        ? `Sample file not found: ${fileName}`
+        : `Failed to load sample (${fileName}): HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ""}`
+      setError(message, "FETCH_FAILED", { clearBuffer: true })
       recordPageLoadDiagnostic("page-load-error", request)
       return
     }
@@ -409,7 +421,7 @@ async function loadSelectedSample(): Promise<void> {
   } catch (cause) {
     if (!isCurrentPageLoad(request) || fetchController.signal.aborted) return
     activePageLoad = undefined
-    setError(`Failed to load sample: ${String(cause)}`, "FETCH_FAILED")
+    setError(`Failed to load sample: ${String(cause)}`, "FETCH_FAILED", { clearBuffer: true })
     recordPageLoadDiagnostic("page-load-error", request)
   }
 }

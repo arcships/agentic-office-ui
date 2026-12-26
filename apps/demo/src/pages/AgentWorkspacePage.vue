@@ -316,6 +316,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
+import { useRoute } from "vue-router"
 import type {
   OfficeAgentToolDefinition,
   OfficeEditApplyMode,
@@ -454,7 +455,15 @@ const QUICK_ACTIONS: Record<OfficeFormat, QuickAction[]> = {
   ],
 }
 
-const isDark = readDemoTheme() === "dark"
+const route = useRoute()
+const isDark = ref(readDemoTheme() === "dark")
+watch(() => route.fullPath, () => {
+  const nextDark = readDemoTheme() === "dark"
+  if (isDark.value !== nextDark) {
+    isDark.value = nextDark
+    docxEditor.setDocumentTheme(nextDark ? "dark" : "light")
+  }
+})
 const activeFormat = ref<OfficeFormat>("docx")
 const applyMode = ref<OfficeEditApplyMode>("review")
 const statusMessage = ref("正在初始化工作台…")
@@ -472,7 +481,7 @@ const docxFileName = ref(DEFAULT_SAMPLES.docx.name)
 const docxEditor = useDocxEditor({
   starterModel: createBlankDocumentModel(),
   initialFileName: DEFAULT_SAMPLES.docx.name,
-  initialDocumentTheme: isDark ? "dark" : "light",
+  initialDocumentTheme: isDark.value ? "dark" : "light",
   initialShowTrackedChanges: true,
   initialRevisionDisplay: "inline",
 })
@@ -572,7 +581,8 @@ function syncToolSelection(): void {
 
 function applyToolTemplate(): void {
   const match = QUICK_ACTIONS[activeFormat.value].find((a) => a.tool === selectedToolName.value)
-  toolArgsJson.value = JSON.stringify(match?.args ?? {}, null, 2)
+  const templateArgs = match ? resolveActionArgs(match.tool, match.args) : resolveActionArgs(selectedToolName.value, {})
+  toolArgsJson.value = JSON.stringify(templateArgs, null, 2)
 }
 
 function mountXlsxFromBuffer(buffer: ArrayBuffer, fileName: string): void {
@@ -715,8 +725,9 @@ async function executeTool(tool: string, args: Record<string, unknown>): Promise
     lastToolOutput.value = JSON.stringify(result, null, 2)
     const first = result.results[0]
     if (first?.ok) {
-      statusMessage.value = result.proposals.length > 0
-        ? `${tool} 已生成 ${result.proposals.length} 条待审阅提案`
+      const pendingProposals = result.proposals.filter((proposal) => proposal.status === "pending")
+      statusMessage.value = applyMode.value === "review" && pendingProposals.length > 0
+        ? `${tool} 已生成 ${pendingProposals.length} 条待审阅提案`
         : `${tool} 执行成功（${applyMode.value}）`
     } else {
       statusMessage.value = `${tool} 失败：${first?.error ?? "unknown error"}`
@@ -757,7 +768,9 @@ function runConsoleTool(): void {
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       throw new Error("参数必须是 JSON 对象")
     }
-    void executeTool(selectedToolName.value, parsed as Record<string, unknown>)
+    const resolvedArgs = resolveActionArgs(selectedToolName.value, parsed as Record<string, unknown>)
+    toolArgsJson.value = JSON.stringify(resolvedArgs, null, 2)
+    void executeTool(selectedToolName.value, resolvedArgs)
   } catch (error) {
     statusMessage.value = `JSON 解析失败：${error instanceof Error ? error.message : String(error)}`
   }
@@ -891,8 +904,11 @@ onBeforeUnmount(() => {
   flex: 1;
   flex-direction: column;
   gap: 10px;
-  min-height: 0;
-  padding: 14px 18px 18px;
+  height: calc(100dvh - 88px);
+  max-height: calc(100dvh - 88px);
+  min-height: 540px;
+  overflow: hidden;
+  padding: 12px 18px 14px;
 }
 
 .workspace__header {
@@ -992,8 +1008,8 @@ onBeforeUnmount(() => {
   flex: 1;
   gap: 12px;
   grid-template-columns: minmax(0, 1fr) 340px;
-  height: 740px;
-  min-height: 740px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .workspace__canvas {
@@ -1002,6 +1018,46 @@ onBeforeUnmount(() => {
   min-height: 0;
   min-width: 0;
   overflow: hidden;
+}
+
+/* Keep canvas-level proposal highlights unobtrusive and prevent adjacent
+   floating cards from overlapping each other or covering slide/cell text.
+   Full proposal details & Accept/Reject buttons stay always visible in the
+   sidebar list, and expand inline when hovering or focusing a highlight. */
+.workspace__canvas :deep(.xlsx-proposal-overlay__box) {
+  z-index: 1;
+}
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:hover),
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:focus-within) {
+  z-index: 40;
+}
+.workspace__canvas :deep(.xlsx-proposal-overlay__card) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  z-index: 41;
+}
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:hover .xlsx-proposal-overlay__card),
+.workspace__canvas :deep(.xlsx-proposal-overlay__box:focus-within .xlsx-proposal-overlay__card),
+.workspace__canvas :deep(.xlsx-proposal-overlay__card--expanded) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.workspace__canvas :deep(.pptx-editor-proposal-badge) {
+  max-inline-size: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+  z-index: 40;
+}
+.workspace__canvas :deep([data-proposal-pending="true"]:hover > .pptx-editor-proposal-badge),
+.workspace__canvas :deep([data-proposal-pending="true"]:focus-within > .pptx-editor-proposal-badge),
+.workspace__canvas :deep(.pptx-editor-proposal-badge:hover),
+.workspace__canvas :deep(.pptx-editor-proposal-badge:focus-within) {
+  max-inline-size: 320px;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .workspace__pdf-editor {
@@ -1021,7 +1077,9 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 8px;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 4px;
 }
 
 .workspace__panel {
@@ -1029,13 +1087,15 @@ onBeforeUnmount(() => {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
   gap: 8px;
   padding: 10px;
 }
 
 .workspace__panel--scroll {
-  flex: 1;
+  flex: 0 0 auto;
+  max-height: 320px;
   min-height: 110px;
   overflow: auto;
 }
@@ -1197,13 +1257,25 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 1080px) {
+  .workspace {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
   .workspace__body {
     grid-template-columns: 1fr;
     height: auto;
+    overflow: visible;
   }
 
   .workspace__canvas {
     height: 600px;
+  }
+
+  .workspace__sidebar {
+    overflow: visible;
+    padding-right: 0;
   }
 }
 </style>

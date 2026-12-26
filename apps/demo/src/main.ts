@@ -47,6 +47,10 @@ const router = createRouter({
   ],
 })
 
+router.afterEach(() => {
+  applyDemoTheme()
+})
+
 const app = createApp(App)
 app.use(router)
 app.mount("#app")

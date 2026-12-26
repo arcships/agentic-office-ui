@@ -12,7 +12,12 @@ const THEME_PARAM = "theme"
 
 export function readDemoTheme(): DemoTheme {
   if (typeof window === "undefined") return "light"
-  const value = new URLSearchParams(window.location.search).get(THEME_PARAM)
+  const searchParams = new URLSearchParams(window.location.search)
+  const hash = window.location.hash
+  const hashQueryStart = hash.indexOf("?")
+  const hashParams =
+    hashQueryStart >= 0 ? new URLSearchParams(hash.slice(hashQueryStart + 1)) : null
+  const value = hashParams?.get(THEME_PARAM) ?? searchParams.get(THEME_PARAM)
   return value === "dark" ? "dark" : "light"
 }
 

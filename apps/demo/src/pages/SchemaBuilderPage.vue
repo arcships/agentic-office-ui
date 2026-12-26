@@ -170,6 +170,7 @@ function reset(): void {
   flex-direction: column;
   gap: 20px;
   padding: 24px;
+  color: var(--office-foreground);
 }
 .sb-page__header {
   display: flex;
@@ -215,13 +216,14 @@ function reset(): void {
 .sb-page__panel {
   border: 1px solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-card);
+  color: var(--office-card-foreground);
   padding: 16px;
 }
-.sb-page__panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 650; }
+.sb-page__panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 650; color: var(--office-card-foreground); }
 .sb-page__panel dl { display: grid; gap: 4px; margin: 0; }
 .sb-page__panel dt { color: var(--office-muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-.sb-page__panel dd { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
+.sb-page__panel dd { margin: 0 0 10px; font-size: 13px; color: var(--office-card-foreground); overflow-wrap: anywhere; }
 .sb-page__hint { margin: 0; color: var(--office-muted-foreground); font-size: 12px; line-height: 1.5; }
 .sb-page--bare {
   height: 100%;

@@ -1,21 +1,21 @@
 <template>
-  <div class="page">
-    <h2>🧩 Components — Verification</h2>
-    <p class="desc">Verify SignaturePad, ESignatureFields, FileUpload, FileThumbnail, BoundingBoxCitations, LayoutBlocks, DocumentSplits, Spinner and Tooltip with real fixtures.</p>
+  <OfficeThemeProvider :theme="theme">
+    <div class="page" data-testid="components-page">
+      <h2>🧩 Components — Verification</h2>
+      <p class="desc">Verify SignaturePad, ESignatureFields, FileUpload, FileThumbnail, BoundingBoxCitations, LayoutBlocks, DocumentSplits, Spinner and Tooltip with real fixtures.</p>
 
-    <div class="component-grid">
-      <section>
-        <h3>SignaturePad</h3>
-        <SignaturePad
-          ref="sigRef"
-          :width="400"
-          :height="200"
-          @update:signature="onSignatureUpdate"
-        />
-        <div class="sig-actions">
-          <button @click="sigRef?.clear()">Clear</button>
-          <button @click="emptyStatus = sigRef?.isEmpty() ? 'Empty' : 'Has signature'">Check empty</button>
-        </div>
+      <div class="component-grid product-surface">
+        <section>
+          <h3>SignaturePad</h3>
+          <SignaturePad
+            ref="sigRef"
+            :width="400"
+            :height="200"
+            @update:signature="onSignatureUpdate"
+          />
+          <div class="sig-actions">
+            <button @click="emptyStatus = sigRef?.isEmpty() ? 'Empty' : 'Has signature'">Check empty</button>
+          </div>
         <p class="sig-preview">Status: {{ emptyStatus }}</p>
         <p v-if="sig" class="sig-preview">Signature captured ({{ sig.length }} chars)</p>
         <h4 class="demo-subhead">Typed signature</h4>
@@ -121,16 +121,18 @@
           </div>
         </div>
         <h4 class="demo-subhead">Review mode (Extend HumanReviewPanel)</h4>
-        <div class="split">
-          <BoundingBoxCitations
-            view="split"
-            page-image="/samples/contract-page.png"
-            :review-fields="reviewFields"
-            :active-field-key="activeReviewField"
-            :expected-values="reviewExpected"
-            @field-focus="activeReviewField = $event.key"
-            @update:expected="onReviewExpected"
-          />
+        <div class="split split--stack">
+          <div class="review-surface">
+            <BoundingBoxCitations
+              view="split"
+              page-image="/samples/contract-page.png"
+              :review-fields="reviewFields"
+              :active-field-key="activeReviewField"
+              :expected-values="reviewExpected"
+              @field-focus="activeReviewField = $event.key"
+              @update:expected="onReviewExpected"
+            />
+          </div>
           <div class="side-panel">
             <h4>Active field</h4>
             <pre>{{ activeReviewField }}</pre>
@@ -206,6 +208,7 @@
       </section>
     </div>
   </div>
+  </OfficeThemeProvider>
 </template>
 
 <script setup lang="ts">
@@ -217,6 +220,7 @@ import {
   FileThumbnail,
   FileUpload,
   LayoutBlocks,
+  OfficeThemeProvider,
   SignaturePad,
   Spinner,
   Tooltip,
@@ -226,8 +230,12 @@ import {
   type ESignatureField,
   type LayoutBlock,
   type OfficeJsonValue,
+  type OfficeTheme,
   type ParsedOcrOutput,
 } from "@arcships/vue-ui"
+import { readDemoTheme } from "../lib/demo-visual-settings"
+
+const theme = ref<OfficeTheme>(readDemoTheme())
 
 const sigRef = ref<InstanceType<typeof SignaturePad> | null>(null)
 const sig = ref<string | null>(null)
@@ -355,6 +363,9 @@ section { border: 1px solid var(--border); border-radius: var(--radius); padding
 .demo-subhead { margin-top: 20px; }
 .thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; min-width: 0; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 20px; align-items: start; min-width: 0; }
+.split--stack { grid-template-columns: minmax(0, 1fr); }
+.review-surface { width: 100%; min-width: 0; overflow-x: auto; }
+.review-surface :deep(input) { min-width: 0; max-width: 100%; width: 100%; }
 .side-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--muted); }
 .side-panel pre { max-height: 260px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
 .loading-card { display: inline-flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted-foreground); }

@@ -242,13 +242,14 @@ function reset(): void {
 .fs-page__panel {
   border: 1px solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-card);
+  color: var(--office-card-foreground);
   padding: 16px;
 }
-.fs-page__panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 650; }
+.fs-page__panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 650; color: var(--office-card-foreground); }
 .fs-page__panel dl { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 0; }
 .fs-page__panel dt { color: var(--office-muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-.fs-page__panel dd { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
+.fs-page__panel dd { margin: 0 0 10px; font-size: 13px; color: var(--office-card-foreground); overflow-wrap: anywhere; }
 .fs-page__hint { margin: 0; color: var(--office-muted-foreground); font-size: 12px; line-height: 1.5; }
 .fs-page--bare {
   height: 100%;
