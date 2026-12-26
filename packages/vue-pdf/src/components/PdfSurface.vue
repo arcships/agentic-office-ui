@@ -1581,6 +1581,7 @@ async function selectRuntime(): Promise<PdfRenderRuntime> {
       wasmUrl,
       password: props.password,
       onPassword: props.onPassword,
+      reuseEngine: true,
     })
     ownedRuntimeWasmUrl = wasmUrl
   }

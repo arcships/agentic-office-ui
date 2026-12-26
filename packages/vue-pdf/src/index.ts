@@ -62,7 +62,11 @@ export {
   toPdfLoadError,
 } from "./pdf-url-policy"
 export type { PdfLoadErrorMessages } from "./pdf-url-policy"
-export { bundledPdfiumWasmUrl, createPdfRenderRuntime } from "./pdf/pdf-render-runtime"
+export {
+  bundledPdfiumWasmUrl,
+  createPdfRenderRuntime,
+  disposeSharedPdfiumEngines,
+} from "./pdf/pdf-render-runtime"
 export {
   CJK_GLYPH_PATTERN,
   OFFLINE_CJK_FONT_STACK,
