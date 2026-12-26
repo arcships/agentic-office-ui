@@ -1086,7 +1086,16 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
       isConvertedFromLegacy.value = true;
       if (!isCurrentWorkbookLoad(load)) return;
     }
-    if ((load.inputFormat === "tsv" || load.inputFormat === "legacy" || load.inputFormat === "workbook") && !load.legacyNormalized) {
+    const sourceHead = new Uint8Array(sourceBuffer, 0, Math.min(sourceBuffer.byteLength, 4));
+    const isStandardZipWorkbook = load.inputFormat === "workbook"
+      && sourceHead.byteLength >= 4
+      && sourceHead[0] === 0x50 && sourceHead[1] === 0x4b
+      && sourceHead[2] === 0x03 && sourceHead[3] === 0x04;
+    if (isStandardZipWorkbook && !load.legacyNormalized) {
+      load.legacyNormalized = true;
+      detectedSourceFormat.value = "xlsx";
+      isConvertedFromLegacy.value = false;
+    } else if ((load.inputFormat === "tsv" || load.inputFormat === "legacy" || load.inputFormat === "workbook") && !load.legacyNormalized) {
       const normalized = await convertNormalizedSpreadsheetBuffer(sourceBuffer, load.fileName ?? sourceFileName.value);
       load.legacyNormalized = true;
       load.isOle2Biff8 = normalized.isOle2Biff8;

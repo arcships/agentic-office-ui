@@ -1,9 +1,12 @@
 import { isCfbBytes, openCfb } from "@arcships/office-runtime/cfb";
-import {
-  validateAndDetectSourceFormat,
-  type OfficeSourceFormat,
-  type SourceFormatDetection,
-} from "@arcships/office-runtime/source-format";
+import { validateAndDetectSourceFormat } from "@arcships/office-runtime/source-format";
+
+export interface DetectedSpreadsheetFormat {
+  readonly family: "xlsx" | "docx" | "pptx" | "pdf" | "ofd";
+  readonly format: string;
+  readonly confidence: "high" | "medium" | "low";
+  readonly evidence: readonly string[];
+}
 
 export type LegacySpreadsheetFormat =
   | "et"
@@ -35,8 +38,8 @@ const LEGACY_FORMATS = new Set<string>([
 const OLE2_BIFF8_FORMATS = new Set<string>(["et", "ett", "xls", "xlt"]);
 
 export interface SpreadsheetSourceInspection {
-  detection: SourceFormatDetection | undefined;
-  sourceFormat: OfficeSourceFormat | undefined;
+  detection: DetectedSpreadsheetFormat | undefined;
+  sourceFormat: string | undefined;
   defaultExportFormat: "xlsx";
   isConvertedFromLegacy: boolean;
   isOle2Biff8: boolean;

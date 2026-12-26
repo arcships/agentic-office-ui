@@ -22,9 +22,9 @@ export const CTRL_PROP_REL_TYPE = "http://schemas.openxmlformats.org/officeDocum
 export const IMAGE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image";
 export const HYPERLINK_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink";
 export const DRAWING_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.drawing+xml";
-export const WPS_CELL_IMAGE_REL_TYPE = "http://www.wps.cn/officeDocument/2017/cellImage";
-export const WPS_CELL_IMAGE_CONTENT_TYPE = "application/vnd.wps-officedocument.cellimage+xml";
-export const WPS_ET_CUSTOM_DATA_NS = "http://www.wps.cn/officeDocument/2017/etCustomData";
+export const WPS_CELL_IMAGE_REL_TYPE: string = "http://www.wps.cn/officeDocument/2017/cellImage";
+export const WPS_CELL_IMAGE_CONTENT_TYPE: string = "application/vnd.wps-officedocument.cellimage+xml";
+export const WPS_ET_CUSTOM_DATA_NS: string = "http://www.wps.cn/officeDocument/2017/etCustomData";
 export const EMU_PER_PIXEL = 9525;
 
 // ── Types ───────────────────────────────────────────────────────────────────
