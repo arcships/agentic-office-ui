@@ -54,9 +54,18 @@ function packagePdfiumWasm() {
 export default defineConfig({
   plugins: [packagePdfiumWasm(), vue()],
   build: {
-    lib: { entry: "src/index.ts", formats: ["es"], fileName: "index", cssFileName: "style" },
+    lib: {
+      entry: {
+        index: "src/index.ts",
+        headless: "src/headless.ts",
+      },
+      formats: ["es"],
+      cssFileName: "style",
+    },
     rollupOptions: {
       output: {
+        entryFileNames: "[name].js",
+        chunkFileNames: "[name]-[hash].js",
         assetFileNames: (assetInfo) =>
           assetInfo.names.includes("pdfium.wasm")
             ? "pdfium.wasm"
