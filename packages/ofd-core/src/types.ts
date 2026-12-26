@@ -260,6 +260,28 @@ export interface OfdSealStampAnnot {
   boundaryMm: OfdRectMm
 }
 
+export type OfdSealVerificationStatus = "verified" | "invalid" | "untrusted" | "unknown"
+
+export interface OfdSealVerificationInput {
+  seal: OfdSealInfo
+  signatureXmlBytes?: Uint8Array
+  sealBytes?: Uint8Array
+  signedValueBytes?: Uint8Array
+  doc: OfdDocument
+}
+
+export interface OfdSealVerificationResult {
+  status: OfdSealVerificationStatus
+  signerName?: string
+  issuerName?: string
+  reason?: string
+  verifiedAt?: string
+}
+
+export type OfdSealVerifier = (
+  input: OfdSealVerificationInput,
+) => Promise<OfdSealVerificationResult> | OfdSealVerificationResult
+
 export interface OfdSealInfo {
   signId: string
   type: string
