@@ -7,6 +7,15 @@ import type {
 export type OfficeEditApplyMode = "review" | "immediate"
 export type OfficeProposalStatus = "pending" | "accepted" | "rejected"
 export type OfficeSaveMode = "preserve" | "incremental" | "rewrite"
+export type OfficeAgentErrorCode =
+  | "REVISION_CONFLICT"
+  | "SESSION_NOT_FOUND"
+  | "SESSION_DISPOSED"
+  | "POLICY_DENIED"
+  | "FORMAT_UNSUPPORTED"
+  | "INVALID_PARAMS"
+  | "TOOL_FAILED"
+  | "ABORTED"
 
 export interface OfficeEditProposal {
   id: string
@@ -48,6 +57,7 @@ export interface OfficeAgentTransactionInput {
   id?: string
   calls: readonly OfficeAgentToolCall[]
   description?: string
+  expectedRevision?: string
 }
 
 export interface OfficeAgentToolCallResult {
@@ -55,6 +65,7 @@ export interface OfficeAgentToolCallResult {
   ok: boolean
   data?: unknown
   error?: string
+  errorCode?: OfficeAgentErrorCode
   proposalId?: string
 }
 
@@ -65,6 +76,7 @@ export interface OfficeAgentTransactionResult {
   results: readonly OfficeAgentToolCallResult[]
   proposals: readonly OfficeEditProposal[]
   documentRevision?: OfficeDocumentRevision
+  errorCode?: OfficeAgentErrorCode
 }
 
 export interface OfficeExportBytesOptions {
@@ -134,6 +146,8 @@ export interface OfficeEditableSession<TFormat extends OfficeFormat = OfficeForm
   redo(): boolean
   toBytes(options?: OfficeExportBytesOptions): Promise<Uint8Array>
   saveToLocal(options?: OfficeSaveLocalOptions): Promise<OfficeSaveLocalResult>
+  getDocumentRevision?(): OfficeDocumentRevision | undefined
+  dispose?(): Promise<void> | void
 }
 
 export interface OfficeAgentToolCallValidationResult {
