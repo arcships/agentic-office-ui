@@ -650,4 +650,105 @@ test("[Peak] DocxViewerRoot preserves pagination measurements across incremental
   assert.match(viewerRoot, /if \(measuredParagraphHeightsPxByNodeIndex\.value\[nodeIndex\] === rounded\) return/);
   assert.match(viewerRoot, /const wholesaleReplace =/);
   assert.match(viewerRoot, /requestAnimationFrame\(runFlush\)/);
+  assert.match(viewerRoot, /clearTimeout\(measurementFlushHandle\)/, "trailing debounce resets flush during typing bursts");
+
+  const thumbs = readFileSync(
+    resolve(rootDir, "packages/vue-docx/src/components/DocxThumbnailPanel.vue"),
+    "utf8",
+  );
+  assert.match(thumbs, /renderVisibleThumbnailsChunked/, "thumbnails paint in frame-budgeted rAF slices");
+  assert.match(thumbs, /THUMBNAIL_FRAME_BUDGET_MS/, "thumbnail frame budget constant defined");
+});
+
+// ── [Clean] createDocxRuntime hits shared default worker idle pool ─
+test("[Clean] createDocxRuntime reuses default pooled worker across runtime instances", async () => {
+  const prevWorker = globalThis.Worker;
+  const created = [];
+
+  class FakeWorker {
+    constructor(url) {
+      this.url = String(url);
+      this.terminated = 0;
+      this.listeners = new Map();
+      created.push(this);
+    }
+    addEventListener(type, fn) {
+      if (!this.listeners.has(type)) this.listeners.set(type, new Set());
+      this.listeners.get(type).add(fn);
+    }
+    removeEventListener(type, fn) {
+      this.listeners.get(type)?.delete(fn);
+    }
+    emit(type, event) {
+      for (const fn of [...(this.listeners.get(type) ?? [])]) fn(event);
+    }
+    postMessage(msg) {
+      queueMicrotask(() => {
+        this.emit("message", {
+          data: {
+            id: msg.id,
+            type: "success",
+            package: { parts: {}, binaryAssets: {} },
+            model: { nodes: [], metadata: {} },
+            timings: { totalMs: 1, parseMs: 1, buildModelMs: 0 },
+          },
+        });
+      });
+    }
+    terminate() {
+      this.terminated += 1;
+    }
+  }
+
+  globalThis.Worker = FakeWorker;
+  try {
+    docxCore.disposeDocxImportWorkerPool();
+    const wasmSource = "https://example.invalid/docx_runtime_pool.wasm";
+
+    const rt1 = docxCore.createDocxRuntime({ wasmSource });
+    await rt1.importDocxBuffer(new ArrayBuffer(8));
+    rt1.dispose();
+    assert.equal(created.length, 1, "first runtime creates one bundled worker");
+    assert.equal(created[0].terminated, 0, "disposing runtime leaves warm idle worker parked");
+
+    const rt2 = docxCore.createDocxRuntime({ wasmSource });
+    await rt2.importDocxBuffer(new ArrayBuffer(8));
+    rt2.dispose();
+    assert.equal(created.length, 1, "second runtime reuses parked default worker (2x -> 1x)");
+    assert.equal(created[0].terminated, 0);
+
+    // Custom createWorker still bypasses pool and terminates immediately.
+    let customWorker;
+    const rtCustom = docxCore.createDocxRuntime({
+      wasmSource,
+      createWorker: () => {
+        customWorker = new FakeWorker("custom://runtime-worker");
+        return customWorker;
+      },
+    });
+    await rtCustom.importDocxBuffer(new ArrayBuffer(8));
+    rtCustom.dispose();
+    assert.equal(customWorker.terminated, 1, "custom createWorker bypasses pool and terminates");
+
+    // Passing workerFactory: createBundledDocxWorker directly is also pooled.
+    await docxCore.importDocxBuffer(new ArrayBuffer(8), {
+      wasmSource,
+      workerFactory: docxCore.createBundledDocxWorker,
+    });
+    assert.equal(created.length, 2, "explicit createBundledDocxWorker reuses parked worker (only custom added #2)");
+    assert.equal(created[0].terminated, 0);
+
+    // workerUrl still bypasses pool and terminates immediately.
+    const rtUrl = docxCore.createDocxRuntime({
+      wasmSource,
+      workerUrl: "https://example.invalid/custom-docx-worker.js",
+    });
+    await rtUrl.importDocxBuffer(new ArrayBuffer(8));
+    rtUrl.dispose();
+    assert.equal(created.length, 3);
+    assert.equal(created[2].terminated, 1, "custom workerUrl bypasses pool and terminates");
+  } finally {
+    docxCore.disposeDocxImportWorkerPool();
+    globalThis.Worker = prevWorker;
+  }
 });

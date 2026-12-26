@@ -986,14 +986,14 @@ defineExpose({
   border-bottom: 1px solid #fecaca;
   color: #b91c1c;
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   line-height: 1.5;
   padding: 8px 14px;
 }
 .docx-viewer--dark .docx-viewer__drop-error {
   background: #450a0a;
-  border-bottom-color: #7f1d1d;
-  color: #fca5a5;
+  border-bottom-color: color-mix(in oklch, var(--office-destructive) 55%, var(--office-background));
+  color: var(--office-destructive-foreground);
 }
 .docx-viewer__drop-overlay {
   align-items: center;
@@ -1006,38 +1006,38 @@ defineExpose({
   z-index: 30;
 }
 .docx-viewer__drop-badge {
-  background: #ffffff;
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
-  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.16);
-  color: #1d4ed8;
-  font-size: 13px;
+  background: var(--office-popover);
+  border: 1px solid color-mix(in oklch, var(--office-info) 35%, var(--office-background));
+  border-radius: var(--office-radius-md);
+  box-shadow: var(--office-shadow-md);
+  color: var(--office-info-foreground);
+  font-size: var(--office-text-sm);
   font-weight: 600;
   padding: 10px 18px;
 }
 .docx-viewer--dark .docx-viewer__drop-badge {
-  background: #1e293b;
-  border-color: #3b82f6;
-  color: #bfdbfe;
+  background: var(--office-popover);
+  border-color: var(--office-info);
+  color: var(--office-info-foreground);
 }
 .docx-viewer__body { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
 .docx-viewer__content { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
 .docx-viewer-state {
   align-items: center;
-  color: var(--office-muted-foreground, #71717a);
+  color: var(--office-muted-foreground);
   display: flex;
   flex: 1;
   justify-content: center;
   min-height: 260px;
   padding: var(--office-ui-space-8, 32px);
 }
-.docx-viewer-state--error { color: var(--office-destructive-foreground, #b91c1c); }
+.docx-viewer-state--error { color: var(--office-destructive-foreground); }
 .docx-viewer-error-code { display: block; font-family: var(--office-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-weight: 600; margin-bottom: var(--office-ui-space-1, 4px); }
 
 @media print {
   .docx-viewer {
-    background: #fff !important;
-    color: #000 !important;
+    background: white !important;
+    color: black !important;
     border: 0 !important;
     border-radius: 0 !important;
     height: auto !important;
