@@ -402,7 +402,7 @@ export function createBundledDocxWorker(): Worker {
  * Keeps `docx-import-worker.js` and `docx_wasm_bg.wasm` warm across rapid
  * document switches/tab toggles without leaking idle Workers forever.
  */
-const DOCX_IMPORT_WORKER_IDLE_MS = 15_000;
+const DOCX_IMPORT_WORKER_IDLE_MS = 30_000;
 
 interface IdleDocxImportWorkerEntry {
   key: string;
@@ -719,14 +719,14 @@ export async function importDocxBuffer(
   }
 
   const canPoolWorker =
-    !options.workerFactory &&
+    (!options.workerFactory || options.workerFactory === createBundledDocxWorker) &&
     !options.workerUrl &&
     typeof wasmSource === "string";
 
   let worker: Worker;
   let reusedWorker = false;
   try {
-    if (options.workerFactory) {
+    if (options.workerFactory && !canPoolWorker) {
       worker = options.workerFactory();
     } else if (options.workerUrl) {
       worker = createWorkerFromUrl(options.workerUrl);
@@ -738,7 +738,7 @@ export async function importDocxBuffer(
         worker = parked;
         reusedWorker = true;
       } else {
-        worker = createBundledDocxWorker();
+        worker = options.workerFactory ? options.workerFactory() : createBundledDocxWorker();
       }
     }
   } catch (error) {

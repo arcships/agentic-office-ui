@@ -1993,13 +1993,25 @@ function pageIdentityKey(pageIndex: number): string {
  */
 const PAGINATION_MEASUREMENT_FLUSH_DELAY_MS = 120
 
+let measurementFlushFrameHandle: number | undefined
+
 function schedulePaginationMeasurementFlush(): void {
-  if (measurementFlushScheduled) return
+  // Trailing debounce keeps active typing/undo/redo bursts smooth instead of
+  // running a synchronous pagination feedback pass mid-keystroke.
+  if (measurementFlushHandle !== undefined) {
+    clearTimeout(measurementFlushHandle)
+    measurementFlushHandle = undefined
+  }
+  if (measurementFlushFrameHandle !== undefined && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(measurementFlushFrameHandle)
+    measurementFlushFrameHandle = undefined
+  }
   measurementFlushScheduled = true
   measurementFlushHandle = setTimeout(() => {
+    measurementFlushHandle = undefined
     const runFlush = (): void => {
+      measurementFlushFrameHandle = undefined
       measurementFlushScheduled = false
-      measurementFlushHandle = undefined
       flushPaginationMeasurementFeedback()
       // The loop just asked for a repaginate: observe the re-rendered plan once
       // more so the published state can settle on `converged` instead of staying
@@ -2009,7 +2021,7 @@ function schedulePaginationMeasurementFlush(): void {
       }
     }
     if (typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(runFlush)
+      measurementFlushFrameHandle = requestAnimationFrame(runFlush)
       return
     }
     runFlush()
@@ -2482,6 +2494,10 @@ onUnmounted(() => {
   bookmarkNoticeTimer = undefined
   if (measurementFlushHandle !== undefined) clearTimeout(measurementFlushHandle)
   measurementFlushHandle = undefined
+  if (measurementFlushFrameHandle !== undefined && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(measurementFlushFrameHandle)
+  }
+  measurementFlushFrameHandle = undefined
   touchGestures.reset()
   const container = scrollContainerRef.value
   container?.removeEventListener("pointerdown", onTouchPointerDown)
