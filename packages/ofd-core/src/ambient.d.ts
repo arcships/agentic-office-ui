@@ -18,11 +18,22 @@ declare module "utif" {
 }
 
 declare module "fontkit" {
+  export interface FontkitGlyph {
+    id: number
+    advanceWidth?: number
+  }
+
   export interface FontkitFont {
     familyName?: string
     fullName?: string
+    postscriptName?: string
+    unitsPerEm?: number
+    ascent?: number
+    descent?: number
+    capHeight?: number
+    bbox?: { minX: number; minY: number; maxX: number; maxY: number }
     stringForGlyph?(glyphId: number): string
-    glyphForCodePoint?(codePoint: number): { id: number }
+    glyphForCodePoint?(codePoint: number): FontkitGlyph
     hasGlyphForCodePoint?(codePoint: number): boolean
   }
 

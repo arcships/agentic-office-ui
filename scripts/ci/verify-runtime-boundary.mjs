@@ -21,6 +21,8 @@ const publicPackages = [
   "vue-ui",
   "pptx-core",
   "vue-pptx",
+  "ofd-core",
+  "vue-ofd",
 ];
 const failures = [];
 

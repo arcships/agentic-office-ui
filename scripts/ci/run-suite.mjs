@@ -196,6 +196,7 @@ const coreBehaviorFiles = [
   "tests/unit/wps-track1-runtime.test.mjs",
   "tests/unit/wps-track2-xlsx.test.mjs",
   "tests/unit/wps-track3-ofd.test.mjs",
+  "tests/unit/ofd-core.test.mjs",
   "tests/unit/wps-track4-docx.test.mjs",
   "tests/unit/wps-track5-pptx.test.mjs",
   "tests/unit/wps-track6-iwork.test.mjs",
@@ -528,6 +529,7 @@ command("vue-component-behavior-5", process.execPath, [
       "tests/component/image-decode-state.test.mjs",
       "tests/component/docx-svg-pictures.test.mjs",
       "tests/component/viewer-print-theme.test.mjs",
+      "tests/component/vue-ofd.test.mjs",
 
     ]),
     command("docx-xlsx-component-smoke", process.execPath, [

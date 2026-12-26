@@ -171,6 +171,30 @@ import {
   type UsePptxPlaybackReturn,
 } from "@arcships/vue-pptx";
 import {
+  createOfdDocumentModel,
+  exportOfdAsPdf,
+  exportOfdBytes,
+  parseOfdBytes,
+  type OfdDocument,
+  type OfdEditableModel,
+} from "@arcships/ofd-core";
+import {
+  decodeSeSeal,
+  sha256Hex,
+  type OfdAnnotation,
+  type OfdSaveMode,
+  type OfdSealInfo,
+} from "@arcships/ofd-core/core";
+import {
+  OfdEditor,
+  OfdPageCanvas,
+  OfdViewer,
+  createOfdAgentSession,
+  useOfdAgentSession,
+  type OfdAgentSessionOptions,
+  type OfdEditableSession,
+} from "@arcships/vue-ofd";
+import {
   FileUpload,
   OfficeObjectOutlineLayer,
   OfficeRegionSelector,
@@ -263,6 +287,17 @@ export const publicRuntimeExports = {
   PptxViewer,
   usePptxDocument,
   usePptxPlayback,
+  createOfdDocumentModel,
+  exportOfdAsPdf,
+  exportOfdBytes,
+  parseOfdBytes,
+  decodeSeSeal,
+  sha256Hex,
+  OfdEditor,
+  OfdPageCanvas,
+  OfdViewer,
+  createOfdAgentSession,
+  useOfdAgentSession,
   MemoChartSvgFromSubpath,
   buildRegionMapLegendItems,
   normalizeRegionMapKey,
@@ -343,6 +378,13 @@ export type PublicTypeExports = {
   pptxStageExpose: PptxStageExpose;
   pptxDocumentComposable: UsePptxDocumentReturn;
   pptxPlaybackComposable: UsePptxPlaybackReturn;
+  ofdDocument: OfdDocument;
+  ofdEditableModel: OfdEditableModel;
+  ofdAnnotation: OfdAnnotation;
+  ofdSaveMode: OfdSaveMode;
+  ofdSealInfo: OfdSealInfo;
+  ofdAgentSessionOptions: OfdAgentSessionOptions;
+  ofdEditableSession: OfdEditableSession;
   docxEditorOptions: UseDocxEditorOptions;
   xlsxDiagnostic: XlsxDiagnostic;
   pdfSource: PdfSource;

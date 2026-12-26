@@ -106,6 +106,9 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=2048
           CI_MEMORY_EVIDENCE: output/acceptance/memory/unit.jsonl
 
+      - name: Evaluate frozen WPS/OFD full-format corpus
+        run: node scripts/ci/evaluate-wps-ofd-corpus.mjs
+
 
       - name: Upload acceptance evidence
         if: always()
