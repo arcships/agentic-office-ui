@@ -2,7 +2,7 @@
   <div class="page" data-testid="docx-editor-page">
     <header class="product-header">
       <div>
-        <h2>DOCX 编辑器</h2>
+        <h1>DOCX 编辑器</h1>
         <p class="desc">直接选择文字并编辑格式；支持撤销、缩放、缩略图、导入和导出。OpenDocument 文本只能只读查看，不能编辑或导出。</p>
       </div>
       <div class="controls control-panel product-actions">
@@ -342,7 +342,7 @@ async function exportAcceptanceBytes(): Promise<void> {
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
 .product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .product-header .desc { margin-bottom: 0; }

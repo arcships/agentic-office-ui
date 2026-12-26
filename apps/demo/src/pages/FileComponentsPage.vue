@@ -120,7 +120,7 @@ onMounted(seedStories)
       <header class="hero">
         <div>
           <p class="eyebrow">Extend parity · issue #163</p>
-          <h2>File components</h2>
+          <h1>File components</h1>
           <p class="lead">
             FileUpload and FileThumbnail aligned with the pinned Extend UI
             reference: tokenized radius, borders, muted surfaces and
@@ -332,7 +332,7 @@ onMounted(seedStories)
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-h2 {
+h1 {
   margin: 0 0 8px;
   font-size: 1.5rem;
   line-height: 1.2;

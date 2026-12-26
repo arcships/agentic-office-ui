@@ -2,7 +2,7 @@
   <div class="workspace" data-testid="agent-workspace-page">
     <header class="workspace__header">
       <div class="workspace__title">
-        <h2>Agentic Office Workspace</h2>
+        <h1>Agentic Office Workspace</h1>
         <p>统一四格式工作台：可视化对象引用、L1 内存 Agent 工具调用、修订差异审阅、手动编辑与本地字节无损往返验证。</p>
       </div>
       <div class="workspace__header-actions">
@@ -919,7 +919,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
 }
 
-.workspace__title h2 {
+.workspace__title h1 {
   font-size: 20px;
   margin: 0 0 2px;
 }

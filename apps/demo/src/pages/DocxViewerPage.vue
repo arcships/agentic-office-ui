@@ -2,7 +2,7 @@
   <div class="page" data-testid="docx-viewer-page">
     <header class="product-header">
       <div>
-        <h2>Word / OpenDocument 文档查看器</h2>
+        <h1>Word / OpenDocument 文档查看器</h1>
         <p class="desc">打开 Word 或 OpenDocument 文本文档后，可翻页、缩放、查看缩略图和下载原文件；OpenDocument 以只读方式打开，不提供 DOCX 导出。</p>
       </div>
       <div class="controls control-panel product-actions">
@@ -107,7 +107,7 @@
     </div>
 
     <details class="runtime-details" data-testid="docx-runtime-details">
-      <summary>运行配置与诊断</summary>
+      <summary data-testid="docx-runtime-summary">运行配置与诊断</summary>
       <fieldset class="runtime-config" data-testid="docx-runtime-config">
         <legend>DOCX 运行配置</legend>
         <label>
@@ -460,7 +460,7 @@ void loadSelectedSample()
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .product-header .desc { margin-bottom: 0; }

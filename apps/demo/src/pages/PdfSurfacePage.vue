@@ -2,7 +2,7 @@
   <div class="page" data-testid="pdf-surface-page">
     <header class="page-header">
       <div>
-        <h2>PDF Surface — 最小嵌入组件</h2>
+        <h1>PDF Surface — 最小嵌入组件</h1>
         <p class="desc">
           垂直滚动浏览全部页面，Surface 内无 Toolbar / 缩略图 / 搜索栏 / 旋转。
           下方宿主工具栏通过 expose 控制搜索、zoom 和 scrollToPage。
@@ -234,7 +234,7 @@ function onContextMenu(ctx: { pageIndex: number; clientX: number; clientY: numbe
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; display: flex; flex-direction: column; height: calc(100vh - 60px); }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 0; font-size: 13px; line-height: 1.5; }
 
 .toolbar-zone {

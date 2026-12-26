@@ -2,7 +2,7 @@
   <div class="pptx-editor-page" data-testid="pptx-editor-page">
     <header class="pptx-editor-page__header">
       <div>
-        <h2>PPTX Editor — 原生编辑与演示</h2>
+        <h1>PPTX Editor — 原生编辑与演示</h1>
         <p>支持可视化拖拽/缩放/文本编辑、布局审计、安全脚本、Agent 修订与无损导出，一键切换 Edit / Present 播放模式。</p>
       </div>
       <div class="pptx-editor-page__actions">
@@ -135,7 +135,7 @@ onMounted(() => {
   justify-content: space-between;
 }
 
-.pptx-editor-page__header h2 {
+.pptx-editor-page__header h1 {
   font-size: 20px;
   margin: 0 0 4px;
 }

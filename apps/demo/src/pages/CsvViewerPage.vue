@@ -48,7 +48,7 @@ function onError(error: { code: string }) {
       <header v-if="!bare" class="csv-page__header">
         <div>
           <p class="csv-page__eyebrow">@arcships/vue-ui · issue #178</p>
-          <h2>CSV Viewer</h2>
+          <h1>CSV Viewer</h1>
           <p class="csv-page__lead">
             A read-only delimited-text surface on the shared Office chrome:
             RFC 4180 parsing with BOM/UTF-16 detection, a virtualized semantic
@@ -170,7 +170,7 @@ function onError(error: { code: string }) {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.csv-page__header h2 {
+.csv-page__header h1 {
   margin: 0 0 8px;
   font-size: 26px;
 }

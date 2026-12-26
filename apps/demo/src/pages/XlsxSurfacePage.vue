@@ -3,7 +3,7 @@
     <span data-testid="page-status" :data-state="surfaceState" hidden></span>
     <header class="page-header">
       <div>
-        <h2>Excel/CSV Surface — 最小嵌入组件</h2>
+        <h1>Excel/CSV Surface — 最小嵌入组件</h1>
         <p class="desc">
           只负责渲染表格网格 + 图表/图片/绘图/选区叠加层 + 右键菜单，无内置 Toolbar / Ribbon / FormulaBar。
           宿主自行管理搜索、SheetTabs、文件加载和只读切换。
@@ -336,7 +336,7 @@ void loadSelectedSample()
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 0; font-size: 13px; line-height: 1.5; }
 
 .toolbar-zone {

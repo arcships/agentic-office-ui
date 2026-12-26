@@ -93,7 +93,7 @@ function reset(): void {
       <header v-if="!bare" class="fs-page__header">
         <div>
           <p class="fs-page__eyebrow">@arcships/vue-ui</p>
-          <h2>FileSystem</h2>
+          <h1>FileSystem</h1>
           <p class="fs-page__lead">
             Finder-style four-view browser: icons, list tree, columns and gallery,
             toolbar sort/filter/search, selection and open events. Resize to
@@ -212,7 +212,7 @@ function reset(): void {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.fs-page h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+.fs-page h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
 .fs-page__lead { margin: 0; max-width: 720px; color: var(--office-muted-foreground); font-size: 13px; line-height: 1.5; }
 .fs-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; }
 .fs-page__controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--office-muted-foreground); }

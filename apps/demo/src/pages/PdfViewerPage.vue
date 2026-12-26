@@ -1,6 +1,6 @@
 <template>
   <div class="page" data-testid="pdf-viewer-page">
-    <h2>📑 PDF Viewer — 真实渲染页</h2>
+    <h1>📑 PDF Viewer — 真实渲染页</h1>
     <p class="desc">PDFium Worker 从已取得的文档字节渲染真实页面，支持缩略图、翻页、缩放、旋转、全文搜索和下载。</p>
 
     <div class="controls control-panel">
@@ -280,7 +280,7 @@ loadSelectedSample()
 
 <style scoped>
 .page { padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .controls, .policy-panel { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
 .controls label, .policy-panel label { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted-foreground); }

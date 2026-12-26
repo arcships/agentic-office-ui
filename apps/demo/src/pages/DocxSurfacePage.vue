@@ -2,7 +2,7 @@
   <div class="page" data-testid="docx-surface-page">
     <header class="page-header">
       <div>
-        <h2>DOCX Surface — 最小嵌入组件</h2>
+        <h1>DOCX Surface — 最小嵌入组件</h1>
         <p class="desc">
           只负责渲染分页文档面 + 批注 gutter，无 toolbar / 缩略图 / 文件加载 / 外壳。
           所有控制按钮由宿主自行实现，通过 props / expose 驱动。
@@ -467,7 +467,7 @@ void loadSelectedSample()
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 0; font-size: 13px; line-height: 1.5; }
 
 /* Host-owned toolbar — not part of the surface component */

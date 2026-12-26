@@ -1,6 +1,6 @@
 <template>
   <div class="page" data-testid="runtime-isolation-page">
-    <h2>DOCX Runtime 实例隔离</h2>
+    <h1>DOCX Runtime 实例隔离</h1>
     <p>两个公开 Runtime 在同页使用不同 WASM 地址、输入限制和任务序列。</p>
 
     <div data-testid="page-status" :data-state="pageState">{{ pageState }}</div>
@@ -188,6 +188,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .page { width: 100%; min-width: 0; padding: 24px; max-width: 1440px; margin: 0 auto; }
+h1 { font-size: 1.5em; }
 .runtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
 section { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .runtime-viewer { width: 100%; min-width: 0; min-height: 460px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); }

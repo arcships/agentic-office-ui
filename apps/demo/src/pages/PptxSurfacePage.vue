@@ -2,7 +2,7 @@
   <div class="page" data-testid="pptx-surface-page">
     <header class="page-header">
       <div>
-        <h2>PowerPoint Surface — 最小嵌入组件</h2>
+        <h1>PowerPoint Surface — 最小嵌入组件</h1>
         <p class="desc">
           垂直连续渲染全部幻灯片，Surface 内无 Toolbar/Sidebar/搜索栏/播放控制。
           宿主通过 usePptxDocument 自行管理搜索、跳页与缩放；单页左右切换只用于播放模式。
@@ -155,7 +155,7 @@ function onContextMenu(ctx: PptxStageContextMenu): void {
 
 <style scoped>
 .page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; display: flex; flex-direction: column; height: calc(100vh - 60px); }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 0; font-size: 13px; line-height: 1.5; }
 
 .toolbar-zone {

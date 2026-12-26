@@ -2,7 +2,7 @@
   <div class="pptx-headless-demo">
     <header class="pptx-headless-demo__header">
       <div>
-        <h2>PowerPoint 最小组合验证</h2>
+        <h1>PowerPoint 最小组合验证</h1>
         <p>本页不使用 PptxViewer，只组合文档、播放和舞台三个公开接口。</p>
       </div>
       <label class="pptx-headless-demo__upload">
@@ -124,7 +124,7 @@ async function onStageClick(event: MouseEvent): Promise<void> {
 <style scoped>
 .pptx-headless-demo { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 0; padding: 18px 24px 24px; }
 .pptx-headless-demo__header { align-items: center; display: flex; gap: 24px; justify-content: space-between; }
-.pptx-headless-demo__header h2 { font-size: 20px; margin: 0 0 4px; }
+.pptx-headless-demo__header h1 { font-size: 20px; margin: 0 0 4px; }
 .pptx-headless-demo__header p,
 .pptx-headless-demo__status { color: var(--muted-foreground); font-size: 13px; margin: 0; }
 .pptx-headless-demo__upload { background: var(--primary); border-radius: 8px; color: var(--primary-foreground); cursor: pointer; font-size: 13px; font-weight: 600; padding: 8px 12px; }

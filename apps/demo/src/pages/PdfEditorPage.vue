@@ -1,6 +1,6 @@
 <template>
   <div class="page" data-testid="pdf-editor-page">
-    <h2>📝 PDF Editor — 真实渲染页</h2>
+    <h1>📝 PDF Editor — 真实渲染页</h1>
     <p class="desc">与上游 <code>/docs/components/pdf-editor</code> 对齐的默认编辑外壳：工具栏、标注工具条、按宽度自适应的页面画布。</p>
 
     <div class="status-grid info-grid">
@@ -73,7 +73,7 @@ function onLoadError(): void {
 
 <style scoped>
 .page { padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 .desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
 .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); font-size: 13px; }
 .viewer-container { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 24px; }

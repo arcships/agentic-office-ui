@@ -121,7 +121,7 @@ function submitSearch() {
       <header class="chrome-page__header">
         <div>
           <p class="chrome-page__eyebrow">@arcships/vue-ui</p>
-          <h2>Shared Office chrome</h2>
+          <h1>Shared Office chrome</h1>
           <p class="chrome-page__lead">
             Toolbar, page/zoom/search controls, status bar and the canonical
             document sidebar. Resize the window to inspect inline/overlay and
@@ -351,7 +351,7 @@ function submitSearch() {
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.chrome-page h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+.chrome-page h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
 .chrome-page__lead { margin: 0; max-width: 60ch; color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 14px; line-height: 1.55; }
 .chrome-page h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
 .chrome-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

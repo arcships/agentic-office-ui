@@ -79,7 +79,7 @@ function reset(): void {
       <header v-if="!bare" class="sb-page__header">
         <div>
           <p class="sb-page__eyebrow">@arcships/vue-ui</p>
-          <h2>SchemaBuilder</h2>
+          <h1>SchemaBuilder</h1>
           <p class="sb-page__lead">
             Extraction schema editor: named fields with type, required flag and
             description, nested object/array fields, JSON Schema import/export and

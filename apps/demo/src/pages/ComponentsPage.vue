@@ -1,7 +1,7 @@
 <template>
   <OfficeThemeProvider :theme="theme">
     <div class="page" data-testid="components-page">
-      <h2>🧩 Components — Verification</h2>
+      <h1>🧩 Components — Verification</h1>
       <p class="desc">Verify SignaturePad, ESignatureFields, FileUpload, FileThumbnail, BoundingBoxCitations, LayoutBlocks, DocumentSplits, Spinner and Tooltip with real fixtures.</p>
 
       <div class="component-grid product-surface">
@@ -14,7 +14,8 @@
             @update:signature="onSignatureUpdate"
           />
           <div class="sig-actions">
-            <button @click="emptyStatus = sigRef?.isEmpty() ? 'Empty' : 'Has signature'">Check empty</button>
+            <button type="button" @click="sigRef?.clear(); sig = null; emptyStatus = 'Empty'">Clear</button>
+            <button type="button" @click="emptyStatus = sigRef?.isEmpty() ? 'Empty' : 'Has signature'">Check empty</button>
           </div>
         <p class="sig-preview">Status: {{ emptyStatus }}</p>
         <p v-if="sig" class="sig-preview">Signature captured ({{ sig.length }} chars)</p>
@@ -350,7 +351,7 @@ function onSignatureUpdate(value: string | null) {
 
 <style scoped>
 .page { padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { margin-bottom: 4px; }
+h1 { margin-bottom: 4px; font-size: 1.5em; }
 h3 { font-size: 16px; margin-bottom: 12px; }
 h4 { font-size: 13px; margin-bottom: 8px; }
 .desc { color: var(--muted-foreground); margin-bottom: 24px; font-size: 14px; }

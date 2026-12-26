@@ -1,6 +1,6 @@
 <template>
   <div class="home">
-    <h2>Agentic Office UI</h2>
+    <h1>Agentic Office UI</h1>
     <p class="subtitle">在 Vue 3 中预览 Office 文件，把人的选择变成 Agent 可定位的引用。</p>
 
     <div class="grid">
@@ -91,7 +91,7 @@ const apiMap = [
 
 <style scoped>
 .home { padding: 32px 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h2 { font-size: 28px; margin-bottom: 8px; }
+h1 { font-size: 28px; margin-bottom: 8px; }
 .subtitle { color: var(--muted-foreground); margin-bottom: 32px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-bottom: 48px; }
 .card { border: 1px solid var(--border); border-radius: var(--radius); overflow: auto; transition: box-shadow 0.2s; }
@@ -102,8 +102,8 @@ h2 { font-size: 28px; margin-bottom: 8px; }
 .card-status { display: inline-block; margin-top: 8px; font-size: 12px; padding: 2px 8px; border-radius: 12px; background: var(--muted); }
 .card-status.ready { background: #dcfce7; color: #166534; }
 .card-status.scoped { background: #fef3c7; color: #92400e; }
-:global(:root[data-theme="dark"]) .card-status.ready { background: #14532d; color: #bbf7d0; border: 1px solid #166534; }
-:global(:root[data-theme="dark"]) .card-status.scoped { background: #78350f; color: #fde68a; border: 1px solid #92400e; }
+:global(:root[data-theme="dark"] .home .card-status.ready) { background: #14532d; color: #bbf7d0; border: 1px solid #166534; }
+:global(:root[data-theme="dark"] .home .card-status.scoped) { background: #78350f; color: #fde68a; border: 1px solid #92400e; }
 .api-map { margin-top: 24px; }
 .api-map { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
 .api-map summary { cursor: pointer; font-size: 14px; font-weight: 600; }

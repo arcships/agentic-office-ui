@@ -138,7 +138,7 @@ function showLoading() {
         <header class="primitives-header">
           <div>
             <p class="eyebrow">@arcships/vue-ui</p>
-            <h2>Primitive gallery</h2>
+            <h1>Primitive gallery</h1>
             <p class="lead">
               Token-driven Reka UI primitives. Hover and keyboard-focus the
               controls to inspect the interaction states.
@@ -423,7 +423,7 @@ function showLoading() {
   text-transform: uppercase;
 }
 
-h2 {
+h1 {
   margin: 0;
   font-size: var(--office-text-xl);
   font-weight: 600;

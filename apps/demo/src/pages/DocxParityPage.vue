@@ -1,6 +1,6 @@
 <template>
   <main class="page" data-testid="docx-parity-page">
-    <h2>DOCX Viewer / Editor 只读渲染一致性</h2>
+    <h1>DOCX Viewer / Editor 只读渲染一致性</h1>
     <p class="description">
       同一个公开 DocModel 同时交给 Viewer 和只读 Editor，并按实际渲染结果比较结构。
     </p>
@@ -447,6 +447,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .page { width: 100%; min-width: 0; max-width: 1720px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.5em; }
 .description { color: var(--muted-foreground); }
 .controls, .status-grid { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
 .controls label { display: flex; gap: 8px; align-items: center; }

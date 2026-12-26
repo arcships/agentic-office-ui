@@ -1,6 +1,6 @@
 <template>
   <main class="page" data-testid="runtime-limits-page">
-    <h2>DOCX / XLSX 资源上限公开消费页</h2>
+    <h1>DOCX / XLSX 资源上限公开消费页</h1>
     <p>本页只使用公开 Runtime 和组件接口，可由宿主配置资源上限并查看结构化结果。</p>
 
     <div data-testid="page-status" data-state="ready">ready</div>
@@ -370,6 +370,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .page { width: 100%; min-width: 0; max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.5em; }
 .panel { display: grid; gap: 8px; margin: 12px 0; min-width: 0; }
 .panel label { display: grid; gap: 4px; }
 .panel :is(textarea, select, button, input) { font: inherit; padding: 6px; }
