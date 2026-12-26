@@ -71,7 +71,7 @@
               class="pptx-editor-paragraph"
               :style="paragraphStyle(para, el)"
             >
-              <span v-if="para.bullet" class="pptx-editor-bullet">{{ typeof para.bullet === 'string' ? para.bullet : '•' }} </span>
+              <span v-if="para.bullet" class="pptx-editor-bullet">{{ bulletGlyph(para.bullet) }} </span>
               <span
                 v-for="(run, rIdx) in para.runs"
                 :key="rIdx"
@@ -726,6 +726,10 @@ function shapeTextContainerStyle(el: EditablePptxElement): Record<string, string
     padding: `${emuToPx(insets.top) * scale}px ${emuToPx(insets.right) * scale}px ${emuToPx(insets.bottom) * scale}px ${emuToPx(insets.left) * scale}px`,
     justifyContent: vAlign,
   }
+}
+
+function bulletGlyph(bullet: string | boolean | undefined): string {
+  return typeof bullet === "string" ? bullet : "•"
 }
 
 function paragraphStyle(para: PptxTextParagraph, el: EditablePptxElement): Record<string, string> {
