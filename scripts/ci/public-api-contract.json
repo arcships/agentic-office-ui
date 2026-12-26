@@ -205,6 +205,11 @@
           "default": "./dist/index.js"
         },
         "./assets/pdfium.wasm": "./dist/pdfium.wasm",
+        "./headless": {
+          "types": "./dist/headless.d.ts",
+          "import": "./dist/headless.js",
+          "default": "./dist/headless.js"
+        },
         "./style.css": "./dist/style.css"
       },
       "deprecatedSymbols": [],
@@ -290,6 +295,11 @@
           "import": "./dist/core.js",
           "default": "./dist/core.js"
         },
+        "./agent": {
+          "types": "./dist/agent.d.ts",
+          "import": "./dist/agent.js",
+          "default": "./dist/agent.js"
+        },
         "./package.json": "./package.json"
       },
       "deprecatedSymbols": [],
@@ -313,6 +323,33 @@
       "rootDeclarationFingerprint": {
         "count": 25,
         "sha256": "61659c1d841edf8cfc939e34fac0f10562a3f52bb678cc2b9780e4b58a1f6ab5"
+      }
+    },
+    {
+      "directory": "packages/office-agent",
+      "name": "@arcships/office-agent",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "import": "./dist/index.js",
+          "default": "./dist/index.js"
+        },
+        "./protocol": {
+          "types": "./dist/protocol.d.ts",
+          "import": "./dist/protocol.js",
+          "default": "./dist/protocol.js"
+        },
+        "./transports": {
+          "types": "./dist/transports.d.ts",
+          "import": "./dist/transports.js",
+          "default": "./dist/transports.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "deprecatedSymbols": [],
+      "rootDeclarationFingerprint": {
+        "count": 0,
+        "sha256": "PLACEHOLDER_REFRESH_AFTER_MERGE_AND_BUILD"
       }
     }
   ],
@@ -360,6 +397,7 @@
     "@arcships/vue-xlsx/webgl",
     "@arcships/vue-xlsx/style.css",
     "@arcships/vue-pdf",
+    "@arcships/vue-pdf/headless",
     "@arcships/vue-pdf/assets/pdfium.wasm",
     "@arcships/vue-pdf/style.css",
     "@arcships/vue-ui",
@@ -376,9 +414,14 @@
     "@arcships/pptx-core/editor",
     "@arcships/ofd-core",
     "@arcships/ofd-core/core",
+    "@arcships/ofd-core/agent",
     "@arcships/ofd-core/package.json",
     "@arcships/vue-ofd",
-    "@arcships/vue-ofd/style.css"
+    "@arcships/vue-ofd/style.css",
+    "@arcships/office-agent",
+    "@arcships/office-agent/protocol",
+    "@arcships/office-agent/transports",
+    "@arcships/office-agent/package.json"
   ],
   "executableSpecifiers": [
     "@arcships/office-interaction",
@@ -396,6 +439,7 @@
     "@arcships/vue-xlsx/map",
     "@arcships/vue-xlsx/webgl",
     "@arcships/vue-pdf",
+    "@arcships/vue-pdf/headless",
     "@arcships/vue-ui",
     "@arcships/pptx-core",
     "@arcships/pptx-core/browser",
@@ -405,7 +449,11 @@
     "@arcships/pptx-core/editor",
     "@arcships/ofd-core",
     "@arcships/ofd-core/core",
-    "@arcships/vue-ofd"
+    "@arcships/ofd-core/agent",
+    "@arcships/vue-ofd",
+    "@arcships/office-agent",
+    "@arcships/office-agent/protocol",
+    "@arcships/office-agent/transports"
   ],
   "deepImportRejections": {
     "@arcships/office-interaction": [
@@ -490,6 +538,13 @@
       "@arcships/vue-ofd/src/index.ts",
       "@arcships/vue-ofd/dist/index.js",
       "@arcships/vue-ofd/components/OfdViewer.vue"
+    ],
+    "@arcships/office-agent": [
+      "@arcships/office-agent/src/index.ts",
+      "@arcships/office-agent/dist/index.js",
+      "@arcships/office-agent/runtime",
+      "@arcships/office-agent/bridge",
+      "@arcships/office-agent/llm-adapters"
     ]
   }
 }
