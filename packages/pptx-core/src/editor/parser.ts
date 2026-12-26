@@ -15,6 +15,7 @@ import {
   type EditablePptxElement,
   type EditablePptxSlide,
   type PptxArchiveSnapshot,
+  type PptxBodyInsetsEmu,
   type PptxBoxEmu,
   type PptxChartData,
   type PptxChartElement,
@@ -235,6 +236,64 @@ function parseBox(xfrm: PptxXmlElement | undefined): PptxBoxEmu {
   }
 }
 
+function parsePartialBox(xfrm: PptxXmlElement | undefined): Partial<PptxBoxEmu> | undefined {
+  if (!xfrm) return undefined
+  const off = xmlFirstChild(xfrm, "off")
+  const ext = xmlFirstChild(xfrm, "ext")
+  const x = parseIntAttr(off, "x")
+  const y = parseIntAttr(off, "y")
+  const cx = parseIntAttr(ext, "cx")
+  const cy = parseIntAttr(ext, "cy")
+  const rotRaw = parseIntAttr(xfrm, "rot")
+  const flipHAttr = xmlAttr(xfrm, "flipH")
+  const flipVAttr = xmlAttr(xfrm, "flipV")
+  const out: Partial<PptxBoxEmu> = {}
+  if (x !== undefined) out.x = x
+  if (y !== undefined) out.y = y
+  if (cx !== undefined) out.width = Math.max(0, cx)
+  if (cy !== undefined) out.height = Math.max(0, cy)
+  if (rotRaw !== undefined) out.rotation = rotRaw / 60_000
+  if (flipHAttr === "1" || flipHAttr === "true") out.flipH = true
+  if (flipVAttr === "1" || flipVAttr === "true") out.flipV = true
+  return Object.keys(out).length > 0 ? out : undefined
+}
+
+function mergeBox(
+  xfrm: PptxXmlElement | undefined,
+  inherited?: Partial<PptxBoxEmu>,
+): PptxBoxEmu {
+  const local = parsePartialBox(xfrm)
+  const rotation = local?.rotation ?? inherited?.rotation
+  const flipH = local?.flipH ?? inherited?.flipH
+  const flipV = local?.flipV ?? inherited?.flipV
+  return {
+    x: local?.x ?? inherited?.x ?? 0,
+    y: local?.y ?? inherited?.y ?? 0,
+    width: Math.max(0, local?.width ?? inherited?.width ?? 0),
+    height: Math.max(0, local?.height ?? inherited?.height ?? 0),
+    ...(rotation !== undefined ? { rotation } : {}),
+    ...(flipH ? { flipH: true } : {}),
+    ...(flipV ? { flipV: true } : {}),
+  }
+}
+
+function resolveThemeFont(typeface: string | undefined, theme?: PptxTheme): string | undefined {
+  if (!typeface) return undefined
+  if (!theme) return typeface
+  switch (typeface) {
+    case "+mj-lt":
+    case "+mj-ea":
+    case "+mj-cs":
+      return theme.majorFont
+    case "+mn-lt":
+    case "+mn-ea":
+    case "+mn-cs":
+      return theme.minorFont
+    default:
+      return typeface
+  }
+}
+
 function parseAlign(val: string | undefined): PptxTextAlign | undefined {
   switch (val) {
     case "l": return "left"
@@ -277,17 +336,121 @@ function parseRunStyle(rPr: PptxXmlElement | undefined, theme?: PptxTheme): Pptx
   const color = parseColorFromNode(solid, theme)
   if (color) style.color = color.color
   const latin = xmlFirstChild(rPr, "latin") ?? xmlFirstChild(rPr, "ea")
-  const typeface = xmlAttr(latin, "typeface")
+  const typeface = resolveThemeFont(xmlAttr(latin, "typeface"), theme)
   if (typeface) style.fontFamily = typeface
   return Object.keys(style).length > 0 ? style : undefined
 }
 
-function parseTextBody(txBody: PptxXmlElement | undefined, theme?: PptxTheme): {
-  paragraphs: PptxTextParagraph[]
+interface ParsedParagraphDefaults {
+  align?: PptxTextAlign
+  lineSpacing?: number
+  runStyle?: PptxTextRunStyle
+}
+
+/** Map of outline level (`0`..`8` for `lvl1pPr`..`lvl9pPr`, `-1` for `defPPr`) to defaults. */
+type ParsedListStyle = Record<number, ParsedParagraphDefaults>
+
+interface ParsedPlaceholderTemplate {
+  type?: string
+  idx?: string
+  box?: Partial<PptxBoxEmu>
+  fill?: PptxFillStyle
+  stroke?: PptxStrokeStyle
   verticalAlign?: PptxVerticalAlign
-  insets?: { left: number; top: number; right: number; bottom: number }
+  insets?: PptxBodyInsetsEmu
+  lstStyle: ParsedListStyle
+}
+
+interface ParsedMasterPlaceholders {
+  placeholders: ParsedPlaceholderTemplate[]
+  txStyles: {
+    titleStyle: ParsedListStyle
+    bodyStyle: ParsedListStyle
+    otherStyle: ParsedListStyle
+  }
+}
+
+interface ParsedLayoutPlaceholders {
+  masterPath?: string
+  placeholders: ParsedPlaceholderTemplate[]
+}
+
+interface ResolvedPlaceholderInheritance {
+  box?: Partial<PptxBoxEmu>
+  fill?: PptxFillStyle
+  stroke?: PptxStrokeStyle
+  verticalAlign?: PptxVerticalAlign
+  insets?: PptxBodyInsetsEmu
+  lstStyles: Array<ParsedListStyle | undefined>
+}
+
+function parseParagraphDefaults(
+  pPr: PptxXmlElement | undefined,
+  theme?: PptxTheme,
+): ParsedParagraphDefaults | undefined {
+  if (!pPr) return undefined
+  const align = parseAlign(xmlAttr(pPr, "algn"))
+  const spcPct = parseIntAttr(xmlFirstChild(xmlFirstChild(pPr, "lnSpc"), "spcPct"), "val")
+  const lineSpacing = spcPct !== undefined ? spcPct / 100_000 : undefined
+  const runStyle = parseRunStyle(xmlFirstChild(pPr, "defRPr"), theme)
+  if (!align && lineSpacing === undefined && !runStyle) return undefined
+  return {
+    ...(align ? { align } : {}),
+    ...(lineSpacing !== undefined ? { lineSpacing } : {}),
+    ...(runStyle ? { runStyle } : {}),
+  }
+}
+
+function parseListStyle(
+  container: PptxXmlElement | undefined,
+  theme?: PptxTheme,
+): ParsedListStyle {
+  const out: ParsedListStyle = {}
+  if (!container) return out
+  const defPPr = parseParagraphDefaults(xmlFirstChild(container, "defPPr"), theme)
+  if (defPPr) out[-1] = defPPr
+  for (let lvl = 0; lvl < 9; lvl += 1) {
+    const parsed = parseParagraphDefaults(xmlFirstChild(container, `lvl${lvl + 1}pPr`), theme)
+    if (parsed) out[lvl] = parsed
+  }
+  return out
+}
+
+function resolveLevelDefaults(
+  level: number,
+  styles: ReadonlyArray<ParsedListStyle | undefined>,
+): ParsedParagraphDefaults {
+  const clamped = Math.max(0, Math.min(8, level))
+  let align: PptxTextAlign | undefined
+  let lineSpacing: number | undefined
+  const mergedRunStyle: PptxTextRunStyle = {}
+  // Collect candidates in highest-to-lowest priority order: level-specific first, then defPPr.
+  const ordered: ParsedParagraphDefaults[] = []
+  for (const s of styles) {
+    if (s?.[clamped]) ordered.push(s[clamped]!)
+  }
+  for (const s of styles) {
+    if (s?.[-1]) ordered.push(s[-1]!)
+  }
+  // Apply lowest-to-highest so higher-priority layers override lower ones.
+  for (let i = ordered.length - 1; i >= 0; i -= 1) {
+    const layer = ordered[i]!
+    if (layer.align) align = layer.align
+    if (layer.lineSpacing !== undefined) lineSpacing = layer.lineSpacing
+    if (layer.runStyle) Object.assign(mergedRunStyle, layer.runStyle)
+  }
+  return {
+    ...(align ? { align } : {}),
+    ...(lineSpacing !== undefined ? { lineSpacing } : {}),
+    ...(Object.keys(mergedRunStyle).length > 0 ? { runStyle: mergedRunStyle } : {}),
+  }
+}
+
+function parseBodyProps(txBody: PptxXmlElement | undefined): {
+  verticalAlign?: PptxVerticalAlign
+  insets?: PptxBodyInsetsEmu
 } {
-  if (!txBody) return { paragraphs: [] }
+  if (!txBody) return {}
   const bodyPr = xmlFirstChild(txBody, "bodyPr")
   const verticalAlign = parseVerticalAlign(xmlAttr(bodyPr, "anchor"))
   const lIns = parseIntAttr(bodyPr, "lIns")
@@ -302,6 +465,168 @@ function parseTextBody(txBody: PptxXmlElement | undefined, theme?: PptxTheme): {
       bottom: bIns ?? 45_720,
     }
     : undefined
+  return {
+    ...(verticalAlign ? { verticalAlign } : {}),
+    ...(insets ? { insets } : {}),
+  }
+}
+
+function parsePlaceholderTemplates(
+  root: PptxXmlElement | undefined,
+  theme: PptxTheme,
+): ParsedPlaceholderTemplate[] {
+  const cSld = xmlFirstChild(root, "cSld")
+  const spTree = xmlFirstChild(cSld, "spTree")
+  if (!spTree) return []
+  const templates: ParsedPlaceholderTemplate[] = []
+  for (const child of xmlChildElements(spTree)) {
+    if (child.localName !== "sp" && child.localName !== "cxnSp") continue
+    const nvPrWrap = xmlFirstChild(child, child.localName === "cxnSp" ? "nvCxnSpPr" : "nvSpPr")
+    const nvPr = xmlFirstChild(nvPrWrap, "nvPr")
+    const ph = xmlFirstChild(nvPr, "ph")
+    if (!ph) continue
+    const type = xmlAttr(ph, "type")
+    const idx = xmlAttr(ph, "idx")
+    const spPr = xmlFirstChild(child, "spPr")
+    const box = parsePartialBox(xmlFirstChild(spPr, "xfrm"))
+    const fill = parseFill(spPr, theme)
+    const stroke = parseStroke(spPr, theme)
+    const txBody = xmlFirstChild(child, "txBody")
+    const bodyProps = parseBodyProps(txBody)
+    const lstStyle = parseListStyle(xmlFirstChild(txBody, "lstStyle"), theme)
+    templates.push({
+      ...(type !== undefined ? { type } : {}),
+      ...(idx !== undefined ? { idx } : {}),
+      ...(box ? { box } : {}),
+      ...(fill ? { fill } : {}),
+      ...(stroke ? { stroke } : {}),
+      ...(bodyProps.verticalAlign ? { verticalAlign: bodyProps.verticalAlign } : {}),
+      ...(bodyProps.insets ? { insets: bodyProps.insets } : {}),
+      lstStyle,
+    })
+  }
+  return templates
+}
+
+function parseMasterPlaceholders(xmlText: string | undefined, theme: PptxTheme): ParsedMasterPlaceholders | undefined {
+  if (!xmlText) return undefined
+  const root = parseXml(xmlText)
+  if (!root) return undefined
+  const txStylesNode = xmlFirstChild(root, "txStyles")
+  return {
+    placeholders: parsePlaceholderTemplates(root, theme),
+    txStyles: {
+      titleStyle: parseListStyle(xmlFirstChild(txStylesNode, "titleStyle"), theme),
+      bodyStyle: parseListStyle(xmlFirstChild(txStylesNode, "bodyStyle"), theme),
+      otherStyle: parseListStyle(xmlFirstChild(txStylesNode, "otherStyle"), theme),
+    },
+  }
+}
+
+function parseLayoutPlaceholders(
+  xmlText: string | undefined,
+  layoutPath: string,
+  relsText: string | undefined,
+  theme: PptxTheme,
+): ParsedLayoutPlaceholders | undefined {
+  if (!xmlText) return undefined
+  const root = parseXml(xmlText)
+  if (!root) return undefined
+  let masterPath: string | undefined
+  for (const rel of parseRels(relsText)) {
+    if (rel.type.toLowerCase().endsWith("/slidemaster")) {
+      masterPath = resolveRelativePartPath(layoutPath, rel.target)
+      break
+    }
+  }
+  return {
+    ...(masterPath ? { masterPath } : {}),
+    placeholders: parsePlaceholderTemplates(root, theme),
+  }
+}
+
+function placeholderTypeCandidates(rawType: string | undefined): string[] {
+  const t = (rawType ?? "").toLowerCase()
+  if (!t) return ["body", "obj"]
+  switch (t) {
+    case "ctrtitle": return ["ctrtitle", "title"]
+    case "title": return ["title", "ctrtitle"]
+    case "subtitle": return ["subtitle", "body"]
+    case "obj": return ["obj", "body"]
+    case "body": return ["body", "obj"]
+    default: return [t]
+  }
+}
+
+function findPlaceholderTemplate(
+  templates: readonly ParsedPlaceholderTemplate[],
+  rawType: string | undefined,
+  idx: string | undefined,
+): ParsedPlaceholderTemplate | undefined {
+  const candidates = placeholderTypeCandidates(rawType)
+  if (idx !== undefined) {
+    const byIdx = templates.filter((t) => t.idx === idx)
+    if (byIdx.length > 0) {
+      const typedMatch = byIdx.find((t) => {
+        const tt = t.type?.toLowerCase()
+        return tt !== undefined && candidates.includes(tt)
+      })
+      return typedMatch ?? byIdx[0]
+    }
+  }
+  for (const cand of candidates) {
+    const match = templates.find((t) => t.type?.toLowerCase() === cand)
+    if (match) return match
+    if (cand === "body") {
+      const untyped = templates.find((t) => t.type === undefined)
+      if (untyped) return untyped
+    }
+  }
+  return undefined
+}
+
+function resolvePlaceholderInheritance(
+  rawType: string | undefined,
+  idx: string | undefined,
+  layout: ParsedLayoutPlaceholders | undefined,
+  master: ParsedMasterPlaceholders | undefined,
+): ResolvedPlaceholderInheritance | undefined {
+  const layoutTpl = layout ? findPlaceholderTemplate(layout.placeholders, rawType, idx) : undefined
+  const masterTpl = master ? findPlaceholderTemplate(master.placeholders, rawType, idx) : undefined
+  const normType = (rawType ?? layoutTpl?.type ?? masterTpl?.type ?? "body").toLowerCase()
+  const txStyle = normType === "title" || normType === "ctrtitle"
+    ? master?.txStyles.titleStyle
+    : normType === "body" || normType === "subtitle" || normType === "obj"
+      ? master?.txStyles.bodyStyle
+      : master?.txStyles.otherStyle
+
+  if (!layoutTpl && !masterTpl && !txStyle) return undefined
+
+  let box: Partial<PptxBoxEmu> | undefined
+  if (masterTpl?.box || layoutTpl?.box) {
+    box = { ...masterTpl?.box, ...layoutTpl?.box }
+  }
+  const fill = layoutTpl?.fill ?? masterTpl?.fill
+  const stroke = layoutTpl?.stroke ?? masterTpl?.stroke
+  const verticalAlign = layoutTpl?.verticalAlign ?? masterTpl?.verticalAlign
+  const insets = layoutTpl?.insets ?? masterTpl?.insets
+  return {
+    ...(box ? { box } : {}),
+    ...(fill ? { fill } : {}),
+    ...(stroke ? { stroke } : {}),
+    ...(verticalAlign ? { verticalAlign } : {}),
+    ...(insets ? { insets } : {}),
+    lstStyles: [layoutTpl?.lstStyle, masterTpl?.lstStyle, txStyle],
+  }
+}
+
+function parseTextBody(txBody: PptxXmlElement | undefined, theme?: PptxTheme): {
+  paragraphs: PptxTextParagraph[]
+  verticalAlign?: PptxVerticalAlign
+  insets?: PptxBodyInsetsEmu
+} {
+  if (!txBody) return { paragraphs: [] }
+  const { verticalAlign, insets } = parseBodyProps(txBody)
 
   const paragraphs: PptxTextParagraph[] = []
   for (const pNode of xmlChildElements(txBody, "p")) {
@@ -559,6 +884,8 @@ function parseElement(
   theme: PptxTheme,
   groupPath: string[],
   usedElementIds: Set<string>,
+  layoutPlaceholders?: ParsedLayoutPlaceholders,
+  masterPlaceholders?: ParsedMasterPlaceholders,
 ): EditablePptxElement | undefined {
   const makeDurableId = (shapeId: string): string => {
     const base = `${slidePath}:${groupPath.length > 0 ? `${groupPath.join("/")}/` : ""}s${shapeId}`
@@ -582,12 +909,18 @@ function parseElement(
     const name = xmlAttr(cNvPr, "name") ?? `Shape ${shapeId}`
     const creationId = parseCreationId(cNvPr)
     const ph = xmlFirstChild(nvPr, "ph")
-    const placeholderType = xmlAttr(ph, "type") ?? (ph ? "body" : undefined)
+    const rawPlaceholderType = xmlAttr(ph, "type")
+    const placeholderIdx = xmlAttr(ph, "idx")
+    const placeholderType = rawPlaceholderType ?? (ph ? "body" : undefined)
     const isTxBox = xmlAttr(cNvSpPr, "txBox") === "1" || xmlAttr(cNvSpPr, "txBox") === "true"
+
+    const inherited = ph
+      ? resolvePlaceholderInheritance(rawPlaceholderType, placeholderIdx, layoutPlaceholders, masterPlaceholders)
+      : undefined
 
     const spPr = xmlFirstChild(node, "spPr")
     const xfrm = xmlFirstChild(spPr, "xfrm")
-    const box = parseBox(xfrm)
+    const box = inherited ? mergeBox(xfrm, inherited.box) : parseBox(xfrm)
     const prstGeom = xmlFirstChild(spPr, "prstGeom")
     const preset = node.localName === "cxnSp"
       ? "connector"
@@ -595,16 +928,41 @@ function parseElement(
 
     const txBody = xmlFirstChild(node, "txBody")
     const parsedText = parseTextBody(txBody, theme)
-    const fill = parseFill(spPr, theme)
-    const stroke = parseStroke(spPr, theme)
+    const fill = parseFill(spPr, theme) ?? inherited?.fill
+    const stroke = parseStroke(spPr, theme) ?? inherited?.stroke
+    const verticalAlign = parsedText.verticalAlign ?? inherited?.verticalAlign
+    const insets = parsedText.insets ?? inherited?.insets
+
+    let inheritedTextStyle: PptxTextRunStyle | undefined
+    if (inherited && txBody) {
+      const slideLstStyle = parseListStyle(xmlFirstChild(txBody, "lstStyle"), theme)
+      const styleChain: ReadonlyArray<ParsedListStyle | undefined> = [slideLstStyle, ...inherited.lstStyles]
+      for (let pIdx = 0; pIdx < parsedText.paragraphs.length; pIdx += 1) {
+        const para = parsedText.paragraphs[pIdx]!
+        const defaults = resolveLevelDefaults(para.level ?? 0, styleChain)
+        if (!para.align && defaults.align) {
+          para.align = defaults.align
+        }
+        if (para.lineSpacing === undefined && defaults.lineSpacing !== undefined) {
+          para.lineSpacing = defaults.lineSpacing
+        }
+        if (defaults.runStyle) {
+          if (pIdx === 0) inheritedTextStyle = defaults.runStyle
+          for (const run of para.runs) {
+            run.style = { ...defaults.runStyle, ...run.style }
+          }
+        }
+      }
+    }
 
     const firstAlign = parsedText.paragraphs[0]?.align
     const style: PptxElementStyle = {
       ...(fill ? { fill } : {}),
       ...(stroke ? { stroke } : {}),
       ...(firstAlign ? { textAlign: firstAlign } : {}),
-      ...(parsedText.verticalAlign ? { verticalAlign: parsedText.verticalAlign } : {}),
-      ...(parsedText.insets ? { insets: parsedText.insets } : {}),
+      ...(verticalAlign ? { verticalAlign } : {}),
+      ...(inheritedTextStyle ? { text: inheritedTextStyle } : {}),
+      ...(insets ? { insets } : {}),
     }
 
     const role = placeholderType === "title" || placeholderType === "ctrTitle"
@@ -624,6 +982,7 @@ function parseElement(
       name,
       ...(role ? { role } : {}),
       ...(placeholderType ? { placeholderType } : {}),
+      ...(placeholderIdx !== undefined ? { placeholderIdx } : {}),
       box,
       style,
       rawXml,
@@ -813,6 +1172,8 @@ function parseElement(
           theme,
           nextGroupPath,
           usedElementIds,
+          layoutPlaceholders,
+          masterPlaceholders,
         )
         if (parsedChild) children.push(parsedChild)
       }
@@ -890,6 +1251,29 @@ export function parseEditablePptxDeck(bytes: ArrayBuffer | Uint8Array): Editable
 
   const theme = parseThemeXml(themePaths[0] ? readText(themePaths[0]) : undefined)
 
+  // Cache parsed slideLayout and slideMaster placeholder templates for inheritance.
+  const layoutCache = new Map<string, ParsedLayoutPlaceholders | undefined>()
+  const masterCache = new Map<string, ParsedMasterPlaceholders | undefined>()
+  const getLayoutPlaceholders = (layoutPath: string | undefined): ParsedLayoutPlaceholders | undefined => {
+    if (!layoutPath) return undefined
+    if (layoutCache.has(layoutPath)) return layoutCache.get(layoutPath)
+    const parsed = parseLayoutPlaceholders(
+      readText(layoutPath),
+      layoutPath,
+      readText(relationshipsPathFor(layoutPath)),
+      theme,
+    )
+    layoutCache.set(layoutPath, parsed)
+    return parsed
+  }
+  const getMasterPlaceholders = (masterPath: string | undefined): ParsedMasterPlaceholders | undefined => {
+    if (!masterPath) return undefined
+    if (masterCache.has(masterPath)) return masterCache.get(masterPath)
+    const parsed = parseMasterPlaceholders(readText(masterPath), theme)
+    masterCache.set(masterPath, parsed)
+    return parsed
+  }
+
   // Title from docProps/core.xml if present
   let title = "Presentation"
   const coreXml = readText("docProps/core.xml")
@@ -946,6 +1330,9 @@ export function parseEditablePptxDeck(bytes: ArrayBuffer | Uint8Array): Editable
       }
     }
 
+    const layoutPlaceholders = getLayoutPlaceholders(layoutPath)
+    const masterPlaceholders = getMasterPlaceholders(layoutPlaceholders?.masterPath)
+
     const cSld = xmlFirstChild(slideRoot, "cSld")
     const bgNode = xmlFirstChild(cSld, "bg")
     const background = parseSlideBackground(bgNode, theme)
@@ -964,6 +1351,8 @@ export function parseEditablePptxDeck(bytes: ArrayBuffer | Uint8Array): Editable
             theme,
             [],
             usedElementIds,
+            layoutPlaceholders,
+            masterPlaceholders,
           )
           if (el) elements.push(el)
         }

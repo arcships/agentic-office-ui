@@ -231,7 +231,7 @@ function serializeTextboxXml(el: PptxTextboxElement): string {
     ? `<p:cNvPr id="${escapeXmlAttr(el.shapeId)}" name="${escapeXmlAttr(el.name)}">${cNvPrExt}</p:cNvPr>`
     : `<p:cNvPr id="${escapeXmlAttr(el.shapeId)}" name="${escapeXmlAttr(el.name)}"/>`
   const phXml = el.placeholderType
-    ? `<p:ph type="${escapeXmlAttr(el.placeholderType)}"/>`
+    ? `<p:ph type="${escapeXmlAttr(el.placeholderType)}"${el.placeholderIdx !== undefined ? ` idx="${escapeXmlAttr(el.placeholderIdx)}"` : ""}/>`
     : ""
   const fillXml = serializeFillXml(el.style.fill ?? { type: "none" })
   const strokeXml = el.style.stroke ? serializeStrokeXml(el.style.stroke) : ""
@@ -248,7 +248,7 @@ function serializeShapeXml(el: PptxShapeElement): string {
     ? `<p:cNvPr id="${escapeXmlAttr(el.shapeId)}" name="${escapeXmlAttr(el.name)}">${cNvPrExt}</p:cNvPr>`
     : `<p:cNvPr id="${escapeXmlAttr(el.shapeId)}" name="${escapeXmlAttr(el.name)}"/>`
   const phXml = el.placeholderType
-    ? `<p:ph type="${escapeXmlAttr(el.placeholderType)}"/>`
+    ? `<p:ph type="${escapeXmlAttr(el.placeholderType)}"${el.placeholderIdx !== undefined ? ` idx="${escapeXmlAttr(el.placeholderIdx)}"` : ""}/>`
     : ""
   const preset = el.preset === "connector" ? "line" : (el.preset || "rect")
   const avLst = preset === "roundRect" && el.style.cornerRadius !== undefined

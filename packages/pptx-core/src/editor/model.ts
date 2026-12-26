@@ -163,6 +163,8 @@ export interface PptxElementBase {
   role?: string
   /** Placeholder type if present (`"title" | "ctrTitle" | "subTitle" | "body" | ...`). */
   placeholderType?: string
+  /** Placeholder index attribute (`p:ph/@idx`) if present. */
+  placeholderIdx?: string
   /** Geometry in EMU relative to slide canvas (or enclosing group). */
   box: PptxBoxEmu
   /** Styling properties. */
