@@ -7,6 +7,7 @@ export default defineConfig({
     transports: "src/transports/index.ts",
   },
   format: ["esm"],
+  platform: "browser",
   dts: true,
   clean: true,
   noExternal: [/^@arcships\/office-runtime/u, /^fflate$/u],
