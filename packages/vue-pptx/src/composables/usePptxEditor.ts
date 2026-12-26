@@ -108,7 +108,7 @@ export interface UsePptxEditorReturn {
   readonly isDirty: ComputedRef<boolean>
 
   // Loading
-  loadBlank(options?: CreateBlankPptxDeckOptions): EditablePptxDeck
+  loadBlank(options?: CreateBlankPptxDeckOptions, loadOptions?: { fileName?: string }): EditablePptxDeck
   loadFromSource(source: PptxEditorSource, options?: { fileName?: string }): Promise<EditablePptxDeck>
 
   // Navigation & selection
@@ -236,13 +236,21 @@ export function usePptxEditor(options: UsePptxEditorOptions = {}): UsePptxEditor
 
   const mutationListeners = new Set<() => void>()
 
-  const slides = computed<readonly EditablePptxSlide[]>(() => deck.value.slides)
-  const slideCount = computed(() => deck.value.slides.length)
+  const slides = computed<readonly EditablePptxSlide[]>(() => {
+    void revision.value
+    return [...deck.value.slides]
+  })
+  const slideCount = computed(() => {
+    void revision.value
+    return deck.value.slides.length
+  })
   const activeSlide = computed<EditablePptxSlide | undefined>(() => {
+    void revision.value
     const list = deck.value.slides
     if (list.length === 0) return undefined
     const clamped = Math.max(0, Math.min(list.length - 1, activeSlideIndex.value))
-    return list[clamped]
+    const current = list[clamped]
+    return current ? { ...current, elements: [...current.elements] } : undefined
   })
 
   const selectedElements = computed<EditablePptxElement[]>(() => {
@@ -364,9 +372,13 @@ export function usePptxEditor(options: UsePptxEditorOptions = {}): UsePptxEditor
     return nextDeck
   }
 
-  function loadBlank(deckOptions?: CreateBlankPptxDeckOptions): EditablePptxDeck {
+  function loadBlank(
+    deckOptions?: CreateBlankPptxDeckOptions,
+    loadOptions?: { fileName?: string },
+  ): EditablePptxDeck {
     const fresh = createBlankPptxDeck(deckOptions ?? options.deckOptions)
-    const suggestedName = `${fresh.title || "presentation"}.pptx`.replace(/\.pptx\.pptx$/iu, ".pptx")
+    const suggestedName = loadOptions?.fileName?.trim()
+      || `${fresh.title || "presentation"}.pptx`.replace(/\.pptx\.pptx$/iu, ".pptx")
     return replaceDeck(fresh, suggestedName)
   }
 
@@ -405,7 +417,10 @@ export function usePptxEditor(options: UsePptxEditorOptions = {}): UsePptxEditor
 
   function resolveTargetSlide(slideId?: string): EditablePptxSlide | undefined {
     if (slideId) return deck.value.slides.find((s) => s.id === slideId)
-    return activeSlide.value
+    const list = deck.value.slides
+    if (list.length === 0) return undefined
+    const clamped = Math.max(0, Math.min(list.length - 1, activeSlideIndex.value))
+    return list[clamped]
   }
 
   function applyTransaction(

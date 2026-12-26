@@ -1296,24 +1296,48 @@
 
 /* Present handoff surface */
 .pptx-editor__present-wrap {
+  block-size: 100%;
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   flex-direction: column;
   min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
   position: relative;
 }
 
 .pptx-editor__present-bar {
-  inset-block-start: 12px;
-  inset-inline-end: 12px;
-  position: absolute;
+  align-items: center;
+  background: var(--office-background);
+  border-block-end: var(--office-border-width) solid var(--office-border);
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  justify-content: flex-end;
+  padding: 8px 12px;
   z-index: 20;
+}
+
+.pptx-editor__present-stage {
+  flex: 1 1 0%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.pptx-editor__present-stage > .pptx-viewer {
+  block-size: 100%;
+  inline-size: 100%;
+  inset: 0;
+  position: absolute;
 }
 
 .pptx-editor__present-loading {
   align-items: center;
   color: var(--office-foreground);
   display: flex;
-  flex: 1 1 auto;
+  block-size: 100%;
+  inline-size: 100%;
   justify-content: center;
 }

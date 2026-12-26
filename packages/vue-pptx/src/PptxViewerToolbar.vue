@@ -162,7 +162,7 @@ const slideButtonLabel = computed(() =>
 
 // ── Slide number editing (upstream keeps the display button until a click) ──
 const editingSlide = ref(false)
-const draftSlide = ref(String(displaySlide.value))
+const draftSlide = ref<string | number>(String(displaySlide.value))
 const slideInput = ref<HTMLInputElement | null>(null)
 
 watch(displaySlide, (value) => {
@@ -180,8 +180,8 @@ function startEditing(): void {
   })
 }
 
-function commitSlide(raw: string = draftSlide.value): void {
-  const parsed = Number.parseInt(raw.trim(), 10)
+function commitSlide(raw: string | number | null | undefined = draftSlide.value): void {
+  const parsed = Number.parseInt(String(raw ?? "").trim(), 10)
   if (!Number.isInteger(parsed) || total.value < 1) {
     draftSlide.value = String(displaySlide.value)
     return

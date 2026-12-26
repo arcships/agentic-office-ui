@@ -2,11 +2,11 @@
   <OfficeThemeProvider
     class="pptx-editor-theme"
     :theme="isDark || currentMode === 'present' ? 'dark' : 'light'"
-    :style="rootStyle"
   >
   <section
     class="pptx-editor"
     :class="{ 'pptx-editor--present': currentMode === 'present' }"
+    :style="rootStyle"
     :data-office-theme="isDark || currentMode === 'present' ? 'dark' : 'light'"
     :data-editor-mode="currentMode"
     :data-dirty="editor.isDirty.value ? 'true' : undefined"
@@ -25,23 +25,26 @@
           <span>Exit Present</span>
         </OfficeButton>
       </div>
-      <PptxViewer
-        v-if="presentSource"
-        :source="presentSource"
-        mode="present"
-        :initial-slide="editor.activeSlideIndex.value"
-        :file-name="editor.fileName.value"
-        :is-dark="isDark"
-        :show-toolbar="false"
-        :show-sidebar="false"
-        :show-playback-controls="true"
-        :session-factory="viewerSessionFactory"
-        :document-session-factory="viewerDocumentSessionFactory"
-        height="100%"
-        @update:mode="onViewerModeUpdate"
-      />
-      <div v-else class="pptx-editor__present-loading">
-        Preparing presentation…
+      <div class="pptx-editor__present-stage">
+        <PptxViewer
+          v-if="presentSource"
+          class="pptx-editor__present-viewer"
+          :source="presentSource"
+          mode="present"
+          :initial-slide="editor.activeSlideIndex.value"
+          :file-name="displayFileName"
+          :is-dark="isDark"
+          :show-toolbar="false"
+          :show-sidebar="false"
+          :show-playback-controls="true"
+          :session-factory="viewerSessionFactory"
+          :document-session-factory="viewerDocumentSessionFactory"
+          height="100%"
+          @update:mode="onViewerModeUpdate"
+        />
+        <div v-else class="pptx-editor__present-loading">
+          Preparing presentation…
+        </div>
       </div>
     </div>
 
@@ -675,7 +678,7 @@
       <OfficeStatusBar
         :page="editor.activeSlideIndex.value + 1"
         :total-pages="editor.slideCount.value"
-        :file-name="editor.fileName.value"
+        :file-name="displayFileName"
         :status="statusText"
         :warning="editor.auditIssues.value.length > 0 ? `${editor.auditIssues.value.length} layout issue(s)` : undefined"
       />
@@ -818,6 +821,8 @@ const inspectorTab = ref("properties")
 const imageInputRef = ref<HTMLInputElement | null>(null)
 const dragSlideIndex = ref<number | null>(null)
 const dragOverSlideIndex = ref<number | null>(null)
+
+const displayFileName = computed(() => props.fileName?.trim() || editor.fileName.value)
 
 const rootStyle = computed(() => ({
   height: props.height,
@@ -1113,6 +1118,15 @@ async function handleSave(options?: OfficeSaveLocalOptions): Promise<OfficeSaveL
     isSaving.value = false
   }
 }
+
+watch(
+  () => props.fileName,
+  (nextName) => {
+    const trimmed = nextName?.trim()
+    if (trimmed) editor.fileName.value = trimmed
+  },
+  { immediate: true },
+)
 
 watch(
   () => props.source,

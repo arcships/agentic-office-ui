@@ -13,6 +13,7 @@
       class="pptx-editor-canvas"
       :style="canvasStyle"
       :data-slide-id="slide.id"
+      :data-revision="activeRevision"
       data-testid="pptx-editor-canvas"
       @pointerdown.self="onCanvasBackgroundPointerDown"
     >
@@ -26,7 +27,7 @@
 
       <!-- Elements rendered bottom -> top z-order -->
       <div
-        v-for="el in slide.elements"
+        v-for="el in slideElements"
         v-show="!el.hidden"
         :key="el.id"
         class="pptx-editor-element"
@@ -590,7 +591,12 @@ interface ActivePointerOp {
 let activePointerOp: ActivePointerOp | null = null
 const objectUrlCache = new Map<string, string>()
 
+const activeRevision = computed(() => props.editor.revision.value)
 const slide = computed<EditablePptxSlide | undefined>(() => props.editor.activeSlide.value)
+const slideElements = computed<readonly EditablePptxElement[]>(() => {
+  void props.editor.revision.value
+  return [...(slide.value?.elements ?? [])]
+})
 const deck = computed(() => props.editor.deck.value)
 const zoom = computed(() => props.editor.zoom.value)
 
@@ -1241,23 +1247,56 @@ function onKeydown(event: KeyboardEvent): void {
   }
 }
 
+function revokeObjectUrls(keepIds?: ReadonlySet<string>): void {
+  if (typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
+    for (const [id, url] of objectUrlCache.entries()) {
+      if (keepIds?.has(id)) continue
+      URL.revokeObjectURL(url)
+      objectUrlCache.delete(id)
+    }
+    return
+  }
+  if (!keepIds) {
+    objectUrlCache.clear()
+  } else {
+    for (const id of [...objectUrlCache.keys()]) {
+      if (!keepIds.has(id)) objectUrlCache.delete(id)
+    }
+  }
+}
+
+function activeImageIds(targetSlide: EditablePptxSlide | undefined): Set<string> {
+  const ids = new Set<string>()
+  const visit = (elements: readonly EditablePptxElement[]) => {
+    for (const el of elements) {
+      if (el.type === "image") ids.add(el.id)
+      else if (el.type === "group") visit(el.children)
+    }
+  }
+  if (targetSlide) visit(targetSlide.elements)
+  return ids
+}
+
 watch(
   () => props.editor.activeSlideIndex.value,
   () => {
     editingElementId.value = null
     activeGuides.value = []
     dragPreviewBoxes.value = {}
+    revokeObjectUrls(activeImageIds(slide.value))
+  },
+)
+
+watch(
+  () => props.editor.deck.value,
+  (nextDeck, prevDeck) => {
+    if (nextDeck !== prevDeck) revokeObjectUrls()
   },
 )
 
 onBeforeUnmount(() => {
   detachWindowPointerListeners()
-  if (typeof URL !== "undefined" && typeof URL.revokeObjectURL === "function") {
-    for (const url of objectUrlCache.values()) {
-      URL.revokeObjectURL(url)
-    }
-  }
-  objectUrlCache.clear()
+  revokeObjectUrls()
 })
 
 defineExpose({

@@ -142,6 +142,54 @@ function enclosingShapeId(node: Element): string {
   return current ? xmlElements(current, "cNvPr")[0]?.getAttribute("id") ?? "" : ""
 }
 
+interface SlideRelationship {
+  target: string
+  targetMode: string
+}
+
+function mediaMimeType(targetPath: string, video: boolean): string {
+  const extension = targetPath.split(".").pop()?.toLowerCase() ?? ""
+  if (video) {
+    if (extension === "webm") return "video/webm"
+    if (extension === "ogv" || extension === "ogg") return "video/ogg"
+    if (extension === "mov") return "video/quicktime"
+    return "video/mp4"
+  }
+  if (extension === "wav") return "audio/wav"
+  if (extension === "m4a") return "audio/mp4"
+  if (extension === "ogg" || extension === "oga") return "audio/ogg"
+  return "audio/mpeg"
+}
+
+function isUsableMediaRelationship(rel: SlideRelationship | undefined): rel is SlideRelationship {
+  if (!rel?.target) return false
+  if (rel.targetMode.toLowerCase() === "external") return false
+  if (rel.target.trim().toUpperCase() === "NULL") return false
+  return true
+}
+
+function candidateMediaRelations(mediaNode: Element): string[] {
+  const seen = new Set<string>()
+  const ids: string[] = []
+  const pushAttr = (node: Element, names: string[]) => {
+    for (const attr of Array.from(node.attributes)) {
+      if (names.includes(attr.localName) && attr.value && !seen.has(attr.value)) {
+        seen.add(attr.value)
+        ids.push(attr.value)
+      }
+    }
+  }
+  pushAttr(mediaNode, ["embed", "link"])
+  let owner: Element | null = mediaNode.parentElement
+  while (owner && !["pic", "sp", "graphicFrame"].includes(owner.localName)) owner = owner.parentElement
+  if (owner) {
+    for (const extMedia of xmlElements(owner, "media")) {
+      pushAttr(extMedia, ["embed", "link"])
+    }
+  }
+  return ids
+}
+
 async function hydrateMediaTargets(xml: string, slide: SlideData): Promise<void> {
   if (!files?.mediaResolver) return
   const doc = new DOMParser().parseFromString(xml, "application/xml")
@@ -150,21 +198,40 @@ async function hydrateMediaTargets(xml: string, slide: SlideData): Promise<void>
   const relDoc = new DOMParser().parseFromString(relXml, "application/xml")
   const relationships = new Map(xmlElements(relDoc, "Relationship").map((rel) => [
     rel.getAttribute("Id") ?? "",
-    rel.getAttribute("Target") ?? "",
+    {
+      target: rel.getAttribute("Target") ?? "",
+      targetMode: rel.getAttribute("TargetMode") ?? "",
+    } satisfies SlideRelationship,
   ]))
   const mediaNodes = [...xmlElements(doc, "videoFile"), ...xmlElements(doc, "audioFile")]
   for (const mediaNode of mediaNodes) {
-    const relationId = Array.from(mediaNode.attributes).find((attr) => ["link", "embed"].includes(attr.localName))?.value ?? ""
-    const relationTarget = relationships.get(relationId)
     const shapeId = enclosingShapeId(mediaNode)
     const target = targetMap.get(shapeId)
-    if (!relationTarget || !target) continue
-    const media = await files.mediaResolver.resolve(relationTarget)
-    if (!media) { log(`MEDIA RESOLVE MISS target=${shapeId} rel=${relationId}`); continue }
+    if (!target) continue
+    const candidateIds = candidateMediaRelations(mediaNode)
+    let resolvedId = ""
+    let resolvedTarget = ""
+    let media: Awaited<ReturnType<NonNullable<PptxFiles["mediaResolver"]>["resolve"]>> | null = null
+    for (const relId of candidateIds) {
+      const rel = relationships.get(relId)
+      if (!isUsableMediaRelationship(rel)) continue
+      const candidate = await files.mediaResolver.resolve(rel.target)
+      if (candidate) {
+        resolvedId = relId
+        resolvedTarget = rel.target
+        media = candidate
+        break
+      }
+    }
+    if (!media) {
+      const primaryRel = candidateIds[0] ?? ""
+      if (primaryRel) log(`MEDIA RESOLVE MISS target=${shapeId} rel=${primaryRel}`)
+      continue
+    }
     const video = mediaNode.localName === "videoFile"
     const bytes = new Uint8Array(media.data.byteLength)
     bytes.set(media.data)
-    const blob = new Blob([bytes.buffer], { type: video ? "video/mp4" : "audio/mpeg" })
+    const blob = new Blob([bytes.buffer], { type: mediaMimeType(resolvedTarget, video) })
     const url = URL.createObjectURL(blob)
     mediaUrls.push(url)
     const element = document.createElement(video ? "video" : "audio")
@@ -175,18 +242,16 @@ async function hydrateMediaTargets(xml: string, slide: SlideData): Promise<void>
     element.style.height = "100%"
     if (video) (element as HTMLVideoElement).style.objectFit = "contain"
     target.replaceChildren(element)
-    log(`MEDIA HYDRATE target=${shapeId} type=${video ? "video" : "audio"} bytes=${media.data.byteLength}`)
+    log(`MEDIA HYDRATE target=${shapeId} rel=${resolvedId} type=${video ? "video" : "audio"} bytes=${media.data.byteLength}`)
   }
   for (const cue of timing.audioCues) {
-    const relationTarget = relationships.get(cue.relationId)
-    if (!relationTarget) continue
-    const media = await files.mediaResolver.resolve(relationTarget)
+    const rel = relationships.get(cue.relationId)
+    if (!isUsableMediaRelationship(rel)) continue
+    const media = await files.mediaResolver.resolve(rel.target)
     if (!media) { log(`AUDIO RESOLVE MISS rel=${cue.relationId}`); continue }
     const bytes = new Uint8Array(media.data.byteLength)
     bytes.set(media.data)
-    const extension = relationTarget.split(".").pop()?.toLowerCase()
-    const mime = extension === "wav" ? "audio/wav" : extension === "m4a" ? "audio/mp4" : "audio/mpeg"
-    const url = URL.createObjectURL(new Blob([bytes.buffer], { type: mime }))
+    const url = URL.createObjectURL(new Blob([bytes.buffer], { type: mediaMimeType(rel.target, false) }))
     mediaUrls.push(url)
     const audio = document.createElement("audio")
     audio.src = url
@@ -601,6 +666,7 @@ function updateSummary(): void {
     `构建：${timing.builds.map((item) => `${item.kind}:${item.targetId}:${item.mode}`).join(", ") || "无"}`,
     `音频提示：${timing.audioCues.map((item) => item.name || item.relationId).join(", ") || "无"}`,
     `页面切换：${timing.transition ? `${timing.transition.kind} ${timing.transition.direction}` : "无"}`,
+    `切换声音：${timing.transition?.sound ? `${timing.transition.sound.name} (${timing.transition.sound.relationId})` : "无"}`,
     `自动换页：${timing.transition?.advanceMs ?? "无"}`,
     `时间树：节点 ${timing.complexity.timeNodeCount}，深度 ${timing.complexity.maxDepth}，事件 ${timing.complexity.conditionEvents.join("/") || "无"}`,
     `重复/往返/缓动：${timing.complexity.repeatNodeCount}/${timing.complexity.autoReverseNodeCount}/${timing.complexity.accelerationNodeCount}`,
@@ -876,6 +942,7 @@ async function openFile(file: File): Promise<void> {
   status.textContent = `正在解析 ${file.name}…`
   traceLines = []
   trace.textContent = ""
+  clearPlayback(true)
   slideHandle?.dispose()
   slideHandle = null
   const buffer = await file.arrayBuffer()
@@ -941,6 +1008,10 @@ window.addEventListener("keydown", (event) => {
 })
 
 window.addEventListener("beforeunload", () => {
+  clearPlayback(true)
+  slideHandle?.dispose()
+})
+window.addEventListener("pagehide", () => {
   clearPlayback(true)
   slideHandle?.dispose()
 })

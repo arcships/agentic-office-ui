@@ -51,6 +51,7 @@ export function createPptxTransitionSoundPlayer(
 ): PptxTransitionSoundPlayer {
   let current: ControlledSound | null = null
   const blocked = new Set<string>()
+  const releaseTimers = new Set<ReturnType<typeof setTimeout>>()
   let disposed = false
 
   const notify = () => callbacks.onStateChange()
@@ -63,7 +64,11 @@ export function createPptxTransitionSoundPlayer(
       // reports ERR_FILE_NOT_FOUND for the in-flight media request.
       const item = current.item
       const url = current.sourceUrl
-      setTimeout(() => callbacks.releaseSource?.(item, url), 1000)
+      const timer = setTimeout(() => {
+        releaseTimers.delete(timer)
+        callbacks.releaseSource?.(item, url)
+      }, 1000)
+      releaseTimers.add(timer)
     }
     current = null
   }
@@ -176,6 +181,12 @@ export function createPptxTransitionSoundPlayer(
     dispose() {
       if (disposed) return
       disposed = true
+      for (const timer of releaseTimers) clearTimeout(timer)
+      releaseTimers.clear()
+      if (current?.sourceUrl) {
+        callbacks.releaseSource?.(current.item, current.sourceUrl)
+        current.sourceUrl = undefined
+      }
       stop()
       blocked.clear()
     },
