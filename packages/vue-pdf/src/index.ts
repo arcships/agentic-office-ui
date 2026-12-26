@@ -233,6 +233,22 @@ export type {
 } from "./pdf/pdf-agent"
 export { usePdfAgentSession } from "./pdf/usePdfAgentSession"
 export {
+  DEFAULT_IWORK_MAX_ENTRIES,
+  DEFAULT_IWORK_MAX_SINGLE_ENTRY_BYTES,
+  IWORK_FILE_EXTENSIONS,
+  IWORK_FILE_MIME_TYPES,
+  IWORK_PREVIEW_PDF_ENTRY,
+  extractIworkPreviewPdf,
+  isIworkFileName,
+  isIworkFormat,
+  resolveIworkSourceFormat,
+} from "./pdf/iwork-preview"
+export type {
+  IworkPreviewExtractOptions,
+  IworkPreviewExtractResult,
+  IworkSourceFormat,
+} from "./pdf/iwork-preview"
+export {
   buildPdfAnnotationObject,
   createPdfAnnotationId,
   parseHexColorToRgb,

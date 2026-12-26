@@ -25,6 +25,8 @@ const navLinks = [
   { to: "/pdf-surface", label: "PDF Surface" },
   { to: "/pdf-viewer", label: "PDF Viewer" },
   { to: "/pdf-editor", label: "PDF Editor" },
+  { to: "/ofd-viewer", label: "OFD Viewer" },
+  { to: "/ofd-editor", label: "OFD Editor" },
   { to: "/components", label: "Components" },
   { to: "/file-components", label: "File components" },
   { to: "/file-system", label: "File system" },

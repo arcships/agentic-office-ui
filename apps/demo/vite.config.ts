@@ -9,19 +9,49 @@ const pdfRequire = createRequire(path.resolve(workspaceRoot, "packages/vue-pdf/p
 
 const workspaceSourceAliasIds = [
   "@arcships/docx-core",
+  "@arcships/docx-core/wasm-url",
+  "@arcships/office-interaction",
+  "@arcships/office-runtime",
+  "@arcships/office-runtime/source-format",
+  "@arcships/ofd-core",
   "@arcships/pptx-core",
   "@arcships/pptx-core/browser",
   "@arcships/vue-docx",
+  "@arcships/vue-ofd",
   "@arcships/vue-pptx",
 ] as const
 const workspaceSourceAliases = [
+  {
+    find: /^@arcships\/docx-core\/wasm-url$/,
+    replacement: path.resolve(workspaceRoot, "packages/docx-core/src/wasm-url.ts"),
+  },
   {
     find: /^@arcships\/docx-core$/,
     replacement: path.resolve(workspaceRoot, "packages/docx-core/src/index.ts"),
   },
   {
+    find: /^@arcships\/office-interaction$/,
+    replacement: path.resolve(workspaceRoot, "packages/office-interaction/src/index.ts"),
+  },
+  {
+    find: /^@arcships\/office-runtime\/source-format$/,
+    replacement: path.resolve(workspaceRoot, "packages/office-runtime/src/source-format.ts"),
+  },
+  {
+    find: /^@arcships\/office-runtime$/,
+    replacement: path.resolve(workspaceRoot, "packages/office-runtime/src/index.ts"),
+  },
+  {
+    find: /^@arcships\/ofd-core$/,
+    replacement: path.resolve(workspaceRoot, "packages/ofd-core/src/index.ts"),
+  },
+  {
     find: /^@arcships\/vue-docx$/,
     replacement: path.resolve(workspaceRoot, "packages/vue-docx/src/index.ts"),
+  },
+  {
+    find: /^@arcships\/vue-ofd$/,
+    replacement: path.resolve(workspaceRoot, "packages/vue-ofd/src/index.ts"),
   },
   {
     find: /^@arcships\/pptx-core\/browser$/,
@@ -44,7 +74,6 @@ const workspaceSourceAliases = [
  * boundary exercised by `pnpm build`.
  */
 const devSourceAliasIds = [
-  "@arcships/office-interaction",
   "@arcships/vue-pdf",
   "@arcships/vue-ui",
   "@arcships/vue-xlsx",
@@ -52,10 +81,6 @@ const devSourceAliasIds = [
   "@arcships/xlsx-core/runtime",
 ] as const
 const devSourceAliases = [
-  {
-    find: /^@arcships\/office-interaction$/,
-    replacement: path.resolve(workspaceRoot, "packages/office-interaction/src/index.ts"),
-  },
   {
     find: /^@arcships\/vue-pdf$/,
     replacement: path.resolve(workspaceRoot, "packages/vue-pdf/src/index.ts"),

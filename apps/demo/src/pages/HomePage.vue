@@ -41,7 +41,7 @@ function onApiMapToggle(event: Event) {
 }
 
 const navItems = [
-  { path: "/agent-workspace", title: "Agent Workspace", desc: "Unified DOCX/XLSX/PPTX/PDF studio with live L1 Agent tools, proposal diffs, and byte-preserving round-trips", status: "Ready", statusClass: "ready" },
+  { path: "/agent-workspace", title: "Agent Workspace", desc: "Unified DOCX/XLSX/PPTX/PDF/OFD studio with 50+ formats, live L1 Agent tools, proposal diffs, and byte-preserving round-trips", status: "Ready", statusClass: "ready" },
   { path: "/docx-surface", title: "DOCX Surface", desc: "最小分页文档面：宿主持有工具栏、选择模式与确认后的引用。", status: "Ready", statusClass: "ready" },
   { path: "/docx-viewer", title: "DOCX Viewer", desc: "View Word and OpenDocument text files with pagination and thumbnails", status: "Ready", statusClass: "ready" },
   { path: "/docx-editor", title: "DOCX Editor", desc: "Edit DOCX text, formatting, tables and positioned images with undo and redo", status: "Ready", statusClass: "ready" },
@@ -57,6 +57,8 @@ const navItems = [
   { path: "/pdf-surface", title: "PDF Surface", desc: "连续 PDF 页面：用字符几何选择文字，或引用页面与区域。", status: "Ready", statusClass: "ready" },
   { path: "/pdf-viewer", title: "PDF Viewer", desc: "View PDF with zoom, search, and thumbnails", status: "Ready", statusClass: "ready" },
   { path: "/pdf-editor", title: "PDF Editor", desc: "Annotate, highlight, add free text, redact and save PDF documents", status: "Ready", statusClass: "ready" },
+  { path: "/ofd-viewer", title: "OFD Viewer", desc: "View GB/T 33190-2016 OFD documents, inspect seals and custom tags, and export to PDF", status: "Ready", statusClass: "ready" },
+  { path: "/ofd-editor", title: "OFD Editor", desc: "Annotate, redact, edit unsigned OFD text, save incrementally, and export to PDF", status: "Ready", statusClass: "ready" },
   { path: "/components", title: "Components", desc: "Signature, FileUpload, BoundingBox, LayoutBlocks, DocumentSplits", status: "Ready", statusClass: "ready" },
   { path: "/file-components", title: "File components", desc: "Extend-aligned FileUpload and FileThumbnail story with light/dark, drag, loading, error and file-list states", status: "Ready", statusClass: "ready" },
   { path: "/file-system", title: "File system", desc: "Finder-style four-view browser with nested folders, preview host, search and sort", status: "Ready", statusClass: "ready" },

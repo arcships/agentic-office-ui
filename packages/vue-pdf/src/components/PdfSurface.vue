@@ -772,7 +772,7 @@ const renderDpr = ref(currentRenderDpr())
 const loading = ref(false)
 const loadError = ref<PdfLoadError | null>(null)
 const loadErrorMessage = computed(() => loadError.value
-  ? localizePdfErrorMessage(loadError.value, m.value.pdf.errors)
+  ? localizePdfErrorMessage(loadError.value, m.value.pdf.errors, m.value.common.formatErrors)
   : "")
 /** Encrypted documents get their own unlock state instead of a generic error. */
 const encryptedError = computed(() => loadError.value?.code === "ENCRYPTED")
@@ -829,6 +829,9 @@ const thumbnailsLoading = computed(() =>
 )
 const printMode = ref(false)
 const verifiedBlob = ref<Blob | null>(null)
+const sourceFormat = ref<string>("pdf")
+const defaultExportFormat = "pdf" as const
+const isConvertedFromLegacy = ref(false)
 const selectionMode = computed(() => props.selectionMode)
 const revisionCounter = ref(0)
 const generatedDocumentId = `pdf-surface-${typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)}`
@@ -1906,6 +1909,8 @@ async function load(): Promise<void> {
     revisionCounter.value += 1
     emit("documentRevisionChange", documentRevision.value)
     verifiedBlob.value = verified.blob
+    sourceFormat.value = verified.sourceFormat ?? "pdf"
+    isConvertedFromLegacy.value = Boolean(verified.isConvertedFromLegacy)
     initPageSlots()
     activePageIndex.value = 0
     emit("document-load-success", openedDocument.pageCount)
@@ -1927,7 +1932,7 @@ async function load(): Promise<void> {
     const normalized = toPdfLoadError(cause, sourceKind, sourceKind === "url" ? source.url : undefined)
     const localizedError = {
       ...normalized,
-      message: localizePdfErrorMessage(normalized, m.value.pdf.errors),
+      message: localizePdfErrorMessage(normalized, m.value.pdf.errors, m.value.common.formatErrors),
     }
     loadError.value = localizedError
     loading.value = false
@@ -3666,6 +3671,11 @@ defineExpose({
   getPageLabels: (): readonly string[] => resolvedPageLabels.value,
   /** Zero-based page currently under the viewport. */
   getActivePage: (): number => activePageIndex.value,
+  sourceFormat,
+  defaultExportFormat,
+  isConvertedFromLegacy,
+  getSourceFormat: (): string => sourceFormat.value,
+  getDefaultExportFormat: () => defaultExportFormat,
   zoom,
   rotation,
   search: (query: string): Promise<PdfSearchState> => surfaceSearch.search(query),

@@ -55,7 +55,8 @@
     "@arcships/vue-ui": "^0.9.1",
     "@embedpdf/core": "2.14.4",
     "@embedpdf/models": "2.14.4",
-    "@hugeicons/core-free-icons": "4.4.0"
+    "@hugeicons/core-free-icons": "4.4.0",
+    "fflate": "^0.8.2"
   },
   "peerDependencies": {
     "vue": ">=3.2.25 <4"
