@@ -149,6 +149,11 @@ export {
   auditPptxDeckLayout,
   PPTX_AGENT_TOOLS,
   executePptxAgentToolCall,
+  loadPptxPresentation,
+} from "./editor/index"
+export type {
+  LoadPptxPresentationOptions,
+  LoadedPptxPresentation,
 } from "./editor/index"
 export type {
   EditablePptxDeck,
