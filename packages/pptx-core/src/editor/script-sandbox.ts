@@ -29,6 +29,10 @@ export interface LayoutScriptSandboxOptions {
   maxDepth?: number
   /** Maximum number of emitted transaction ops. Defaults to `500`. */
   maxOps?: number
+  /** Maximum length of any constructed string. Defaults to `65_536`. */
+  maxStringLength?: number
+  /** Maximum length or numeric index of any array. Defaults to `10_000`. */
+  maxArrayLength?: number
 }
 
 export interface LayoutScriptResult {
@@ -80,6 +84,9 @@ const FORBIDDEN_PROPS = new Set<string>([
 type TokenType =
   | "number"
   | "string"
+  | "template_head"
+  | "template_mid"
+  | "template_tail"
   | "ident"
   | "keyword"
   | "punct"
@@ -102,6 +109,37 @@ function tokenize(source: string): Token[] {
   const tokens: Token[] = []
   const len = source.length
   let i = 0
+  const templateBraceDepths: number[] = []
+
+  const scanTemplateSegment = (startOffset: number, isHead: boolean): void => {
+    let val = ""
+    while (i < len) {
+      const ch = source[i]!
+      if (ch === "`") {
+        i += 1
+        tokens.push({ type: isHead ? "string" : "template_tail", value: val, pos: startOffset })
+        return
+      }
+      if (ch === "$" && source[i + 1] === "{") {
+        i += 2
+        tokens.push({ type: isHead ? "template_head" : "template_mid", value: val, pos: startOffset })
+        templateBraceDepths.push(0)
+        return
+      }
+      if (ch === "\\" && i + 1 < len) {
+        i += 1
+        const esc = source[i]!
+        if (esc === "n") val += "\n"
+        else if (esc === "r") val += "\r"
+        else if (esc === "t") val += "\t"
+        else val += esc
+      } else {
+        val += ch
+      }
+      i += 1
+    }
+    throw new Error(`Unterminated template literal at offset ${startOffset}`)
+  }
 
   while (i < len) {
     const ch = source[i]!
@@ -122,6 +160,36 @@ function tokenize(source: string): Token[] {
       while (i < len && !(source[i] === "*" && source[i + 1] === "/")) i += 1
       i += 2
       continue
+    }
+    // Template literals: `plain` or `prefix ${expr} suffix`
+    if (ch === "`") {
+      const start = i
+      i += 1
+      scanTemplateSegment(start, true)
+      continue
+    }
+    // Track nested braces inside `${ ... }` template expressions
+    if (templateBraceDepths.length > 0) {
+      if (ch === "{") {
+        templateBraceDepths[templateBraceDepths.length - 1] += 1
+        tokens.push({ type: "punct", value: ch, pos: i })
+        i += 1
+        continue
+      }
+      if (ch === "}") {
+        const depth = templateBraceDepths[templateBraceDepths.length - 1]!
+        if (depth === 0) {
+          templateBraceDepths.pop()
+          const start = i
+          i += 1
+          scanTemplateSegment(start, false)
+          continue
+        }
+        templateBraceDepths[templateBraceDepths.length - 1] = depth - 1
+        tokens.push({ type: "punct", value: ch, pos: i })
+        i += 1
+        continue
+      }
     }
     // Strings
     if (ch === "\"" || ch === "'") {
@@ -224,6 +292,7 @@ type Stmt =
 
 type Expr =
   | { kind: "lit"; value: unknown }
+  | { kind: "template"; parts: Expr[] }
   | { kind: "ident"; name: string }
   | { kind: "array"; items: Expr[] }
   | { kind: "object"; props: Array<{ key: string; value: Expr }> }
@@ -588,6 +657,21 @@ class ScriptParser {
       this.next()
       return { kind: "lit", value: tok.value }
     }
+    if (tok.type === "template_head") {
+      this.next()
+      const parts: Expr[] = [{ kind: "lit", value: tok.value }]
+      while (true) {
+        parts.push(this.parseExpr())
+        if (this.peek().type === "template_mid") {
+          parts.push({ kind: "lit", value: this.next().value })
+          continue
+        }
+        const tail = this.expect("template_tail")
+        parts.push({ kind: "lit", value: tail.value })
+        break
+      }
+      return { kind: "template", parts }
+    }
     if (tok.type === "keyword") {
       if (tok.value === "true") { this.next(); return { kind: "lit", value: true } }
       if (tok.value === "false") { this.next(); return { kind: "lit", value: false } }
@@ -714,6 +798,21 @@ export function runSafeLayoutScript(
   const maxSteps = options.maxSteps ?? 10_000
   const maxDepth = options.maxDepth ?? 32
   const maxOps = options.maxOps ?? 500
+  const maxStringLength = options.maxStringLength ?? 65_536
+  const maxArrayLength = options.maxArrayLength ?? 10_000
+
+  const assertStringBudget = (value: string): string => {
+    if (value.length > maxStringLength) {
+      throw new Error(`Layout script exceeded maximum string length (${maxStringLength})`)
+    }
+    return value
+  }
+
+  const assertArrayBudget = (length: number): void => {
+    if (!Number.isInteger(length) || length < 0 || length > maxArrayLength) {
+      throw new Error(`Layout script exceeded maximum array length (${maxArrayLength})`)
+    }
+  }
 
   let stepsUsed = 0
   let depth = 0
@@ -1046,9 +1145,24 @@ export function runSafeLayoutScript(
             : obj.reduce((acc, item, idx) => fn(acc, item, idx, obj))
         )
         case "slice": return (s?: number, e?: number) => obj.slice(s, e)
-        case "push": return (...items: unknown[]) => obj.push(...items)
+        case "push": return (...items: unknown[]) => {
+          assertArrayBudget(obj.length + items.length)
+          return obj.push(...items)
+        }
         case "pop": return () => obj.pop()
-        case "join": return (sep?: string) => obj.join(sep)
+        case "join": return (sep?: string) => {
+          const separator = sep === undefined ? "," : String(sep)
+          let estimated = 0
+          for (let i = 0; i < obj.length; i += 1) {
+            const item = obj[i]
+            estimated += item === null || item === undefined ? 0 : String(item).length
+            if (i > 0) estimated += separator.length
+            if (estimated > maxStringLength) {
+              throw new Error(`Layout script exceeded maximum string length (${maxStringLength})`)
+            }
+          }
+          return assertStringBudget(obj.join(separator))
+        }
         case "includes": return (v: unknown) => obj.includes(v)
         case "indexOf": return (v: unknown) => obj.indexOf(v)
         case "sort": return (cmp?: SafeCallable) => obj.sort(cmp ? (a, b) => Number(cmp(a, b)) : undefined)
@@ -1062,11 +1176,15 @@ export function runSafeLayoutScript(
         case "toLowerCase": return () => obj.toLowerCase()
         case "toUpperCase": return () => obj.toUpperCase()
         case "slice": return (s?: number, e?: number) => obj.slice(s, e)
-        case "split": return (sep: string) => obj.split(sep)
+        case "split": return (sep: string) => {
+          const parts = obj.split(sep)
+          assertArrayBudget(parts.length)
+          return parts
+        }
         case "includes": return (s: string) => obj.includes(s)
         case "startsWith": return (s: string) => obj.startsWith(s)
         case "endsWith": return (s: string) => obj.endsWith(s)
-        case "replace": return (a: string, b: string) => obj.replace(a, b)
+        case "replace": return (a: string, b: string) => assertStringBudget(obj.replace(a, b))
         default: throw new Error(`Security restriction: String method "${prop}" is not allowed`)
       }
     }
@@ -1080,12 +1198,23 @@ export function runSafeLayoutScript(
     tick()
     switch (node.kind) {
       case "lit": return node.value
+      case "template": {
+        let out = ""
+        for (const part of node.parts) {
+          out += String(evalExpr(part, scope))
+          assertStringBudget(out)
+        }
+        return out
+      }
       case "ident": {
         const hit = lookupVar(scope, node.name)
         if (!hit) throw new Error(`Unknown identifier "${node.name}"`)
         return hit.scope.vars.get(node.name)
       }
-      case "array": return node.items.map((item) => evalExpr(item, scope))
+      case "array": {
+        assertArrayBudget(node.items.length)
+        return node.items.map((item) => evalExpr(item, scope))
+      }
       case "object": {
         const obj: Record<string, unknown> = Object.create(null) as Record<string, unknown>
         for (const p of node.props) {
@@ -1157,7 +1286,9 @@ export function runSafeLayoutScript(
         const l = evalExpr(node.left, scope)
         const r = evalExpr(node.right, scope)
         switch (node.op) {
-          case "+": return (typeof l === "string" || typeof r === "string") ? String(l) + String(r) : Number(l) + Number(r)
+          case "+": return (typeof l === "string" || typeof r === "string")
+            ? assertStringBudget(String(l) + String(r))
+            : Number(l) + Number(r)
           case "-": return Number(l) - Number(r)
           case "*": return Number(l) * Number(r)
           case "/": return Number(l) / Number(r)
@@ -1182,7 +1313,7 @@ export function runSafeLayoutScript(
           if (!hit) throw new Error(`Unknown identifier "${node.left.name}"`)
           const prev = hit.scope.vars.get(node.left.name)
           const next = node.op === "=" ? rhs
-            : node.op === "+=" ? (typeof prev === "string" || typeof rhs === "string" ? String(prev) + String(rhs) : Number(prev) + Number(rhs))
+            : node.op === "+=" ? (typeof prev === "string" || typeof rhs === "string" ? assertStringBudget(String(prev) + String(rhs)) : Number(prev) + Number(rhs))
             : node.op === "-=" ? Number(prev) - Number(rhs)
             : node.op === "*=" ? Number(prev) * Number(rhs)
             : Number(prev) / Number(rhs)
@@ -1194,10 +1325,20 @@ export function runSafeLayoutScript(
           const key = String(node.left.computed ? evalExpr(node.left.prop, scope) : (node.left.prop as { kind: "lit"; value: unknown }).value)
           if (FORBIDDEN_PROPS.has(key)) throw new Error(`Security restriction: property "${key}" is forbidden`)
           if (obj && typeof obj === "object") {
+            if (Array.isArray(obj)) {
+              if (key === "length") {
+                assertArrayBudget(Number(rhs))
+              } else if (/^\d+$/u.test(key)) {
+                const idx = Number(key)
+                if (!Number.isInteger(idx) || idx < 0 || idx >= maxArrayLength) {
+                  throw new Error(`Layout script exceeded maximum array length (${maxArrayLength})`)
+                }
+              }
+            }
             const target = obj as Record<string, unknown>
             const prev = target[key]
             const next = node.op === "=" ? rhs
-              : node.op === "+=" ? Number(prev) + Number(rhs)
+              : node.op === "+=" ? (typeof prev === "string" || typeof rhs === "string" ? assertStringBudget(String(prev) + String(rhs)) : Number(prev) + Number(rhs))
               : node.op === "-=" ? Number(prev) - Number(rhs)
               : node.op === "*=" ? Number(prev) * Number(rhs)
               : Number(prev) / Number(rhs)

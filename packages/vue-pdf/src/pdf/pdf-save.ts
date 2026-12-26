@@ -9,51 +9,16 @@
  * that leaves `[0, originalBytes.length)` completely unchanged.
  */
 
-export type PdfSaveMode = "preserve" | "incremental" | "rewrite"
+import {
+  saveBytesToLocal,
+  type OfficeSaveLocalOptions,
+  type OfficeSaveLocalResult,
+  type OfficeSaveMode,
+} from "@arcships/office-interaction"
 
-export interface PdfSaveLocalOptions {
-  mode?: PdfSaveMode
-  signal?: AbortSignal
-  fileName?: string
-  mimeType?: string
-  preferFileSystemAccess?: boolean
-  fileHandle?: unknown
-}
-
-export interface PdfSaveLocalResult {
-  method: "file-system-access" | "download-link" | "headless-noop"
-  byteLength: number
-  fileName: string
-}
-
-interface WritableLike {
-  write(data: Uint8Array | ArrayBuffer | Blob): Promise<void>
-  close(): Promise<void>
-}
-
-interface FileHandleLike {
-  name?: string
-  createWritable(): Promise<WritableLike>
-}
-
-interface SavePickerGlobal {
-  showSaveFilePicker?: (options?: {
-    suggestedName?: string
-    types?: Array<{ description?: string; accept: Record<string, string[]> }>
-  }) => Promise<FileHandleLike>
-}
-
-function isFileHandleLike(value: unknown): value is FileHandleLike {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    typeof (value as FileHandleLike).createWritable === "function"
-  )
-}
-
-function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
-  return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
-}
+export type PdfSaveMode = OfficeSaveMode
+export type PdfSaveLocalOptions = OfficeSaveLocalOptions
+export type PdfSaveLocalResult = OfficeSaveLocalResult
 
 function sanitizeSaveFileName(fileName: string | undefined, fallback = "document.pdf"): string {
   const trimmed = fileName?.trim()
@@ -62,100 +27,23 @@ function sanitizeSaveFileName(fileName: string | undefined, fallback = "document
 }
 
 /**
- * Persist PDF bytes to the user's local machine via the File System Access API
- * when available, falling back to an `<a download>` Blob URL or a headless
- * no-op in non-DOM environments. Structurally identical to
- * `@arcships/office-interaction`'s `saveBytesToLocal`.
+ * Persist PDF bytes to the user's local machine via the shared
+ * `@arcships/office-interaction` `saveBytesToLocal` pipeline with `.pdf`
+ * filename and MIME defaults.
  */
 export async function savePdfBytesToLocal(
   bytes: Uint8Array,
   options: PdfSaveLocalOptions = {},
 ): Promise<PdfSaveLocalResult> {
-  if (options.signal?.aborted) {
-    if (typeof DOMException !== "undefined") {
-      throw new DOMException("PDF save aborted.", "AbortError")
-    }
-    const error = new Error("PDF save aborted.")
-    error.name = "AbortError"
-    throw error
-  }
-
   const fileName = sanitizeSaveFileName(options.fileName)
-  const mimeType = options.mimeType?.trim() || "application/pdf"
-  const preferFsa = options.preferFileSystemAccess !== false
-
-  if (preferFsa) {
-    let handle: FileHandleLike | undefined
-    if (isFileHandleLike(options.fileHandle)) {
-      handle = options.fileHandle
-    } else {
-      const picker = (globalThis as SavePickerGlobal).showSaveFilePicker
-      if (typeof picker === "function") {
-        handle = await picker({
-          suggestedName: fileName,
-          types: [{ description: "PDF Document", accept: { [mimeType]: [".pdf"] } }],
-        })
-      }
-    }
-    if (handle) {
-      const writable = await handle.createWritable()
-      await writable.write(bytes)
-      await writable.close()
-      return {
-        method: "file-system-access",
-        byteLength: bytes.byteLength,
-        fileName: handle.name ? sanitizeSaveFileName(handle.name, fileName) : fileName,
-      }
-    }
-  }
-
-  const hasDom =
-    typeof document !== "undefined" &&
-    typeof document.createElement === "function" &&
-    typeof URL !== "undefined" &&
-    typeof URL.createObjectURL === "function" &&
-    typeof Blob !== "undefined"
-
-  if (!hasDom) {
-    return {
-      method: "headless-noop",
-      byteLength: bytes.byteLength,
-      fileName,
-    }
-  }
-
-  const blob = new Blob([toArrayBuffer(bytes)], { type: mimeType })
-  const url = URL.createObjectURL(blob)
-  try {
-    const anchor = document.createElement("a")
-    anchor.href = url
-    anchor.download = fileName
-    anchor.rel = "noopener"
-    document.body?.append(anchor)
-    anchor.click()
-    anchor.remove()
-  } finally {
-    if (typeof setTimeout === "function") {
-      setTimeout(() => {
-        try {
-          URL.revokeObjectURL(url)
-        } catch {
-          // Best-effort revocation.
-        }
-      }, 0)
-    } else {
-      try {
-        URL.revokeObjectURL(url)
-      } catch {
-        // Best-effort revocation.
-      }
-    }
-  }
-
-  return {
-    method: "download-link",
-    byteLength: bytes.byteLength,
+  const result = await saveBytesToLocal(bytes, {
+    ...options,
     fileName,
+    mimeType: options.mimeType?.trim() || "application/pdf",
+  })
+  return {
+    ...result,
+    fileName: sanitizeSaveFileName(result.fileName, fileName),
   }
 }
 

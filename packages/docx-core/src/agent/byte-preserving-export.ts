@@ -8,7 +8,7 @@ import {
   escapeXmlText,
   extractRunProperties,
 } from "../engine/document-xml-patch";
-import { parseDocx, type OoxmlPackage } from "../engine/ooxml-core";
+import type { OoxmlPackage } from "../engine/ooxml-core";
 import { paragraphSectionPropertiesXml } from "../engine/section-break";
 import { serializeDocx } from "../engine/serializer";
 import type {
@@ -690,6 +690,7 @@ async function runFullSerializeFallback(
 ): Promise<DocxBytePreservingExportResult> {
   let basePackage: OoxmlPackage | undefined = options.basePackage;
   if (!basePackage && options.baseBytes) {
+    const { parseDocx } = await import("../engine/ooxml-core");
     const raw = toUint8Array(options.baseBytes);
     const buffer = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength) as ArrayBuffer;
     basePackage = await parseDocx(buffer);

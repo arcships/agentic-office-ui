@@ -451,3 +451,81 @@ test("createPdfAgentSession undo/redo reverts and reapplies form field writes wi
   session.dispose();
   await runtime.dispose();
 });
+
+test("validatePdfAgentToolCall enforces additionalProperties and review proposals sync cleanly with undoStack", async () => {
+  const commentDef = pdf.PDF_AGENT_TOOLS.find((t) => t.name === "add_review_comment");
+  const extraPropRes = pdf.validatePdfAgentToolCall(commentDef, {
+    tool: "add_review_comment",
+    args: { pageIndex: 0, x: 10, y: 20, contents: "hi", unknownKey: 123 },
+  });
+  assert.equal(extraPropRes.ok, false);
+  assert.match(extraPropRes.error, /unexpected parameter "unknownKey"/i);
+
+  const runtime = pdf.createPdfRenderRuntime({ runtimeId: "session-review-undo-sync" });
+  const doc = {
+    id: "mock-review-doc",
+    pageCount: 1,
+    pages: [{ index: 0, width: 612, height: 792, rotation: 0 }],
+  };
+  let widget = {
+    id: "w-1",
+    pageIndex: 0,
+    type: 20,
+    rect: { origin: { x: 10, y: 10 }, size: { width: 120, height: 24 } },
+    flags: [],
+    field: { type: 6, name: "applicant", alternateName: "", value: "Initial", flag: 0 },
+  };
+  runtime.documents.set(doc.id, {
+    id: doc.id,
+    pageCount: 1,
+    pages: [{ index: 0, size: { width: 612, height: 792 }, rotation: 0 }],
+  });
+  runtime.engine = {
+    getPageAnnotations: () => ({ abort() {}, async toPromise() { return [widget]; } }),
+    setFormFieldValue: (_d, _p, _a, value) => {
+      widget = { ...widget, field: { ...widget.field, value: value.kind === "text" ? value.text : "Yes" } };
+      return { abort() {}, async toPromise() { return true; } };
+    },
+    setFormFieldState: (_d, _p, _a, field) => {
+      widget = { ...widget, field };
+      return { abort() {}, async toPromise() { return true; } };
+    },
+    saveAsCopy: () => ({ abort() {}, async toPromise() { return new Uint8Array([1, 2, 3]).buffer; } }),
+    destroy: () => ({ abort() {}, async toPromise() { return true; } }),
+  };
+
+  const session = pdf.createPdfAgentSession({
+    getRuntime: () => runtime,
+    getDocument: () => doc,
+  });
+
+  // Review mode proposal #1 -> reject MUST NOT leave a stale undo entry
+  const tx1 = await session.applyAgentTransaction({
+    calls: [{ tool: "fill_form_fields", args: { fields: [{ fieldName: "applicant", value: "Rejected Name" }] } }],
+  }, { mode: "review" });
+  assert.equal(tx1.proposals.length, 1);
+  assert.equal(session.getState().canUndo, false);
+  assert.equal(session.rejectProposal(tx1.proposals[0].id), true);
+  await session.waitForIdle();
+  assert.equal(widget.field.value, "Initial");
+  assert.equal(session.getState().canUndo, false);
+
+  // Review mode proposal #2 -> accept pushes onto undoStack so undo/redo work sequentially
+  const tx2 = await session.applyAgentTransaction({
+    calls: [{ tool: "fill_form_fields", args: { fields: [{ fieldName: "applicant", value: "Accepted Name" }] } }],
+  }, { mode: "review" });
+  assert.equal(session.acceptProposal(tx2.proposals[0].id), true);
+  assert.equal(session.getState().canUndo, true);
+  // Rapid undo -> redo runs sequentially via mutationQueue without racing
+  assert.equal(session.undo(), true);
+  assert.equal(session.redo(), true);
+  await session.waitForIdle();
+  assert.equal(widget.field.value, "Accepted Name");
+
+  assert.equal(session.undo(), true);
+  await session.waitForIdle();
+  assert.equal(widget.field.value, "Initial");
+
+  session.dispose();
+  await runtime.dispose();
+});

@@ -528,3 +528,32 @@ test("useXlsxAgentSession authoring tools (heatmap, chart, table, validation, fr
     await unmount();
   }
 });
+
+test("useXlsxAgentSession review mode pushes undo entries when proposals are accepted", async () => {
+  const { controller, unmount } = await mountController("charts-images.xlsx");
+  try {
+    const session = useXlsxAgentSession(controller);
+    const beforeA2 = readCell(controller, 1, 26).raw;
+
+    const txn = await session.applyAgentTransaction({
+      id: "batch-accept-undo",
+      calls: [
+        { tool: "write_cells", args: { cells: [{ cell: "AA2", value: 777 }] } },
+      ],
+    }, { mode: "review" });
+    assert.equal(txn.applied, true);
+    assert.equal(txn.proposals.length, 1);
+    assert.equal(readCell(controller, 1, 26).calculated, "777");
+
+    // Accept the review proposal -> must become undoable via session.undo() / redo()
+    assert.equal(session.acceptProposal(txn.proposals[0].id), true);
+    assert.equal(session.getState().canUndo, true);
+    assert.equal(session.undo(), true);
+    assert.equal(readCell(controller, 1, 26).raw, beforeA2);
+    assert.equal(session.getState().canRedo, true);
+    assert.equal(session.redo(), true);
+    assert.equal(readCell(controller, 1, 26).calculated, "777");
+  } finally {
+    await unmount();
+  }
+});

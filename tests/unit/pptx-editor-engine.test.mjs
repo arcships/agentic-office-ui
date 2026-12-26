@@ -475,3 +475,42 @@ test("5. review mode acceptProposal / rejectProposal / undo / redo and agent too
   assert.equal(outline.data.slideCount, 3)
   assert.equal(outline.data.slides[1].hasNotes, true)
 })
+
+test("6. safe layout script sandbox enforces string/array memory limits and supports template literals", () => {
+  const deck = createBlankPptxDeck({ slideCount: 1 })
+  const slide = deck.slides[0]
+  const tb = createTextboxElement(slide, {
+    text: "Card",
+    box: { x: 100_000, y: 100_000, width: 2_000_000, height: 500_000 },
+  })
+  runPptxTransaction(deck, [{ type: "add_element", slideId: slide.id, element: tb }])
+
+  // Exponential string doubling must fail fast well before V8 OOM
+  const strBomb = runSafeLayoutScript(
+    `let s = "a"; for (let i = 0; i < 30; i++) { s += s; }`,
+    slide,
+    deck,
+  )
+  assert.equal(strBomb.ok, false)
+  assert.match(strBomb.errors[0], /maximum string length/i)
+
+  // Sparse array bomb must be rejected
+  const arrBomb = runSafeLayoutScript(
+    `const a = []; a[50000000] = "x";`,
+    slide,
+    deck,
+  )
+  assert.equal(arrBomb.ok, false)
+  assert.match(arrBomb.errors[0], /maximum array length/i)
+
+  // Template literals with embedded expressions and nested objects work safely
+  const tplRes = runSafeLayoutScript(
+    'const els = findElements({}); const i = 1; setText(els[0].id, `Slide ${i}: ${els[0].text} (${{ ok: "yes" }.ok})`);',
+    slide,
+    deck,
+  )
+  assert.equal(tplRes.ok, true, tplRes.errors.join("; "))
+  assert.equal(tplRes.ops.length, 1)
+  assert.equal(tplRes.ops[0].type, "update_element_text")
+  assert.equal(tplRes.ops[0].text, "Slide 1: Card (yes)")
+})

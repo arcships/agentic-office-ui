@@ -39,7 +39,11 @@ import {
   type XlsxSheetData,
   type XlsxViewerController,
 } from "@arcships/xlsx-core";
-import type { OfficeDocumentRevision, OfficeObjectReference } from "@arcships/office-interaction";
+import {
+  saveBytesToLocal,
+  type OfficeDocumentRevision,
+  type OfficeObjectReference,
+} from "@arcships/office-interaction";
 import {
   getXlsxControllerAgentHooks,
   type XlsxAgentCellMutationSnapshot,
@@ -49,27 +53,6 @@ const XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadshee
 const DEFAULT_SAVE_FILE_NAME = "workbook.xlsx";
 const DEFAULT_READ_MAX_CELLS = 2000;
 const DEFAULT_WRITE_MAX_CELLS = 10000;
-
-type WritableStreamLike = {
-  write: (data: Uint8Array | ArrayBuffer | Blob | string) => Promise<void>;
-  close: () => Promise<void>;
-  abort?: () => Promise<void>;
-};
-
-type FileHandleLike = {
-  name?: string;
-  createWritable?: () => Promise<WritableStreamLike>;
-};
-
-type SavePickerGlobal = typeof globalThis & {
-  showSaveFilePicker?: (options?: {
-    suggestedName?: string;
-    types?: Array<{
-      description?: string;
-      accept: Record<string, string[]>;
-    }>;
-  }) => Promise<FileHandleLike>;
-};
 
 function createAbortError(message = "Operation aborted"): Error {
   const err = new Error(message);
@@ -218,113 +201,18 @@ function buildXlsxObjectReference(options: {
 }
 
 /**
- * Save `.xlsx` bytes locally using:
- * 1. An explicit `fileHandle.createWritable()` or `globalThis.showSaveFilePicker`
- * 2. `<a download>` Blob object URL fallback with `URL.revokeObjectURL`
- * 3. `"headless-noop"` when neither API is available (e.g. Node/SSR)
+ * Save `.xlsx` bytes locally via the shared `@arcships/office-interaction`
+ * `saveBytesToLocal` pipeline with `.xlsx` filename and MIME defaults.
  */
 export async function saveXlsxBytesToLocal(
   bytes: Uint8Array,
   options: OfficeSaveLocalOptions = {},
 ): Promise<OfficeSaveLocalResult> {
-  throwIfAborted(options.signal);
-  const fileName = ensureXlsxFileName(options.fileName);
-  const mimeType = options.mimeType?.trim() || XLSX_MIME_TYPE;
-  const payload = toExactUint8Array(bytes);
-  const preferFsa = options.preferFileSystemAccess !== false;
-
-  if (preferFsa) {
-    const providedHandle = options.fileHandle as FileHandleLike | undefined;
-    if (providedHandle && typeof providedHandle.createWritable === "function") {
-      throwIfAborted(options.signal);
-      const writable = await providedHandle.createWritable();
-      await writable.write(payload);
-      await writable.close();
-      return {
-        method: "file-system-access",
-        byteLength: payload.byteLength,
-        fileName: providedHandle.name || fileName,
-      };
-    }
-
-    const picker = (globalThis as SavePickerGlobal).showSaveFilePicker;
-    if (typeof picker === "function") {
-      throwIfAborted(options.signal);
-      const handle = await picker({
-        suggestedName: fileName,
-        types: [
-          {
-            description: "Excel Workbook",
-            accept: { [mimeType]: [".xlsx"] },
-          },
-        ],
-      });
-      if (handle && typeof handle.createWritable === "function") {
-        throwIfAborted(options.signal);
-        const writable = await handle.createWritable();
-        await writable.write(payload);
-        await writable.close();
-        return {
-          method: "file-system-access",
-          byteLength: payload.byteLength,
-          fileName: handle.name || fileName,
-        };
-      }
-    }
-  }
-
-  const doc = (globalThis as { document?: Document }).document;
-  const urlApi = (globalThis as { URL?: typeof URL }).URL;
-  if (
-    doc
-    && typeof doc.createElement === "function"
-    && urlApi
-    && typeof urlApi.createObjectURL === "function"
-    && typeof Blob !== "undefined"
-  ) {
-    throwIfAborted(options.signal);
-    const blob = new Blob([payload.buffer as ArrayBuffer], { type: mimeType });
-    const objectUrl = urlApi.createObjectURL(blob);
-    try {
-      const link = doc.createElement("a");
-      link.href = objectUrl;
-      link.download = fileName;
-      if (link.style) {
-        link.style.display = "none";
-      }
-      const parent = doc.body ?? null;
-      if (parent && typeof parent.appendChild === "function") {
-        parent.appendChild(link);
-      }
-      if (typeof link.click === "function") {
-        link.click();
-      }
-      if (typeof link.remove === "function") {
-        link.remove();
-      } else if (parent && typeof parent.removeChild === "function") {
-        try {
-          parent.removeChild(link);
-        } catch {
-          // Ignore detached anchor errors in minimal DOM mocks.
-        }
-      }
-    } finally {
-      if (typeof urlApi.revokeObjectURL === "function") {
-        urlApi.revokeObjectURL(objectUrl);
-      }
-    }
-    return {
-      method: "download-link",
-      byteLength: payload.byteLength,
-      fileName,
-    };
-  }
-
-  return {
-    method: "headless-noop",
-    byteLength: payload.byteLength,
-    fileName,
-  };
+  return saveBytesToLocal(bytes, {
+    ...options,
+    fileName: ensureXlsxFileName(options.fileName),
+    mimeType: options.mimeType?.trim() || XLSX_MIME_TYPE,
+  });
 }
 
 type CellRollbackRecord = {
@@ -346,9 +234,10 @@ type PendingProposalRecord = {
   proposal: OfficeEditProposal;
   call: OfficeAgentToolCall;
   rollback: CellRollbackRecord | BytesRollbackRecord | null;
+  undoEntry: UndoEntry | null;
 };
 
-type UndoEntry =
+type AtomicUndoEntry =
   | {
       kind: "bytes";
       beforeBytes: Uint8Array;
@@ -363,6 +252,13 @@ type UndoEntry =
       after: XlsxAgentCellMutationSnapshot[];
       styleOnly: boolean;
       recalculate: boolean;
+    };
+
+type UndoEntry =
+  | AtomicUndoEntry
+  | {
+      kind: "batch";
+      entries: AtomicUndoEntry[];
     };
 
 export interface UseXlsxAgentSessionOptions {
@@ -1520,6 +1416,7 @@ export function useXlsxAgentSession(
       const outcome = executeMutationTool(record.call, "review");
       if (!("error" in outcome)) {
         record.rollback = outcome.rollback;
+        record.undoEntry = outcome.undoEntry;
       }
     }
   }
@@ -1599,6 +1496,7 @@ export function useXlsxAgentSession(
             proposal,
             call,
             rollback: outcome.rollback,
+            undoEntry: outcome.undoEntry,
           });
         } else if (outcome.undoEntry) {
           pushUndo(outcome.undoEntry);
@@ -1645,6 +1543,9 @@ export function useXlsxAgentSession(
     proposalById.set(proposalId, updated);
     const histIdx = allProposals.findIndex((p) => p.id === proposalId);
     if (histIdx >= 0) allProposals[histIdx] = updated;
+    if (record.undoEntry) {
+      pushUndo(record.undoEntry);
+    }
     isDirty = true;
     notify();
     return true;
@@ -1676,22 +1577,39 @@ export function useXlsxAgentSession(
   }
 
   function acceptAllProposals(batchId?: string): number {
-    let count = 0;
-    for (let i = pendingRecords.length - 1; i >= 0; i -= 1) {
+    const acceptedEntries: AtomicUndoEntry[] = [];
+    const acceptedRecords: PendingProposalRecord[] = [];
+    for (let i = 0; i < pendingRecords.length; i += 1) {
       const record = pendingRecords[i]!;
       if (batchId && record.proposal.batchId !== batchId) continue;
+      acceptedRecords.push(record);
+      if (record.undoEntry) {
+        if (record.undoEntry.kind === "batch") {
+          acceptedEntries.push(...record.undoEntry.entries);
+        } else {
+          acceptedEntries.push(record.undoEntry);
+        }
+      }
+    }
+    if (acceptedRecords.length === 0) return 0;
+    const acceptedIds = new Set(acceptedRecords.map((r) => r.proposal.id));
+    for (let i = pendingRecords.length - 1; i >= 0; i -= 1) {
+      const record = pendingRecords[i]!;
+      if (!acceptedIds.has(record.proposal.id)) continue;
       pendingRecords.splice(i, 1);
       const updated: OfficeEditProposal = { ...record.proposal, status: "accepted" };
       proposalById.set(updated.id, updated);
       const histIdx = allProposals.findIndex((p) => p.id === updated.id);
       if (histIdx >= 0) allProposals[histIdx] = updated;
-      count += 1;
     }
-    if (count > 0) {
-      isDirty = true;
-      notify();
+    if (acceptedEntries.length === 1) {
+      pushUndo(acceptedEntries[0]!);
+    } else if (acceptedEntries.length > 1) {
+      pushUndo({ kind: "batch", entries: acceptedEntries });
     }
-    return count;
+    isDirty = true;
+    notify();
+    return acceptedRecords.length;
   }
 
   function rejectAllProposals(batchId?: string): number {
@@ -1758,17 +1676,44 @@ export function useXlsxAgentSession(
     return indices.length;
   }
 
+  function applyAtomicUndo(entry: AtomicUndoEntry, direction: "undo" | "redo"): boolean {
+    if (entry.kind === "cells") {
+      applyCellSnapshots(
+        entry.workbookSheetIndex,
+        direction === "undo" ? entry.before : entry.after,
+        entry.styleOnly,
+        entry.recalculate,
+      );
+      return true;
+    }
+    const hooks = getHooks();
+    if (!hooks) return false;
+    return hooks.restoreWorkbookFromBytes(
+      direction === "undo" ? entry.beforeBytes : entry.afterBytes,
+      { activeSheetIndex: entry.activeSheetIndex },
+    );
+  }
+
   function undo(): boolean {
     if (undoStack.length > 0) {
       const entry = undoStack.pop()!;
-      if (entry.kind === "cells") {
-        applyCellSnapshots(entry.workbookSheetIndex, entry.before, entry.styleOnly, entry.recalculate);
-        redoStack.push(entry);
-        notify();
-        return true;
+      if (entry.kind === "batch") {
+        let ok = true;
+        for (let i = entry.entries.length - 1; i >= 0; i -= 1) {
+          if (!applyAtomicUndo(entry.entries[i]!, "undo")) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) {
+          redoStack.push(entry);
+          notify();
+          return true;
+        }
+        undoStack.push(entry);
+        return false;
       }
-      const hooks = getHooks();
-      if (hooks && hooks.restoreWorkbookFromBytes(entry.beforeBytes, { activeSheetIndex: entry.activeSheetIndex })) {
+      if (applyAtomicUndo(entry, "undo")) {
         redoStack.push(entry);
         notify();
         return true;
@@ -1787,14 +1732,23 @@ export function useXlsxAgentSession(
   function redo(): boolean {
     if (redoStack.length > 0) {
       const entry = redoStack.pop()!;
-      if (entry.kind === "cells") {
-        applyCellSnapshots(entry.workbookSheetIndex, entry.after, entry.styleOnly, entry.recalculate);
-        undoStack.push(entry);
-        notify();
-        return true;
+      if (entry.kind === "batch") {
+        let ok = true;
+        for (let i = 0; i < entry.entries.length; i += 1) {
+          if (!applyAtomicUndo(entry.entries[i]!, "redo")) {
+            ok = false;
+            break;
+          }
+        }
+        if (ok) {
+          undoStack.push(entry);
+          notify();
+          return true;
+        }
+        redoStack.push(entry);
+        return false;
       }
-      const hooks = getHooks();
-      if (hooks && hooks.restoreWorkbookFromBytes(entry.afterBytes, { activeSheetIndex: entry.activeSheetIndex })) {
+      if (applyAtomicUndo(entry, "redo")) {
         undoStack.push(entry);
         notify();
         return true;

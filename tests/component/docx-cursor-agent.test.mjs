@@ -10,10 +10,12 @@ const {
   DocxCursorAgent,
   DocxParagraphHost,
   DocxSelectionLayer,
+  useDocxAgentSession,
   useDocxCursorAgent,
   useDocxEditor,
   resolveDocxCaretRectFromDom,
   resolveDocxCaretRectFromPretext,
+  resolveDocxDomPointForOffset,
   resolveDocxSelectionRectsFromDom,
   resolveDocxSelectionRectsFromPretext,
 } = vueDocx;
@@ -598,4 +600,58 @@ test("DocxParagraphHost cursor-agent mode renders statically without mirror text
   } finally {
     mounted.app.unmount();
   }
+});
+
+test("useDocxAgentSession syncs live edits bidirectionally with real useDocxEditor without manual setModel", async () => {
+  const controller = makeController(["Original invoice header", "Second paragraph"]);
+  const session = useDocxAgentSession(controller, { defaultMode: "review", defaultAuthor: "Agent" });
+
+  // 1. Agent review edit pushes live changes directly into useDocxEditor's controller.model
+  const txn = await session.applyAgentTransaction({
+    calls: [{ tool: "replace_paragraph_text", args: { nodeIndex: 0, text: "Revised invoice header" } }],
+  });
+  assert.equal(txn.applied, true);
+  assert.equal(txn.proposals.length, 1);
+  assert.equal(paragraphText(controller.model.nodes[0]), "Revised invoice header");
+  assert.equal(controller.isDirty, true);
+
+  // 2. Rejecting proposal restores controller.model live
+  assert.equal(session.rejectProposal(txn.proposals[0].id), true);
+  assert.equal(paragraphText(controller.model.nodes[0]), "Original invoice header");
+
+  // 3. Undo/redo push live state back to controller.model
+  assert.equal(session.undo(), true);
+  assert.equal(paragraphText(controller.model.nodes[0]), "Revised invoice header");
+  assert.equal(session.redo(), true);
+  assert.equal(paragraphText(controller.model.nodes[0]), "Original invoice header");
+
+  // 4. Manual editor edit is observed by session on subsequent Agent transaction
+  controller.commitParagraphText(1, "Human typed paragraph");
+  const readRes = await session.applyAgentTransaction({
+    calls: [{ tool: "read_paragraphs", args: { startIndex: 1, count: 1 } }],
+  });
+  assert.equal(readRes.results[0].ok, true);
+  assert.equal(readRes.results[0].data.paragraphs[0].text, "Human typed paragraph");
+});
+
+test("resolveDocxDomPointForOffset resolves line 1 and line 2 offsets on sliced multi-line deterministic spans", () => {
+  const { root } = createFakeRangeDom({
+    spans: [
+      { start: 0, end: 6, text: "Hello " },
+      { start: 6, end: 12, text: "world!" },
+      { start: 12, end: 18, text: " 12345" },
+    ],
+    clientRectsByRange: () => [{ left: 100, top: 200, width: 10, height: 16 }],
+  });
+  const host = root.querySelector("[data-docx-paragraph-host='true'][data-docx-paragraph-node-index='0']");
+
+  const ptLine1 = resolveDocxDomPointForOffset(host, 9, "end");
+  assert.ok(ptLine1);
+  assert.equal(ptLine1.node.textContent, "world!");
+  assert.equal(ptLine1.offset, 3);
+
+  const ptLine2 = resolveDocxDomPointForOffset(host, 15, "end");
+  assert.ok(ptLine2);
+  assert.equal(ptLine2.node.textContent, " 12345");
+  assert.equal(ptLine2.offset, 3);
 });

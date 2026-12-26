@@ -4,7 +4,7 @@
 //
 // Parses a .docx ArrayBuffer into a DocModel via the docx-import pipeline.
 
-import { ref, watchEffect, onScopeDispose } from "vue"
+import { getCurrentScope, ref, watchEffect, onScopeDispose } from "vue"
 import { createDocxRuntime } from "@arcships/docx-core"
 import type { DocModel } from "@arcships/docx-core"
 import { prepareDocxDocumentFonts } from "./docx-document-fonts"
@@ -58,10 +58,12 @@ export function useDocxModel(file?: () => ArrayBuffer | undefined): UseDocxModel
       })
   })
 
-  onScopeDispose(() => {
-    loader.dispose()
-    runtime.dispose()
-  })
+  if (getCurrentScope()) {
+    onScopeDispose(() => {
+      loader.dispose()
+      runtime.dispose()
+    })
+  }
 
   return {
     get model() { return model.value },

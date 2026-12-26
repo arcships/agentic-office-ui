@@ -18,7 +18,7 @@ import {
   isOpenDocumentModel,
   primeCommentAnchors,
 } from "@arcships/docx-core"
-import { onScopeDispose, toRaw, watch } from "vue"
+import { getCurrentScope, onScopeDispose, toRaw, watch } from "vue"
 import type { EditorCore } from "./editor-shared"
 import { isRequiredFormFieldEmpty } from "./form-field-value"
 import { prepareDocxDocumentFonts } from "./docx-document-fonts"
@@ -320,13 +320,15 @@ export function createEditorImportExport(ctx: EditorCore) {
     }
   }
 
-  onScopeDispose(() => {
-    invalidateImport()
-    invalidateExport()
-    activeImport = undefined
-    loader.dispose()
-    runtime.dispose()
-  })
+  if (getCurrentScope()) {
+    onScopeDispose(() => {
+      invalidateImport()
+      invalidateExport()
+      activeImport = undefined
+      loader.dispose()
+      runtime.dispose()
+    })
+  }
 
   // ── shared export preparation / serialization ────────────────────
   const prepareExportModel = (): DocModel => {

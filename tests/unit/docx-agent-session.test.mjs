@@ -39,7 +39,11 @@ const resolveHookUrl = `data:text/javascript,${encodeURIComponent(`
     if (specifier === "@arcships/office-interaction") {
       return { url: ${JSON.stringify(officeInteractionUrl)}, shortCircuit: true };
     }
-    if (specifier.startsWith(".") && context.parentURL?.includes("/office-interaction/src/") && !specifier.endsWith(".ts")) {
+    if (
+      specifier.startsWith(".") &&
+      (context.parentURL?.includes("/office-interaction/src/") || context.parentURL?.includes("/vue-docx/src/")) &&
+      !specifier.endsWith(".ts")
+    ) {
       return nextResolve(specifier + ".ts", context);
     }
     return nextResolve(specifier, context);
@@ -661,6 +665,44 @@ test("rejecting the sole edit restores clean byte-preserving export with zero sp
   assert.equal(detailed.strategy, "byte-preserving");
   assert.equal(detailed.splicedBlockCount, 0);
   assert.equal(Buffer.compare(Buffer.from(detailed.bytes), Buffer.from(fixture.bytes)), 0);
+});
+
+test("rejecting multiple sequential insert_paragraph proposals out of order shifts remaining targetNodeIndex accurately", async () => {
+  const fixture = buildFixtureDocx();
+  const { controller, setModel } = createMockController(fixture.model);
+  const session = useDocxAgentSession(controller, {
+    sourceBytes: fixture.bytes,
+    defaultMode: "review",
+    setModel,
+  });
+
+  const txn = await session.applyAgentTransaction({
+    calls: [
+      { tool: "insert_paragraph", args: { afterNodeIndex: 0, text: "First Inserted" } },
+      { tool: "insert_paragraph", args: { afterNodeIndex: 1, text: "Second Inserted" } },
+    ],
+  });
+  assert.equal(txn.proposals.length, 2);
+  assert.equal(session.model.value.nodes.length, 6);
+  assert.equal(paragraphText(session.model.value.nodes[1]), "First Inserted");
+  assert.equal(paragraphText(session.model.value.nodes[2]), "Second Inserted");
+
+  // Reject the FIRST inserted proposal first (nodeIndex 1) -> remaining proposal must shift from 2 to 1!
+  assert.equal(session.rejectProposal(txn.proposals[0].id), true);
+  assert.equal(session.model.value.nodes.length, 5);
+  assert.equal(paragraphText(session.model.value.nodes[1]), "Second Inserted");
+  assert.equal(paragraphText(session.model.value.nodes[2]), "Hello old world from DOCX.");
+
+  // Now reject the SECOND inserted proposal -> must remove "Second Inserted", NOT "Hello old world..."!
+  assert.equal(session.rejectProposal(txn.proposals[1].id), true);
+  assert.equal(session.model.value.nodes.length, 4);
+  assert.equal(paragraphText(session.model.value.nodes[0]), "Project Proposal");
+  assert.equal(paragraphText(session.model.value.nodes[1]), "Hello old world from DOCX.");
+
+  // Undo restores "Second Inserted" cleanly
+  assert.equal(session.undo(), true);
+  assert.equal(session.model.value.nodes.length, 5);
+  assert.equal(paragraphText(session.model.value.nodes[1]), "Second Inserted");
 });
 
 test("dist/agent/index.d.ts does not leak @arcships/office-runtime or absolute paths", () => {

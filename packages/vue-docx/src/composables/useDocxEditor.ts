@@ -108,6 +108,7 @@ import { createEditorClipboard } from "./editor-clipboard"
 import { createEditorImportExport } from "./editor-import-export"
 import { createEditorComments } from "./editor-comments"
 import { createEditorSearchReplace } from "./editor-search-replace"
+import { registerDocxControllerAgentHooks } from "./docx-agent-internal"
 import {
   DEFAULT_DOCX_HISTORY_MAX_BYTES,
   estimateHistoryEntryBytes,
@@ -942,7 +943,7 @@ export function useDocxEditor(
   // Controller assembly
   // ═══════════════════════════════════════════════════════════════════
 
-  return {
+  const controller: DocxEditorController & RuntimeKeyTableController = {
     get model() { return model.value },
     get isDirty() { return isDirty.value },
     get viewOnlyReason() {
@@ -1105,4 +1106,19 @@ export function useDocxEditor(
     copy: clp.copy,
     paste: clp.paste,
   }
+
+  registerDocxControllerAgentHooks(controller, {
+    replaceModel(nextModel: DocModel): boolean {
+      primeCommentAnchors(nextModel)
+      return dispatchEditorTransaction(() => ({
+        model: nextModel,
+        pushHistory: false,
+      }))
+    },
+    getBasePackage(): OoxmlPackage | undefined {
+      return basePackage.value
+    },
+  })
+
+  return controller
 }

@@ -1,4 +1,4 @@
-import { computed, ref, shallowRef, type ComputedRef, type Ref, type ShallowRef } from "vue"
+import { computed, getCurrentScope, ref, shallowRef, watch, type ComputedRef, type Ref, type ShallowRef } from "vue"
 import {
   createOfficeProposalStore,
   createOfficeTransactionId,
@@ -36,6 +36,7 @@ import {
   type DocxTrackedChange,
   type OoxmlPackage,
 } from "@arcships/docx-core"
+import { getDocxControllerAgentHooks } from "./docx-agent-internal"
 
 const DOCX_MIME_TYPE =
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -115,6 +116,8 @@ interface SessionUndoEntry {
   afterPackageFallback: boolean
   beforeProposals: readonly OfficeEditProposal[]
   afterProposals: readonly OfficeEditProposal[]
+  beforeRollbackTargets: ReadonlyArray<readonly [string, number | undefined]>
+  afterRollbackTargets: ReadonlyArray<readonly [string, number | undefined]>
 }
 
 function ensureDocxFileName(fileName: string | undefined): string {
@@ -184,7 +187,9 @@ export function useDocxAgentSession(
 
   const proposalStore = createOfficeProposalStore()
   const rollbackById = new Map<string, ProposalRollbackRecord>()
+  const controllerHooks = getDocxControllerAgentHooks(controller)
   const modelRef = shallowRef<DocModel>(controller.model)
+  let lastObservedControllerModel: DocModel = controller.model
   const proposals = shallowRef<readonly OfficeEditProposal[]>(proposalStore.getAll())
   const lastBatchId = ref<string | null>(null)
   const dirtyNodes = ref<readonly number[]>([])
@@ -197,6 +202,84 @@ export function useDocxAgentSession(
   let requiresPackageFallback = false
   let isDirtyFlag = controller.isDirty === true
   let revisionCounter = 0
+
+  function snapshotRollbackTargets(): Array<readonly [string, number | undefined]> {
+    return [...rollbackById.entries()].map(([id, rec]) => [id, rec.targetNodeIndex] as const)
+  }
+
+  function restoreRollbackTargets(
+    snapshot: ReadonlyArray<readonly [string, number | undefined]>,
+  ): void {
+    for (const [id, targetIdx] of snapshot) {
+      const rec = rollbackById.get(id)
+      if (rec) rec.targetNodeIndex = targetIdx
+    }
+  }
+
+  function shiftTrackedIndexesOnInsert(insertedIndex: number, excludeProposalId?: string): void {
+    const shiftedDirty: number[] = []
+    for (const idx of dirtySet) {
+      shiftedDirty.push(idx >= insertedIndex ? idx + 1 : idx)
+    }
+    dirtySet.clear()
+    for (const idx of shiftedDirty) dirtySet.add(idx)
+
+    for (const [id, rec] of rollbackById) {
+      if (id === excludeProposalId) continue
+      if (rec.targetNodeIndex !== undefined && rec.targetNodeIndex >= insertedIndex) {
+        rec.targetNodeIndex += 1
+      }
+    }
+  }
+
+  function shiftTrackedIndexesOnRemove(removedIndex: number, excludeProposalId?: string): void {
+    const shiftedDirty: number[] = []
+    for (const idx of dirtySet) {
+      if (idx === removedIndex) continue
+      shiftedDirty.push(idx > removedIndex ? idx - 1 : idx)
+    }
+    dirtySet.clear()
+    for (const idx of shiftedDirty) dirtySet.add(idx)
+
+    for (const [id, rec] of rollbackById) {
+      if (id === excludeProposalId) continue
+      if (rec.targetNodeIndex !== undefined && rec.targetNodeIndex > removedIndex) {
+        rec.targetNodeIndex -= 1
+      }
+    }
+  }
+
+  function pushModelToHost(nextModel: DocModel): void {
+    controllerHooks?.replaceModel(nextModel)
+    options.setModel?.(nextModel)
+    lastObservedControllerModel = controller.model
+  }
+
+  function syncExternalModelIfChanged(): boolean {
+    const currentControllerModel = controller.model
+    if (currentControllerModel !== lastObservedControllerModel) {
+      lastObservedControllerModel = currentControllerModel
+      if (currentControllerModel !== modelRef.value) {
+        modelRef.value = currentControllerModel
+        return true
+      }
+    }
+    return false
+  }
+
+  if (getCurrentScope()) {
+    watch(
+      () => controller.model,
+      (nextControllerModel) => {
+        if (nextControllerModel === lastObservedControllerModel) return
+        lastObservedControllerModel = nextControllerModel
+        if (nextControllerModel !== modelRef.value) {
+          modelRef.value = nextControllerModel
+          emitState()
+        }
+      },
+    )
+  }
 
   const toolDefinitions: readonly OfficeAgentToolDefinition[] = DOCX_AGENT_TOOLS
   const toolByName = new Map<string, OfficeAgentToolDefinition>(
@@ -271,7 +354,7 @@ export function useDocxAgentSession(
     if (meta.structuralChange) hasStructuralChange = true
     if (meta.packageFallback) requiresPackageFallback = true
     syncDirtyRef()
-    options.setModel?.(nextModel)
+    pushModelToHost(nextModel)
     options.onModelChange?.(nextModel, {
       dirtyNodeIndexes: dirtyNodes.value,
       structuralChange: hasStructuralChange,
@@ -337,7 +420,7 @@ export function useDocxAgentSession(
         const next = cloneDocModelShallow(currentModel)
         next.nodes = currentModel.nodes.filter((_, i) => i !== idx)
         shiftDocumentSectionStartNodeIndexes(next, idx + 1, -1)
-        dirtySet.delete(idx)
+        shiftTrackedIndexesOnRemove(idx, proposalId)
         return { model: next, changed: true }
       }
       if (record.beforeModelSnapshot) {
@@ -435,6 +518,7 @@ export function useDocxAgentSession(
           const updated = cloneDocModelShallow(nextModel)
           updated.nodes = nextModel.nodes.filter((_, i) => i !== idx)
           shiftDocumentSectionStartNodeIndexes(updated, idx + 1, -1)
+          shiftTrackedIndexesOnRemove(idx, proposalId)
           hasStructuralChange = true
           requiresPackageFallback = true
           nextModel = updated
@@ -475,6 +559,7 @@ export function useDocxAgentSession(
     txn: OfficeAgentTransactionInput,
     txnOptions?: { mode?: OfficeEditApplyMode; author?: string },
   ): Promise<OfficeAgentTransactionResult> {
+    syncExternalModelIfChanged()
     const batchId = txn.id?.trim() || createOfficeTransactionId("txn")
     const mode: OfficeEditApplyMode = txnOptions?.mode ?? defaultMode
     const author = txnOptions?.author?.trim() || defaultAuthor
@@ -485,6 +570,7 @@ export function useDocxAgentSession(
     const beforeStructural = hasStructuralChange
     const beforePackageFallback = requiresPackageFallback
     const beforeProposals = proposalStore.getAll()
+    const beforeRollbackTargets = snapshotRollbackTargets()
 
     let workingModel = beforeModel
     const results: OfficeAgentToolCallResult[] = []
@@ -553,6 +639,18 @@ export function useDocxAgentSession(
       if (exec.mutation) {
         appliedAny = true
         workingModel = exec.model
+        if (
+          exec.mutation.rollbackKind === "insert-paragraph" &&
+          exec.mutation.targetNodeIndex !== undefined
+        ) {
+          shiftTrackedIndexesOnInsert(exec.mutation.targetNodeIndex)
+        } else if (
+          exec.mutation.rollbackKind === "delete-paragraph" &&
+          mode === "immediate" &&
+          exec.mutation.targetNodeIndex !== undefined
+        ) {
+          shiftTrackedIndexesOnRemove(exec.mutation.targetNodeIndex)
+        }
         for (const idx of exec.mutation.dirtyNodeIndexes) {
           newDirtyIndexes.push(idx)
         }
@@ -656,6 +754,8 @@ export function useDocxAgentSession(
         afterPackageFallback: requiresPackageFallback,
         beforeProposals,
         afterProposals: proposalStore.getAll(),
+        beforeRollbackTargets,
+        afterRollbackTargets: snapshotRollbackTargets(),
       })
     }
 
@@ -672,6 +772,7 @@ export function useDocxAgentSession(
   }
 
   function acceptProposal(proposalId: string): boolean {
+    syncExternalModelIfChanged()
     const existing = proposalStore.getById(proposalId)
     if (!existing || existing.status !== "pending") return false
 
@@ -680,6 +781,7 @@ export function useDocxAgentSession(
     const beforeStructural = hasStructuralChange
     const beforePackageFallback = requiresPackageFallback
     const beforeProposals = proposalStore.getAll()
+    const beforeRollbackTargets = snapshotRollbackTargets()
 
     const outcome = applySingleAccept(beforeModel, proposalId)
     proposalStore.accept(proposalId)
@@ -697,12 +799,15 @@ export function useDocxAgentSession(
       afterPackageFallback: requiresPackageFallback,
       beforeProposals,
       afterProposals: proposalStore.getAll(),
+      beforeRollbackTargets,
+      afterRollbackTargets: snapshotRollbackTargets(),
     })
     emitState()
     return true
   }
 
   function rejectProposal(proposalId: string): boolean {
+    syncExternalModelIfChanged()
     const existing = proposalStore.getById(proposalId)
     if (!existing || existing.status !== "pending") return false
 
@@ -711,6 +816,7 @@ export function useDocxAgentSession(
     const beforeStructural = hasStructuralChange
     const beforePackageFallback = requiresPackageFallback
     const beforeProposals = proposalStore.getAll()
+    const beforeRollbackTargets = snapshotRollbackTargets()
 
     const outcome = applySingleReject(beforeModel, proposalId)
     proposalStore.reject(proposalId)
@@ -728,12 +834,15 @@ export function useDocxAgentSession(
       afterPackageFallback: requiresPackageFallback,
       beforeProposals,
       afterProposals: proposalStore.getAll(),
+      beforeRollbackTargets,
+      afterRollbackTargets: snapshotRollbackTargets(),
     })
     emitState()
     return true
   }
 
   function acceptAllProposals(batchId?: string): number {
+    syncExternalModelIfChanged()
     const targets = proposalStore
       .getPending()
       .filter((p) => batchId === undefined || p.batchId === batchId)
@@ -744,6 +853,7 @@ export function useDocxAgentSession(
     const beforeStructural = hasStructuralChange
     const beforePackageFallback = requiresPackageFallback
     const beforeProposals = proposalStore.getAll()
+    const beforeRollbackTargets = snapshotRollbackTargets()
 
     let workingModel = beforeModel
     let anyChanged = false
@@ -770,12 +880,15 @@ export function useDocxAgentSession(
       afterPackageFallback: requiresPackageFallback,
       beforeProposals,
       afterProposals: proposalStore.getAll(),
+      beforeRollbackTargets,
+      afterRollbackTargets: snapshotRollbackTargets(),
     })
     emitState()
     return targets.length
   }
 
   function rejectAllProposals(batchId?: string): number {
+    syncExternalModelIfChanged()
     const targets = proposalStore
       .getPending()
       .filter((p) => batchId === undefined || p.batchId === batchId)
@@ -786,6 +899,7 @@ export function useDocxAgentSession(
     const beforeStructural = hasStructuralChange
     const beforePackageFallback = requiresPackageFallback
     const beforeProposals = proposalStore.getAll()
+    const beforeRollbackTargets = snapshotRollbackTargets()
 
     let workingModel = beforeModel
     let anyChanged = false
@@ -814,6 +928,8 @@ export function useDocxAgentSession(
       afterPackageFallback: requiresPackageFallback,
       beforeProposals,
       afterProposals: proposalStore.getAll(),
+      beforeRollbackTargets,
+      afterRollbackTargets: snapshotRollbackTargets(),
     })
     emitState()
     return targets.length
@@ -831,7 +947,8 @@ export function useDocxAgentSession(
       modelRef.value = entry.beforeModel
       revisionCounter += 1
       replaceProposalStoreSnapshot(entry.beforeProposals)
-      options.setModel?.(entry.beforeModel)
+      restoreRollbackTargets(entry.beforeRollbackTargets)
+      pushModelToHost(entry.beforeModel)
       options.onModelChange?.(entry.beforeModel, {
         dirtyNodeIndexes: dirtyNodes.value,
         structuralChange: hasStructuralChange,
@@ -842,6 +959,7 @@ export function useDocxAgentSession(
     if (controller.canUndo) {
       controller.undo()
       modelRef.value = controller.model
+      lastObservedControllerModel = controller.model
       emitState()
       return true
     }
@@ -860,7 +978,8 @@ export function useDocxAgentSession(
       modelRef.value = entry.afterModel
       revisionCounter += 1
       replaceProposalStoreSnapshot(entry.afterProposals)
-      options.setModel?.(entry.afterModel)
+      restoreRollbackTargets(entry.afterRollbackTargets)
+      pushModelToHost(entry.afterModel)
       options.onModelChange?.(entry.afterModel, {
         dirtyNodeIndexes: dirtyNodes.value,
         structuralChange: hasStructuralChange,
@@ -871,6 +990,7 @@ export function useDocxAgentSession(
     if (controller.canRedo) {
       controller.redo()
       modelRef.value = controller.model
+      lastObservedControllerModel = controller.model
       emitState()
       return true
     }
@@ -883,8 +1003,9 @@ export function useDocxAgentSession(
       err.name = "AbortError"
       throw err
     }
+    syncExternalModelIfChanged()
     const baseBytes = resolveSourceBytes(options.sourceBytes)
-    const basePackage = resolveBasePackage(options.basePackage)
+    const basePackage = resolveBasePackage(options.basePackage) ?? controllerHooks?.getBasePackage()
     if (baseBytes && exportOptions?.mode !== "rewrite") {
       return exportDocxBytePreserving(modelRef.value, {
         baseBytes,
@@ -917,6 +1038,7 @@ export function useDocxAgentSession(
 
   function syncFromController(): void {
     modelRef.value = controller.model
+    lastObservedControllerModel = controller.model
     emitState()
   }
 

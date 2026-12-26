@@ -385,9 +385,26 @@ test("sliceInlineHtmlByTextRanges splits nested inline HTML and entities across 
   assert.equal(sliced[1].heightPx, 19);
   assert.match(sliced[0].html, /&amp;/);
   assert.match(sliced[0].html, /data-docx-text-start="0"/);
+  assert.match(sliced[0].html, /data-docx-text-end="8"/);
   assert.match(sliced[0].html, /<\/span>$/);
+  assert.match(sliced[1].html, /data-docx-text-start="8"/);
+  assert.match(sliced[1].html, /data-docx-text-end="13"/);
   assert.match(sliced[1].html, /<strong>World<\/strong>/);
   assert.match(sliced[1].html, /^<span[^>]*>/);
+
+  // 3-line split of a single span rewrites per-line offset bounds accurately.
+  const threeLines = sliceInlineHtmlByTextRanges(
+    `<span data-docx-text-start="0" data-docx-text-end="18">Hello world! 12345</span>`,
+    [
+      { startOffset: 0, endOffset: 6, heightPx: 18 },
+      { startOffset: 6, endOffset: 12, heightPx: 18 },
+      { startOffset: 12, endOffset: 18, heightPx: 18 },
+    ],
+  );
+  assert.ok(threeLines && threeLines.length === 3);
+  assert.match(threeLines[0].html, /data-docx-text-start="0"[^>]*data-docx-text-end="6"/);
+  assert.match(threeLines[1].html, /data-docx-text-start="6"[^>]*data-docx-text-end="12"/);
+  assert.match(threeLines[2].html, /data-docx-text-start="12"[^>]*data-docx-text-end="18"/);
 
   // Length mismatch (>2 chars) safely returns undefined to fall back.
   const mismatch = sliceInlineHtmlByTextRanges(`<span>Hi</span>`, [

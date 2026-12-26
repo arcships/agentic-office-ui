@@ -7,10 +7,24 @@
  * contract lands.
  */
 
-import type {
-  OfficeDocumentRevision,
-  OfficeFormat,
-  OfficeObjectReference,
+import {
+  createOfficeTransactionId,
+  validateOfficeAgentToolCall,
+  type OfficeAgentToolCall,
+  type OfficeAgentToolCallResult,
+  type OfficeAgentToolDefinition,
+  type OfficeAgentToolParameterSchema,
+  type OfficeAgentTransactionInput,
+  type OfficeAgentTransactionResult,
+  type OfficeEditApplyMode,
+  type OfficeEditableSession,
+  type OfficeEditableSessionState,
+  type OfficeEditProposal,
+  type OfficeExportBytesOptions,
+  type OfficeProposalStatus,
+  type OfficeSaveLocalOptions,
+  type OfficeSaveLocalResult,
+  type OfficeSaveMode,
 } from "@arcships/office-interaction"
 import type { PdfAnnotationObject, PdfWidgetAnnoField } from "@embedpdf/models"
 import {
@@ -29,112 +43,24 @@ import type {
 import {
   savePdfBytesToLocal,
   type PdfSaveLocalOptions,
-  type PdfSaveLocalResult,
-  type PdfSaveMode,
 } from "./pdf-save"
 
-export type OfficeEditApplyMode = "review" | "immediate"
-export type OfficeProposalStatus = "pending" | "accepted" | "rejected"
-export type OfficeSaveMode = PdfSaveMode
-
-export interface OfficeEditProposal {
-  id: string
-  batchId: string
-  format: OfficeFormat
-  status: OfficeProposalStatus
-  summary: string
-  author: string
-  createdAt: string
-  target?: OfficeObjectReference
-  beforePreview?: string
-  afterPreview?: string
-  metadata?: Readonly<Record<string, unknown>>
-}
-
-export interface OfficeAgentToolParameterSchema {
-  type: "object"
-  properties: Readonly<Record<string, Readonly<Record<string, unknown>>>>
-  required?: readonly string[]
-  additionalProperties?: boolean
-}
-
-export interface OfficeAgentToolDefinition {
-  name: string
-  format: OfficeFormat
-  description: string
-  readOnly?: boolean
-  parameters: OfficeAgentToolParameterSchema
-}
-
-export interface OfficeAgentToolCall {
-  id?: string
-  tool: string
-  args: Readonly<Record<string, unknown>>
-  target?: OfficeObjectReference
-}
-
-export interface OfficeAgentTransactionInput {
-  id?: string
-  calls: readonly OfficeAgentToolCall[]
-  description?: string
-}
-
-export interface OfficeAgentToolCallResult {
-  tool: string
-  ok: boolean
-  data?: unknown
-  error?: string
-  proposalId?: string
-}
-
-export interface OfficeAgentTransactionResult {
-  batchId: string
-  applied: boolean
-  mode: OfficeEditApplyMode
-  results: readonly OfficeAgentToolCallResult[]
-  proposals: readonly OfficeEditProposal[]
-  documentRevision?: OfficeDocumentRevision
-}
-
-export interface OfficeExportBytesOptions {
-  mode?: OfficeSaveMode
-  signal?: AbortSignal
-}
-
-export interface OfficeSaveLocalOptions extends OfficeExportBytesOptions {
-  fileName?: string
-  mimeType?: string
-  preferFileSystemAccess?: boolean
-  fileHandle?: unknown
-}
-
-export type OfficeSaveLocalResult = PdfSaveLocalResult
-
-export interface OfficeEditableSessionState {
-  format: OfficeFormat
-  isDirty: boolean
-  canUndo: boolean
-  canRedo: boolean
-  pendingProposals: readonly OfficeEditProposal[]
-}
-
-export interface OfficeEditableSession<TFormat extends OfficeFormat = OfficeFormat> {
-  readonly format: TFormat
-  getState(): OfficeEditableSessionState
-  subscribe(listener: (state: OfficeEditableSessionState) => void): () => void
-  getAgentTools(): readonly OfficeAgentToolDefinition[]
-  applyAgentTransaction(
-    txn: OfficeAgentTransactionInput,
-    options?: { mode?: OfficeEditApplyMode; author?: string },
-  ): Promise<OfficeAgentTransactionResult>
-  acceptProposal(proposalId: string): boolean
-  rejectProposal(proposalId: string): boolean
-  acceptAllProposals(batchId?: string): number
-  rejectAllProposals(batchId?: string): number
-  undo(): boolean
-  redo(): boolean
-  toBytes(options?: OfficeExportBytesOptions): Promise<Uint8Array>
-  saveToLocal(options?: OfficeSaveLocalOptions): Promise<OfficeSaveLocalResult>
+export type {
+  OfficeAgentToolCall,
+  OfficeAgentToolCallResult,
+  OfficeAgentToolDefinition,
+  OfficeAgentToolParameterSchema,
+  OfficeAgentTransactionInput,
+  OfficeAgentTransactionResult,
+  OfficeEditApplyMode,
+  OfficeEditableSession,
+  OfficeEditableSessionState,
+  OfficeEditProposal,
+  OfficeExportBytesOptions,
+  OfficeProposalStatus,
+  OfficeSaveLocalOptions,
+  OfficeSaveLocalResult,
+  OfficeSaveMode,
 }
 
 export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
@@ -314,42 +240,16 @@ export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
 ]
 
 function createId(prefix: string): string {
-  const suffix =
-    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-      ? crypto.randomUUID()
-      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
-  return `${prefix}-${suffix}`
+  return createOfficeTransactionId(prefix)
 }
 
 export function validatePdfAgentToolCall(
   definition: OfficeAgentToolDefinition,
   call: OfficeAgentToolCall,
 ): { ok: true } | { ok: false; error: string } {
-  const required = definition.parameters.required ?? []
-  const args = call.args ?? {}
-  for (const key of required) {
-    if (!(key in args) || args[key] === undefined) {
-      return { ok: false, error: `Missing required parameter "${key}" for tool "${definition.name}".` }
-    }
-  }
-  for (const [key, schema] of Object.entries(definition.parameters.properties)) {
-    if (!(key in args) || args[key] === undefined) continue
-    const expected = schema.type
-    const value = args[key]
-    if (expected === "number" && (typeof value !== "number" || !Number.isFinite(value))) {
-      return { ok: false, error: `Parameter "${key}" must be a finite number.` }
-    }
-    if (expected === "string" && typeof value !== "string") {
-      return { ok: false, error: `Parameter "${key}" must be a string.` }
-    }
-    if (expected === "array" && !Array.isArray(value)) {
-      return { ok: false, error: `Parameter "${key}" must be an array.` }
-    }
-    if (expected === "object" && (typeof value !== "object" || value === null || Array.isArray(value))) {
-      return { ok: false, error: `Parameter "${key}" must be an object.` }
-    }
-  }
-  return { ok: true }
+  const result = validateOfficeAgentToolCall(definition, call)
+  if (result.ok) return { ok: true }
+  return { ok: false, error: result.errors.join("; ") }
 }
 
 function isRectLike(value: unknown): value is PdfRenderRect {
@@ -417,10 +317,12 @@ export function createPdfAgentSession(
   const proposals = new Map<string, OfficeEditProposal>()
   const proposalCommitters = new Map<string, () => Promise<void>>()
   const proposalReverters = new Map<string, () => Promise<void>>()
+  const proposalHistoryEntries = new Map<string, PdfHistoryEntry>()
   const undoStack: PdfHistoryEntry[] = []
   const redoStack: PdfHistoryEntry[] = []
   const maxHistory = Math.max(10, options.maxHistory ?? 100)
   const pendingAsync = new Set<Promise<unknown>>()
+  let activeMutation: Promise<void> | null = null
   let dirty = false
   let lastSaveResult: PdfSaveResult | undefined
   let disposed = false
@@ -437,12 +339,37 @@ export function createPdfAgentSession(
     }
   }
 
-  const track = <T>(promise: Promise<T>): Promise<T> => {
-    pendingAsync.add(promise)
-    promise.finally(() => {
-      pendingAsync.delete(promise)
+  const enqueueMutation = (work: () => Promise<void> | void): Promise<void> => {
+    const startSyncOrAsync = (): Promise<void> | null => {
+      try {
+        const result = work()
+        if (result && typeof (result as Promise<void>).then === "function") {
+          return (result as Promise<void>).catch(() => undefined)
+        }
+        return null
+      } catch {
+        return null
+      }
+    }
+    if (!activeMutation) {
+      const pending = startSyncOrAsync()
+      if (!pending) return Promise.resolve()
+      const tracked = pending.finally(() => {
+        pendingAsync.delete(tracked)
+        if (activeMutation === tracked) activeMutation = null
+      })
+      activeMutation = tracked
+      pendingAsync.add(tracked)
+      return tracked
+    }
+    const chained = activeMutation.then(() => startSyncOrAsync() ?? undefined)
+    const tracked = chained.finally(() => {
+      pendingAsync.delete(tracked)
+      if (activeMutation === tracked) activeMutation = null
     })
-    return promise
+    activeMutation = tracked
+    pendingAsync.add(tracked)
+    return tracked
   }
 
   const notifyPage = async (pageIndex: number): Promise<void> => {
@@ -487,7 +414,11 @@ export function createPdfAgentSession(
     author: string,
     summary: string,
     metadata: Record<string, unknown>,
-    hooks: { commit?: () => Promise<void>; revert?: () => Promise<void> },
+    hooks: {
+      commit?: () => Promise<void>
+      revert?: () => Promise<void>
+      historyEntry?: PdfHistoryEntry
+    },
     preview?: { beforePreview?: string; afterPreview?: string },
   ): OfficeEditProposal => {
     const id = createId("pdf-prop")
@@ -506,6 +437,7 @@ export function createPdfAgentSession(
     proposals.set(id, proposal)
     if (hooks.commit) proposalCommitters.set(id, hooks.commit)
     if (hooks.revert) proposalReverters.set(id, hooks.revert)
+    if (hooks.historyEntry) proposalHistoryEntries.set(id, hooks.historyEntry)
     return proposal
   }
 
@@ -569,9 +501,14 @@ export function createPdfAgentSession(
       await notifyPage(pageIndex)
     }
 
-    pushHistory({ label: summary, undo: removeCurrent, redo: restoreCurrent })
+    const historyEntry: PdfHistoryEntry = {
+      label: summary,
+      undo: removeCurrent,
+      redo: restoreCurrent,
+    }
 
     if (mode === "review") {
+      dirty = true
       const proposal = recordProposal(
         batchId,
         author,
@@ -579,6 +516,7 @@ export function createPdfAgentSession(
         { pageIndex, annotationId: currentId, kind: input.kind },
         {
           revert: removeCurrent,
+          historyEntry,
         },
         {
           afterPreview: input.contents ?? `${input.kind} on page ${pageIndex + 1}`,
@@ -586,6 +524,7 @@ export function createPdfAgentSession(
       )
       return { annotation: created, proposal }
     }
+    pushHistory(historyEntry)
     return { annotation: created }
   }
 
@@ -867,18 +806,19 @@ export function createPdfAgentSession(
         const reapplyAll = async (): Promise<void> => {
           for (const fn of reapplies) await fn()
         }
-        pushHistory({
+        const historyEntry: PdfHistoryEntry = {
           label: `Fill ${updated.length} form field(s)`,
           undo: revertAll,
           redo: reapplyAll,
-        })
+        }
         if (mode === "review") {
+          dirty = true
           const proposal = recordProposal(
             batchId,
             author,
             `Fill ${updated.length} form field(s): ${previews.join(", ")}`,
             { count: updated.length },
-            { revert: revertAll },
+            { revert: revertAll, historyEntry },
             { beforePreview: beforePreviews.join(", "), afterPreview: previews.join(", ") },
           )
           return {
@@ -886,6 +826,7 @@ export function createPdfAgentSession(
             proposal,
           }
         }
+        pushHistory(historyEntry)
         return { result: { tool: call.tool, ok: true, data: updated } }
       }
       case "mark_redaction": {
@@ -996,13 +937,19 @@ export function createPdfAgentSession(
     if (!proposal || proposal.status !== "pending") return false
     proposals.set(proposalId, { ...proposal, status: "accepted" })
     const committer = proposalCommitters.get(proposalId)
+    const historyEntry = proposalHistoryEntries.get(proposalId)
     proposalCommitters.delete(proposalId)
     proposalReverters.delete(proposalId)
+    proposalHistoryEntries.delete(proposalId)
     if (committer) {
-      void track(committer().catch(() => undefined))
+      void enqueueMutation(committer)
     }
-    dirty = true
-    emit()
+    if (historyEntry) {
+      pushHistory(historyEntry)
+    } else {
+      dirty = true
+      emit()
+    }
     return true
   }
 
@@ -1013,8 +960,9 @@ export function createPdfAgentSession(
     const reverter = proposalReverters.get(proposalId)
     proposalCommitters.delete(proposalId)
     proposalReverters.delete(proposalId)
+    proposalHistoryEntries.delete(proposalId)
     if (reverter) {
-      void track(reverter().catch(() => undefined))
+      void enqueueMutation(reverter)
     }
     emit()
     return true
@@ -1031,11 +979,15 @@ export function createPdfAgentSession(
   }
 
   const rejectAllProposals = (batchId?: string): number => {
-    let count = 0
+    const matchingIds: string[] = []
     for (const [id, proposal] of proposals.entries()) {
       if (proposal.status !== "pending") continue
       if (batchId && proposal.batchId !== batchId) continue
-      if (rejectProposal(id)) count++
+      matchingIds.push(id)
+    }
+    let count = 0
+    for (let i = matchingIds.length - 1; i >= 0; i -= 1) {
+      if (rejectProposal(matchingIds[i]!)) count++
     }
     return count
   }
@@ -1044,7 +996,7 @@ export function createPdfAgentSession(
     const entry = undoStack.pop()
     if (!entry) return false
     redoStack.push(entry)
-    void track(Promise.resolve(entry.undo()).catch(() => undefined))
+    void enqueueMutation(() => entry.undo())
     dirty = undoStack.length > 0 || dirty
     emit()
     return true
@@ -1054,7 +1006,7 @@ export function createPdfAgentSession(
     const entry = redoStack.pop()
     if (!entry) return false
     undoStack.push(entry)
-    void track(Promise.resolve(entry.redo()).catch(() => undefined))
+    void enqueueMutation(() => entry.redo())
     dirty = true
     emit()
     return true
@@ -1128,6 +1080,7 @@ export function createPdfAgentSession(
       listeners.clear()
       proposalCommitters.clear()
       proposalReverters.clear()
+      proposalHistoryEntries.clear()
     },
   }
 }

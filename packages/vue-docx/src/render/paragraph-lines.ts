@@ -119,8 +119,56 @@ export function sliceInlineHtmlByTextRanges(
     return undefined;
   }
 
+  interface OpenTagEntry {
+    raw: string;
+    name: string;
+    tagOpenTextPos: number;
+    origTextStart?: number;
+    origTextEnd?: number;
+  }
+
+  interface LineOpenTagEntry extends OpenTagEntry {
+    partIdx: number;
+    sliceOpenTextPos: number;
+  }
+
+  function parseTagTextOffsets(raw: string): { origTextStart?: number; origTextEnd?: number } {
+    const startMatch = /\bdata-docx-text-start=(["'])(\d+)\1/i.exec(raw);
+    const endMatch = /\bdata-docx-text-end=(["'])(\d+)\1/i.exec(raw);
+    if (!startMatch || !endMatch) return {};
+    const origTextStart = Number(startMatch[2]);
+    const origTextEnd = Number(endMatch[2]);
+    if (!Number.isFinite(origTextStart) || !Number.isFinite(origTextEnd)) return {};
+    return { origTextStart, origTextEnd };
+  }
+
+  function rewriteTagTextOffsets(
+    raw: string,
+    nextStart: number,
+    nextEnd: number
+  ): string {
+    return raw
+      .replace(/\bdata-docx-text-start=(["'])\d+\1/i, `data-docx-text-start=$1${nextStart}$1`)
+      .replace(/\bdata-docx-text-end=(["'])\d+\1/i, `data-docx-text-end=$1${nextEnd}$1`);
+  }
+
+  function finalizeLineTag(
+    lineParts: string[],
+    entry: LineOpenTagEntry,
+    sliceCloseTextPos: number
+  ): void {
+    if (entry.origTextStart === undefined || entry.origTextEnd === undefined) return;
+    const deltaStart = Math.max(0, entry.sliceOpenTextPos - entry.tagOpenTextPos);
+    const deltaEnd = Math.max(deltaStart, sliceCloseTextPos - entry.tagOpenTextPos);
+    const nextStart = Math.min(entry.origTextEnd, entry.origTextStart + deltaStart);
+    const nextEnd = Math.min(entry.origTextEnd, Math.max(nextStart, entry.origTextStart + deltaEnd));
+    if (nextStart !== entry.origTextStart || nextEnd !== entry.origTextEnd) {
+      lineParts[entry.partIdx] = rewriteTagTextOffsets(entry.raw, nextStart, nextEnd);
+    }
+  }
+
   const result: DeterministicLaidOutLine[] = [];
-  const openStack: { raw: string; name: string }[] = [];
+  const openStack: OpenTagEntry[] = [];
   let atomIdx = 0;
   let atomTextConsumed = 0;
   let textPos = 0;
@@ -129,25 +177,51 @@ export function sliceInlineHtmlByTextRanges(
     const range = ranges[lineIdx]!;
     const targetEnd =
       lineIdx === ranges.length - 1 ? textTotal : Math.min(textTotal, range.endOffset);
-    let lineHtml = openStack.map((t) => t.raw).join("");
+    const lineParts: string[] = [];
+    const lineOpenStack: LineOpenTagEntry[] = [];
+    for (const tag of openStack) {
+      lineParts.push(tag.raw);
+      lineOpenStack.push({
+        ...tag,
+        partIdx: lineParts.length - 1,
+        sliceOpenTextPos: textPos,
+      });
+    }
 
     while (atomIdx < atoms.length) {
       const atom = atoms[atomIdx]!;
       if (atom.kind === "open") {
         // Defer opening tags that sit strictly after the slice boundary.
         if (textPos >= targetEnd && lineIdx < ranges.length - 1) break;
-        openStack.push({ raw: atom.raw, name: atom.name });
-        lineHtml += atom.raw;
+        const offsets = parseTagTextOffsets(atom.raw);
+        const entry: OpenTagEntry = {
+          raw: atom.raw,
+          name: atom.name,
+          tagOpenTextPos: textPos,
+          ...offsets,
+        };
+        openStack.push(entry);
+        lineParts.push(atom.raw);
+        lineOpenStack.push({
+          ...entry,
+          partIdx: lineParts.length - 1,
+          sliceOpenTextPos: textPos,
+        });
         atomIdx += 1;
       } else if (atom.kind === "close") {
         const popIdx = openStack.map((t) => t.name).lastIndexOf(atom.name);
         if (popIdx >= 0) openStack.splice(popIdx, 1);
-        lineHtml += atom.raw;
+        const linePopIdx = lineOpenStack.map((t) => t.name).lastIndexOf(atom.name);
+        if (linePopIdx >= 0) {
+          const closedEntry = lineOpenStack.splice(linePopIdx, 1)[0]!;
+          finalizeLineTag(lineParts, closedEntry, textPos);
+        }
+        lineParts.push(atom.raw);
         atomIdx += 1;
         if (textPos >= targetEnd && lineIdx < ranges.length - 1 && openStack.length === 0) break;
       } else if (atom.kind === "void") {
         if (textPos >= targetEnd && lineIdx < ranges.length - 1) break;
-        lineHtml += atom.raw;
+        lineParts.push(atom.raw);
         atomIdx += 1;
       } else {
         const remainingInAtom = atom.len - atomTextConsumed;
@@ -157,13 +231,13 @@ export function sliceInlineHtmlByTextRanges(
           // Never split an HTML entity mid-sequence.
           const piece =
             atomTextConsumed === 0 ? atom.raw : atom.raw.slice(atomTextConsumed);
-          lineHtml += piece;
+          lineParts.push(piece);
           textPos += remainingInAtom;
           atomIdx += 1;
           atomTextConsumed = 0;
         } else {
           const piece = atom.raw.slice(atomTextConsumed, atomTextConsumed + needed);
-          lineHtml += piece;
+          lineParts.push(piece);
           atomTextConsumed += needed;
           textPos += needed;
           break;
@@ -171,12 +245,14 @@ export function sliceInlineHtmlByTextRanges(
       }
     }
 
-    for (let s = openStack.length - 1; s >= 0; s -= 1) {
-      lineHtml += `</${openStack[s]!.name}>`;
+    for (let s = lineOpenStack.length - 1; s >= 0; s -= 1) {
+      const openEntry = lineOpenStack[s]!;
+      finalizeLineTag(lineParts, openEntry, textPos);
+      lineParts.push(`</${openEntry.name}>`);
     }
 
     result.push({
-      html: lineHtml,
+      html: lineParts.join(""),
       heightPx: range.heightPx,
       ascentPx: range.ascentPx,
       wordSpacingPx: range.wordSpacingPx,
