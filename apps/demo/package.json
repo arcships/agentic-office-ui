@@ -12,6 +12,7 @@
   "dependencies": {
     "@arcships/docx-core": "workspace:*",
     "@arcships/ofd-core": "workspace:*",
+    "@arcships/office-agent": "workspace:*",
     "@arcships/pptx-core": "workspace:*",
     "@arcships/vue-docx": "workspace:*",
     "@arcships/vue-ofd": "workspace:*",

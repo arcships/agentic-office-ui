@@ -336,6 +336,171 @@
           </article>
         </section>
 
+        <section
+          class="workspace__panel workspace__bridge"
+          :data-office-theme="isDark ? 'dark' : 'light'"
+          data-testid="workspace-bridge-panel"
+          aria-labelledby="workspace-bridge-heading"
+        >
+          <div class="workspace__bridge-head">
+            <h2 id="workspace-bridge-heading" class="workspace__bridge-title">
+              <button
+                type="button"
+                class="workspace__bridge-toggle"
+                :aria-expanded="bridgePanelOpen"
+                aria-controls="workspace-bridge-body"
+                data-testid="bridge-panel-toggle"
+                @click="bridgePanelOpen = !bridgePanelOpen"
+              >
+                <span>Agent Bridge / 内存交互</span>
+                <span aria-hidden="true">{{ bridgePanelOpen ? "−" : "+" }}</span>
+              </button>
+            </h2>
+            <span
+              class="workspace__bridge-badge"
+              :class="{ 'workspace__bridge-badge--active': webMcpAvailable }"
+              data-testid="bridge-webmcp-badge"
+            >
+              {{ webMcpAvailable ? "WebMCP Ready" : "WebMCP N/A" }}
+            </span>
+          </div>
+
+          <div v-if="bridgePanelOpen" id="workspace-bridge-body" class="workspace__bridge-body">
+            <div class="workspace__bridge-section">
+              <div class="workspace__bridge-row">
+                <span class="workspace__bridge-label">已挂载与后台内存会话 ({{ bridgeSessions.length }})</span>
+                <label class="workspace__bridge-upload">
+                  <span>后台内存打开</span>
+                  <input
+                    type="file"
+                    :accept="ALL_FORMATS_ACCEPT"
+                    data-testid="bridge-headless-open-input"
+                    @change="onBridgeHeadlessOpen"
+                  />
+                </label>
+              </div>
+              <div v-if="bridgeSessions.length === 0" class="workspace__bridge-hint">
+                暂无活动会话。切换格式或通过“后台内存打开”加载无头文档。
+              </div>
+              <ul v-else class="workspace__bridge-sessions" aria-label="Agent Bridge sessions">
+                <li
+                  v-for="item in bridgeSessions"
+                  :key="item.id"
+                  class="workspace__bridge-session-item"
+                  :data-testid="`bridge-session-${item.id}`"
+                >
+                  <div class="workspace__bridge-session-meta">
+                    <span class="workspace__bridge-session-title">{{ item.label }}</span>
+                    <span class="workspace__bridge-session-sub">
+                      {{ item.format.toUpperCase() }} · {{ item.attached ? "UI Attached" : "Headless" }}
+                    </span>
+                  </div>
+                  <button
+                    v-if="!item.attached"
+                    type="button"
+                    class="workspace__bridge-btn workspace__bridge-btn--xs"
+                    :aria-label="`关闭后台会话 ${item.label}`"
+                    @click="closeHeadlessSession(item.id)"
+                  >
+                    关闭
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="workspace__bridge-section">
+              <span class="workspace__bridge-label">工具 Schema 预览</span>
+              <div
+                class="workspace__bridge-tabs"
+                role="tablist"
+                aria-label="工具 Schema 格式"
+              >
+                <button
+                  v-for="tab in bridgeSchemaTabs"
+                  :key="tab.id"
+                  type="button"
+                  role="tab"
+                  :aria-selected="bridgeSchemaFormat === tab.id"
+                  class="workspace__bridge-tab"
+                  :class="{ 'workspace__bridge-tab--active': bridgeSchemaFormat === tab.id }"
+                  :data-testid="`bridge-schema-tab-${tab.id}`"
+                  @click="bridgeSchemaFormat = tab.id"
+                >
+                  {{ tab.label }}
+                </button>
+              </div>
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="工具 Schema JSON 预览"
+                class="workspace__bridge-pre"
+                data-testid="bridge-schema-preview"
+              >{{ bridgeSchemaPreview }}</pre>
+            </div>
+
+            <div class="workspace__bridge-section">
+              <div class="workspace__bridge-row">
+                <label class="workspace__bridge-label" for="bridge-rpc-input">JSON-RPC / MCP 请求</label>
+                <div class="workspace__bridge-actions">
+                  <button
+                    type="button"
+                    class="workspace__bridge-btn workspace__bridge-btn--xs"
+                    @click="setBridgeRpcPreset('sessions')"
+                  >
+                    listSessions
+                  </button>
+                  <button
+                    type="button"
+                    class="workspace__bridge-btn workspace__bridge-btn--xs"
+                    @click="setBridgeRpcPreset('mcp')"
+                  >
+                    MCP tools/list
+                  </button>
+                </div>
+              </div>
+              <textarea
+                id="bridge-rpc-input"
+                v-model="bridgeRpcInput"
+                class="workspace__bridge-textarea"
+                rows="5"
+                spellcheck="false"
+                data-testid="bridge-rpc-input"
+              />
+              <button
+                type="button"
+                class="workspace__bridge-btn workspace__bridge-btn--primary"
+                :disabled="isRunningBridgeRpc"
+                data-testid="bridge-rpc-run"
+                @click="runBridgeRpc"
+              >
+                {{ isRunningBridgeRpc ? "执行中…" : "执行 RPC" }}
+              </button>
+              <pre
+                tabindex="0"
+                role="region"
+                aria-label="JSON-RPC / MCP 响应"
+                class="workspace__bridge-pre"
+                data-testid="bridge-rpc-output"
+              >{{ bridgeRpcOutput || "等待执行 RPC 请求…" }}</pre>
+            </div>
+
+            <div class="workspace__bridge-section">
+              <label class="workspace__bridge-switch">
+                <input
+                  v-model="globalHandleEnabled"
+                  type="checkbox"
+                  data-testid="bridge-global-toggle"
+                  @change="onToggleGlobalHandle"
+                />
+                <span>挂载全局句柄 <code>window.__AGENTIC_OFFICE__</code>（默认关闭）</span>
+              </label>
+              <div class="workspace__bridge-hint" data-testid="bridge-global-status">
+                当前状态：{{ globalHandleEnabled ? "已挂载（仅当前页生命周期）" : "未挂载" }}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section class="workspace__panel">
           <div class="workspace__panel-head">
             <h2>持久化与字节往返验证</h2>
@@ -395,6 +560,17 @@ import {
 import type { XlsxViewerController } from "@arcships/xlsx-core"
 import { PptxEditor } from "@arcships/vue-pptx"
 import { PdfEditor } from "@arcships/vue-pdf"
+import {
+  attachBroadcastChannelBridge,
+  attachWindowMessageBridge,
+  createMcpHandler,
+  createOfficeAgentBridge,
+  createOfficeAgentRuntime,
+  mountGlobalBridge,
+  toAnthropicTools,
+  toGeminiTools,
+  toOpenAITools,
+} from "@arcships/office-agent"
 import { createDemoOfdSampleBytes } from "../lib/demo-ofd-sample"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
@@ -591,6 +767,79 @@ const uploadedSourceFormat = ref<string | null>(null)
 const uploadedIsLegacy = ref(false)
 let activeLoadSeq = 0
 
+// Agent Bridge / Headless in-memory runtime state
+type BridgeSchemaFormat = "native" | "openai" | "anthropic" | "gemini" | "mcp"
+interface BridgeSessionView {
+  id: string
+  format: string
+  label: string
+  attached: boolean
+}
+
+const bridgeSchemaTabs: Array<{ id: BridgeSchemaFormat; label: string }> = [
+  { id: "native", label: "Native" },
+  { id: "openai", label: "OpenAI" },
+  { id: "anthropic", label: "Anthropic" },
+  { id: "gemini", label: "Gemini" },
+  { id: "mcp", label: "MCP" },
+]
+
+const bridgePanelOpen = ref(false)
+const bridgeSchemaFormat = ref<BridgeSchemaFormat>("native")
+const bridgeSessions = ref<BridgeSessionView[]>([])
+const bridgeRpcInput = ref(
+  JSON.stringify(
+    {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "office/listSessions",
+      params: {},
+    },
+    null,
+    2,
+  ),
+)
+const bridgeRpcOutput = ref("")
+const isRunningBridgeRpc = ref(false)
+const globalHandleEnabled = ref(false)
+const webMcpAvailable = ref(
+  typeof navigator !== "undefined" &&
+    Boolean((navigator as { modelContext?: unknown }).modelContext),
+)
+
+const bridgeRuntime = createOfficeAgentRuntime({
+  loaders: {
+    docx: async (source, options) => {
+      const mod = await import("@arcships/docx-core/agent")
+      return mod.createDocxAgentSession(source, options)
+    },
+    xlsx: async (source, options) => {
+      const mod = await import("@arcships/xlsx-core/agent")
+      return mod.createXlsxAgentSession(source, options)
+    },
+    pptx: async (source, options) => {
+      const mod = await import("@arcships/pptx-core/editor")
+      return mod.createPptxAgentSession(source, options)
+    },
+    ofd: async (source, options) => {
+      const mod = await import("@arcships/ofd-core/agent")
+      return mod.openOfdAgentSession(source, options)
+    },
+    pdf: async (source, options) => {
+      const mod = await import("@arcships/vue-pdf/headless")
+      return mod.createHeadlessPdfAgentSession(source, options)
+    },
+  },
+})
+const bridge = createOfficeAgentBridge(bridgeRuntime)
+const mcpHandler = createMcpHandler(bridge)
+let attachedSessionId: string | null = null
+let attachedSessionRef: OfficeEditableSession<OfficeFormat> | null = null
+let globalHandleDisposable: { dispose(): void } | null = null
+let windowMessageBridgeDisposable: { dispose(): void } | null = null
+let broadcastChannelBridgeDisposable: { dispose(): void } | null = null
+let unsubscribeBridgeEvents: (() => void) | null = null
+
 // Format-specific editor & session state
 const docxMountKey = ref(0)
 const docxSourceBytes = shallowRef<Uint8Array | undefined>(undefined)
@@ -668,6 +917,58 @@ function getActiveSession(): OfficeEditableSession<OfficeFormat> | null {
 }
 
 let sessionUnsub: (() => void) | null = null
+function refreshBridgeSessions(): void {
+  const summaries = bridgeRuntime.listSessions()
+  bridgeSessions.value = summaries.map((entry) => {
+    const raw = entry as unknown as {
+      id: string
+      format: string
+      fileName?: string
+      label?: string
+      attached?: boolean
+    }
+    const isAttached = raw.attached === true || raw.id === attachedSessionId
+    return {
+      id: raw.id,
+      format: raw.format,
+      label: raw.fileName ?? raw.label ?? `${raw.format.toUpperCase()} (${raw.id})`,
+      attached: isAttached,
+    }
+  })
+}
+
+function syncBridgeAttachedSession(): void {
+  const session = getActiveSession()
+  if (session === attachedSessionRef) {
+    refreshBridgeSessions()
+    return
+  }
+  if (attachedSessionId) {
+    try {
+      bridgeRuntime.detach(attachedSessionId)
+    } catch {
+      // Ignore if already detached or closed.
+    }
+    attachedSessionId = null
+    attachedSessionRef = null
+  }
+  if (session) {
+    try {
+      const managed = bridgeRuntime.attach(session, {
+        fileName: activeFileName.value,
+      })
+      attachedSessionId = typeof managed === "string"
+        ? managed
+        : (managed as unknown as { id: string }).id
+      attachedSessionRef = session
+    } catch {
+      attachedSessionId = null
+      attachedSessionRef = null
+    }
+  }
+  refreshBridgeSessions()
+}
+
 function resubscribeActiveSession(): void {
   sessionUnsub?.()
   sessionUnsub = null
@@ -679,6 +980,7 @@ function resubscribeActiveSession(): void {
   }
   stateTick.value += 1
   syncToolSelection()
+  syncBridgeAttachedSession()
 }
 
 const activeSessionState = computed(() => {
@@ -717,6 +1019,164 @@ const activeToolDefinitions = computed<readonly OfficeAgentToolDefinition[]>(() 
   void stateTick.value
   return getActiveSession()?.getAgentTools() ?? []
 })
+
+const bridgeSchemaPreview = computed(() => {
+  const tools = activeToolDefinitions.value
+  if (bridgeSchemaFormat.value === "openai") {
+    return JSON.stringify(toOpenAITools(tools), null, 2)
+  }
+  if (bridgeSchemaFormat.value === "anthropic") {
+    return JSON.stringify(toAnthropicTools(tools), null, 2)
+  }
+  if (bridgeSchemaFormat.value === "gemini") {
+    return JSON.stringify(toGeminiTools(tools), null, 2)
+  }
+  if (bridgeSchemaFormat.value === "mcp") {
+    const mcpTools = tools.map((tool) => ({
+      name: tool.name,
+      description: tool.description,
+      inputSchema: tool.parameters,
+    }))
+    return JSON.stringify(mcpTools, null, 2)
+  }
+  return JSON.stringify(tools, null, 2)
+})
+
+const MCP_METHODS = new Set([
+  "initialize",
+  "ping",
+  "tools/list",
+  "tools/call",
+  "resources/list",
+  "resources/read",
+])
+
+async function dispatchMcpRequest(request: Record<string, unknown>): Promise<unknown> {
+  const handler = mcpHandler as unknown
+  if (typeof handler === "function") {
+    return (handler as (input: Record<string, unknown>) => Promise<unknown>)(request)
+  }
+  const obj = handler as { handleRequest?: (input: Record<string, unknown>) => Promise<unknown> }
+  if (typeof obj?.handleRequest === "function") {
+    return obj.handleRequest(request)
+  }
+  return bridge.handleRpc(request as never)
+}
+
+function setBridgeRpcPreset(preset: "sessions" | "mcp"): void {
+  if (preset === "mcp") {
+    bridgeRpcInput.value = JSON.stringify(
+      {
+        jsonrpc: "2.0",
+        id: 2,
+        method: "tools/list",
+        params: {},
+      },
+      null,
+      2,
+    )
+    return
+  }
+  bridgeRpcInput.value = JSON.stringify(
+    {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "office/listSessions",
+      params: {},
+    },
+    null,
+    2,
+  )
+}
+
+async function runBridgeRpc(): Promise<void> {
+  isRunningBridgeRpc.value = true
+  try {
+    const parsed = JSON.parse(bridgeRpcInput.value || "{}") as Record<string, unknown>
+    const method = typeof parsed?.method === "string" ? parsed.method : ""
+    const response = MCP_METHODS.has(method)
+      ? await dispatchMcpRequest(parsed)
+      : await bridge.handleRpc(parsed as never)
+    bridgeRpcOutput.value = JSON.stringify(response, null, 2)
+    refreshBridgeSessions()
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    bridgeRpcOutput.value = JSON.stringify(
+      {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32700, message },
+      },
+      null,
+      2,
+    )
+  } finally {
+    isRunningBridgeRpc.value = false
+  }
+}
+
+async function onBridgeHeadlessOpen(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer())
+    const managed = await bridgeRuntime.open({ bytes, fileName: file.name })
+    refreshBridgeSessions()
+    const id = (managed as unknown as { id?: string })?.id ?? "session"
+    statusMessage.value = `后台内存已打开：${file.name} (${id})`
+    bridgeRpcOutput.value = JSON.stringify(
+      {
+        opened: true,
+        id,
+        fileName: file.name,
+        byteLength: bytes.byteLength,
+      },
+      null,
+      2,
+    )
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    statusMessage.value = `后台内存打开失败：${message}`
+    bridgeRpcOutput.value = JSON.stringify({ opened: false, error: message }, null, 2)
+  } finally {
+    input.value = ""
+  }
+}
+
+async function closeHeadlessSession(sessionId: string): Promise<void> {
+  try {
+    const runtime = bridgeRuntime as unknown as {
+      close?: (id: string) => Promise<void> | void
+      closeSession?: (id: string) => Promise<void> | void
+    }
+    if (typeof runtime.close === "function") {
+      await runtime.close(sessionId)
+    } else if (typeof runtime.closeSession === "function") {
+      await runtime.closeSession(sessionId)
+    }
+    refreshBridgeSessions()
+    statusMessage.value = `已关闭后台会话：${sessionId}`
+  } catch (error) {
+    statusMessage.value = `关闭后台会话失败：${error instanceof Error ? error.message : String(error)}`
+  }
+}
+
+function onToggleGlobalHandle(): void {
+  if (globalHandleEnabled.value) {
+    if (!globalHandleDisposable) {
+      globalHandleDisposable = mountGlobalBridge(bridge, {
+        propertyName: "__AGENTIC_OFFICE__",
+        exposeMcp: true,
+      })
+    }
+    statusMessage.value = "已挂载全局句柄 window.__AGENTIC_OFFICE__"
+  } else {
+    globalHandleDisposable?.dispose()
+    globalHandleDisposable = null
+    statusMessage.value = "已卸载全局句柄 window.__AGENTIC_OFFICE__"
+  }
+}
 
 function syncToolSelection(): void {
   const tools = activeToolDefinitions.value
@@ -1162,11 +1622,40 @@ watch(pdfEditorRef, () => {
 })
 
 onMounted(() => {
+  unsubscribeBridgeEvents = bridgeRuntime.subscribe(() => {
+    refreshBridgeSessions()
+  })
+  if (typeof window !== "undefined") {
+    windowMessageBridgeDisposable = attachWindowMessageBridge(bridge, {
+      allowedOrigins: [window.location.origin],
+    })
+  }
+  if (typeof BroadcastChannel !== "undefined") {
+    broadcastChannelBridgeDisposable = attachBroadcastChannelBridge(bridge)
+  }
   void ensureFormatLoaded("docx")
 })
 
 onBeforeUnmount(() => {
   sessionUnsub?.()
+  unsubscribeBridgeEvents?.()
+  unsubscribeBridgeEvents = null
+  globalHandleDisposable?.dispose()
+  globalHandleDisposable = null
+  broadcastChannelBridgeDisposable?.dispose()
+  broadcastChannelBridgeDisposable = null
+  windowMessageBridgeDisposable?.dispose()
+  windowMessageBridgeDisposable = null
+  if (attachedSessionId) {
+    try {
+      bridgeRuntime.detach(attachedSessionId)
+    } catch {
+      // Ignore if already detached or closed.
+    }
+    attachedSessionId = null
+    attachedSessionRef = null
+  }
+  void bridgeRuntime.dispose()
   if (activePdfObjectUrl) {
     URL.revokeObjectURL(activePdfObjectUrl)
     activePdfObjectUrl = null
@@ -1599,6 +2088,311 @@ onBeforeUnmount(() => {
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.workspace__bridge {
+  background: var(--office-card);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  color: var(--office-card-foreground);
+  gap: var(--office-control-gap);
+}
+
+.workspace__bridge-head {
+  align-items: center;
+  display: flex;
+  gap: var(--office-control-gap);
+  justify-content: space-between;
+}
+
+.workspace__bridge-title {
+  flex: 1 1 auto;
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
+  margin: 0;
+  min-width: 0;
+}
+
+.workspace__bridge-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: var(--office-text-xs);
+  font-weight: 600;
+  gap: var(--office-control-gap);
+  justify-content: space-between;
+  line-height: var(--office-leading-xs);
+  padding: 0.25rem 0.375rem;
+  text-align: left;
+  width: 100%;
+}
+
+.workspace__bridge-toggle:hover {
+  background: var(--office-accent);
+}
+
+.workspace__bridge-toggle:focus-visible,
+.workspace__bridge-btn:focus-visible,
+.workspace__bridge-tab:focus-visible,
+.workspace__bridge-textarea:focus-visible,
+.workspace__bridge-pre:focus-visible,
+.workspace__bridge-upload:focus-within {
+  outline: var(--office-ring-width) solid var(--office-ring);
+  outline-offset: var(--office-ring-offset-width);
+}
+
+.workspace__bridge-badge {
+  background: var(--office-surface);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-full);
+  color: var(--office-surface-foreground);
+  flex: 0 0 auto;
+  font-size: var(--office-text-xs);
+  font-weight: 600;
+  line-height: var(--office-leading-xs);
+  padding: 0.125rem 0.5rem;
+  white-space: nowrap;
+}
+
+.workspace__bridge-badge--active {
+  background: var(--office-primary);
+  border-color: var(--office-primary);
+  color: var(--office-primary-foreground);
+}
+
+.workspace__bridge-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.workspace__bridge-section {
+  border-top: var(--office-border-width) solid var(--office-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding-top: 0.625rem;
+}
+
+.workspace__bridge-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  justify-content: space-between;
+}
+
+.workspace__bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.workspace__bridge-label {
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
+  font-weight: 600;
+  line-height: var(--office-leading-xs);
+}
+
+.workspace__bridge-hint {
+  color: var(--office-surface-foreground);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+}
+
+.workspace__bridge-upload {
+  background: var(--office-background);
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--office-text-xs);
+  font-weight: 500;
+  line-height: var(--office-leading-xs);
+  padding: 0.25rem 0.5rem;
+  position: relative;
+}
+
+.workspace__bridge-upload:hover {
+  background: var(--office-accent);
+}
+
+.workspace__bridge-upload input {
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.workspace__bridge-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.workspace__bridge-session-item {
+  align-items: center;
+  background: var(--office-surface);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.375rem 0.5rem;
+}
+
+.workspace__bridge-session-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.workspace__bridge-session-title {
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
+  font-weight: 600;
+  line-height: var(--office-leading-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace__bridge-session-sub {
+  color: var(--office-surface-foreground);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+}
+
+.workspace__bridge-tabs {
+  background: var(--office-surface);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  padding: 0.125rem;
+}
+
+.workspace__bridge-tab {
+  background: transparent;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  color: var(--office-surface-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--office-text-xs);
+  font-weight: 500;
+  line-height: var(--office-leading-xs);
+  padding: 0.25rem 0.45rem;
+}
+
+.workspace__bridge-tab--active {
+  background: var(--office-primary);
+  color: var(--office-primary-foreground);
+  font-weight: 600;
+}
+
+.workspace__bridge-btn {
+  background: var(--office-background);
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--office-text-xs);
+  font-weight: 500;
+  line-height: var(--office-leading-xs);
+  padding: 0.375rem 0.625rem;
+}
+
+.workspace__bridge-btn:hover:not(:disabled) {
+  background: var(--office-accent);
+}
+
+.workspace__bridge-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.workspace__bridge-btn--xs {
+  padding: 0.1875rem 0.45rem;
+}
+
+.workspace__bridge-btn--primary {
+  background: var(--office-primary);
+  border-color: var(--office-primary);
+  color: var(--office-primary-foreground);
+}
+
+.workspace__bridge-btn--primary:hover:not(:disabled) {
+  background: var(--office-primary);
+  opacity: 0.92;
+}
+
+.workspace__bridge-textarea {
+  background: var(--office-background);
+  border: var(--office-border-width) solid var(--office-input);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+  padding: 0.375rem 0.5rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.workspace__bridge-pre {
+  background: var(--office-code);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-code-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+  margin: 0;
+  max-height: 11rem;
+  overflow: auto;
+  padding: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.workspace__bridge-switch {
+  align-items: center;
+  color: var(--office-foreground);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--office-text-xs);
+  gap: 0.5rem;
+  line-height: var(--office-leading-xs);
+}
+
+.workspace__bridge-switch input {
+  accent-color: var(--office-primary);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.workspace__bridge-switch code {
+  background: var(--office-code);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-code-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+  padding: 0 0.25rem;
 }
 
 @media (max-width: 1080px) {

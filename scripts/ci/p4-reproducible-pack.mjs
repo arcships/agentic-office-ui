@@ -38,6 +38,7 @@ const packageDirectories = [
   "packages/vue-pptx",
   "packages/ofd-core",
   "packages/vue-ofd",
+  "packages/office-agent",
 ];
 const generatedDirectoryNames = new Set(["node_modules", "dist", "output"]);
 const preservedGeneratedDirectories = new Set(["packages/duke-sheets-wasm/dist"]);

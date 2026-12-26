@@ -23,6 +23,7 @@ const publicPackages = [
   "vue-pptx",
   "ofd-core",
   "vue-ofd",
+  "office-agent",
 ];
 const failures = [];
 

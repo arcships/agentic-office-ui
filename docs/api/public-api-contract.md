@@ -1,8 +1,8 @@
-# 十一个公开包的接口合同
+# 十二个公开包的接口合同
 
-本文登记 `@arcships/office-interaction`、`@arcships/docx-core`、`@arcships/xlsx-core`、`@arcships/pptx-core`、`@arcships/ofd-core`、`@arcships/vue-docx`、`@arcships/vue-xlsx`、`@arcships/vue-pptx`、`@arcships/vue-ofd`、`@arcships/vue-pdf` 和 `@arcships/vue-ui` 的公开入口、推荐用法、事件、错误与兼容期限。
+本文登记 `@arcships/office-interaction`、`@arcships/office-agent`、`@arcships/docx-core`、`@arcships/xlsx-core`、`@arcships/pptx-core`、`@arcships/ofd-core`、`@arcships/vue-docx`、`@arcships/vue-xlsx`、`@arcships/vue-pptx`、`@arcships/vue-ofd`、`@arcships/vue-pdf` 和 `@arcships/vue-ui` 的公开入口、推荐用法、事件、错误与兼容期限。
 
-当前十一个公开包的源码候选版本统一为 `0.10.0`。`@arcships/office-interaction` 提供跨格式引用、选择事件、运行时校验和纯函数；DOCX、XLSX、PPTX、PDF 与 OFD 已接入统一格式与编辑会话合同。已有公开搜索、原始选择、对象点击和缩放合同保持向后兼容。源码中的 `@deprecated Since 0.2.0` 继续生效；整个 `0.x` 保留旧入口，最早只能在 `1.0.0` 删除。
+当前十二个公开包的源码候选版本统一为 `0.10.0`。`@arcships/office-interaction` 提供跨格式引用、选择事件、运行时校验和纯函数；`@arcships/office-agent` 提供框架无关的浏览器/Node 统一内存 Agent Runtime、RPC 桥接、LLM 工具适配器及六种浏览器传输层；DOCX、XLSX、PPTX、PDF 与 OFD 已接入统一格式与无头/编辑会话合同。已有公开搜索、原始选择、对象点击和缩放合同保持向后兼容。源码中的 `@deprecated Since 0.2.0` 继续生效；整个 `0.x` 保留旧入口，最早只能在 `1.0.0` 删除。
 
 ## 1. 适用规则
 
@@ -15,7 +15,7 @@
 
 ## 2. 精确导出路径
 
-下表与十一个包当前 `package.json` 的 `exports` 一一对应。未列出的深层路径必须由 Node 返回 `ERR_PACKAGE_PATH_NOT_EXPORTED`。
+下表与十二个包当前 `package.json` 的 `exports` 一一对应。未列出的深层路径必须由 Node 返回 `ERR_PACKAGE_PATH_NOT_EXPORTED`。
 
 | 包 | 公开路径 | 类型文件 | 运行文件或资源 |
 |---|---|---|---|
@@ -46,6 +46,7 @@
 |  | `./webgl` | `./dist/optional/webgl.d.ts` | `./dist/webgl.js` |
 |  | `./style.css` | 不适用 | `./dist/style.css` |
 | `@arcships/vue-pdf` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
+|  | `./headless` | `./dist/headless.d.ts` | `./dist/headless.js` |
 |  | `./assets/pdfium.wasm` | 不适用 | `./dist/pdfium.wasm` |
 |  | `./style.css` | 不适用 | `./dist/style.css` |
 | `@arcships/vue-ui` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
@@ -60,9 +61,14 @@
 |  | `./style.css` | 不适用 | `./dist/style.css` |
 | `@arcships/ofd-core` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./core` | `./dist/core.d.ts` | `./dist/core.js` |
+|  | `./agent` | `./dist/agent.d.ts` | `./dist/agent.js` |
 |  | `./package.json` | 不适用 | `./package.json` |
 | `@arcships/vue-ofd` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./style.css` | 不适用 | `./dist/style.css` |
+| `@arcships/office-agent` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
+|  | `./protocol` | `./dist/protocol.d.ts` | `./dist/protocol.js` |
+|  | `./transports` | `./dist/transports.d.ts` | `./dist/transports.js` |
+|  | `./package.json` | 不适用 | `./package.json` |
 
 Worker 和 WASM 必须来自安装后的真实包。消费项目不得从 demo 公共目录复制这些文件，也不得通过工作区源码别名绕过 `exports`。
 
@@ -511,8 +517,8 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
 
 每次改变公开接口或发布资源时至少检查：
 
-1. 从当前源码构建，并对十一个公开包执行真实 `npm pack`。
-2. 在工作区外只安装生成的十一个压缩包，不使用源码别名，不复制 demo 中的 Worker/WASM。
+1. 从当前源码构建，并对十二个公开包执行真实 `npm pack`。
+2. 在工作区外只安装生成的十二个压缩包，不使用源码别名，不复制 demo 中的 Worker/WASM。
 3. 检查本页列出的所有 `exports` 都能解析，未列出的代表性深层路径都被拒绝。
 4. 检查根入口、`./core`、`./runtime`、`./wasm-url`、四个 `style.css`、两个独立 Worker 资源、三个 WASM，以及 PDF 包内生成的 Worker 代码。
 5. 检查生成的 `.d.ts` 保留本页登记的 `@deprecated`，并且公开声明不引用私有 `@arcships/office-runtime` 或不受支持的深层路径。
@@ -540,3 +546,14 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
 - **`@arcships/office-interaction`**：`OfficeFormat` 扩展至 `"docx" | "xlsx" | "pptx" | "pdf" | "ofd"`；`OfficeEditableSessionState` 新增可选只读字段 `sourceFormat`、`defaultExportFormat`、`isConvertedFromLegacy`；新增 `common.legacyConversion` 与 `common.formatErrors` 国际化键。
 - **`@arcships/ofd-core`**：纯 TS/浏览器 GB/T 33190-2016 OFD 解析器（`parseOfdBytes`）、模板页/CTM/Clip/`CGTransform`/`CustomTags`/大纲/附件/签章元数据（`structural-only`）、无签章原位编辑模型（`createOfdDocumentModel`）、增量/重写导出（`exportOfdBytes`）与标准 PDF 转换（`exportOfdAsPdf`）。
 - **`@arcships/vue-ofd`**：导出 `OfdViewer`、`OfdEditor`、`OfdPageCanvas`、`createOfdAgentSession`、`useOfdAgentSession`（实现 `OfficeEditableSession<"ofd">`）、`provideOfdMessages` 及 `ofd-core` 常用函数重导出。
+
+## 10. 统一无头 Agent Runtime 与浏览器桥接（`@arcships/office-agent`）
+
+本节登记第 12 个公开包 `@arcships/office-agent` 及其依赖的两个新增零 Vue 子入口：
+
+- **`@arcships/ofd-core/agent`**：纯 TS/浏览器无头 OFD Agent 会话子入口（零 `vue` 依赖），导出 `createOfdAgentSession`（同步兼容）与 `openOfdAgentSession`（支持 `Blob` / `ArrayBuffer` / `Uint8Array` / `OfdDocument` / `OfdEditableModel`），内置按会话串行队列、`expectedRevision` 乐观并发检查（`REVISION_CONFLICT`）、`dispose()` / `[Symbol.asyncDispose]` 保护（`SESSION_DISPOSED`），默认保留 GB/T 38540 增量保签导出。`@arcships/vue-ofd` 继续重导出以保持向后兼容。
+- **`@arcships/vue-pdf/headless`**：零 `vue` 依赖的无头 PDF Agent 会话子入口，导出 `createHeadlessPdfAgentSession`、`createPdfAgentSession`、`createPdfRenderRuntime`、`PDF_AGENT_TOOLS`、`bundledPdfiumWasmUrl`、`validatePdfAgentToolCall`、`disposeSharedPdfiumEngines` 及其类型；通过多入口 ES 构建复用根 `dist/pdfium.wasm`，无 `<canvas>` DOM 依赖且不引入 `vue` 运行时 chunk。
+- **`@arcships/office-agent`**：零新增第三方依赖（仅依赖 `@arcships/office-interaction`，五个格式包均为可选 peerDependency，内部格式嗅探私有打包且不泄漏 `@arcships/office-runtime`）：
+  - 根入口 `.`：`createOfficeAgentRuntime`、`openOfficeSession`、`createOfficeAgentBridge`、`toOpenAITools`、`toAnthropicTools`、`toGeminiTools`、`dispatchLlmToolCall`，以及协议与传输层常用函数重导出。支持按 50+ 格式 magic-first 路由懒加载无头会话、通过 `attach()` / `detach()` 接管活跃 UI 会话、策略守卫（`readOnly`、`allowedTools`、`deniedTools`、`forceMode`、`onBeforeMutate`）、按会话串行队列、`expectedRevision` 冲突检测和生命周期事件。
+  - `./protocol`：JSON-RPC 2.0 请求/响应/错误与 MCP 类型（`McpJsonRpcRequest`、`McpJsonRpcResponse`、`McpToolDefinition`、`McpResource`）、`OfficeAgentRpcMethod`、`OfficeAgentPolicy`、`OfficeAgentEvent`、`OfficeSessionSummary`，以及跨平台纯 TS `bytesToBase64` / `base64ToBytes`。
+  - `./transports`：六种浏览器/同源传输层——`createMcpHandler`、`registerWebMcpTools`（特征探测 `navigator.modelContext`）、`connectWebSocketBridge`、`attachWindowMessageBridge`（严格 `allowedOrigins` 校验）、`attachMessagePortBridge` / `createMessagePortClient`（`Transferable` 零拷贝二进制传输）、`attachBroadcastChannelBridge` / `createBroadcastChannelClient`、`mountGlobalBridge`（默认关闭、显式 opt-in 挂载 `window.__AGENTIC_OFFICE__`，卸载时自动清理）。
