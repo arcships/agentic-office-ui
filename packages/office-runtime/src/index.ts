@@ -15,14 +15,26 @@ export {
   detectOoxmlSourceFormat,
   detectSourceFormat,
   isMacroEnabledOfficeFormat,
+  validateAndDetectSourceFormat,
 } from "./source-format";
 export type {
   DetectSourceFormatInput,
   OfficeSourceFamily,
   OfficeSourceFormat,
   OoxmlSourceFormat,
+  OpenDocumentTextSourceFormat,
   SourceFormatDetection,
 } from "./source-format";
+export {
+  isCfbBytes,
+  openCfb,
+} from "./cfb";
+export type {
+  CfbContainer,
+  CfbDirectoryEntry,
+  CfbEntryType,
+  OpenCfbOptions,
+} from "./cfb";
 export {
   SURFACE_ZOOM_MAX,
   SURFACE_ZOOM_MIN,
