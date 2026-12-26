@@ -21,6 +21,7 @@
       :fit-width="zoom === undefined ? fitWidth : false"
       :fit-mode="zoom === undefined ? fitMode : null"
       :view-mode="viewMode"
+      :spread-auto-fit="spreadAutoFit"
       :show-tracked-changes="showTrackedChanges"
       :revision-display="revisionDisplay"
       :show-comments="showComments"
@@ -172,6 +173,8 @@ const props = withDefaults(
     fitMode?: "width" | "page" | null
     /** Continuous scroll, single page, or two-page spreads. */
     viewMode?: import("../composables/docx-view-mode").DocxViewMode
+    /** Auto-fit two-page spreads at default 100% zoom until the user overrides zoom. */
+    spreadAutoFit?: boolean
     /** `null` follows the controller flag; `false` always hides. */
     showTrackedChanges?: boolean | null
     /** `null` follows the controller; defaults to `balloons`. */
@@ -202,6 +205,7 @@ const props = withDefaults(
     showComments: null,
     fitMode: null,
     viewMode: "continuous",
+    spreadAutoFit: true,
     locale: "en",
     messages: undefined,
   }
