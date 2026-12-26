@@ -296,6 +296,27 @@ test("G4: incremental SHA-256 preservation, rewrite text/redaction export, and P
           Math.abs(vp.height - mmToPt(op.heightMm)) <= 0.5,
           `${id} p${op.pageIndex} PDF heightPt mismatch`,
         )
+
+        // DEF-W1: verify extracted PDF text preserves exact CJK/Unicode characters (0 `?` corruption)
+        const textContent = await pdfPage.getTextContent()
+        const joinedText = textContent.items
+          .map((item) => ("str" in item ? item.str : ""))
+          .join("")
+        assert.equal(
+          joinedText.includes("?"),
+          false,
+          `${id} p${op.pageIndex} PDF text contains '?' replacement corruption: ${joinedText}`,
+        )
+        for (const expectedText of op.texts) {
+          const compactExpected = expectedText.replace(/\s+/gu, "")
+          const compactActual = joinedText.replace(/\s+/gu, "")
+          if (compactExpected.length > 0) {
+            assert.ok(
+              compactActual.includes(compactExpected),
+              `${id} p${op.pageIndex} PDF missing expected Unicode text "${expectedText}" in "${joinedText}"`,
+            )
+          }
+        }
       }
     } finally {
       await loadingTask.destroy()

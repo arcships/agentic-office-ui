@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch } from "vue"
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import {
   formatOfficeMessage,
   saveBytesToLocal,
   type OfficeMessagesOverride,
 } from "@arcships/office-interaction"
 import {
+  MM_TO_PX_96,
   createOfdDocumentModel,
   parseOfdBytes,
   type OfdDocument,
@@ -23,6 +24,8 @@ export interface OfdEditorProps {
   locale?: string
   messages?: OfficeMessagesOverride
   initialZoom?: number
+  fitWidthByDefault?: boolean
+  isDark?: boolean
 }
 
 const props = withDefaults(defineProps<OfdEditorProps>(), {
@@ -31,6 +34,8 @@ const props = withDefaults(defineProps<OfdEditorProps>(), {
   locale: undefined,
   messages: undefined,
   initialZoom: 1,
+  fitWidthByDefault: true,
+  isDark: false,
 })
 
 const emit = defineEmits<{
@@ -50,7 +55,34 @@ const renderTick = ref(0)
 const loadError = ref<string | null>(null)
 const currentPageIndex = ref(0)
 const zoom = ref(props.initialZoom)
+const zoomMode = ref<"fit-width" | "manual">(props.fitWidthByDefault ? "fit-width" : "manual")
+const canvasScrollRef = ref<HTMLElement | null>(null)
 const sidebarOpen = ref(true)
+let resizeObserver: ResizeObserver | null = null
+
+function applyFitWidth(): void {
+  if (zoomMode.value !== "fit-width") return
+  const el = canvasScrollRef.value
+  const page = activePage.value
+  if (!el || !page) return
+  const naturalWidth = page.widthMm * MM_TO_PX_96
+  if (naturalWidth <= 0) return
+  const available = Math.max(120, el.clientWidth - 36)
+  zoom.value = Math.min(2, Math.max(0.3, Math.floor((available / naturalWidth) * 100) / 100))
+}
+
+onMounted(() => {
+  if (typeof ResizeObserver !== "undefined") {
+    resizeObserver = new ResizeObserver(() => applyFitWidth())
+    if (canvasScrollRef.value) resizeObserver.observe(canvasScrollRef.value)
+  }
+  applyFitWidth()
+})
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+})
 const inspectorTab = ref<"annotations" | "proposals" | "seals">("annotations")
 const stampModalOpen = ref(false)
 const stampDataUrl = ref("")
@@ -135,6 +167,16 @@ const pageCount = computed(() => doc.value?.pages.length ?? 0)
 const activePage = computed(() => doc.value?.pages[currentPageIndex.value] ?? null)
 const isSigned = computed(() => (doc.value?.seals.length ?? 0) > 0)
 const contentMutated = computed(() => Boolean(doc.value?.contentMutated))
+
+watch(
+  [activePage, canvasScrollRef, sidebarOpen],
+  () => {
+    if (resizeObserver && canvasScrollRef.value) {
+      resizeObserver.observe(canvasScrollRef.value)
+    }
+    requestAnimationFrame(() => applyFitWidth())
+  },
+)
 
 function goToPage(index: number): void {
   if (!doc.value) return
@@ -288,7 +330,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="ofd-shell" data-ofd-component="editor">
+  <div class="ofd-shell" data-ofd-component="editor" :data-office-theme="props.isDark ? 'dark' : 'light'">
     <div class="ofd-toolbar" role="toolbar" :aria-label="m.ofd.toolbar.label">
       <div class="ofd-toolbar-group">
         <button type="button" class="ofd-btn" :class="{ 'ofd-btn--active': sidebarOpen }" @click="sidebarOpen = !sidebarOpen">
@@ -368,7 +410,7 @@ defineExpose({
         </button>
       </aside>
 
-      <main class="ofd-canvas-scroll">
+      <main ref="canvasScrollRef" class="ofd-canvas-scroll">
         <div v-if="activePage" class="ofd-page-frame">
           <OfdPageCanvas
             :doc="doc"

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch } from "vue"
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import {
   formatOfficeMessage,
   saveBytesToLocal,
   type OfficeMessagesOverride,
 } from "@arcships/office-interaction"
 import {
+  MM_TO_PX_96,
   exportOfdAsPdf,
   exportOfdBytes,
   parseOfdBytes,
@@ -22,6 +23,8 @@ export interface OfdViewerProps {
   locale?: string
   messages?: OfficeMessagesOverride
   initialZoom?: number
+  fitWidthByDefault?: boolean
+  isDark?: boolean
   showSidebar?: boolean
   showInspector?: boolean
   defaultInspectorTab?: "seals" | "customTags" | "outlines" | "attachments"
@@ -33,6 +36,8 @@ const props = withDefaults(defineProps<OfdViewerProps>(), {
   locale: undefined,
   messages: undefined,
   initialZoom: 1,
+  fitWidthByDefault: true,
+  isDark: false,
   showSidebar: true,
   showInspector: true,
   defaultInspectorTab: "seals",
@@ -54,11 +59,41 @@ const doc = shallowRef<OfdDocument | null>(null)
 const loadError = ref<string | null>(null)
 const currentPageIndex = ref(0)
 const zoom = ref(props.initialZoom)
+const zoomMode = ref<"fit-width" | "manual">(props.fitWidthByDefault ? "fit-width" : "manual")
+const canvasScrollRef = ref<HTMLElement | null>(null)
 const sidebarOpen = ref(props.showSidebar)
 const inspectorOpen = ref(props.showInspector)
 const inspectorTab = ref<"seals" | "customTags" | "outlines" | "attachments">(props.defaultInspectorTab)
 const searchQuery = ref("")
 const copiedKey = ref<string | null>(null)
+let resizeObserver: ResizeObserver | null = null
+
+function applyFitWidth(): void {
+  if (zoomMode.value !== "fit-width") return
+  const el = canvasScrollRef.value
+  const page = activePage.value
+  if (!el || !page) return
+  const naturalWidth = page.widthMm * MM_TO_PX_96
+  if (naturalWidth <= 0) return
+  const available = Math.max(120, el.clientWidth - 36)
+  const next = Math.min(2, Math.max(0.3, Math.floor((available / naturalWidth) * 100) / 100))
+  zoom.value = next
+}
+
+onMounted(() => {
+  if (typeof ResizeObserver !== "undefined") {
+    resizeObserver = new ResizeObserver(() => {
+      applyFitWidth()
+    })
+    if (canvasScrollRef.value) resizeObserver.observe(canvasScrollRef.value)
+  }
+  applyFitWidth()
+})
+
+onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+})
 
 function loadSource(src: OfdViewerProps["source"]): void {
   loadError.value = null
@@ -102,6 +137,16 @@ const activePage = computed(() => doc.value?.pages[currentPageIndex.value] ?? nu
 const customTagEntries = computed(() => Object.entries(doc.value?.customTags ?? {}))
 const hasSeals = computed(() => (doc.value?.seals.length ?? 0) > 0)
 
+watch(
+  [activePage, canvasScrollRef, sidebarOpen, inspectorOpen],
+  () => {
+    if (resizeObserver && canvasScrollRef.value) {
+      resizeObserver.observe(canvasScrollRef.value)
+    }
+    requestAnimationFrame(() => applyFitWidth())
+  },
+)
+
 function goToPage(index: number): void {
   if (!doc.value) return
   const clamped = Math.max(0, Math.min(doc.value.pages.length - 1, index))
@@ -110,15 +155,23 @@ function goToPage(index: number): void {
 }
 
 function zoomIn(): void {
+  zoomMode.value = "manual"
   zoom.value = Math.min(3, Math.round((zoom.value + 0.15) * 100) / 100)
 }
 
 function zoomOut(): void {
-  zoom.value = Math.max(0.4, Math.round((zoom.value - 0.15) * 100) / 100)
+  zoomMode.value = "manual"
+  zoom.value = Math.max(0.3, Math.round((zoom.value - 0.15) * 100) / 100)
 }
 
 function resetZoom(): void {
+  zoomMode.value = "manual"
   zoom.value = 1
+}
+
+function fitWidth(): void {
+  zoomMode.value = "fit-width"
+  applyFitWidth()
 }
 
 function onOutlineClick(item: OfdOutlineItem): void {
@@ -168,7 +221,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="ofd-shell" data-ofd-component="viewer">
+  <div class="ofd-shell" data-ofd-component="viewer" :data-office-theme="props.isDark ? 'dark' : 'light'">
     <div class="ofd-toolbar" role="toolbar" :aria-label="m.ofd.toolbar.label">
       <div class="ofd-toolbar-group">
         <button
@@ -209,6 +262,15 @@ defineExpose({
           {{ Math.round(zoom * 100) }}%
         </button>
         <button type="button" class="ofd-btn" :aria-label="m.ofd.viewer.zoomIn" @click="zoomIn">+</button>
+        <button
+          type="button"
+          class="ofd-btn"
+          :class="{ 'ofd-btn--active': zoomMode === 'fit-width' }"
+          :aria-label="m.ofd.viewer.fitWidth"
+          @click="fitWidth"
+        >
+          {{ m.ofd.viewer.fitWidth }}
+        </button>
       </div>
 
       <input
@@ -276,7 +338,7 @@ defineExpose({
         </button>
       </aside>
 
-      <main class="ofd-canvas-scroll">
+      <main ref="canvasScrollRef" class="ofd-canvas-scroll">
         <div v-if="activePage" class="ofd-page-frame">
           <OfdPageCanvas
             :doc="doc"
