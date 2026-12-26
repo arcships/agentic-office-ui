@@ -273,8 +273,13 @@ function toPdfExportFileName(fileName: string): string {
 }
 
 function rawFileNameFromUrl(rawUrl: string): string {
-  const url = new URL(rawUrl)
-  const lastSegment = url.pathname.split("/").filter(Boolean).pop()
+  let pathname: string
+  try {
+    pathname = new URL(rawUrl).pathname
+  } catch {
+    pathname = rawUrl.split("#", 1)[0]?.split("?", 1)[0] ?? rawUrl
+  }
+  const lastSegment = pathname.split("/").filter(Boolean).pop()
   let decoded = lastSegment || "document.pdf"
   try { decoded = decodeURIComponent(decoded) } catch { /* Keep safe escaped text. */ }
   return decoded

@@ -1,7 +1,8 @@
 import { unzipSync, type UnzipFileInfo } from "fflate"
-import { OfficeLoadError, type OfficeSourceKind } from "@arcships/office-runtime"
+import { OfficeLoadError } from "@arcships/office-runtime"
 
 export type IworkSourceFormat = "pages" | "numbers" | "key"
+export type IworkSourceKind = "file" | "bytes" | "url"
 
 export const IWORK_PREVIEW_PDF_ENTRY = "QuickLook/Preview.pdf"
 
@@ -22,7 +23,7 @@ export interface IworkPreviewExtractOptions {
   /** Hint from filename extension or container detection. */
   fileName?: string
   detectedFormat?: string
-  sourceKind?: OfficeSourceKind
+  sourceKind?: IworkSourceKind
   url?: string
   /** Maximum permitted decompressed size for `QuickLook/Preview.pdf`. */
   maxSingleEntryBytes?: number
