@@ -9,6 +9,7 @@ import { SCHEMA_BUILDER_CONTEXT, type SchemaBuilderRowContext } from "./schema-b
 import SchemaBuilderTable from "./SchemaBuilderTable.vue"
 import SchemaJsonView from "./SchemaJsonView.vue"
 import { HugeIcon } from "./HugeIcon"
+import { useOfficeTheme } from "../composables/office-theme"
 import { useOfficeUiMessages } from "../i18n"
 import {
   createSchemaBuilderField,
@@ -74,7 +75,11 @@ const issuesByField = computed(() => {
   }
   return map
 })
+const officeTheme = useOfficeTheme()
 const documentTheme = computed<"light" | "dark">(() => {
+  if (officeTheme.isDark.value) return "dark"
+  const scoped = rootRef.value?.closest?.("[data-office-theme]")
+  if (scoped?.getAttribute("data-office-theme") === "dark") return "dark"
   if (typeof document === "undefined") return "light"
   return document.documentElement.classList.contains("dark")
     || document.documentElement.dataset.officeTheme === "dark"

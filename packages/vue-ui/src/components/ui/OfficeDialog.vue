@@ -12,7 +12,10 @@ import {
   DialogTrigger,
   VisuallyHidden,
 } from "reka-ui"
-import { useOfficePortalTarget } from "../../composables/office-portal"
+import {
+  useOfficePortalTarget,
+  useOfficePortalTheme,
+} from "../../composables/office-portal"
 import OfficeIcon from "../OfficeIcon.vue"
 import { useOfficeUiLabels } from "./labels"
 import { officeClass, type OfficeOverlaySize } from "./types"
@@ -68,6 +71,7 @@ const emit = defineEmits<{
 }>()
 
 const portalTarget = useOfficePortalTarget()
+const { portalTheme, portalDensity, refreshPortalTheme } = useOfficePortalTheme()
 
 const labels = useOfficeUiLabels()
 const resolvedCloseLabel = computed(() => props.closeLabel ?? labels.value.close)
@@ -95,7 +99,7 @@ function onPointerDownOutside(event: Event) {
   <DialogRoot
     :open="props.open"
     :modal="props.modal"
-    @update:open="emit('update:open', $event)"
+    @update:open="refreshPortalTheme(); emit('update:open', $event)"
   >
     <DialogTrigger
       v-if="$slots.trigger"
@@ -108,11 +112,15 @@ function onPointerDownOutside(event: Event) {
     <DialogPortal :to="portalTarget ?? undefined">
       <DialogOverlay
         class="office-ui office-overlay__backdrop"
+        :data-office-theme="portalTheme"
+        :data-office-density="portalDensity"
         data-slot="dialog-overlay"
       />
       <DialogContent
         :class="contentClasses"
         :data-testid="props.contentTestId"
+        :data-office-theme="portalTheme"
+        :data-office-density="portalDensity"
         v-bind="props.contentData"
         data-slot="dialog-content"
         @escape-key-down="onEscapeKeyDown"

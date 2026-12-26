@@ -109,7 +109,7 @@ function selectItemType(type: SchemaBuilderArrayItemType): void {
         class="sb-type-trigger"
         :class="{ 'sb-type-trigger--item': props.item }"
         :disabled="props.readOnly"
-        :aria-label="props.item ? copy.arrayItemType : copy.fieldType"
+        :aria-label="`${badgeLabel}, ${props.item ? copy.arrayItemType : copy.fieldType}`"
         :data-testid="props.item ? 'schema-type-item-trigger' : 'schema-type-trigger'"
       >
         <SchemaBuilderTypeBadge :type="badgeType" :label="badgeLabel" />

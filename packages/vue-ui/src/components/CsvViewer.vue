@@ -44,6 +44,7 @@ import OfficeSelect from "./ui/OfficeSelect.vue"
 import OfficeButton from "./ui/OfficeButton.vue"
 import OfficeDropdownMenu from "./ui/OfficeDropdownMenu.vue"
 import { officeClass, toCssLength } from "./ui/types"
+import OfficeErrorState from "./chrome/OfficeErrorState.vue"
 import OfficeToolbar from "./chrome/OfficeToolbar.vue"
 import OfficeToolbarGroup from "./chrome/OfficeToolbarGroup.vue"
 import OfficeToolbarSeparator from "./chrome/OfficeToolbarSeparator.vue"
@@ -1003,7 +1004,13 @@ defineExpose({
         v-else-if="status === 'error'"
         class="office-csv-viewer__error"
         data-testid="csv-error"
-      >{{ errorMessage }}</div>
+      >
+        <OfficeErrorState
+          :description="errorMessage"
+          :show-retry="Boolean(lastLoad)"
+          @retry="retryLastLoad"
+        />
+      </div>
       <div
         v-else-if="status === 'empty'"
         class="office-csv-viewer__empty"
