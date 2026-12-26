@@ -164,7 +164,7 @@ function showLoading() {
         </header>
 
         <section class="demo-section" data-testid="section-button">
-          <h3>Button / IconButton</h3>
+          <h2>Button / IconButton</h2>
           <div class="row" data-testid="button-variants">
             <OfficeButton variant="default" data-testid="button-default">Default</OfficeButton>
             <OfficeButton variant="secondary">Secondary</OfficeButton>
@@ -192,7 +192,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-input">
-          <h3>Input / Textarea</h3>
+          <h2>Input / Textarea</h2>
           <div class="grid">
             <OfficeInput
               v-model="inputValue"
@@ -220,7 +220,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-select">
-          <h3>Select</h3>
+          <h2>Select</h2>
           <div class="grid">
             <OfficeSelect
               id="gallery-select"
@@ -250,7 +250,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-menu">
-          <h3>DropdownMenu / ContextMenu</h3>
+          <h2>DropdownMenu / ContextMenu</h2>
           <div class="row">
             <OfficeDropdownMenu
               v-model:open="dropdownOpen"
@@ -276,7 +276,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-overlay">
-          <h3>Dialog / Sheet / Popover / Tooltip</h3>
+          <h2>Dialog / Sheet / Popover / Tooltip</h2>
           <div class="row">
             <OfficeDialog
               v-model:open="dialogOpen"
@@ -324,7 +324,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-navigation">
-          <h3>Tabs / Toggle / Badge</h3>
+          <h2>Tabs / Toggle / Badge</h2>
           <OfficeTabs v-model="tabValue" :tabs="tabs" data-testid="tabs">
             <template #panel-preview>
               <p class="muted">The document preview is rendered from the worker output.</p>
@@ -348,7 +348,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-display">
-          <h3>Card / Separator / Skeleton / Spinner / ScrollArea</h3>
+          <h2>Card / Separator / Skeleton / Spinner / ScrollArea</h2>
           <div class="display-grid">
             <OfficeCard
               title="Quarterly report"
@@ -384,7 +384,7 @@ function showLoading() {
         </section>
 
         <section class="demo-section" data-testid="section-toast">
-          <h3>Toast</h3>
+          <h2>Toast</h2>
           <div class="row">
             <OfficeButton variant="outline" @click="showSuccess">Show success</OfficeButton>
             <OfficeButton variant="outline" @click="showError">Show error</OfficeButton>
@@ -458,7 +458,7 @@ h1 {
   background: var(--office-card);
 }
 
-.demo-section h3 {
+.demo-section h2 {
   margin: 0;
   font-size: var(--office-text-sm);
   font-weight: 600;

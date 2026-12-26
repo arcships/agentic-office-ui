@@ -87,7 +87,7 @@
     </section>
 
     <section class="panel">
-      <h3>公开诊断</h3>
+      <h2>公开诊断</h2>
       <pre data-testid="runtime-limits-diagnostics">{{ JSON.stringify(diagnostics, null, 2) }}</pre>
     </section>
   </main>
@@ -371,6 +371,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .page { width: 100%; min-width: 0; max-width: 1100px; margin: 0 auto; padding: 24px; }
 h1 { font-size: 1.5em; }
+h2 { font-size: 1.17em; }
 .panel { display: grid; gap: 8px; margin: 12px 0; min-width: 0; }
 .panel label { display: grid; gap: 4px; }
 .panel :is(textarea, select, button, input) { font: inherit; padding: 6px; }

@@ -12,7 +12,7 @@
         :data-runtime-id="runtimeAId"
         :data-input-limit="ISOLATION_SUCCESS_LIMIT_BYTES"
       >
-        <h3>Runtime A</h3>
+        <h2>Runtime A</h2>
         <div data-testid="runtime-a-status" :data-state="stateA">{{ stateA }}</div>
         <code data-testid="runtime-a-wasm">{{ wasmUrlA }}</code>
         <code data-testid="runtime-a-input-limit">maxInputBytes={{ ISOLATION_SUCCESS_LIMIT_BYTES }}</code>
@@ -46,7 +46,7 @@
         :data-input-limit="ISOLATION_REJECT_LIMIT_BYTES"
         :data-demo-rejection="isExpectedLimitRejection ? 'input-size' : ''"
       >
-        <h3>Runtime B</h3>
+        <h2>Runtime B</h2>
         <div data-testid="runtime-b-status" :data-state="stateB">{{ stateB }}</div>
         <code data-testid="runtime-b-wasm">{{ wasmUrlB }}</code>
         <code data-testid="runtime-b-input-limit">maxInputBytes={{ ISOLATION_REJECT_LIMIT_BYTES }}</code>
@@ -189,6 +189,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .page { width: 100%; min-width: 0; padding: 24px; max-width: 1440px; margin: 0 auto; }
 h1 { font-size: 1.5em; }
+h2 { font-size: 1.17em; }
 .runtime-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
 section { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .runtime-viewer { width: 100%; min-width: 0; min-height: 460px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); }

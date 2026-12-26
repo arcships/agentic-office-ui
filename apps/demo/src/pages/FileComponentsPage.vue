@@ -144,12 +144,12 @@ onMounted(seedStories)
 
       <section class="story-section" data-testid="section-upload">
         <div class="section-heading">
-          <h3>FileUpload</h3>
+          <h2>FileUpload</h2>
           <p>Default, drag, file list and rejected states.</p>
         </div>
         <div class="upload-grid">
           <article class="story-card" data-testid="story-upload-default">
-            <h4>Default</h4>
+            <h3>Default</h3>
             <FileUpload
               ref="defaultRef"
               accept=".pdf,.docx,.png"
@@ -167,7 +167,7 @@ onMounted(seedStories)
           </article>
 
           <article class="story-card" data-testid="story-upload-drag">
-            <h4>Dragging</h4>
+            <h3>Dragging</h3>
             <FileUpload
               ref="dragRef"
               accept=".pdf,.png"
@@ -187,7 +187,7 @@ onMounted(seedStories)
           </article>
 
           <article class="story-card" data-testid="story-upload-list">
-            <h4>File list / Ready</h4>
+            <h3>File list / Ready</h3>
             <FileUpload
               ref="listRef"
               accept=".pdf,.docx,.png"
@@ -197,7 +197,7 @@ onMounted(seedStories)
           </article>
 
           <article class="story-card" data-testid="story-upload-error">
-            <h4>Rejected</h4>
+            <h3>Rejected</h3>
             <FileUpload
               ref="errorRef"
               accept=".pdf,.docx,.png"
@@ -210,7 +210,7 @@ onMounted(seedStories)
           </article>
 
           <article class="story-card" data-testid="story-upload-opt-out">
-            <h4>Host-managed list (opt-out)</h4>
+            <h3>Host-managed list (opt-out)</h3>
             <FileUpload
               accept=".pdf,.docx,.png"
               :show-file-list="false"
@@ -228,7 +228,7 @@ onMounted(seedStories)
 
       <section class="story-section" data-testid="section-thumbnail">
         <div class="section-heading">
-          <h3>FileThumbnail</h3>
+          <h2>FileThumbnail</h2>
           <p>
             Square and custom aspect-ratio preview cards with blur-in,
             loading, error and file-type glyph layers.
@@ -236,14 +236,14 @@ onMounted(seedStories)
         </div>
         <div class="thumbnail-grid">
           <article class="story-card thumbnail-story" data-testid="story-thumbnail-empty">
-            <h4>Empty fallback</h4>
+            <h3>Empty fallback</h3>
             <FileThumbnail
               :file="{ name: 'quarterly-report.pdf', type: 'application/pdf' }"
               :size="96"
             />
           </article>
           <article class="story-card thumbnail-story" data-testid="story-thumbnail-image">
-            <h4>Image blur-in</h4>
+            <h3>Image blur-in</h3>
             <FileThumbnail
               :file="{ name: 'contract-page.png', type: 'image/png' }"
               :size="96"
@@ -251,7 +251,7 @@ onMounted(seedStories)
             />
           </article>
           <article class="story-card thumbnail-story" data-testid="story-thumbnail-loading">
-            <h4>Loading overlay</h4>
+            <h3>Loading overlay</h3>
             <FileThumbnail
               :file="{ name: 'loading.pdf', type: 'application/pdf' }"
               :size="96"
@@ -259,7 +259,7 @@ onMounted(seedStories)
             />
           </article>
           <article class="story-card thumbnail-story" data-testid="story-thumbnail-error">
-            <h4>Error + type glyph</h4>
+            <h3>Error + type glyph</h3>
             <FileThumbnail
               :file="{ name: 'financial-model.xlsx', type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }"
               :size="96"
@@ -268,7 +268,7 @@ onMounted(seedStories)
             />
           </article>
           <article class="story-card thumbnail-story" data-testid="story-thumbnail-aspect">
-            <h4>16:9 preview</h4>
+            <h3>16:9 preview</h3>
             <FileThumbnail
               :file="{ name: 'contract-page.png', type: 'image/png' }"
               :size="160"
@@ -277,7 +277,7 @@ onMounted(seedStories)
             />
           </article>
           <article class="story-card thumbnail-story" data-testid="story-thumbnail-long">
-            <h4>Long name</h4>
+            <h3>Long name</h3>
             <FileThumbnail
               :file="{ name: longName, type: 'application/pdf' }"
               :size="120"
@@ -290,7 +290,7 @@ onMounted(seedStories)
 
       <section class="story-section seam" data-testid="document-sidebar-seam">
         <div>
-          <h3>DocumentViewerSidebar integration seam</h3>
+          <h2>DocumentViewerSidebar integration seam</h2>
           <p>
             The canonical <code>DocumentViewerSidebar</code> is delivered by
             issue #158 at
@@ -377,8 +377,8 @@ h1 {
 .section-heading {
   margin-bottom: 14px;
 }
-.section-heading h3,
-.seam h3 {
+.section-heading h2,
+.seam h2 {
   margin: 0 0 4px;
   font-size: 1rem;
 }
@@ -394,7 +394,7 @@ h1 {
   border-radius: var(--office-radius-xl);
   background: var(--office-card);
 }
-.story-card h4 {
+.story-card h3 {
   margin: 0 0 12px;
   font-size: var(--office-text-sm);
   font-weight: 600;

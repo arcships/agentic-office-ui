@@ -24,7 +24,7 @@
     </div>
 
     <div class="policy-panel" data-testid="pdf-runtime-config">
-      <h3>公开来源规则</h3>
+      <h2>公开来源规则</h2>
       <label>
         PDF 地址
         <input v-model="urlDraft" data-testid="pdf-url-input" inputmode="url" />
@@ -103,7 +103,7 @@
     </div>
 
     <div class="diagnostics" data-testid="pdf-diagnostics" aria-live="polite">
-      <h3>公开诊断</h3>
+      <h2>公开诊断</h2>
       <ol>
         <li
           v-for="entry in diagnostics"
@@ -287,7 +287,7 @@ h1 { margin-bottom: 4px; font-size: 1.5em; }
 .controls input, .controls select, .controls button, .policy-panel input, .policy-panel button { min-height: 36px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
 .controls button, .policy-panel button { cursor: pointer; }
 .policy-panel { align-items: end; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
-.policy-panel h3 { flex-basis: 100%; margin: 0; font-size: 14px; }
+.policy-panel h2 { flex-basis: 100%; margin: 0; font-size: 14px; }
 .policy-panel input:not([type="checkbox"]) { min-width: 180px; }
 .policy-panel .checkbox-label { flex-direction: row; align-items: center; min-height: 36px; }
 .policy-panel .checkbox-label input { min-height: auto; }
@@ -316,6 +316,6 @@ h1 { margin-bottom: 4px; font-size: 1.5em; }
 .viewer-container :deep(.pdf-viewer-region) { height: 560px; }
 .empty { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted-foreground); }
 .diagnostics { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13px; }
-.diagnostics h3 { margin: 0 0 8px; }
+.diagnostics h2 { margin: 0 0 8px; font-size: 1.17em; }
 .diagnostics ol { margin: 0; padding-left: 20px; }
 </style>

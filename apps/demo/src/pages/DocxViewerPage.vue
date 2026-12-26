@@ -129,7 +129,7 @@
         <button data-testid="apply-docx-runtime" type="button" @click="applyRuntimeConfig">应用运行配置</button>
       </fieldset>
       <section class="source-graph" data-testid="docx-source-graph">
-        <h3>源文档图：保留 vs 近似</h3>
+        <h2>源文档图：保留 vs 近似</h2>
         <p v-if="!sourceGraph" data-testid="docx-source-graph-empty" class="source-graph-empty">
           尚未收到源文档图。导入成功后，这里会列出部件字节范围和保留/近似特性。
         </p>
@@ -140,7 +140,7 @@
           </p>
           <div class="source-graph-features">
             <div data-testid="docx-preserved-only-features" data-support="preserved_only">
-              <h4>仅保留（preserved_only）</h4>
+              <h3>仅保留（preserved_only）</h3>
               <ul>
                 <li v-for="feature in preservedOnlyFeatures" :key="`${feature.partName}:${feature.feature}`" :data-feature="feature.feature">
                   <code>{{ feature.feature }}</code> × {{ feature.occurrences }} — {{ feature.partName }}
@@ -149,7 +149,7 @@
               <p v-if="preservedOnlyFeatures.length === 0">无</p>
             </div>
             <div data-testid="docx-approximate-features" data-support="approximate_rendering">
-              <h4>近似渲染（approximate_rendering）</h4>
+              <h3>近似渲染（approximate_rendering）</h3>
               <ul>
                 <li v-for="feature in approximateFeatures" :key="`${feature.partName}:${feature.feature}`" :data-feature="feature.feature">
                   <code>{{ feature.feature }}</code> × {{ feature.occurrences }} — {{ feature.partName }}
@@ -480,8 +480,8 @@ h1 { margin-bottom: 4px; font-size: 1.5em; }
 .runtime-config .checkbox-label { flex-direction: row; align-items: center; }
 .runtime-config .checkbox-label input { padding: 0; }
 .source-graph { margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; }
-.source-graph h3 { margin: 0 0 8px; font-size: 13px; }
-.source-graph h4 { margin: 0 0 4px; font-size: 12px; }
+.source-graph h2 { margin: 0 0 8px; font-size: 13px; }
+.source-graph h3 { margin: 0 0 4px; font-size: 12px; }
 .source-graph ul { margin: 0; padding-left: 18px; }
 .source-graph code { overflow-wrap: anywhere; }
 .source-graph-empty { margin: 0; }

@@ -88,7 +88,7 @@ function onError(error: { code: string }) {
 
       <section class="csv-page__section">
         <div v-if="!bare" class="csv-page__section-heading">
-          <h3>Delimited text with search</h3>
+          <h2>Delimited text with search</h2>
           <p>
             {{ stats }}. Search highlights every visible match and scrolls the
             active result into the virtual window.
@@ -109,7 +109,7 @@ function onError(error: { code: string }) {
 
       <section v-if="!bare" class="csv-page__section">
         <div class="csv-page__section-heading">
-          <h3>Empty / error / loading</h3>
+          <h2>Empty / error / loading</h2>
           <p>
             The viewer reuses <code>OfficeEmptyState</code>,
             <code>OfficeErrorState</code> and <code>OfficeLoadingState</code>.
@@ -118,11 +118,11 @@ function onError(error: { code: string }) {
         </div>
         <div class="csv-page__states">
           <article class="csv-page__state-card">
-            <h4>Empty</h4>
+            <h3>Empty</h3>
             <CsvViewer :height="320" :locale="locale" class="csv-page__viewer" />
           </article>
           <article class="csv-page__state-card">
-            <h4>Parse error</h4>
+            <h3>Parse error</h3>
             <CsvViewer
               :data="brokenText"
               :height="320"
@@ -131,7 +131,7 @@ function onError(error: { code: string }) {
             />
           </article>
           <article class="csv-page__state-card">
-            <h4>Loading</h4>
+            <h3>Loading</h3>
             <CsvViewer
               :data="sampleText"
               :height="320"
@@ -219,7 +219,7 @@ function onError(error: { code: string }) {
   gap: 12px;
   min-width: 0;
 }
-.csv-page__section-heading h3 {
+.csv-page__section-heading h2 {
   margin: 0 0 4px;
   font-size: 17px;
 }
@@ -245,7 +245,7 @@ function onError(error: { code: string }) {
   border-radius: var(--radius-lg);
   background: var(--card);
 }
-.csv-page__state-card h4 {
+.csv-page__state-card h3 {
   margin: 0 0 10px;
   font-size: 13px;
   color: var(--muted-foreground);

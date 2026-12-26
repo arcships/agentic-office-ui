@@ -124,7 +124,7 @@ function reset(): void {
         </div>
 
         <aside v-if="!bare" class="sb-page__panel">
-          <h3>Events</h3>
+          <h2>Events</h2>
           <dl>
             <dt>Last event</dt>
             <dd data-testid="schema-builder-last-event">{{ lastEvent }}</dd>
@@ -223,7 +223,7 @@ function reset(): void {
   color: var(--office-card-foreground);
   padding: 16px;
 }
-.sb-page__panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 650; color: var(--office-card-foreground); }
+.sb-page__panel h2 { margin: 0 0 12px; font-size: 14px; font-weight: 650; color: var(--office-card-foreground); }
 .sb-page__panel dl { display: grid; gap: 4px; margin: 0; }
 .sb-page__panel dt { color: var(--office-muted-foreground); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
 .sb-page__panel dd { margin: 0 0 10px; font-size: 13px; color: var(--office-card-foreground); overflow-wrap: anywhere; }
