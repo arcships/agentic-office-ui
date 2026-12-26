@@ -6,6 +6,7 @@
   >
     <h2 v-if="heading" class="pdf-thumbnails__title">{{ heading }}</h2>
     <div
+      ref="viewportRef"
       class="pdf-thumbnails__viewport"
       role="listbox"
       :aria-label="label"
@@ -67,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from "vue"
+import { computed, nextTick, onMounted, ref, watch } from "vue"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 
 interface PdfThumbnailPageSize {
@@ -122,6 +123,8 @@ const emit = defineEmits<{
   select: [page: number]
 }>()
 
+const viewportRef = ref<HTMLElement | null>(null)
+
 /** Upstream PDF thumbnail geometry (pdf-viewer.tsx). */
 const THUMBNAIL_PAGE_WIDTH = 92
 const IMAGE_PADDING = 8
@@ -163,6 +166,38 @@ function labelFor(page: number): string {
 function altFor(page: number): string {
   return formatOfficeMessage(props.thumbnailAlt, { page: labelFor(page) })
 }
+
+function scrollActiveThumbnailIntoView(page: number): void {
+  const viewport = viewportRef.value
+  if (!viewport) return
+  const meta = layout.value.find((item) => item.page === page)
+  if (!meta) return
+  const itemTop = meta.top
+  const itemBottom = meta.top + meta.wrapperHeight
+  const viewTop = typeof viewport.scrollTop === "number" ? viewport.scrollTop : 0
+  const viewHeight = typeof viewport.clientHeight === "number" ? viewport.clientHeight : 0
+  if (viewHeight <= 0) return
+  if (itemTop >= viewTop && itemBottom <= viewTop + viewHeight) return
+  const targetTop = itemTop < viewTop
+    ? Math.max(0, itemTop - PANE_PADDING_Y)
+    : Math.max(0, itemBottom - viewHeight + PANE_PADDING_Y)
+  if (typeof viewport.scrollTo === "function") {
+    viewport.scrollTo({ top: targetTop, behavior: "auto" })
+  } else {
+    viewport.scrollTop = targetTop
+  }
+}
+
+watch(
+  () => [props.activePage, props.pageCount] as const,
+  ([page]) => {
+    void nextTick(() => scrollActiveThumbnailIntoView(page))
+  },
+)
+
+onMounted(() => {
+  if (props.activePage > 1) scrollActiveThumbnailIntoView(props.activePage)
+})
 </script>
 
 <style scoped>

@@ -773,9 +773,23 @@ const zoomOptions = computed(() => {
   return options
 })
 
+let uploadedObjectUrl: string | undefined
+
+function revokeUploadedObjectUrl(): void {
+  if (!uploadedObjectUrl) return
+  const url = uploadedObjectUrl
+  uploadedObjectUrl = undefined
+  try {
+    URL.revokeObjectURL(url)
+  } catch {
+    // Best-effort revocation.
+  }
+}
+
 watch(
   () => props.src,
   (next) => {
+    revokeUploadedObjectUrl()
     source.value = next ? { kind: "url", url: next } : undefined
     documentState.value = next ? "loading" : "ready"
   },
@@ -834,6 +848,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  revokeUploadedObjectUrl()
   resizeObserver?.disconnect()
   resizeObserver = undefined
   document.removeEventListener("pointerdown", onDocumentPointerDown)
@@ -1028,7 +1043,10 @@ function closeSearch(): void {
 function onFileChange(event: Event): void {
   const file = (event.target as HTMLInputElement | null)?.files?.[0]
   if (!file) return
-  source.value = { kind: "url", url: URL.createObjectURL(file) }
+  const nextUrl = URL.createObjectURL(file)
+  revokeUploadedObjectUrl()
+  uploadedObjectUrl = nextUrl
+  source.value = { kind: "url", url: nextUrl }
   documentState.value = "loading"
   ;(event.target as HTMLInputElement).value = ""
 }

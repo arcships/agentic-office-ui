@@ -1,5 +1,6 @@
 import {
   createPdfiumEngine as createPdfiumWorkerEngine,
+  type FontFallbackConfig,
 } from "@embedpdf/engines/pdfium-worker-engine"
 import { formatOfficeMessage, officeMessagesEn } from "@arcships/office-interaction"
 import {
@@ -15,6 +16,7 @@ import {
   type PdfWidgetAnnoField,
   type PdfWidgetAnnoObject,
 } from "@embedpdf/models"
+import { compositeUnrenderedCjkGlyphs, hasMissingCjkCandidateGlyphs } from "./pdf-cjk-fallback"
 import { pdfIntrinsicRectToCanonical } from "./pdf-coordinate-transform"
 import { mapPdfAnnotationObjects } from "./pdf-annotation"
 import {
@@ -650,6 +652,12 @@ export interface PdfRenderRuntimeConfig {
   onPassword?: PdfPasswordHandler
   /** Maximum password prompts per open attempt. Defaults to 3. */
   maxPasswordAttempts?: number
+  /**
+   * Optional self-hosted/offline font fallback configuration passed to PDFium.
+   * Defaults to `null` (zero external CDN requests); missing CJK glyphs are
+   * composited offline from the local system font stack during rendering.
+   */
+  fontFallback?: FontFallbackConfig | null
 }
 
 /** URL of the PDFium binary emitted beside the public package entry. */
@@ -694,7 +702,7 @@ function toDegrees(rotation: Rotation): PdfRotation {
   }
 }
 
-function createOwnedPdfiumEngine(wasmUrl: string): PdfiumEngine {
+function createOwnedPdfiumEngine(wasmUrl: string, fontFallback: FontFallbackConfig | null = null): PdfiumEngine {
   // The upstream factory creates its PDF and encoder Workers from private Blob
   // URLs but exposes neither URL for revocation. We deliberately leave
   // URL.createObjectURL untouched: patching the global can capture other
@@ -703,7 +711,7 @@ function createOwnedPdfiumEngine(wasmUrl: string): PdfiumEngine {
   // unloaded; Worker termination on dispose still releases their runtimes.
   return createPdfiumWorkerEngine(wasmUrl, {
     encoderPoolSize: 2,
-    fontFallback: null,
+    fontFallback,
   })
 }
 
@@ -762,6 +770,7 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
   private readonly defaultPassword: string | undefined
   private readonly defaultOnPassword: PdfPasswordHandler | undefined
   private readonly maxPasswordAttempts: number
+  private readonly fontFallback: FontFallbackConfig | null
   private engine: PdfiumEngine | undefined
   private readonly documents = new Map<string, PdfDocumentObject>()
   private readonly contentHashRequests = new Map<string, Promise<string>>()
@@ -785,11 +794,12 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
     this.maxPasswordAttempts = config.maxPasswordAttempts !== undefined && Number.isFinite(config.maxPasswordAttempts)
       ? Math.max(1, Math.floor(config.maxPasswordAttempts))
       : 3
+    this.fontFallback = config.fontFallback ?? null
   }
 
   private getEngine(): PdfiumEngine {
     if (this.disposed) throw new Error("PDF runtime has been disposed.")
-    if (!this.engine) this.engine = createOwnedPdfiumEngine(this.wasmUrl)
+    if (!this.engine) this.engine = createOwnedPdfiumEngine(this.wasmUrl, this.fontFallback)
     return this.engine
   }
 
@@ -924,11 +934,12 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       withAnnotations: true,
       withForms: true,
     })
-    return runPdfTask(task, {
+    const blob = await runPdfTask(task, {
       signal: options.signal,
       timeoutMs: this.operationTimeoutMs,
       label: `PDF page ${pageIndex + 1} render`,
     })
+    return this.applyCjkFallback(document, pageInfo, pageIndex, blob, options.rotation, options.signal)
   }
 
   async renderThumbnail(
@@ -955,11 +966,37 @@ class PdfiumRenderRuntime implements PdfRenderRuntime {
       imageType: "image/png",
       withAnnotations: true,
     })
-    return runPdfTask(task, {
+    const blob = await runPdfTask(task, {
       signal: options.signal,
       timeoutMs: this.operationTimeoutMs,
       label: `PDF page ${pageIndex + 1} thumbnail`,
     })
+    return this.applyCjkFallback(document, pageInfo, pageIndex, blob, 0, options.signal)
+  }
+
+  private async applyCjkFallback(
+    document: PdfRenderDocument,
+    pageInfo: PdfRenderPageInfo,
+    pageIndex: number,
+    blob: Blob,
+    userRotation: PdfRotation,
+    signal?: AbortSignal,
+  ): Promise<Blob> {
+    if (signal?.aborted || this.disposed) return blob
+    const engine = this.engine
+    if (!engine || typeof engine.getPageGeometry !== "function" || typeof engine.getTextSlices !== "function") {
+      return blob
+    }
+    try {
+      const layer = await this.getPageTextLayer(document, pageIndex, { signal })
+      if (!hasMissingCjkCandidateGlyphs(layer)) return blob
+      return await compositeUnrenderedCjkGlyphs(blob, pageInfo, layer, {
+        rotation: userRotation,
+        signal,
+      })
+    } catch {
+      return blob
+    }
   }
 
   async getPageContentHash(

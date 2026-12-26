@@ -63,6 +63,17 @@ export {
 } from "./pdf-url-policy"
 export type { PdfLoadErrorMessages } from "./pdf-url-policy"
 export { bundledPdfiumWasmUrl, createPdfRenderRuntime } from "./pdf/pdf-render-runtime"
+export {
+  CJK_GLYPH_PATTERN,
+  OFFLINE_CJK_FONT_STACK,
+  compositeUnrenderedCjkGlyphs,
+  findUnrenderedCjkGlyphs,
+  hasMissingCjkCandidateGlyphs,
+} from "./pdf/pdf-cjk-fallback"
+export type {
+  CompositeCjkFallbackOptions,
+  UnrenderedCjkGlyph,
+} from "./pdf/pdf-cjk-fallback"
 export type { PdfOutlineItem } from "./pdf/pdf-outline"
 export {
   DEFAULT_PDF_MAX_RENDER_PIXELS,
