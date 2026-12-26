@@ -17,7 +17,6 @@ export default defineConfig({
         "@arcships/ofd-core/core",
         "@arcships/office-interaction",
         "@arcships/vue-ui",
-        "@hugeicons/core-free-icons",
       ],
     },
   },
