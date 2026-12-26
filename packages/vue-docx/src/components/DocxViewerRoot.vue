@@ -249,6 +249,12 @@ export interface DocxViewerRootProps {
    * the same way and switching modes can stay on the current page.
    */
   viewMode?: DocxViewMode
+  /**
+   * When `true` (default) in `spread` mode at default 100% zoom, automatically
+   * scales the two-page pair down to fit the measured container width so neither
+   * page clips past the right edge. Set to `false` after an explicit user zoom.
+   */
+  spreadAutoFit?: boolean
   /** `null` follows the controller flag; `false` always hides. */
   showTrackedChanges?: boolean | null
   /**
@@ -315,6 +321,7 @@ const props = withDefaults(
     showComments: null,
     fitMode: null,
     viewMode: "continuous",
+    spreadAutoFit: true,
   }
 )
 
@@ -941,10 +948,28 @@ const fitPageZoom = computed(() => {
   )
 })
 
+const spreadZoomOverridden = ref(false)
+watch(
+  () => props.zoomScale,
+  (next, previous) => {
+    if (viewMode.value === "spread" && previous !== undefined && next !== previous) {
+      spreadZoomOverridden.value = true
+    }
+  },
+)
+
 const zoomFactor = computed(() => {
   if (fitMode.value === "page") return fitPageZoom.value
   if (fitMode.value === "width") return fitZoom.value
   if (props.fitWidth) return fitZoom.value
+  if (
+    viewMode.value === "spread" &&
+    props.spreadAutoFit !== false &&
+    !spreadZoomOverridden.value &&
+    props.zoomScale === 100
+  ) {
+    return Math.min(1, fitZoom.value)
+  }
   return Math.min(2, Math.max(0.5, props.zoomScale / 100))
 })
 
@@ -1696,15 +1721,38 @@ function snapSinglePage(): boolean {
 }
 
 function updateVisibleRange(): void {
-  const visibleIndexes = new Set(normalViewerRows.value.flatMap(row => row.pageIndexes))
-  const entries = visiblePageEntries.value.filter(entry => visibleIndexes.has(entry.pageIndex))
-  if (entries.length === 0) {
+  const layout = viewLayout.value
+  if (pageCount.value === 0 || layout.rows.length === 0) {
     emit("visiblePageRange", { startPageIndex: 0, endPageIndex: -1 })
     return
   }
+  // Never derive the visible page range from `normalViewerRows`: during
+  // initial measurement passes `renderEveryPage` mounts every page at once,
+  // which previously emitted `{ startPageIndex: 0, endPageIndex: 12 }` and
+  // made the viewer report "Page 7 of 13" while showing Page 1.
+  const top = Math.max(0, scrollTop.value)
+  const height = Math.max(0, viewportHeight.value)
+  // At the top of the document, always anchor to Page 1 (even if the viewport
+  // is taller than a short first page).
+  const anchorRowIndex = top <= PAGE_TOP_PADDING
+    ? 0
+    : docxRowIndexAtOffset(layout.rows, top, height)
+  const anchorRow = anchorRowIndex >= 0 ? layout.rows[anchorRowIndex] : layout.rows[0]
+  const indexes = anchorRow?.pageIndexes ?? []
+  if (indexes.length === 0) {
+    emit("visiblePageRange", { startPageIndex: 0, endPageIndex: -1 })
+    return
+  }
+  if (layout.mode === "spread") {
+    emit("visiblePageRange", {
+      startPageIndex: indexes[0],
+      endPageIndex: indexes[indexes.length - 1],
+    })
+    return
+  }
   emit("visiblePageRange", {
-    startPageIndex: entries[0].pageIndex,
-    endPageIndex: entries[entries.length - 1].pageIndex,
+    startPageIndex: indexes[0],
+    endPageIndex: indexes[0],
   })
 }
 
@@ -1761,11 +1809,14 @@ function scrollPageIntoView(pageIndex: number, behavior: ScrollBehavior = "smoot
 watch(
   () => props.viewMode,
   () => {
+    spreadZoomOverridden.value = false
     const container = scrollContainerRef.value
     if (container && viewMode.value === "spread") {
       container.scrollLeft = 0
     }
-    void nextTick(updateVisibleRange)
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => updateVisibleRange())
+    }
   },
 )
 

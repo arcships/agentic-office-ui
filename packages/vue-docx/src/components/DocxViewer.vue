@@ -192,6 +192,7 @@
           :zoom="fitMode === 'none' ? zoomPercent / 100 : undefined"
           :fit-mode="fitMode === 'none' ? null : fitMode"
           :view-mode="effectiveViewMode"
+          :spread-auto-fit="spreadAutoFit"
           :editable="false"
           :show-tracked-changes="effectiveShowTrackedChanges"
           :revision-display="effectiveRevisionDisplay"
@@ -427,6 +428,7 @@ const internalRevisionDisplay = ref<DocxRevisionDisplay>(
   props.defaultRevisionDisplay
 )
 const internalViewMode = ref<DocxViewMode>(normalizeDocxViewMode(props.defaultViewMode))
+const spreadAutoFit = ref(true)
 const internalFitMode = ref<DocxFitMode | "none">(
   normalizeDocxFitMode(props.defaultFitMode) ?? "none"
 )
@@ -529,7 +531,12 @@ watch(() => props.defaultViewMode, (value) => {
 watch(() => props.defaultFitMode, (value) => {
   if (props.fitMode == null) internalFitMode.value = normalizeDocxFitMode(value) ?? "none"
 })
-watch(effectiveViewMode, () => { void nextTick(keepCurrentPageVisible) })
+watch(effectiveViewMode, (nextMode) => {
+  if (nextMode === "spread") {
+    spreadAutoFit.value = true
+  }
+  void nextTick(keepCurrentPageVisible)
+})
 
 watch(
   [
@@ -615,8 +622,9 @@ function onViewerKeyCommand(command: ViewerKeyCommand): boolean {
     case "zoom-out":
       return stepZoom(-1)
     case "zoom-reset":
-      if (fitMode.value === "none" && zoomPercent.value === 100) return false
+      if (fitMode.value === "none" && zoomPercent.value === 100 && !spreadAutoFit.value) return false
       if (fitMode.value !== "none") setFitMode("none")
+      spreadAutoFit.value = false
       zoomPercent.value = 100
       return true
     case "search":
@@ -647,6 +655,7 @@ function stepZoom(direction: 1 | -1): boolean {
   if (next === undefined) return false
   // Zooming by keyboard leaves fit mode, exactly like the toolbar control.
   if (fitMode.value !== "none") setFitMode("none")
+  spreadAutoFit.value = false
   zoomPercent.value = next
   return true
 }
@@ -770,11 +779,13 @@ function setFitMode(mode: DocxFitMode | "none"): void {
 /** Toolbar zoom is the new truth: leaving fit mode applies the chosen factor. */
 function applyToolbarZoom(value: number): void {
   if (fitMode.value !== "none") setFitMode("none")
+  spreadAutoFit.value = false
   zoomPercent.value = value
 }
 
 function onSurfaceZoom(zoom: number): void {
   if (fitMode.value !== "none") setFitMode("none")
+  spreadAutoFit.value = false
   zoomPercent.value = Math.round(zoom * 100)
 }
 

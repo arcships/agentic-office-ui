@@ -375,6 +375,10 @@ test("[P1-2, P1-16, P1-17, P1-19, P1-20, P2] vue-docx SFC guards", () => {
   assert.match(viewerRoot, /class="docx-viewer-root"[\s\S]{0,80}tabindex="0"/, "docx-viewer-root must be keyboard focusable");
   assert.match(viewerRoot, /overflowsViewport\s*\|\|\s*viewMode\.value\s*===\s*"spread"/, "spread mode avoids negative centeringDeltaPx");
   assert.match(viewerRoot, /pageWidth\s*\*\s*2\s*\+\s*SPREAD_COLUMN_GAP/, "fitZoom sizes both spread pages side by side");
+  assert.match(viewerRoot, /spreadAutoFit\s*!==\s*false/, "spread mode auto-fits at default 100% zoom until overridden");
+  assert.match(viewerRoot, /!spreadZoomOverridden\.value/, "spread mode respects explicit user zoom override");
+  assert.match(viewerRoot, /docxRowIndexAtOffset\(layout\.rows,\s*top,\s*height\)/, "updateVisibleRange uses viewport anchor instead of renderEveryPage rows");
+  assert.doesNotMatch(viewerRoot, /normalViewerRows\.value\.flatMap\(row => row\.pageIndexes\)\)\s*\r?\n\s*const entries = visiblePageEntries/, "updateVisibleRange must not derive page counter from renderEveryPage");
 
   const viewer = readFileSync(
     resolve(rootDir, "packages/vue-docx/src/components/DocxViewer.vue"),
@@ -420,4 +424,109 @@ test("[P1-2, P1-16, P1-17, P1-19, P1-20, P2] vue-docx SFC guards", () => {
   );
   assert.match(imgRender, /isHeaderBehindWatermark/, "header watermark gets aspect-preserving washout");
   assert.match(imgRender, /objectFit:\s*isHeaderBehindWatermark\s*\?\s*"contain"\s*:\s*undefined/);
+});
+
+// ── [P1-17 + P2] Runtime spread fit & Page 1 counter sync tests ────
+test("[P1-17 + P2] DocxViewerRoot spread auto-fit and Page 1 visiblePageRange sync", async () => {
+  const { mount, vue: testVue, walk } = await import(
+    pathToFileURL(resolve(rootDir, "tests/component/vue-test-renderer.mjs")).href
+  );
+  const { DocxViewerRoot } = await import(
+    pathToFileURL(resolve(rootDir, "packages/vue-docx/dist/index.js")).href
+  );
+
+  // Save/restore ResizeObserver so container width can be controlled deterministically.
+  const prevRO = globalThis.ResizeObserver;
+  let roCallback;
+  globalThis.ResizeObserver = class FakeRO {
+    constructor(cb) {
+      roCallback = cb;
+    }
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+
+  try {
+    // 13-page portrait document (816x1056px) matching legal-contract.docx.
+    const model = docxCore.cloneDocModel(docxCore.defaultStarterModel);
+    model.nodes = Array.from({ length: 13 }, (_, idx) => ({
+      type: "paragraph",
+      children: [{ type: "text", text: `Page ${idx + 1} content` }],
+      ...(idx > 0 ? { style: { pageBreakBefore: true } } : {}),
+    }));
+    model.metadata.sectionPropertiesXml =
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/>' +
+      '<w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr>';
+
+    const ranges = [];
+    const mounted = await mount(DocxViewerRoot, {
+      model,
+      viewMode: "continuous",
+      zoomScale: 100,
+      onVisiblePageRange: (range) => ranges.push(range),
+    });
+    const rootNode = walk(mounted.root).find(
+      (n) => n.props?.["data-docx-page-count"] !== undefined,
+    );
+    assert.ok(rootNode, "DocxViewerRoot renders");
+
+    // Simulate 1440px viewport with 160px thumbnail sidebar open (~1200px container).
+    Object.defineProperty(rootNode, "clientWidth", { configurable: true, get: () => 1200 });
+    Object.defineProperty(rootNode, "clientHeight", { configurable: true, get: () => 750 });
+    Object.defineProperty(rootNode, "scrollTop", { configurable: true, get: () => 0, set() {} });
+    roCallback?.([{ contentRect: { width: 1200, height: 750 } }]);
+    await testVue.nextTick();
+
+    // Trigger scroll handler at scrollTop = 0 while renderEveryPage mounts all 13 pages.
+    rootNode.props.onScrollPassive?.();
+    await new Promise((r) => setTimeout(r, 120));
+    const latest = ranges[ranges.length - 1];
+    assert.ok(latest, "visiblePageRange emitted");
+    assert.equal(latest.startPageIndex, 0, "at scrollTop=0 startPageIndex must be 0 (Page 1)");
+    assert.equal(latest.endPageIndex, 0, "continuous mode must not emit 0..12 (midpoint Page 7)");
+    mounted.app.unmount();
+
+    // Now test spread auto-fit at 1200px container with 816px pages.
+    const spreadMounted = await mount(DocxViewerRoot, {
+      model,
+      viewMode: "spread",
+      zoomScale: 100,
+      spreadAutoFit: true,
+    });
+    const spreadRoot = walk(spreadMounted.root).find(
+      (n) => n.props?.["data-docx-page-count"] !== undefined,
+    );
+    roCallback?.([{ contentRect: { width: 1200, height: 750 } }]);
+    await testVue.nextTick();
+    const spacer = spreadRoot.children[0];
+    const spreadWidth = Number.parseFloat(spacer.props.style.minWidth);
+    assert.ok(
+      spreadWidth <= 1200,
+      `spread row (${spreadWidth}px) must auto-fit inside 1200px container without right-edge clip`,
+    );
+    spreadMounted.app.unmount();
+
+    // Explicit user zoom override (spreadAutoFit: false) preserves full 100% spread width.
+    const overrideMounted = await mount(DocxViewerRoot, {
+      model,
+      viewMode: "spread",
+      zoomScale: 100,
+      spreadAutoFit: false,
+    });
+    const overrideRoot = walk(overrideMounted.root).find(
+      (n) => n.props?.["data-docx-page-count"] !== undefined,
+    );
+    roCallback?.([{ contentRect: { width: 1200, height: 750 } }]);
+    await testVue.nextTick();
+    const overrideSpacer = overrideRoot.children[0];
+    const overrideWidth = Number.parseFloat(overrideSpacer.props.style.minWidth);
+    assert.ok(
+      overrideWidth > 1200,
+      `explicit spreadAutoFit=false must preserve full 100% width (${overrideWidth}px)`,
+    );
+    overrideMounted.app.unmount();
+  } finally {
+    globalThis.ResizeObserver = prevRO;
+  }
 });
