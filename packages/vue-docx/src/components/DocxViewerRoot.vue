@@ -912,20 +912,21 @@ const fitZoom = computed(() => {
   if (!baseDocumentLayout.value) return 1
   const pageWidth = baseDocumentLayout.value.pageWidthPx
   if (!pageWidth || pageWidth <= 0) return 1
-  // In spread mode, fit both pages plus the gap and any column gutters side by
-  // side so neither page clips behind the thumbnail rail or past the right edge.
-  const isSpread = viewMode.value === "spread"
-  const footprintWidth = isSpread
-    ? pageWidth * 2 + SPREAD_COLUMN_GAP + gutterScreenWidthPx.value * 2
-    : pageWidth + gutterScreenWidthPx.value
+  if (viewMode.value === "spread") {
+    // In spread mode, fit both pages plus the gap and any column gutters side
+    // by side so neither page clips behind the thumbnail rail or past the right edge.
+    const spreadWidth = pageWidth * 2 + SPREAD_COLUMN_GAP + gutterScreenWidthPx.value * 2
+    const spreadAvailable = Math.max(200, containerWidth.value - FIT_ZOOM_SIDE_PAD)
+    return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, spreadAvailable / spreadWidth))
+  }
   // The annotation gutter is part of the horizontal footprint; reserve its
   // screen-space width so fit-width does not introduce a horizontal scrollbar
   // when it is visible.
   const available = Math.max(
     200,
-    containerWidth.value - FIT_ZOOM_SIDE_PAD
+    containerWidth.value - FIT_ZOOM_SIDE_PAD - gutterScreenWidthPx.value
   )
-  return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, available / footprintWidth))
+  return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, available / pageWidth))
 })
 
 // "Fit page" keeps the whole sheet in view: the tighter of the width and the
@@ -1755,7 +1756,6 @@ function scrollPageIntoView(pageIndex: number, behavior: ScrollBehavior = "smoot
   // final offset immediately keeps virtualization in step with the scroll.
   scrollTop.value = top
   scrollContainerTo(container, top, behavior)
-  void nextTick(updateVisibleRange)
 }
 
 watch(
