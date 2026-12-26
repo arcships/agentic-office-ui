@@ -42,9 +42,14 @@ const failures = [];
 for (const packageDir of packageDirs) {
   const absoluteDir = path.join(root, packageDir);
   const packed = spawnSync(
-    "npm",
+    process.platform === "win32" ? "npm.cmd" : "npm",
     ["pack", "--json", "--pack-destination", tgzDir],
-    { cwd: absoluteDir, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 },
+    {
+      cwd: absoluteDir,
+      encoding: "utf8",
+      maxBuffer: 32 * 1024 * 1024,
+      shell: process.platform === "win32",
+    },
   );
   writeFileSync(
     path.join(output, `${path.basename(packageDir)}-npm-pack.log`),

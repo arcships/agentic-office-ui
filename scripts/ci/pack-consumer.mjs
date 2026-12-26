@@ -68,10 +68,16 @@ async function stopPreview() {
     return;
   }
   if (child.exitCode === null) {
-    try {
-      process.kill(-child.pid, "SIGTERM");
-    } catch {
-      try { child.kill("SIGTERM"); } catch { /* already gone */ }
+    if (process.platform === "win32") {
+      try {
+        spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+      } catch { /* already gone */ }
+    } else {
+      try {
+        process.kill(-child.pid, "SIGTERM");
+      } catch {
+        try { child.kill("SIGTERM"); } catch { /* already gone */ }
+      }
     }
     await Promise.race([
       once(child, "exit").catch(() => undefined),
@@ -100,9 +106,11 @@ rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
 
 function run(id, executable, args, options = {}) {
-  const commandResult = spawnSync(executable, args, {
+  const useWinShell = process.platform === "win32" && (executable === "npm" || executable === "pnpm");
+  const commandResult = spawnSync(useWinShell ? `${executable}.cmd` : executable, args, {
     cwd: consumerDir,
     encoding: "utf8",
+    shell: useWinShell,
     maxBuffer: 64 * 1024 * 1024,
   });
   const log = `${commandResult.stdout || ""}${commandResult.stderr || ""}${commandResult.error ? `\n${commandResult.error.stack || commandResult.error.message}` : ""}`;
@@ -470,11 +478,17 @@ process.stdout.write(JSON.stringify({ status: "PASS", matrix }, null, 2));`,
   }
   const previewLog = path.join(output, "preview.log");
   previewHandle = await import("node:fs").then(({ openSync }) => openSync(previewLog, "w"));
-  preview = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)], {
-    cwd: consumerDir,
-    detached: true,
-    stdio: ["ignore", previewHandle, previewHandle],
-  });
+  preview = spawn(
+    process.platform === "win32" ? "npm.cmd" : "npm",
+    ["run", "preview", "--", "--host", "127.0.0.1", "--port", String(port)],
+    {
+      cwd: consumerDir,
+      detached: process.platform !== "win32",
+      shell: process.platform === "win32",
+      windowsHide: true,
+      stdio: ["ignore", previewHandle, previewHandle],
+    },
+  );
   const baseUrl = `http://127.0.0.1:${port}`;
   await waitForServer(baseUrl, preview);
   for (const browser of browsers) {

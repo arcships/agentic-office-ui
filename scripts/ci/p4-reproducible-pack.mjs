@@ -184,9 +184,11 @@ function writeCommandLog(file, command, args, result, elapsedMs) {
 
 function runLogged(runEvidence, label, command, args, cwd) {
   const started = Date.now();
-  const result = spawnSync(command, args, {
+  const useWinShell = process.platform === "win32" && (command === "npm" || command === "pnpm");
+  const result = spawnSync(useWinShell ? `${command}.cmd` : command, args, {
     cwd,
     encoding: "utf8",
+    shell: useWinShell,
     env: {
       ...process.env,
       CI: process.env.CI || "1",
