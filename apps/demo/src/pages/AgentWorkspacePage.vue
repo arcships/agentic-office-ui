@@ -809,25 +809,64 @@ const webMcpAvailable = ref(
 
 const bridgeRuntime = createOfficeAgentRuntime({
   loaders: {
-    docx: async (source, options) => {
+    docx: async (ctx) => {
       const mod = await import("@arcships/docx-core/agent")
-      return mod.createDocxAgentSession(source, options)
+      return mod.createDocxAgentSession(
+        { bytes: ctx.bytes, fileName: ctx.fileName },
+        {
+          defaultMode: ctx.defaultMode,
+          defaultAuthor: ctx.defaultAuthor,
+          documentId: ctx.documentId,
+          wasmSource: (ctx.wasmSource as string | undefined) ?? bundledDocxWasmUrl,
+        },
+      )
     },
-    xlsx: async (source, options) => {
+    xlsx: async (ctx) => {
       const mod = await import("@arcships/xlsx-core/agent")
-      return mod.createXlsxAgentSession(source, options)
+      return mod.createXlsxAgentSession(
+        { bytes: ctx.bytes, fileName: ctx.fileName },
+        {
+          documentId: ctx.documentId,
+          fileName: ctx.fileName,
+          wasmSource: ctx.wasmSource as Parameters<typeof mod.createXlsxAgentSession>[1] extends { wasmSource?: infer W } ? W : never,
+        },
+      )
     },
-    pptx: async (source, options) => {
+    pptx: async (ctx) => {
       const mod = await import("@arcships/pptx-core/editor")
-      return mod.createPptxAgentSession(source, options)
+      return mod.createPptxAgentSession(
+        { bytes: ctx.bytes, fileName: ctx.fileName },
+        {
+          defaultMode: ctx.defaultMode,
+          defaultAuthor: ctx.defaultAuthor,
+          documentId: ctx.documentId,
+        },
+      )
     },
-    ofd: async (source, options) => {
+    ofd: async (ctx) => {
       const mod = await import("@arcships/ofd-core/agent")
-      return mod.openOfdAgentSession(source, options)
+      return mod.openOfdAgentSession(
+        { bytes: ctx.bytes, fileName: ctx.fileName },
+        {
+          defaultMode: ctx.defaultMode,
+          defaultAuthor: ctx.defaultAuthor,
+          documentId: ctx.documentId,
+        },
+      )
     },
-    pdf: async (source, options) => {
+    pdf: async (ctx) => {
       const mod = await import("@arcships/vue-pdf/headless")
-      return mod.createHeadlessPdfAgentSession(source, options)
+      return mod.createHeadlessPdfAgentSession(
+        { bytes: ctx.bytes, fileName: ctx.fileName, password: ctx.password },
+        {
+          defaultMode: ctx.defaultMode,
+          defaultAuthor: ctx.defaultAuthor,
+          fileName: ctx.fileName,
+          sourceFormat: ctx.sourceFormat,
+          isConvertedFromLegacy: ctx.isConvertedFromLegacy,
+          wasmUrl: typeof ctx.wasmSource === "string" ? ctx.wasmSource : undefined,
+        },
+      )
     },
   },
 })

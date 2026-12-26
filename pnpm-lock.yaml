@@ -49,6 +49,9 @@ importers:
       '@arcships/ofd-core':
         specifier: workspace:*
         version: link:../../packages/ofd-core
+      '@arcships/office-agent':
+        specifier: workspace:*
+        version: link:../../packages/office-agent
       '@arcships/pptx-core':
         specifier: workspace:*
         version: link:../../packages/pptx-core
@@ -171,6 +174,34 @@ importers:
       utif:
         specifier: ^3.1.0
         version: 3.1.0
+    devDependencies:
+      tsup:
+        specifier: ^8.0.0
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.16)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.0.0
+        version: 5.9.3
+
+  packages/office-agent:
+    dependencies:
+      '@arcships/docx-core':
+        specifier: ^0.10.0
+        version: link:../docx-core
+      '@arcships/ofd-core':
+        specifier: ^0.10.0
+        version: link:../ofd-core
+      '@arcships/office-interaction':
+        specifier: ^0.10.0
+        version: link:../office-interaction
+      '@arcships/pptx-core':
+        specifier: ^0.10.0
+        version: link:../pptx-core
+      '@arcships/vue-pdf':
+        specifier: ^0.10.0
+        version: link:../vue-pdf
+      '@arcships/xlsx-core':
+        specifier: ^0.10.0
+        version: link:../xlsx-core
     devDependencies:
       tsup:
         specifier: ^8.0.0

@@ -9,18 +9,28 @@ const pdfRequire = createRequire(path.resolve(workspaceRoot, "packages/vue-pdf/p
 
 const workspaceSourceAliasIds = [
   "@arcships/docx-core",
+  "@arcships/docx-core/agent",
   "@arcships/docx-core/wasm-url",
+  "@arcships/office-agent",
+  "@arcships/office-agent/protocol",
+  "@arcships/office-agent/transports",
   "@arcships/office-interaction",
   "@arcships/office-runtime",
   "@arcships/office-runtime/source-format",
   "@arcships/ofd-core",
+  "@arcships/ofd-core/agent",
   "@arcships/pptx-core",
   "@arcships/pptx-core/browser",
+  "@arcships/pptx-core/editor",
   "@arcships/vue-docx",
   "@arcships/vue-ofd",
   "@arcships/vue-pptx",
 ] as const
 const workspaceSourceAliases = [
+  {
+    find: /^@arcships\/docx-core\/agent$/,
+    replacement: path.resolve(workspaceRoot, "packages/docx-core/src/agent/index.ts"),
+  },
   {
     find: /^@arcships\/docx-core\/wasm-url$/,
     replacement: path.resolve(workspaceRoot, "packages/docx-core/src/wasm-url.ts"),
@@ -28,6 +38,18 @@ const workspaceSourceAliases = [
   {
     find: /^@arcships\/docx-core$/,
     replacement: path.resolve(workspaceRoot, "packages/docx-core/src/index.ts"),
+  },
+  {
+    find: /^@arcships\/office-agent\/protocol$/,
+    replacement: path.resolve(workspaceRoot, "packages/office-agent/src/protocol.ts"),
+  },
+  {
+    find: /^@arcships\/office-agent\/transports$/,
+    replacement: path.resolve(workspaceRoot, "packages/office-agent/src/transports/index.ts"),
+  },
+  {
+    find: /^@arcships\/office-agent$/,
+    replacement: path.resolve(workspaceRoot, "packages/office-agent/src/index.ts"),
   },
   {
     find: /^@arcships\/office-interaction$/,
@@ -42,6 +64,10 @@ const workspaceSourceAliases = [
     replacement: path.resolve(workspaceRoot, "packages/office-runtime/src/index.ts"),
   },
   {
+    find: /^@arcships\/ofd-core\/agent$/,
+    replacement: path.resolve(workspaceRoot, "packages/ofd-core/src/agent/index.ts"),
+  },
+  {
     find: /^@arcships\/ofd-core$/,
     replacement: path.resolve(workspaceRoot, "packages/ofd-core/src/index.ts"),
   },
@@ -52,6 +78,10 @@ const workspaceSourceAliases = [
   {
     find: /^@arcships\/vue-ofd$/,
     replacement: path.resolve(workspaceRoot, "packages/vue-ofd/src/index.ts"),
+  },
+  {
+    find: /^@arcships\/pptx-core\/editor$/,
+    replacement: path.resolve(workspaceRoot, "packages/pptx-core/src/editor/index.ts"),
   },
   {
     find: /^@arcships\/pptx-core\/browser$/,
@@ -75,12 +105,18 @@ const workspaceSourceAliases = [
  */
 const devSourceAliasIds = [
   "@arcships/vue-pdf",
+  "@arcships/vue-pdf/headless",
   "@arcships/vue-ui",
   "@arcships/vue-xlsx",
   "@arcships/xlsx-core",
+  "@arcships/xlsx-core/agent",
   "@arcships/xlsx-core/runtime",
 ] as const
 const devSourceAliases = [
+  {
+    find: /^@arcships\/vue-pdf\/headless$/,
+    replacement: path.resolve(workspaceRoot, "packages/vue-pdf/src/headless.ts"),
+  },
   {
     find: /^@arcships\/vue-pdf$/,
     replacement: path.resolve(workspaceRoot, "packages/vue-pdf/src/index.ts"),
@@ -92,6 +128,10 @@ const devSourceAliases = [
   {
     find: /^@arcships\/vue-xlsx$/,
     replacement: path.resolve(workspaceRoot, "packages/vue-xlsx/src/index.ts"),
+  },
+  {
+    find: /^@arcships\/xlsx-core\/agent$/,
+    replacement: path.resolve(workspaceRoot, "packages/xlsx-core/src/agent/index.ts"),
   },
   {
     find: /^@arcships\/xlsx-core\/runtime$/,
