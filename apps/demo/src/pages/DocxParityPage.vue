@@ -30,13 +30,13 @@
 
     <div v-if="model" class="parity-grid">
       <section>
-        <h3>DocxViewer</h3>
+        <h2>DocxViewer</h2>
         <div ref="viewerHost" class="parity-surface product-surface" data-testid="parity-viewer">
           <DocxViewer :model="model" :show-toolbar="false" default-fit-mode="width" :is-dark="isDark" />
         </div>
       </section>
       <section>
-        <h3>DocxEditor（只读、无工具栏）</h3>
+        <h2>DocxEditor（只读、无工具栏）</h2>
         <div ref="editorHost" class="parity-surface product-surface" data-testid="parity-editor">
           <DocxEditor
             :model="model"
@@ -448,6 +448,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .page { width: 100%; min-width: 0; max-width: 1720px; margin: 0 auto; padding: 24px; }
 h1 { font-size: 1.5em; }
+h2 { font-size: 1.17em; }
 .description { color: var(--muted-foreground); }
 .controls, .status-grid { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
 .controls label { display: flex; gap: 8px; align-items: center; }

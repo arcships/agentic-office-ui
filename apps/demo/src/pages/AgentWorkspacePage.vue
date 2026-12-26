@@ -107,7 +107,7 @@
       <aside class="workspace__sidebar" aria-label="Agent Console and Proposal Review">
         <section class="workspace__panel">
           <div class="workspace__panel-head">
-            <h3>Agent 审阅与历史</h3>
+            <h2>Agent 审阅与历史</h2>
             <span class="workspace__badge" data-testid="workspace-pending-count">
               {{ activePendingProposals.length }} pending
             </span>
@@ -165,7 +165,7 @@
 
         <section class="workspace__panel">
           <div class="workspace__panel-head">
-            <h3>引用目标选择器</h3>
+            <h2>引用目标选择器</h2>
             <button
               type="button"
               class="workspace__btn workspace__btn--xs"
@@ -192,7 +192,7 @@
 
         <section class="workspace__panel">
           <div class="workspace__panel-head">
-            <h3>快捷 L1 Agent 动作</h3>
+            <h2>快捷 L1 Agent 动作</h2>
           </div>
           <div class="workspace__quick-grid">
             <button
@@ -211,7 +211,7 @@
 
         <section class="workspace__panel">
           <div class="workspace__panel-head">
-            <h3>工具 / 脚本控制台</h3>
+            <h2>工具 / 脚本控制台</h2>
           </div>
           <label class="workspace__field">
             <span>工具名称</span>
@@ -243,7 +243,7 @@
 
         <section class="workspace__panel workspace__panel--scroll">
           <div class="workspace__panel-head">
-            <h3>待审阅提案</h3>
+            <h2>待审阅提案</h2>
           </div>
           <div v-if="activePendingProposals.length === 0" class="workspace__empty">
             暂无待审阅提案。执行任意修改类 Agent 工具后可在此处逐项接受或拒绝回滚。
@@ -283,7 +283,7 @@
 
         <section class="workspace__panel">
           <div class="workspace__panel-head">
-            <h3>持久化与字节往返验证</h3>
+            <h2>持久化与字节往返验证</h2>
           </div>
           <div class="workspace__btn-group">
             <button
@@ -1107,7 +1107,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
 }
 
-.workspace__panel-head h3 {
+.workspace__panel-head h2 {
   font-size: 13px;
   font-weight: 600;
   margin: 0;

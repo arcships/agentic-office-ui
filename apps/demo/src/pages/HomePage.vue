@@ -6,7 +6,7 @@
     <div class="grid">
       <div class="card" v-for="item in navItems" :key="item.path">
         <router-link :to="item.path" class="card-link">
-          <h3>{{ item.title }}</h3>
+          <h2>{{ item.title }}</h2>
           <p>{{ item.desc }}</p>
           <span class="card-status" :class="item.statusClass">{{ item.status }}</span>
         </router-link>
@@ -97,7 +97,7 @@ h1 { font-size: 28px; margin-bottom: 8px; }
 .card { border: 1px solid var(--border); border-radius: var(--radius); overflow: auto; transition: box-shadow 0.2s; }
 .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 .card-link { display: block; padding: 20px; text-decoration: none; color: inherit; }
-.card h3 { margin: 0 0 4px; font-size: 16px; }
+.card h2 { margin: 0 0 4px; font-size: 16px; }
 .card p { font-size: 13px; color: var(--muted-foreground); }
 .card-status { display: inline-block; margin-top: 8px; font-size: 12px; padding: 2px 8px; border-radius: 12px; background: var(--muted); }
 .card-status.ready { background: #dcfce7; color: #166534; }
