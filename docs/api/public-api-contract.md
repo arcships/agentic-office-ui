@@ -1,8 +1,8 @@
-# 九个公开包的接口合同
+# 十一个公开包的接口合同
 
-本文登记 `@arcships/office-interaction`、`@arcships/docx-core`、`@arcships/xlsx-core`、`@arcships/pptx-core`、`@arcships/vue-docx`、`@arcships/vue-xlsx`、`@arcships/vue-pptx`、`@arcships/vue-pdf` 和 `@arcships/vue-ui` 的公开入口、推荐用法、事件、错误与兼容期限。
+本文登记 `@arcships/office-interaction`、`@arcships/docx-core`、`@arcships/xlsx-core`、`@arcships/pptx-core`、`@arcships/ofd-core`、`@arcships/vue-docx`、`@arcships/vue-xlsx`、`@arcships/vue-pptx`、`@arcships/vue-ofd`、`@arcships/vue-pdf` 和 `@arcships/vue-ui` 的公开入口、推荐用法、事件、错误与兼容期限。
 
-当前九个公开包的源码候选版本统一为 `0.7.0`，npm 稳定版仍为 `0.5.4`。`@arcships/office-interaction` 提供跨格式引用、选择事件、运行时校验和纯函数；DOCX、XLSX、PPTX 与 PDF 已接入阶段一格式适配器和统一 Surface 事件。已有公开搜索、原始选择、对象点击和缩放合同保持向后兼容。源码中的 `@deprecated Since 0.2.0` 继续生效；整个 `0.x` 保留旧入口，最早只能在 `1.0.0` 删除。
+当前十一个公开包的源码候选版本统一为 `0.10.0`。`@arcships/office-interaction` 提供跨格式引用、选择事件、运行时校验和纯函数；DOCX、XLSX、PPTX、PDF 与 OFD 已接入统一格式与编辑会话合同。已有公开搜索、原始选择、对象点击和缩放合同保持向后兼容。源码中的 `@deprecated Since 0.2.0` 继续生效；整个 `0.x` 保留旧入口，最早只能在 `1.0.0` 删除。
 
 ## 1. 适用规则
 
@@ -15,7 +15,7 @@
 
 ## 2. 精确导出路径
 
-下表与九个包当前 `package.json` 的 `exports` 一一对应。未列出的深层路径必须由 Node 返回 `ERR_PACKAGE_PATH_NOT_EXPORTED`。
+下表与十一个包当前 `package.json` 的 `exports` 一一对应。未列出的深层路径必须由 Node 返回 `ERR_PACKAGE_PATH_NOT_EXPORTED`。
 
 | 包 | 公开路径 | 类型文件 | 运行文件或资源 |
 |---|---|---|---|
@@ -57,6 +57,11 @@
 |  | `./editor` | `./dist/editor.d.ts` | `./dist/editor.js` |
 |  | `./package.json` | 不适用 | `./package.json` |
 | `@arcships/vue-pptx` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
+|  | `./style.css` | 不适用 | `./dist/style.css` |
+| `@arcships/ofd-core` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
+|  | `./core` | `./dist/core.d.ts` | `./dist/core.js` |
+|  | `./package.json` | 不适用 | `./package.json` |
+| `@arcships/vue-ofd` | `.` | `./dist/index.d.ts` | `./dist/index.js` |
 |  | `./style.css` | 不适用 | `./dist/style.css` |
 
 Worker 和 WASM 必须来自安装后的真实包。消费项目不得从 demo 公共目录复制这些文件，也不得通过工作区源码别名绕过 `exports`。
@@ -506,8 +511,8 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
 
 每次改变公开接口或发布资源时至少检查：
 
-1. 从当前源码构建，并对九个公开包执行真实 `npm pack`。
-2. 在工作区外只安装生成的九个压缩包，不使用源码别名，不复制 demo 中的 Worker/WASM。
+1. 从当前源码构建，并对十一个公开包执行真实 `npm pack`。
+2. 在工作区外只安装生成的十一个压缩包，不使用源码别名，不复制 demo 中的 Worker/WASM。
 3. 检查本页列出的所有 `exports` 都能解析，未列出的代表性深层路径都被拒绝。
 4. 检查根入口、`./core`、`./runtime`、`./wasm-url`、四个 `style.css`、两个独立 Worker 资源、三个 WASM，以及 PDF 包内生成的 Worker 代码。
 5. 检查生成的 `.d.ts` 保留本页登记的 `@deprecated`，并且公开声明不引用私有 `@arcships/office-runtime` 或不受支持的深层路径。

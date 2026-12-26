@@ -25,7 +25,7 @@ Agentic Office UI 是一个开源组件库：在浏览器中展示 DOCX、XLSX�
 
 它位于人与 Agent 之间。组件库负责预览和选择；宿主应用负责对话、Agent、文档修改工具和具体产品流程。
 
-> **版本状态：** npm 当前稳定版为 `0.9.1`，九个公开包统一版本线。该版本包含 DOCX 的静态段落 + textarea mirror 编辑器与自然行高、XLSX 编辑/合并修复（patched duke-sheets WASM 私有打包）、PPTX 视频、PDF chrome 与 bare block routes。截图采集、标注编辑器与自动修改审阅尚未内置。
+> **版本状态：** `0.10.0` 为当前发布版本线，统一对齐十一个公开包（新增 `@arcships/ofd-core` 与 `@arcships/vue-ofd`），提供全格式 WPS/OFD/旧版 OLE2/ODF/iWork 支持、统一 Agent 编辑会话、DOCX 重排锚点重解析、OFD CA 验签钩子与可选 TTF PDF 嵌入以及体验/无障碍/性能优化。截图采集与自动修改审阅尚未内置。
 
 ## 为什么需要这个库
 
@@ -66,6 +66,7 @@ flowchart LR
 | XLSX | 工作表、公式、图表、图片、范围选择、编辑、批注、超链接、表格、条件格式、数据验证、冻结窗格、撤销重做 | 工作表、单元格、范围、行、列、图表、工作表区域 |
 | PPTX | 连续预览、缩略图、搜索、对象事件、动画播放、切换、媒体、全屏 | 幻灯片、对象内精确文字、可见对象、组合层级、幻灯片区域 |
 | PDF | PDFium 渲染、翻页、缩放、旋转、缩略图、搜索、文字选择、下载 | 精确字符范围、页面、页面区域 |
+| OFD | GB/T 33190-2016 解析、GB/T 38540-2020 电子签章元数据展示、批注、原位编辑、增量/重写保存、导出 PDF | 大纲、标引、页面与批注 |
 
 阶段一只选择那些可以稳定定位和校验的高频目标。段落对象、图表内部元素、更完整的文档图层，以及动画等不可见行为属于后续选择层，不是当前版本已经支持的能力。
 
@@ -78,6 +79,7 @@ pnpm add @arcships/vue-docx @arcships/docx-core
 pnpm add @arcships/vue-xlsx @arcships/xlsx-core
 pnpm add @arcships/vue-pdf
 pnpm add @arcships/vue-pptx @arcships/pptx-core
+pnpm add @arcships/vue-ofd @arcships/ofd-core
 ```
 
 使用完整查看器，并引入公开样式：
@@ -99,7 +101,7 @@ defineProps<{ file: File | null }>()
 
 ## 把用户选择变成引用
 
-下面的统一引用 API 已在 `0.9.1` 提供。直接导入共享类型或纯函数的应用，应把 `@arcships/office-interaction` 声明为直接依赖。
+下面的统一引用 API 已在 `0.10.0` 提供。直接导入共享类型或纯函数的应用，应把 `@arcships/office-interaction` 声明为直接依赖。
 
 ```vue
 <script setup lang="ts">
@@ -158,8 +160,10 @@ Surface 只发出引用。把它放进聊天输入框、命令面板、多引用
 | [`@arcships/pptx-core`](packages/pptx-core/README.md) | PPTX 预览/播放模型、对象身份、引用适配器和浏览器控制器 |
 | [`@arcships/vue-pptx`](packages/vue-pptx/README.md) | PPTX Stage、Viewer、缩略图、Surface 事件和播放组合函数 |
 | [`@arcships/vue-ui`](packages/vue-ui/README.md) | Office 选择原语，以及上传、签名、缩略图、引用框、版面组件和 CSV 查看器 |
+| [`@arcships/ofd-core`](packages/ofd-core/README.md) | GB/T 33190-2016 OFD 与 GB/T 38540-2020 电子签章解析、编辑模型、增量保存与 PDF 导出 |
+| [`@arcships/vue-ofd`](packages/vue-ofd/README.md) | Vue 3 OFD 查看器、编辑器、页面画布与 Agent 会话组合函数 |
 
-九个公开包使用同一发布版本线，当前 npm 稳定版与源码版本均为 `0.9.1`。PPTX 两包从 `0.3.0` 开始公开，`0.4.0` 增加最小组合接口。
+十一个公开包使用同一发布版本线，当前源码与发布版本均为 `0.10.0`。PPTX 两包从 `0.3.0` 开始公开，`0.4.0` 增加最小组合接口；OFD 两包从 `0.10.0` 开始纳入公开版本线。
 
 `@arcships/xlsx-core` 把 patched duke-sheets 0.1.24 WASM 作为私有资产打包；不存在单独的公开 `@arcships/duke-sheets-wasm` 包。
 
@@ -206,7 +210,7 @@ PDF 对外公开的文件体积上限为 `50 MiB`；超限时返回结构化错�
 - 单元与组件行为测试；
 - 真实浏览器黑盒与压力流程；
 - 两份隔离源码的可复现构建；
-- 九个真实 npm 压缩包的工作区外安装；
+- 十一个真实 npm 压缩包的工作区外安装；
 - Vue 与浏览器兼容矩阵；
 - 文档合同和发布就绪检查。
 

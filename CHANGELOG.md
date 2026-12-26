@@ -2,6 +2,26 @@
 
 All notable changes to the `@arcships` package family are documented in this file.
 
+## [0.10.0] - 2026-12-26
+
+0.10.0 expands the public release train from nine to eleven packages with full-format WPS/OFD support, unified four-format Agent editing sessions, UX/accessibility/performance polish, DOCX reflow anchor re-resolution, and OFD CA verification hook & optional TTF PDF embedding.
+
+### New public packages
+- **`@arcships/ofd-core`**: clean-room pure browser GB/T 33190-2016 OFD and GB/T 38540-2020 electronic seal (`SESeal`) parser, template/CTM/Clip/`CGTransform`/`CustomTags`/outline/attachment model, unsigned in-place editing model, incremental and rewrite saver, and standard PDF exporter with CJK mapping, optional TTF font embedding, and optional host CA signature verification hook.
+- **`@arcships/vue-ofd`**: Vue 3 `OfdViewer`, `OfdEditor`, `OfdPageCanvas`, `createOfdAgentSession`, `useOfdAgentSession` (`OfficeEditableSession<"ofd">`), and shared i18n helpers.
+
+### Full-format WPS / OFD / Legacy / ODF / iWork support
+- Five-stage magic-first container detection inside `@arcships/office-runtime/source-format` handling WPS/OFD, legacy OLE2 CFB (`.wps`/`.wpt`/`.et`/`.ett`/`.dps`/`.dpt`/`.doc`/`.xls`/`.ppt`), ODF (`.odt`/`.ods`/`.odp`), RTF, MHTML, Word/Excel 2003 XML, HTML-table `.xls`, CSV/TSV, and Apple iWork `QuickLook/Preview.pdf` extraction.
+- Structured error handling for negative inputs (`WPS_CLOUD_POINTER`, `PASSWORD_REQUIRED`, `UNSUPPORTED_DRM`, `CORRUPT_CFB`, `IWORK_PREVIEW_PDF_MISSING`) and frozen 34-file corpus verification wired into CI (`scripts/ci/evaluate-wps-ofd-corpus.mjs`).
+
+### Unified four-format Agent editing & UX/a11y/perf polish
+- `OfficeEditableSession` contract extended across DOCX, XLSX, PPTX, PDF, and OFD with typed Agent tools, proposal review/accept/reject, undo/redo, and byte-preserving / incremental export helpers.
+- DOCX reflow anchor re-resolution and editor/viewer UX, accessibility, and performance polish.
+
+### Release pipeline & documentation
+- Public release pipeline, reproducible pack, manifest checks, runtime boundary checks, consumer template, public API contract, and release workflow updated from 9 to 11 public packages at `0.10.0`.
+- Added `packages/ofd-core/README.md` and `packages/vue-ofd/README.md`.
+
 ## [0.9.1] - 2026-12-03
 
 0.9.1 completes the 0.9.0 release after the private-runtime correction.
