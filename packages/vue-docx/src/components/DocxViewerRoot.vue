@@ -1997,23 +1997,32 @@ function schedulePaginationMeasurementFlush(): void {
   if (measurementFlushScheduled) return
   measurementFlushScheduled = true
   measurementFlushHandle = setTimeout(() => {
-    measurementFlushScheduled = false
-    measurementFlushHandle = undefined
-    flushPaginationMeasurementFeedback()
-    // The loop just asked for a repaginate: observe the re-rendered plan once
-    // more so the published state can settle on `converged` instead of staying
-    // on the last `repaginating` decision.
-    if (paginationState.value === "repaginating") {
-      schedulePaginationMeasurementFlush()
+    const runFlush = (): void => {
+      measurementFlushScheduled = false
+      measurementFlushHandle = undefined
+      flushPaginationMeasurementFeedback()
+      // The loop just asked for a repaginate: observe the re-rendered plan once
+      // more so the published state can settle on `converged` instead of staying
+      // on the last `repaginating` decision.
+      if (paginationState.value === "repaginating") {
+        schedulePaginationMeasurementFlush()
+      }
     }
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(runFlush)
+      return
+    }
+    runFlush()
   }, PAGINATION_MEASUREMENT_FLUSH_DELAY_MS)
 }
 
 function onParagraphMeasure(nodeIndex: number, heightPx: number): void {
   if (!Number.isFinite(heightPx) || heightPx <= 0) return
+  const rounded = Math.round(heightPx)
+  if (measuredParagraphHeightsPxByNodeIndex.value[nodeIndex] === rounded) return
   measuredParagraphHeightsPxByNodeIndex.value = {
     ...measuredParagraphHeightsPxByNodeIndex.value,
-    [nodeIndex]: Math.round(heightPx),
+    [nodeIndex]: rounded,
   }
   schedulePaginationMeasurementFlush()
 }
@@ -2200,10 +2209,30 @@ const layoutOptionsKey = computed(() => JSON.stringify(props.layoutOptions ?? nu
 
 
 
+function resetAllPaginationMeasurements(): void {
+  measuredPageHeights.value = {}
+  measuredParagraphHeightsPxByNodeIndex.value = {}
+  measuredTableRowHeightsPxByNodeIndex.value = {}
+  tableRowMeasurementAccumulator.clear()
+  for (const index of Object.keys(tableRowOccupiedSpansByNodeIndex)) delete tableRowOccupiedSpansByNodeIndex[Number(index)]
+  measuredPageContentHeights.value = {}
+  paginationMeasurementFeedback.value = undefined
+  // A fresh document starts its measurement pass from scratch.
+  measureAllPages.value = true
+  measurementFlushCount = 0
+  tableSliceRepairPasses = 0
+  paginationMeasurementLoop = createPaginationMeasurementLoop()
+  paginationState.value = "idle"
+  paginationIterations.value = 0
+  paginationTargetReached.value = false
+  pendingPaginationScrollAnchor = undefined
+}
+
 // A new document (or a new pagination layout) invalidates every cached height:
 // only mounted pages re-measure, so stale values would corrupt offsets for all
-// virtualized pages until each one has been visited. It also starts a fresh
-// convergence run with the new document's advisory page-count target.
+// virtualized pages until each one has been visited. Incremental edits (typing,
+// formatting, undo/redo) on the same document only invalidate the changed node
+// entries instead of triggering a full-document `measureAllPages = true` remount.
 watch(
   () => [
     props.model,
@@ -2212,23 +2241,84 @@ watch(
     effectiveRevisionDisplay.value,
     trackedChangesVisible.value,
   ] as const,
-  () => {
-    measuredPageHeights.value = {}
-    measuredParagraphHeightsPxByNodeIndex.value = {}
-    measuredTableRowHeightsPxByNodeIndex.value = {}
-    tableRowMeasurementAccumulator.clear()
-    for (const index of Object.keys(tableRowOccupiedSpansByNodeIndex)) delete tableRowOccupiedSpansByNodeIndex[Number(index)]
+  (next, previous) => {
+    if (!previous) {
+      resetAllPaginationMeasurements()
+      return
+    }
+    const [nextModel, nextNonce, nextLayout, nextRevDisplay, nextTracked] = next
+    const [prevModel, prevNonce, prevLayout, prevRevDisplay, prevTracked] = previous
+    const layoutOrDocChanged =
+      nextNonce !== prevNonce ||
+      nextLayout !== prevLayout ||
+      nextRevDisplay !== prevRevDisplay ||
+      nextTracked !== prevTracked ||
+      nextModel.metadata.sectionPropertiesXml !== prevModel.metadata.sectionPropertiesXml
+    if (layoutOrDocChanged) {
+      resetAllPaginationMeasurements()
+      return
+    }
+    if (nextModel === prevModel) return
+
+    const prevLen = prevModel.nodes.length
+    const nextLen = nextModel.nodes.length
+    const commonLen = Math.min(prevLen, nextLen)
+    const changedIndexes: number[] = []
+    for (let i = 0; i < commonLen; i += 1) {
+      if (nextModel.nodes[i] !== prevModel.nodes[i]) {
+        changedIndexes.push(i)
+      }
+    }
+    // Without a controller nonce, treat wholesale model replacement as a new doc.
+    const wholesaleReplace =
+      props.controller === undefined &&
+      changedIndexes.length > Math.max(2, Math.floor(Math.max(prevLen, nextLen) * 0.25))
+    if (wholesaleReplace) {
+      resetAllPaginationMeasurements()
+      return
+    }
+
+    // Incremental edit / Undo / Redo: keep untouched measurements warm and do
+    // NOT toggle `measureAllPages = true` (eliminates full-doc remount spikes).
+    let paraDirty = false
+    let tableDirty = false
+    const nextPara = { ...measuredParagraphHeightsPxByNodeIndex.value }
+    const nextTable = { ...measuredTableRowHeightsPxByNodeIndex.value }
+    if (prevLen !== nextLen) {
+      const firstChanged = changedIndexes[0] ?? commonLen
+      for (const key of Object.keys(nextPara)) {
+        const idx = Number(key)
+        if (idx >= firstChanged) {
+          delete nextPara[idx]
+          paraDirty = true
+        }
+      }
+      for (const key of Object.keys(nextTable)) {
+        const idx = Number(key)
+        if (idx >= firstChanged) {
+          delete nextTable[idx]
+          tableRowMeasurementAccumulator.delete(idx)
+          delete tableRowOccupiedSpansByNodeIndex[idx]
+          tableDirty = true
+        }
+      }
+    } else {
+      for (const idx of changedIndexes) {
+        if (idx in nextPara) {
+          delete nextPara[idx]
+          paraDirty = true
+        }
+        if (idx in nextTable) {
+          delete nextTable[idx]
+          tableRowMeasurementAccumulator.delete(idx)
+          delete tableRowOccupiedSpansByNodeIndex[idx]
+          tableDirty = true
+        }
+      }
+    }
+    if (paraDirty) measuredParagraphHeightsPxByNodeIndex.value = nextPara
+    if (tableDirty) measuredTableRowHeightsPxByNodeIndex.value = nextTable
     measuredPageContentHeights.value = {}
-    paginationMeasurementFeedback.value = undefined
-    // A fresh document starts its measurement pass from scratch.
-    measureAllPages.value = true
-    measurementFlushCount = 0
-    tableSliceRepairPasses = 0
-    paginationMeasurementLoop = createPaginationMeasurementLoop()
-    paginationState.value = "idle"
-    paginationIterations.value = 0
-    paginationTargetReached.value = false
-    pendingPaginationScrollAnchor = undefined
   }
 )
 

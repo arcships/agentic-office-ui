@@ -71,7 +71,9 @@ test("DOCX viewer root opens the page context menu on long press", () => {
 test("DOCX document surface adds pointer pinch without stealing editable selection", () => {
   assertPointerLifecycle(DOCX_SURFACE, "DocxDocumentSurface");
   assert.match(DOCX_SURFACE, /nextDoubleTapZoom/);
-  assert.match(DOCX_SURFACE, /isEnabled: \(\) => selectionMode\.value === "content" && !props\.editable/);
+  assert.match(DOCX_SURFACE, /selectionMode\.value === "content"\s*&&\s*!props\.editable/);
+  assert.match(DOCX_SURFACE, /props\.enableGestureZoom !== false/);
+  assert.match(DOCX_SURFACE, /onMultiTouchPreventPan/);
   assert.match(DOCX_SURFACE, /onZoom: \(zoom, center\) => requestGestureZoom\(zoom, center\.clientX, center\.clientY\)/);
 });
 

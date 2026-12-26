@@ -2,6 +2,7 @@ import { computed, getCurrentScope, ref, shallowRef, watch, type ComputedRef, ty
 import {
   createOfficeProposalStore,
   createOfficeTransactionId,
+  officeMessagesEn,
   saveBytesToLocal,
   validateOfficeAgentToolCall,
   type OfficeAgentToolCall,
@@ -694,7 +695,7 @@ export function useDocxAgentSession(
         results.push({
           tool: call.tool,
           ok: false,
-          error: exec.error ?? "Tool execution failed",
+          error: exec.error ?? officeMessagesEn.common.chrome.error,
         })
         continue
       }
