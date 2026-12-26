@@ -291,6 +291,16 @@
   color: var(--office-warning-foreground);
 }
 
+.ofd-badge--success {
+  background: color-mix(in srgb, var(--office-success) 20%, var(--office-background));
+  color: var(--office-success-foreground);
+}
+
+.ofd-badge--destructive {
+  background: color-mix(in srgb, var(--office-destructive) 20%, var(--office-background));
+  color: var(--office-destructive-foreground);
+}
+
 .ofd-disclaimer {
   padding: 0.5rem;
   border-radius: var(--office-radius-md);

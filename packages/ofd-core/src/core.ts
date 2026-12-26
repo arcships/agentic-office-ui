@@ -28,6 +28,10 @@ export type {
   OfdSealInfo,
   OfdSealPictureType,
   OfdSealStampAnnot,
+  OfdSealVerificationInput,
+  OfdSealVerificationResult,
+  OfdSealVerificationStatus,
+  OfdSealVerifier,
   OfdSearchHit,
   OfdTemplatePage,
   OfdTextCode,
@@ -61,7 +65,8 @@ export { sha256Hex } from "./hash"
 export { decodeSeSeal, parseAsn1Der, type Asn1Node, type DecodedSeSeal } from "./asn1-seal"
 export { parseOfdBytes } from "./parser"
 export { exportOfdBytes } from "./export-ofd"
-export { exportOfdAsPdf } from "./export-pdf"
+export { exportOfdAsPdf, type ExportOfdAsPdfOptions } from "./export-pdf"
+export { verifyOfdSeals } from "./seal-verify"
 export { createOfdDocumentModel, type OfdEditableModel } from "./model"
 export { base64ToBytes, bytesToBase64, decodeMediaBytes, detectImageMimeType } from "./media"
 export { resolveCGTransformText } from "./font"

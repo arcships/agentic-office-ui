@@ -10,9 +10,13 @@ import {
   exportOfdAsPdf,
   exportOfdBytes,
   parseOfdBytes,
+  verifyOfdSeals,
   type OfdDocument,
   type OfdOutlineItem,
   type OfdSealInfo,
+  type OfdSealVerificationResult,
+  type OfdSealVerificationStatus,
+  type OfdSealVerifier,
 } from "@arcships/ofd-core"
 import { provideOfdMessages } from "../i18n"
 import OfdPageCanvas from "./OfdPageCanvas.vue"
@@ -28,6 +32,7 @@ export interface OfdViewerProps {
   showSidebar?: boolean
   showInspector?: boolean
   defaultInspectorTab?: "seals" | "customTags" | "outlines" | "attachments"
+  verifySealSignature?: OfdSealVerifier
 }
 
 const props = withDefaults(defineProps<OfdViewerProps>(), {
@@ -41,6 +46,7 @@ const props = withDefaults(defineProps<OfdViewerProps>(), {
   showSidebar: true,
   showInspector: true,
   defaultInspectorTab: "seals",
+  verifySealSignature: undefined,
 })
 
 const emit = defineEmits<{
@@ -48,6 +54,7 @@ const emit = defineEmits<{
   (e: "error", err: Error): void
   (e: "page-change", pageIndex: number): void
   (e: "seal-click", seal: OfdSealInfo): void
+  (e: "seal-verified", results: Record<string, OfdSealVerificationResult>): void
 }>()
 
 const m = provideOfdMessages(
@@ -56,6 +63,8 @@ const m = provideOfdMessages(
 )
 
 const doc = shallowRef<OfdDocument | null>(null)
+const sealVerifications = shallowRef<Record<string, OfdSealVerificationResult>>({})
+let verifySeq = 0
 const loadError = ref<string | null>(null)
 const currentPageIndex = ref(0)
 const zoom = ref(props.initialZoom)
@@ -90,7 +99,28 @@ onMounted(() => {
   applyFitWidth()
 })
 
+function sealVerificationBadgeClass(status: OfdSealVerificationStatus): string {
+  if (status === "verified") return "ofd-badge ofd-badge--success"
+  if (status === "invalid") return "ofd-badge ofd-badge--destructive"
+  if (status === "untrusted") return "ofd-badge ofd-badge--warning"
+  return "ofd-badge"
+}
+
+function runSealVerification(targetDoc: OfdDocument | null): void {
+  const seq = ++verifySeq
+  sealVerifications.value = {}
+  if (!targetDoc || !props.verifySealSignature || targetDoc.seals.length === 0) {
+    return
+  }
+  void verifyOfdSeals(targetDoc, props.verifySealSignature).then((results) => {
+    if (seq !== verifySeq) return
+    sealVerifications.value = results
+    emit("seal-verified", results)
+  })
+}
+
 onBeforeUnmount(() => {
+  verifySeq += 1
   resizeObserver?.disconnect()
   resizeObserver = null
 })
@@ -99,6 +129,7 @@ function loadSource(src: OfdViewerProps["source"]): void {
   loadError.value = null
   if (!src) {
     doc.value = null
+    runSealVerification(null)
     return
   }
   try {
@@ -118,9 +149,11 @@ function loadSource(src: OfdViewerProps["source"]): void {
       inspectorTab.value = "customTags"
     }
     emit("loaded", parsed)
+    runSealVerification(parsed)
   } catch (err) {
     const error = err instanceof Error ? err : new Error(String(err))
     doc.value = null
+    runSealVerification(null)
     loadError.value = error.message || m.value.ofd.states.invalidOfd
     emit("error", error)
   }
@@ -130,6 +163,13 @@ watch(
   () => props.source,
   (next) => loadSource(next),
   { immediate: true },
+)
+
+watch(
+  () => props.verifySealSignature,
+  () => {
+    if (doc.value) runSealVerification(doc.value)
+  },
 )
 
 const pageCount = computed(() => doc.value?.pages.length ?? 0)
@@ -429,6 +469,25 @@ defineExpose({
                 <span class="ofd-kv-key">{{ m.ofd.seals.digestLabel }}</span>
                 <span>{{ (seal.structuralDigests[seal.signaturePath] ?? '').slice(0, 12) }}…</span>
               </div>
+              <template v-if="sealVerifications[seal.signId]">
+                <span
+                  :class="sealVerificationBadgeClass(sealVerifications[seal.signId].status)"
+                  :data-ofd-seal-verification-status="sealVerifications[seal.signId].status"
+                >
+                  {{ sealVerifications[seal.signId].status }}
+                </span>
+                <div v-if="sealVerifications[seal.signId].signerName" class="ofd-kv">
+                  <span class="ofd-kv-key">{{ m.ofd.seals.signerLabel }}</span>
+                  <span>{{ sealVerifications[seal.signId].signerName }}</span>
+                </div>
+                <div v-if="sealVerifications[seal.signId].issuerName" class="ofd-kv">
+                  <span class="ofd-kv-key">CA</span>
+                  <span>{{ sealVerifications[seal.signId].issuerName }}</span>
+                </div>
+                <div v-if="sealVerifications[seal.signId].reason" class="ofd-kv">
+                  <span>{{ sealVerifications[seal.signId].reason }}</span>
+                </div>
+              </template>
             </div>
           </template>
 

@@ -1,13 +1,17 @@
+/// <reference path="./ambient.d.ts" />
 /**
  * Clean-room pure TypeScript PDF 1.4 generator for OFD documents.
  * Produces standards-compliant `%PDF-1.4` bytes with exact mm->pt page sizes,
  * vector paths, CTM transforms, clip paths, raster/sub-OFD seal stamps,
- * full Unicode/CJK Type0 CIDFont text operators (ASCII & `¥` on Helvetica `/F1`,
- * CJK/non-ASCII on `STSong-Light` `/F2` with predefined `/Encoding /UniGB-UTF16-H`
- * + embedded `/ToUnicode` CMap — zero `?`, zero wrong CIDs, zero external cMapUrl).
+ * and full Unicode/CJK Type0 CIDFont text operators (ASCII & `¥` on Helvetica `/F1`
+ * with exact Adobe AFM metrics, CJK/non-ASCII on an optional embedded TrueType
+ * `/CIDFontType2` + `/FontFile2` + `/CIDToGIDMap` or fallback `STSong-Light` `/F2`
+ * with predefined `/Encoding /UniGB-UTF16-H` + embedded `/ToUnicode` CMap).
  */
 
 import { decode as decodePng } from "fast-png"
+import { zlibSync } from "fflate"
+import { create as createFont, type FontkitFont } from "fontkit"
 import { mmToPt } from "./geometry"
 import { base64ToBytes } from "./media"
 import type {
@@ -18,12 +22,79 @@ import type {
   OfdRectMm,
 } from "./types"
 
+export interface ExportOfdAsPdfOptions {
+  /** Optional TrueType (`sfnt`) font bytes to embed for CJK/non-ASCII text runs. */
+  cjkFontBytes?: Uint8Array
+  /** Whether to consider embedded TrueType fonts in `doc.fonts` (default: `true`). */
+  embedDocumentFonts?: boolean
+}
+
 interface PdfObjectEntry {
   id: number
   body: Uint8Array
 }
 
+interface EmbeddedCidEntry {
+  cid: number
+  gid: number
+  advanceWidth: number
+}
+
+interface EmbeddedTrueTypeContext {
+  bytes: Uint8Array
+  font: FontkitFont
+  unitsPerEm: number
+  baseFontName: string
+  cidMap: Map<number, EmbeddedCidEntry>
+  nextCid: number
+}
+
 const enc = new TextEncoder()
+
+/** Optical separation buffer (in em) applied on `F1 <-> F2` script transitions when `deltaX` is absent. */
+const MIXED_SCRIPT_GAP_EM = 0.06
+
+/** Adobe Core14 Helvetica AFM glyph widths (in 1/1000 em) for ASCII 0x20..0x7E. */
+const HELVETICA_AFM_WIDTHS_ASCII: readonly number[] = [
+  // 0x20..0x2F: space ! " # $ % & ' ( ) * + , - . /
+  278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+  // 0x30..0x39: 0..9
+  556, 556, 556, 556, 556, 556, 556, 556, 556, 556,
+  // 0x3A..0x40: : ; < = > ? @
+  278, 278, 584, 584, 584, 556, 1015,
+  // 0x41..0x5A: A..Z
+  667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611,
+  // 0x5B..0x60: [ \ ] ^ _ `
+  278, 278, 278, 469, 556, 333,
+  // 0x61..0x7A: a..z
+  556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500,
+  // 0x7B..0x7E: { | } ~
+  334, 260, 334, 584,
+]
+
+function isTrueTypeSfnt(bytes: Uint8Array): boolean {
+  if (bytes.byteLength < 4) return false
+  const magic = ((bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3]) >>> 0
+  return magic === 0x00010000 || magic === 0x74727565
+}
+
+function sanitizePdfFontName(raw: string | undefined): string {
+  const cleaned = (raw ?? "").replace(/[^A-Za-z0-9_-]/gu, "")
+  return cleaned.length > 0 ? cleaned : "EmbeddedCJK"
+}
+
+function codePointToUtf16Hex(cp: number): string {
+  if (cp <= 0xffff) {
+    return cp.toString(16).toUpperCase().padStart(4, "0")
+  }
+  const u = cp - 0x10000
+  const high = 0xd800 + (u >> 10)
+  const low = 0xdc00 + (u & 0x3ff)
+  return (
+    high.toString(16).toUpperCase().padStart(4, "0") +
+    low.toString(16).toUpperCase().padStart(4, "0")
+  )
+}
 
 function concatBytes(chunks: readonly Uint8Array[]): Uint8Array {
   let total = 0
@@ -104,25 +175,52 @@ function encodePdfUtf16BeHexWithBom(text: string): string {
   return `<${parts.join("")}>`
 }
 
-function encodeCidHex(text: string, usedCids: Set<number>): string {
+function encodeCidHex(
+  text: string,
+  usedCids: Set<number>,
+  embedded: EmbeddedTrueTypeContext | null,
+): string {
   const parts: string[] = []
-  for (let i = 0; i < text.length; i += 1) {
-    const code = text.charCodeAt(i)
+  for (const ch of text) {
+    const code = ch.codePointAt(0)
+    if (code === undefined) continue
     usedCids.add(code)
-    parts.push(code.toString(16).toUpperCase().padStart(4, "0"))
+    if (embedded) {
+      const entry = getOrAssignEmbeddedCid(code, embedded)
+      parts.push(entry.cid.toString(16).toUpperCase().padStart(4, "0"))
+    } else {
+      parts.push(codePointToUtf16Hex(code))
+    }
   }
   return `<${parts.join("")}>`
 }
 
-function buildToUnicodeCMap(usedCids: Set<number>): string {
-  const sorted = [...usedCids].sort((a, b) => a - b)
+function getOrAssignEmbeddedCid(
+  codePoint: number,
+  embedded: EmbeddedTrueTypeContext,
+): EmbeddedCidEntry {
+  const existing = embedded.cidMap.get(codePoint)
+  if (existing) return existing
+  const glyph = embedded.font.glyphForCodePoint?.(codePoint)
+  const entry: EmbeddedCidEntry = {
+    cid: embedded.nextCid,
+    gid: glyph?.id ?? 0,
+    advanceWidth: glyph?.advanceWidth ?? embedded.unitsPerEm,
+  }
+  embedded.nextCid += 1
+  embedded.cidMap.set(codePoint, entry)
+  return entry
+}
+
+function buildToUnicodeCMap(entries: ReadonlyArray<readonly [number, number]>): string {
   const blocks: string[] = []
   // PDF spec ISO 32000-1 §9.10.3: at most 100 entries per beginbfchar block.
-  for (let i = 0; i < sorted.length; i += 100) {
-    const slice = sorted.slice(i, i + 100)
-    const lines = slice.map((code) => {
-      const hex = code.toString(16).toUpperCase().padStart(4, "0")
-      return `<${hex}> <${hex}>`
+  for (let i = 0; i < entries.length; i += 100) {
+    const slice = entries.slice(i, i + 100)
+    const lines = slice.map(([cid, codePoint]) => {
+      const cidHex = cid.toString(16).toUpperCase().padStart(4, "0")
+      const uniHex = codePointToUtf16Hex(codePoint)
+      return `<${cidHex}> <${uniHex}>`
     })
     blocks.push(`${slice.length} beginbfchar\n${lines.join("\n")}\nendbfchar`)
   }
@@ -179,34 +277,97 @@ export function splitPdfTextRuns(text: string): PdfTextRun[] {
 }
 
 function estimateHelveticaCharWidthEm(code: number): number {
-  if (code === 0x20) return 0.278
-  if (code === 0x2e || code === 0x2c || code === 0x3a || code === 0x3b || code === 0x21 || code === 0x69 || code === 0x6c) {
-    return 0.278
+  if (code >= 0x20 && code <= 0x7e) {
+    return HELVETICA_AFM_WIDTHS_ASCII[code - 0x20] / 1000
   }
-  if (code === 0x2d || code === 0x28 || code === 0x29 || code === 0x66 || code === 0x74 || code === 0x72) {
-    return 0.333
-  }
-  if (code === 0x00a5 || (code >= 0x30 && code <= 0x39)) return 0.556
-  if (code >= 0x41 && code <= 0x5a) return 0.667
-  if (code === 0x6d || code === 0x77 || code === 0x4d || code === 0x57) return 0.833
-  return 0.52
+  if (code === 0x00a5) return 556 / 1000
+  return 0.556
 }
 
-function estimateRunAdvancePt(run: PdfTextRun, fontSizePt: number): number {
-  if (run.font === "F2") {
-    return run.text.length * fontSizePt
+function estimateF2CharWidthEm(
+  codePoint: number,
+  embedded: EmbeddedTrueTypeContext | null,
+): number {
+  if (embedded) {
+    const entry = getOrAssignEmbeddedCid(codePoint, embedded)
+    return entry.advanceWidth / embedded.unitsPerEm
   }
+  return 1
+}
+
+function estimateRunAdvancePt(
+  run: PdfTextRun,
+  fontSizePt: number,
+  embedded: EmbeddedTrueTypeContext | null,
+): number {
   let em = 0
+  if (run.font === "F2") {
+    for (const ch of run.text) {
+      const code = ch.codePointAt(0)
+      if (code === undefined) continue
+      em += estimateF2CharWidthEm(code, embedded)
+    }
+    return em * fontSizePt
+  }
   for (let i = 0; i < run.text.length; i += 1) {
     em += estimateHelveticaCharWidthEm(run.text.charCodeAt(i))
   }
   return em * fontSizePt
 }
 
-function emitTextDrawOps(text: string, fontSizePt: number, usedCids: Set<number>): string[] {
+function emitTextDrawOps(
+  text: string,
+  fontSizePt: number,
+  usedCids: Set<number>,
+  embedded: EmbeddedTrueTypeContext | null,
+  deltaXMm?: readonly number[],
+  scaleX = 1,
+): string[] {
+  if (!text) return []
+  const ops: string[] = []
+
+  // Respect GB/T 33190 per-glyph horizontal advances when DeltaX is provided.
+  if (deltaXMm && deltaXMm.length > 0) {
+    const chars = Array.from(text)
+    let activeFont: "F1" | "F2" | null = null
+    for (let i = 0; i < chars.length; i += 1) {
+      const ch = chars[i]
+      const cp = ch.codePointAt(0)
+      if (cp === undefined) continue
+      const font: "F1" | "F2" = isWinAnsiByteChar(cp) ? "F1" : "F2"
+      if (font !== activeFont) {
+        ops.push(`/${font} ${fmt(fontSizePt)} Tf`)
+        activeFont = font
+      }
+      if (font === "F1") {
+        ops.push(`${escapePdfLiteralString(ch)} Tj`)
+      } else {
+        ops.push(`${encodeCidHex(ch, usedCids, embedded)} Tj`)
+      }
+      if (i < chars.length - 1) {
+        let adv: number
+        if (i < deltaXMm.length && Number.isFinite(deltaXMm[i])) {
+          adv = mmToPt(deltaXMm[i]) * scaleX
+        } else {
+          const nextCp = chars[i + 1].codePointAt(0)
+          const nextFont: "F1" | "F2" =
+            nextCp !== undefined && isWinAnsiByteChar(nextCp) ? "F1" : "F2"
+          const baseEm =
+            font === "F1"
+              ? estimateHelveticaCharWidthEm(cp)
+              : estimateF2CharWidthEm(cp, embedded)
+          adv = (baseEm + (nextFont !== font ? MIXED_SCRIPT_GAP_EM : 0)) * fontSizePt
+        }
+        if (adv !== 0) {
+          ops.push(`${fmt(adv)} 0 Td`)
+        }
+      }
+    }
+    return ops
+  }
+
   const runs = splitPdfTextRuns(text)
   if (runs.length === 0) return []
-  const ops: string[] = []
   for (let i = 0; i < runs.length; i += 1) {
     const run = runs[i]
     if (run.font === "F1") {
@@ -214,17 +375,129 @@ function emitTextDrawOps(text: string, fontSizePt: number, usedCids: Set<number>
       ops.push(`${escapePdfLiteralString(run.text)} Tj`)
     } else {
       ops.push(`/F2 ${fmt(fontSizePt)} Tf`)
-      ops.push(`${encodeCidHex(run.text, usedCids)} Tj`)
+      ops.push(`${encodeCidHex(run.text, usedCids, embedded)} Tj`)
     }
     if (i < runs.length - 1) {
-      const adv = estimateRunAdvancePt(run, fontSizePt)
+      const baseAdv = estimateRunAdvancePt(run, fontSizePt, embedded)
+      const gapPt = runs[i + 1].font !== run.font ? MIXED_SCRIPT_GAP_EM * fontSizePt : 0
+      const adv = baseAdv + gapPt
       if (adv > 0) {
-        // Explicit inline positioning keeps ASCII/CJK runs cleanly aligned.
+        // Explicit inline positioning keeps mixed ASCII/CJK runs cleanly separated.
         ops.push(`${fmt(adv)} 0 Td`)
       }
     }
   }
   return ops
+}
+
+function collectLayerNonAsciiCodePoints(
+  layers: readonly OfdLayer[],
+  redactions: readonly OfdRectMm[],
+  out: Set<number>,
+): void {
+  for (const layer of layers) {
+    for (const obj of layer.objects) {
+      if (obj.kind !== "text") continue
+      const isRedacted = redactions.some(
+        (r) =>
+          obj.boundaryMm.x < r.x + r.width &&
+          obj.boundaryMm.x + obj.boundaryMm.width > r.x &&
+          obj.boundaryMm.y < r.y + r.height &&
+          obj.boundaryMm.y + obj.boundaryMm.height > r.y,
+      )
+      if (isRedacted) continue
+      for (const tc of obj.textCodes) {
+        for (const ch of tc.text) {
+          const cp = ch.codePointAt(0)
+          if (cp !== undefined && !isWinAnsiByteChar(cp)) out.add(cp)
+        }
+      }
+    }
+  }
+}
+
+function collectDocumentNonAsciiCodePoints(doc: OfdDocument): Set<number> {
+  const out = new Set<number>()
+  for (const page of doc.pages) {
+    const pageRedactions: OfdRectMm[] = [
+      ...(doc.redactions?.filter((r) => r.pageIndex === page.pageIndex).map((r) => r.boundaryMm) ?? []),
+      ...doc.annotations
+        .filter((a) => a.pageIndex === page.pageIndex && a.type === "Redact")
+        .map((a) => a.boundaryMm),
+    ]
+    for (const ref of page.templateRefs) {
+      if (ref.zOrder === "Foreground") continue
+      const tpl = doc.templates[ref.templateId]
+      if (tpl) collectLayerNonAsciiCodePoints(tpl.layers, pageRedactions, out)
+    }
+    collectLayerNonAsciiCodePoints(page.layers, pageRedactions, out)
+    for (const ref of page.templateRefs) {
+      if (ref.zOrder !== "Foreground") continue
+      const tpl = doc.templates[ref.templateId]
+      if (tpl) collectLayerNonAsciiCodePoints(tpl.layers, pageRedactions, out)
+    }
+    for (const seal of doc.seals) {
+      for (const stamp of seal.stampAnnots) {
+        if (stamp.pageIndex !== page.pageIndex) continue
+        if (seal.pictureType === "ofd" && seal.nestedOfd && seal.nestedOfd.pages.length > 0) {
+          collectLayerNonAsciiCodePoints(seal.nestedOfd.pages[0].layers, [], out)
+        }
+      }
+    }
+    for (const annot of doc.annotations) {
+      if (annot.pageIndex !== page.pageIndex || annot.type !== "FreeText" || !annot.remark) continue
+      for (const ch of annot.remark) {
+        const cp = ch.codePointAt(0)
+        if (cp !== undefined && !isWinAnsiByteChar(cp)) out.add(cp)
+      }
+    }
+  }
+  return out
+}
+
+function resolveEmbeddedTrueType(
+  doc: OfdDocument,
+  options: ExportOfdAsPdfOptions | undefined,
+  requiredCodePoints: Set<number>,
+): EmbeddedTrueTypeContext | null {
+  if (requiredCodePoints.size === 0) return null
+
+  let candidate: Uint8Array | undefined
+  if (options?.cjkFontBytes) {
+    if (isTrueTypeSfnt(options.cjkFontBytes)) {
+      candidate = options.cjkFontBytes
+    }
+  } else if (options?.embedDocumentFonts !== false) {
+    candidate = Object.values(doc.fonts).find(
+      (f) => f.fontFileBytes && isTrueTypeSfnt(f.fontFileBytes),
+    )?.fontFileBytes
+  }
+  if (!candidate) return null
+
+  try {
+    const font = createFont(candidate)
+    if (typeof font.glyphForCodePoint !== "function") return null
+    for (const cp of requiredCodePoints) {
+      const glyph = font.glyphForCodePoint(cp)
+      if (!glyph || typeof glyph.id !== "number" || glyph.id <= 0) {
+        return null
+      }
+    }
+    const unitsPerEm = font.unitsPerEm && font.unitsPerEm > 0 ? font.unitsPerEm : 1000
+    const baseFontName = sanitizePdfFontName(
+      font.postscriptName ?? font.fullName ?? font.familyName,
+    )
+    return {
+      bytes: candidate,
+      font,
+      unitsPerEm,
+      baseFontName,
+      cidMap: new Map(),
+      nextCid: 1,
+    }
+  } catch {
+    return null
+  }
 }
 
 function pathCommandsToPdfOps(
@@ -384,6 +657,7 @@ function renderLayersToPdfOps(
   registerImage: (key: string, bytes: Uint8Array, mimeType?: string) => ImageXObjectBuild | null,
   redactions: readonly OfdRectMm[],
   usedCids: Set<number>,
+  embedded: EmbeddedTrueTypeContext | null,
 ): string[] {
   const ops: string[] = []
 
@@ -431,7 +705,7 @@ function renderLayersToPdfOps(
           ops.push(`1 0 0 -1 ${fmt(bx)} ${fmt(pageHeightPt - by)} cm`)
           ops.push(`${fmt(a)} ${fmt(b)} ${fmt(c)} ${fmt(d)} ${fmt(mmToPt(e) * scaleX)} ${fmt(mmToPt(f) * scaleY)} cm`)
           for (const tc of obj.textCodes) {
-            const drawOps = emitTextDrawOps(tc.text, fontSizePt, usedCids)
+            const drawOps = emitTextDrawOps(tc.text, fontSizePt, usedCids, embedded, tc.deltaX, scaleX)
             if (drawOps.length === 0) continue
             ops.push("BT")
             ops.push(`1 0 0 -1 ${fmt(mmToPt(tc.x) * scaleX)} ${fmt(mmToPt(tc.y) * scaleY)} Tm`)
@@ -442,7 +716,7 @@ function renderLayersToPdfOps(
           for (const tc of obj.textCodes) {
             const textX = bx + mmToPt(tc.x) * scaleX
             const textY = pageHeightPt - (by + mmToPt(tc.y) * scaleY)
-            const drawOps = emitTextDrawOps(tc.text, fontSizePt, usedCids)
+            const drawOps = emitTextDrawOps(tc.text, fontSizePt, usedCids, embedded, tc.deltaX, scaleX)
             if (drawOps.length === 0) continue
             ops.push("BT")
             ops.push(`1 0 0 1 ${fmt(textX)} ${fmt(textY)} Tm`)
@@ -478,7 +752,10 @@ function renderLayersToPdfOps(
  * embedded `/ToUnicode` CMap) for CJK/non-ASCII runs so both rasterizers (PDFium,
  * Chrome, Acrobat) and text extractors (`pdfjs-dist` without `cMapUrl`) match 100%.
  */
-export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
+export function exportOfdAsPdf(
+  doc: OfdDocument,
+  options?: ExportOfdAsPdfOptions,
+): Uint8Array {
   const objects: PdfObjectEntry[] = []
   let nextId = 1
 
@@ -508,7 +785,11 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
   const cjkDescendantId = reserveId()
   const cjkDescriptorId = reserveId()
   const cjkToUnicodeId = reserveId()
+  const cjkFontFileId = reserveId()
+  const cjkCidToGidId = reserveId()
   const usedCids = new Set<number>()
+  const requiredCjkCodePoints = collectDocumentNonAsciiCodePoints(doc)
+  const embeddedTrueType = resolveEmbeddedTrueType(doc, options, requiredCjkCodePoints)
 
   const pageIds: number[] = []
   const globalImages = new Map<string, ImageXObjectBuild>()
@@ -547,16 +828,16 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
       if (ref.zOrder === "Foreground") continue
       const tpl = doc.templates[ref.templateId]
       if (!tpl) continue
-      ops.push(...renderLayersToPdfOps(tpl.layers, heightPt, 0, 0, 1, 1, pageImages, localRegister, pageRedactions, usedCids))
+      ops.push(...renderLayersToPdfOps(tpl.layers, heightPt, 0, 0, 1, 1, pageImages, localRegister, pageRedactions, usedCids, embeddedTrueType))
     }
 
-    ops.push(...renderLayersToPdfOps(page.layers, heightPt, 0, 0, 1, 1, pageImages, localRegister, pageRedactions, usedCids))
+    ops.push(...renderLayersToPdfOps(page.layers, heightPt, 0, 0, 1, 1, pageImages, localRegister, pageRedactions, usedCids, embeddedTrueType))
 
     for (const ref of page.templateRefs) {
       if (ref.zOrder !== "Foreground") continue
       const tpl = doc.templates[ref.templateId]
       if (!tpl) continue
-      ops.push(...renderLayersToPdfOps(tpl.layers, heightPt, 0, 0, 1, 1, pageImages, localRegister, pageRedactions, usedCids))
+      ops.push(...renderLayersToPdfOps(tpl.layers, heightPt, 0, 0, 1, 1, pageImages, localRegister, pageRedactions, usedCids, embeddedTrueType))
     }
 
     for (const seal of doc.seals) {
@@ -583,6 +864,7 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
               localRegister,
               [],
               usedCids,
+              embeddedTrueType,
             ),
           )
         } else if (seal.pictureBytes && (seal.pictureType === "png" || seal.pictureType === "jpg" || seal.pictureType === "jpeg")) {
@@ -618,7 +900,7 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
       } else if (annot.type === "Rect" || annot.type === "Highlight") {
         ops.push(`q ${fmt(cr)} ${fmt(cg)} ${fmt(cb)} RG 1 w ${fmt(ax)} ${fmt(ay)} ${fmt(aw)} ${fmt(ah)} re S Q`)
       } else if (annot.type === "FreeText" && annot.remark) {
-        const drawOps = emitTextDrawOps(annot.remark, 10, usedCids)
+        const drawOps = emitTextDrawOps(annot.remark, 10, usedCids, embeddedTrueType)
         if (drawOps.length > 0) {
           ops.push(`q 0.06 0.09 0.16 rg BT 1 0 0 1 ${fmt(ax + 2)} ${fmt(ay + ah - 11)} Tm ${drawOps.join(" ")} ET Q`)
         }
@@ -663,10 +945,92 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
     pageIds.push(pageId)
   }
 
-  // Finalize self-contained Type0 CJK font objects (Identity-H + embedded ToUnicode CMap).
+  // Finalize Type0 CJK font objects: embedded TrueType CIDFontType2 when available & covering all glyphs,
+  // otherwise fallback to STSong-Light + predefined /UniGB-UTF16-H + /ToUnicode CMap.
   const hasCjk = usedCids.size > 0
-  if (hasCjk) {
-    const cmapStream = enc.encode(buildToUnicodeCMap(usedCids))
+  if (hasCjk && embeddedTrueType && embeddedTrueType.cidMap.size > 0) {
+    const sortedEntries = [...embeddedTrueType.cidMap.entries()].sort((a, b) => a[1].cid - b[1].cid)
+    const toUnicodeEntries = sortedEntries.map(([cp, info]) => [info.cid, cp] as const)
+    const cmapStream = enc.encode(buildToUnicodeCMap(toUnicodeEntries))
+    setObject(
+      cjkToUnicodeId,
+      concatBytes([
+        enc.encode(`<< /Length ${cmapStream.byteLength} >>\nstream\n`),
+        cmapStream,
+        enc.encode("\nendstream"),
+      ]),
+    )
+
+    const fontFileCompressed = zlibSync(embeddedTrueType.bytes)
+    setObject(
+      cjkFontFileId,
+      concatBytes([
+        enc.encode(
+          `<< /Length ${fontFileCompressed.byteLength} /Length1 ${embeddedTrueType.bytes.byteLength} /Filter /FlateDecode >>\nstream\n`,
+        ),
+        fontFileCompressed,
+        enc.encode("\nendstream"),
+      ]),
+    )
+
+    const cidToGidRaw = new Uint8Array((sortedEntries.length + 1) * 2)
+    for (const [, info] of sortedEntries) {
+      const offset = info.cid * 2
+      cidToGidRaw[offset] = (info.gid >> 8) & 0xff
+      cidToGidRaw[offset + 1] = info.gid & 0xff
+    }
+    const cidToGidCompressed = zlibSync(cidToGidRaw)
+    setObject(
+      cjkCidToGidId,
+      concatBytes([
+        enc.encode(`<< /Length ${cidToGidCompressed.byteLength} /Filter /FlateDecode >>\nstream\n`),
+        cidToGidCompressed,
+        enc.encode("\nendstream"),
+      ]),
+    )
+
+    const scale = 1000 / embeddedTrueType.unitsPerEm
+    const bbox = embeddedTrueType.font.bbox
+    const bboxStr = bbox
+      ? `[${Math.round(bbox.minX * scale)} ${Math.round(bbox.minY * scale)} ${Math.round(bbox.maxX * scale)} ${Math.round(bbox.maxY * scale)}]`
+      : "[0 -200 1000 900]"
+    const ascent =
+      typeof embeddedTrueType.font.ascent === "number"
+        ? Math.round(embeddedTrueType.font.ascent * scale)
+        : 880
+    const descent =
+      typeof embeddedTrueType.font.descent === "number"
+        ? Math.round(embeddedTrueType.font.descent * scale)
+        : -120
+    const capHeight =
+      typeof embeddedTrueType.font.capHeight === "number"
+        ? Math.round(embeddedTrueType.font.capHeight * scale)
+        : 700
+    const widths = sortedEntries.map(([, info]) => Math.round(info.advanceWidth * scale))
+
+    setObject(
+      cjkDescriptorId,
+      enc.encode(
+        `<< /Type /FontDescriptor /FontName /${embeddedTrueType.baseFontName} /Flags 4 /FontBBox ${bboxStr} /ItalicAngle 0 /Ascent ${ascent} /Descent ${descent} /CapHeight ${capHeight} /StemV 80 /FontFile2 ${cjkFontFileId} 0 R >>`,
+      ),
+    )
+    setObject(
+      cjkDescendantId,
+      enc.encode(
+        `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${embeddedTrueType.baseFontName} /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${cjkDescriptorId} 0 R /DW 1000 /W [1 [${widths.join(" ")}]] /CIDToGIDMap ${cjkCidToGidId} 0 R >>`,
+      ),
+    )
+    setObject(
+      cjkFontId,
+      enc.encode(
+        `<< /Type /Font /Subtype /Type0 /BaseFont /${embeddedTrueType.baseFontName} /Encoding /Identity-H /DescendantFonts [${cjkDescendantId} 0 R] /ToUnicode ${cjkToUnicodeId} 0 R >>`,
+      ),
+    )
+  } else if (hasCjk) {
+    const toUnicodeEntries = [...usedCids]
+      .sort((a, b) => a - b)
+      .map((cp) => [cp, cp] as const)
+    const cmapStream = enc.encode(buildToUnicodeCMap(toUnicodeEntries))
     setObject(
       cjkToUnicodeId,
       concatBytes([
@@ -693,12 +1057,16 @@ export function exportOfdAsPdf(doc: OfdDocument): Uint8Array {
         `<< /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UTF16-H /DescendantFonts [${cjkDescendantId} 0 R] /ToUnicode ${cjkToUnicodeId} 0 R >>`,
       ),
     )
+    setObject(cjkFontFileId, enc.encode("null"))
+    setObject(cjkCidToGidId, enc.encode("null"))
   } else {
     // Emit empty null objects for unused reserved IDs so xref remains strictly valid.
     setObject(cjkFontId, enc.encode("null"))
     setObject(cjkDescendantId, enc.encode("null"))
     setObject(cjkDescriptorId, enc.encode("null"))
     setObject(cjkToUnicodeId, enc.encode("null"))
+    setObject(cjkFontFileId, enc.encode("null"))
+    setObject(cjkCidToGidId, enc.encode("null"))
   }
 
   setObject(
