@@ -243,9 +243,11 @@ export function createDrawingClipboardDomain(ctx: XlsxControllerContext) {
   ) {
     if (ctx.isEditingLocked.value || !ctx.workbook.value) return false;
     const sheet = ctx.activeSheet.value;
-    const targetCell = ctx.activeCell.value ?? ctx.selection.value?.start ?? null;
+    // Switching tabs clears activeCell/selection, so cross-sheet drawing paste
+    // falls back to A1 when pasting onto a newly activated worksheet.
+    const targetCell = ctx.activeCell.value ?? ctx.selection.value?.start ?? { row: 0, col: 0 };
     const imageAssets = ctx.imageAssetsRef.value;
-    if (!sheet || !targetCell || !imageAssets || items.length === 0) return false;
+    if (!sheet || !imageAssets || items.length === 0) return false;
 
     const needsChartAssets = items.some((item) => item.kind === "chart");
     const chartAssets = needsChartAssets

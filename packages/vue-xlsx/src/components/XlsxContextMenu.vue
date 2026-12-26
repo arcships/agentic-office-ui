@@ -413,11 +413,11 @@ function resolveAxisSizes(sheet: XlsxSheetData, zoomScale: number) {
   return {
     colCount,
     colWidths: Array.from({ length: colCount }, (_, index) =>
-      (sheet.colWidths[index] || sheet.defaultColWidthPx || DEFAULT_COL_WIDTH) * zoom,
+      (sheet.colWidths[index] || sheet.colWidthOverridesPx?.[index] || sheet.defaultColWidthPx || DEFAULT_COL_WIDTH) * zoom,
     ),
     rowCount,
     rowHeights: Array.from({ length: rowCount }, (_, index) =>
-      (sheet.rowHeights[index] || sheet.defaultRowHeightPx || DEFAULT_ROW_HEIGHT) * zoom,
+      (sheet.rowHeights[index] || sheet.rowHeightOverridesPx?.[index] || sheet.defaultRowHeightPx || DEFAULT_ROW_HEIGHT) * zoom,
     ),
   };
 }
@@ -443,15 +443,7 @@ function resolveGridCell(
   const x = paneAxisContentOffset(mirroredX, target.scrollLeft, frozenExtent(sheet, "column", zoomScale));
   const y = paneAxisContentOffset(localY, target.scrollTop, frozenExtent(sheet, "row", zoomScale));
 
-  const zoom = Math.max(0.01, zoomScale / 100);
-  const colCount = Math.max(sheet.colWidths.length, MIN_DISPLAY_COLS);
-  const rowCount = Math.max(sheet.rowHeights.length, MIN_DISPLAY_ROWS);
-  const colWidths = Array.from({ length: colCount }, (_, index) =>
-    (sheet.colWidths[index] || sheet.defaultColWidthPx || DEFAULT_COL_WIDTH) * zoom,
-  );
-  const rowHeights = Array.from({ length: rowCount }, (_, index) =>
-    (sheet.rowHeights[index] || sheet.defaultRowHeightPx || DEFAULT_ROW_HEIGHT) * zoom,
-  );
+  const { colCount, colWidths, rowCount, rowHeights } = resolveAxisSizes(sheet, zoomScale);
   const displayCol = findDisplayIndexAtOffset(colWidths, x);
   const displayRow = findDisplayIndexAtOffset(rowHeights, y);
   if (displayCol < 0 || displayRow < 0) return null;
