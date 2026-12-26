@@ -46,6 +46,7 @@ import {
   mergeWorkbookImageAssets,
   mergeWorkbookSheetAuthoringAssets,
   normalizeWorkbookDefinedNames,
+  parseDispImgFormula,
   revokeWorkbookImageAssets,
   safeCalculate,
   toDefinedNameSummary,
@@ -83,6 +84,7 @@ import {
   buildSheetList,
   buildVisibleSheetIndexMap,
   convertCsvBufferToXlsx,
+  convertNormalizedSpreadsheetBuffer,
   convertXlsbBufferToXlsx,
   resolveWorkbookSource,
   parseWorkbookBuffer,
@@ -131,9 +133,12 @@ import { rebuildWorkbookFromBytes } from "./workbook-rebuild";
 
 type DeferredWorkbookLoad = {
   buffer: ArrayBuffer;
-  inputFormat: "csv" | "xlsb" | "workbook";
+  fileName?: string;
+  inputFormat: "csv" | "xlsb" | "tsv" | "legacy" | "workbook";
   csvConverted?: boolean;
   xlsbConverted?: boolean;
+  legacyNormalized?: boolean;
+  isOle2Biff8?: boolean;
   /** Original source bytes retained for download and input-size diagnostics. */
   sourceBuffer: ArrayBuffer;
   requestId: number;
@@ -279,6 +284,8 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
   const removedDefinedNamesRef = ref<string[]>([]);
   const dataValidationFeedback = ref<XlsxDataValidationFeedback | null>(null);
   const lastExportWarning = ref<string | null>(null);
+  const detectedSourceFormat = ref<string | undefined>(undefined);
+  const isConvertedFromLegacy = ref(false);
   const deferredBufferRef = shallowRef<ArrayBuffer | null>(null);
   const deferredLoadRequestIdRef = shallowRef<number | null>(null);
   const deferredLoadRef = shallowRef<DeferredWorkbookLoad | null>(null);
@@ -1075,6 +1082,20 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
     if (load.inputFormat === "csv" && !load.csvConverted) {
       load.buffer = await convertCsvBufferToXlsx(sourceBuffer);
       load.csvConverted = true;
+      detectedSourceFormat.value = "csv";
+      isConvertedFromLegacy.value = true;
+      if (!isCurrentWorkbookLoad(load)) return;
+    }
+    if ((load.inputFormat === "tsv" || load.inputFormat === "legacy" || load.inputFormat === "workbook") && !load.legacyNormalized) {
+      const normalized = await convertNormalizedSpreadsheetBuffer(sourceBuffer, load.fileName ?? sourceFileName.value);
+      load.legacyNormalized = true;
+      load.isOle2Biff8 = normalized.isOle2Biff8;
+      if (normalized.sourceFormat) detectedSourceFormat.value = normalized.sourceFormat;
+      isConvertedFromLegacy.value = normalized.isConvertedFromLegacy;
+      if (normalized.convertedToXlsx || normalized.isOle2Biff8) {
+        load.buffer = normalized.buffer;
+        load.archiveValidated = normalized.convertedToXlsx;
+      }
       if (!isCurrentWorkbookLoad(load)) return;
     }
     if (load.inputFormat === "xlsb" && !load.xlsbConverted) {
@@ -1082,15 +1103,19 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
       load.buffer = await convertXlsbBufferToXlsx(sourceBuffer);
       load.xlsbConverted = true;
       load.archiveValidated = false;
+      detectedSourceFormat.value = "xlsb";
+      isConvertedFromLegacy.value = true;
       if (!isCurrentWorkbookLoad(load)) return;
     }
     const buffer = load.buffer;
-    if (!load.archiveValidated) {
+    if (!load.archiveValidated && !load.isOle2Biff8) {
       validateXlsxArchive(buffer, xlsxRuntime.limits, task.signal);
       load.archiveValidated = true;
     }
-    const preflight = preflightWorkbookBuffer(buffer);
-    if (preflight?.tooLarge) throw createWorkbookTooLargeError(preflight);
+    if (!load.isOle2Biff8) {
+      const preflight = preflightWorkbookBuffer(buffer);
+      if (preflight?.tooLarge) throw createWorkbookTooLargeError(preflight);
+    }
 
     const willForceReadOnly = shouldForceReadOnlyForBuffer(sourceBuffer.byteLength);
     forcedReadOnly.value = willForceReadOnly;
@@ -1439,6 +1464,7 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
       .then(async (resolvedSource) => {
         const sourceBuffer = resolvedSource.buffer;
         activeLoad.buffer = sourceBuffer;
+        activeLoad.fileName = resolvedSource.fileName ?? fileName;
         activeLoad.inputFormat = resolvedSource.inputFormat;
         activeLoad.sourceBuffer = sourceBuffer;
         activeLoad.resolvedUrl = resolvedSource.resolvedUrl;
@@ -1447,12 +1473,18 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
         if (maxFileSizeBytes > 0 && sourceBuffer.byteLength > maxFileSizeBytes) {
           throw new XlsxFileSizeLimitExceededError(sourceBuffer.byteLength, maxFileSizeBytes);
         }
-        if (resolvedSource.inputFormat !== "csv") {
-          validateXlsxArchive(sourceBuffer, xlsxRuntime.limits, loadTask.signal);
-          activeLoad.archiveValidated = resolvedSource.inputFormat === "workbook";
-          if (resolvedSource.inputFormat === "workbook") {
-            const preflight = preflightWorkbookBuffer(sourceBuffer);
-            if (preflight?.tooLarge) throw createWorkbookTooLargeError(preflight);
+        if (resolvedSource.inputFormat !== "csv" && resolvedSource.inputFormat !== "tsv" && resolvedSource.inputFormat !== "legacy") {
+          const headBytes = new Uint8Array(sourceBuffer, 0, Math.min(sourceBuffer.byteLength, 8));
+          const isZipMagic = headBytes.length >= 4
+            && headBytes[0] === 0x50 && headBytes[1] === 0x4b
+            && headBytes[2] === 0x03 && headBytes[3] === 0x04;
+          if (isZipMagic) {
+            validateXlsxArchive(sourceBuffer, xlsxRuntime.limits, loadTask.signal);
+            activeLoad.archiveValidated = resolvedSource.inputFormat === "workbook";
+            if (resolvedSource.inputFormat === "workbook") {
+              const preflight = preflightWorkbookBuffer(sourceBuffer);
+              if (preflight?.tooLarge) throw createWorkbookTooLargeError(preflight);
+            }
           }
         }
         if (shouldDeferLoading && sourceBuffer.byteLength > deferLoadingAboveBytes) {
@@ -1889,6 +1921,17 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
     get isChartsLoading() { return isChartsLoading.value; },
     get isWorkerBacked() { return isWorkerBacked.value; },
     get lastExportWarning() { return lastExportWarning.value; },
+    get sourceFormat() { return detectedSourceFormat.value; },
+    defaultExportFormat: "xlsx" as const,
+    get isConvertedFromLegacy() { return isConvertedFromLegacy.value; },
+    get cellImagesById() { return imageAssetsRef.value?.cellImages?.byId ?? {}; },
+    getCellImage(cell: XlsxCellAddress) {
+      const formula = clipboardDomain.getCellFormula(cell);
+      const parsed = parseDispImgFormula(formula);
+      if (!parsed) return null;
+      const record = imageAssetsRef.value?.cellImages?.byId[parsed.id] ?? null;
+      return { id: parsed.id, mode: parsed.mode, record };
+    },
     loadFile,
     get maxConcurrentImageDecodes() { return xlsxRuntime.limits?.maxConcurrentImageDecodes ?? 4; },
     get sourceState() { return sourceState.value; },

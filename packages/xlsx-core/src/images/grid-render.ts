@@ -1,5 +1,6 @@
 import { resolveWorkbookColor } from "../colors";
 import type {
+  WpsCellImagesState,
   XlsxAutoFilterColumn,
   XlsxAutoFilterRange,
   XlsxCellAddress,
@@ -212,6 +213,11 @@ export type WorkbookTableMetadata = {
 
 export type WorkbookImageAssets = {
   archive: ArchiveEntries;
+  /**
+   * WPS `xl/cellimages.xml` entries keyed by `xdr:cNvPr@name`, referenced by
+   * `=DISPIMG("ID", mode)` cell formulas. Preserved verbatim on export.
+   */
+  cellImages?: WpsCellImagesState | null;
   /**
    * Drawing attachments for chartsheets, indexed by chartsheet index.
    * Worksheet drawings live in `sheetOrigins`, indexed by worksheet index;

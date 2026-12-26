@@ -11,7 +11,9 @@ import {
   getXlsxAgentToolDefinition,
   normalizeXlsxAgentCell,
   normalizeXlsxAgentRange,
+  parseDispImgFormula,
   rangeToA1,
+  setWorkbookCellImage,
   setWorkbookDataValidation,
   validateXlsxAgentToolCall,
   type OfficeAgentToolCall,
@@ -313,6 +315,9 @@ export function useXlsxAgentSession(
     const pending = pendingRecords.map((record) => record.proposal);
     return {
       format: "xlsx",
+      sourceFormat: controller.sourceFormat,
+      defaultExportFormat: controller.defaultExportFormat ?? "xlsx",
+      isConvertedFromLegacy: controller.isConvertedFromLegacy ?? false,
       isDirty,
       canUndo: undoStack.length > 0 || controller.canUndo === true,
       canRedo: redoStack.length > 0 || controller.canRedo === true,
@@ -444,6 +449,11 @@ export function useXlsxAgentSession(
         if (!displayValue && rawVal !== null && rawVal !== undefined && rawVal !== "") {
           displayValue = String(rawVal);
         }
+        const dispImg = parseDispImgFormula(formula);
+        if (dispImg) {
+          // Never expose engine #VALUE!/#NAME? errors or literal =DISPIMG(...) as display text.
+          displayValue = "";
+        }
         full.push({
           row: cell.row,
           col: cell.col,
@@ -452,6 +462,7 @@ export function useXlsxAgentSession(
           formula,
           displayValue,
           numberFormat: extractNumberFormatString(style),
+          ...(dispImg ? { cellImageId: dispImg.id, cellImageMode: dispImg.mode } : {}),
         });
         rollback.push({
           row: cell.row,
@@ -649,6 +660,10 @@ export function useXlsxAgentSession(
       }
       if (includeNumberFormats && c.numberFormat) {
         item.numberFormat = c.numberFormat;
+      }
+      if (c.cellImageId) {
+        item.cellImageId = c.cellImageId;
+        item.cellImageMode = c.cellImageMode ?? 1;
       }
       return item;
     });
@@ -1387,6 +1402,104 @@ export function useXlsxAgentSession(
         };
       }
 
+      case "set_cell_image": {
+        const normCell = normalizeXlsxAgentCell(String(args.cell ?? ""));
+        if (!normCell) {
+          return { error: `Invalid cell reference: "${String(args.cell ?? "")}"` };
+        }
+        const target = resolveTargetSheet(args, normCell.sheetName);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const rawDataUrl = String(args.dataUrl ?? "").trim();
+        const dataUrlMatch = /^data:([^;,]+);base64,(.+)$/i.exec(rawDataUrl);
+        if (!dataUrlMatch) {
+          return { error: "Parameter 'dataUrl' must be a base64 data URL (e.g. 'data:image/png;base64,...')." };
+        }
+        const mimeType = typeof args.mimeType === "string" && args.mimeType.trim()
+          ? args.mimeType.trim()
+          : dataUrlMatch[1]!;
+        let imageBytes: Uint8Array;
+        try {
+          const binary = atob(dataUrlMatch[2]!);
+          imageBytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i += 1) {
+            imageBytes[i] = binary.charCodeAt(i);
+          }
+        } catch {
+          return { error: "Failed to decode base64 image payload." };
+        }
+        const imgMode: 0 | 1 = args.mode === 0 ? 0 : 1;
+        const imageId = typeof args.imageId === "string" && args.imageId.trim()
+          ? args.imageId.trim()
+          : `ID_${createXlsxAgentId("CELLIMG").replace(/[^A-Za-z0-9_]/g, "_")}`;
+        const description = typeof args.description === "string" ? args.description : undefined;
+        const formula = `=DISPIMG("${imageId}",${imgMode})`;
+
+        const beforeBytes = captureSavedBytes();
+        const { rollback: beforeSnapshots } = captureCellSnapshots(target.sheet.workbookSheetIndex, [normCell.cell]);
+        const hooks = getHooks();
+        const imageAssets = hooks?.getImageAssets();
+        if (!imageAssets) {
+          return { error: "Workbook image assets are unavailable for set_cell_image." };
+        }
+        setWorkbookCellImage(imageAssets, {
+          id: imageId,
+          bytes: imageBytes,
+          mimeType,
+          description,
+          mode: imgMode,
+        });
+        withWorksheet(target.sheet.workbookSheetIndex, (ws) => {
+          ws.setFormula(normCell.a1, formula);
+        });
+        if (hooks) {
+          hooks.recalculateInPlace();
+          hooks.refreshWorkbookState();
+        } else {
+          controller.recalculate();
+        }
+        const afterBytes = captureSavedBytes();
+        const range: XlsxCellRange = { start: normCell.cell, end: normCell.cell };
+        const prevSnap = beforeSnapshots[0];
+
+        return {
+          result: {
+            tool: "set_cell_image",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              cell: normCell.a1,
+              imageId,
+              mode: imgMode,
+              formula,
+              mimeType,
+            },
+          },
+          summary: `Set cell image ${imageId} at ${target.sheet.name}!${normCell.a1}`,
+          targetSheet: target.sheet,
+          targetRange: range,
+          beforePreview: prevSnap?.formula ?? prevSnap?.value?.toString() ?? "(empty)",
+          afterPreview: formula,
+          metadata: {
+            tool: "set_cell_image",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+            range,
+            a1: normCell.a1,
+            cellImageId: imageId,
+            cellImageMode: imgMode,
+          },
+          rollback: mode === "review" && beforeBytes
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes }
+            : null,
+          undoEntry: beforeBytes && afterBytes
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex }
+            : null,
+        };
+      }
+
       default:
         return { error: `Unsupported XLSX agent tool: "${call.tool}"` };
     }
@@ -1788,6 +1901,9 @@ export function useXlsxAgentSession(
 
   return {
     format: "xlsx",
+    get sourceFormat() { return controller.sourceFormat; },
+    defaultExportFormat: "xlsx",
+    get isConvertedFromLegacy() { return controller.isConvertedFromLegacy ?? false; },
     pendingProposals: pendingProposalsRef,
     getState: buildState,
     subscribe(listener) {

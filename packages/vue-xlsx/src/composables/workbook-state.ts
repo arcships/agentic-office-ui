@@ -6,6 +6,7 @@ import {
   isWorksheetTabListed,
   loadWorkbookChartAssets,
   mergeWorkbookImageAssets,
+  normalizeSpreadsheetToXlsxBytes,
   normalizeTypedDateCells,
   normalizeWorkbookTableMetadata,
   pxToSheetColumnWidth,
@@ -522,13 +523,21 @@ export function resolveWorkbookTableBoolean(value: unknown) {
 export interface ResolvedWorkbookSource {
   buffer: ArrayBuffer;
   fileName?: string;
-  inputFormat: "csv" | "xlsb" | "workbook";
+  inputFormat: "csv" | "xlsb" | "tsv" | "legacy" | "workbook";
   resolvedUrl?: string;
   sourceKind: "file" | "url";
 }
 
 function isCsvSpreadsheetSource(fileName?: string): boolean {
   return typeof fileName === "string" && /\.csv$/i.test(fileName.trim());
+}
+
+function isTsvSpreadsheetSource(fileName?: string): boolean {
+  return typeof fileName === "string" && /\.(?:tsv|tab)$/i.test(fileName.trim());
+}
+
+function isLegacySpreadsheetSource(fileName?: string): boolean {
+  return typeof fileName === "string" && /\.(?:et|ett|xls|xlt|ods|ots)$/i.test(fileName.trim());
 }
 
 function isXlsbSpreadsheetSource(fileName?: string): boolean {
@@ -551,9 +560,13 @@ export async function resolveWorkbookSource(
       ...(fileName ? { fileName } : {}),
       inputFormat: isCsvSpreadsheetSource(fileName)
         ? "csv"
-        : isXlsbSpreadsheetSource(fileName)
-          ? "xlsb"
-          : "workbook",
+        : isTsvSpreadsheetSource(fileName)
+          ? "tsv"
+          : isXlsbSpreadsheetSource(fileName)
+            ? "xlsb"
+            : isLegacySpreadsheetSource(fileName)
+              ? "legacy"
+              : "workbook",
       sourceKind: "file"
     };
   } else if (src) {
@@ -608,6 +621,30 @@ export async function convertCsvBufferToXlsx(buffer: ArrayBuffer): Promise<Array
 }
 
 /** Converts XLSB into canonical XLSX bytes for the existing WASM pipeline. */
+export async function convertNormalizedSpreadsheetBuffer(
+  buffer: ArrayBuffer,
+  fileName?: string,
+): Promise<{
+  buffer: ArrayBuffer;
+  sourceFormat: string | undefined;
+  defaultExportFormat: "xlsx";
+  isConvertedFromLegacy: boolean;
+  convertedToXlsx: boolean;
+  isOle2Biff8: boolean;
+}> {
+  const normalized = await normalizeSpreadsheetToXlsxBytes(new Uint8Array(buffer), fileName);
+  const out = new ArrayBuffer(normalized.bytes.byteLength);
+  new Uint8Array(out).set(normalized.bytes);
+  return {
+    buffer: out,
+    sourceFormat: normalized.sourceFormat,
+    defaultExportFormat: normalized.defaultExportFormat,
+    isConvertedFromLegacy: normalized.isConvertedFromLegacy,
+    convertedToXlsx: normalized.convertedToXlsx,
+    isOle2Biff8: normalized.isOle2Biff8,
+  };
+}
+
 export async function convertXlsbBufferToXlsx(buffer: ArrayBuffer): Promise<ArrayBuffer> {
   try {
     const XLSX = await import("xlsx");

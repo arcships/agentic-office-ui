@@ -45,7 +45,8 @@ export type XlsxAgentToolName =
   | "create_table"
   | "set_data_validation"
   | "set_freeze_panes"
-  | "add_comment";
+  | "add_comment"
+  | "set_cell_image";
 
 export interface XlsxAgentCellSnapshot {
   row: number;
@@ -55,6 +56,10 @@ export interface XlsxAgentCellSnapshot {
   formula: string | null;
   displayValue: string;
   numberFormat?: string | null;
+  /** WPS `=DISPIMG("ID", mode)` image identifier, when the cell embeds a cell image. */
+  cellImageId?: string;
+  /** WPS DISPIMG scaling mode: `1` = aspect-fit, `0` = stretch-fill. */
+  cellImageMode?: 0 | 1;
 }
 
 export interface XlsxAgentCellDiff {

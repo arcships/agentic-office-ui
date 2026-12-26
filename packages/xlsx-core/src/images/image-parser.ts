@@ -1,6 +1,11 @@
 import type { Workbook } from "@arcships/duke-sheets-wasm";
+import { DOMParser as XmldomParser, XMLSerializer as XmldomSerializer } from "@xmldom/xmldom";
 import { strFromU8 } from "fflate";
 import type {
+  ParsedDispImgFormula,
+  WpsCellImagesState,
+  XlsxCellImageMode,
+  XlsxCellImageRecord,
   XlsxImage,
   XlsxShape,
 } from "../types";
@@ -17,6 +22,9 @@ export const CTRL_PROP_REL_TYPE = "http://schemas.openxmlformats.org/officeDocum
 export const IMAGE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image";
 export const HYPERLINK_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink";
 export const DRAWING_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.drawing+xml";
+export const WPS_CELL_IMAGE_REL_TYPE = "http://www.wps.cn/officeDocument/2017/cellImage";
+export const WPS_CELL_IMAGE_CONTENT_TYPE = "application/vnd.wps-officedocument.cellimage+xml";
+export const WPS_ET_CUSTOM_DATA_NS = "http://www.wps.cn/officeDocument/2017/etCustomData";
 export const EMU_PER_PIXEL = 9525;
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -167,8 +175,9 @@ export function cloneBytes(bytes: Uint8Array) {
 
 export function parseXml(xml: string) {
   try {
-    const parser = new DOMParser();
-    const document = parser.parseFromString(xml, "application/xml");
+    const ParserCtor = typeof DOMParser === "function" ? DOMParser : XmldomParser;
+    const parser = new ParserCtor();
+    const document = parser.parseFromString(xml, "application/xml") as unknown as XMLDocument;
     if (document.getElementsByTagName("parsererror").length > 0) {
       return null;
     }
@@ -179,7 +188,8 @@ export function parseXml(xml: string) {
 }
 
 export function serializeXml(document: XMLDocument) {
-  return new XMLSerializer().serializeToString(document);
+  const SerializerCtor = typeof XMLSerializer === "function" ? XMLSerializer : XmldomSerializer;
+  return new SerializerCtor().serializeToString(document as never);
 }
 
 export function readArchiveText(archive: ArchiveEntries, path: string) {
@@ -630,5 +640,105 @@ export function anchorFromNodeOrFallback(
     rotationDeg: 0,
     scaleX: parentGroup?.scaleX ?? 1,
     scaleY: parentGroup?.scaleY ?? 1
+  };
+}
+
+// ── WPS Cell Images (`=DISPIMG("ID", mode)`) ──────────────────────────────
+
+const DISPIMG_FORMULA_RE = /^=?\s*(?:_xlfn\.)?DISPIMG\s*\(\s*"([^"]+)"(?:\s*,\s*([01]))?\s*\)\s*$/i;
+
+/**
+ * Parses a WPS `=DISPIMG("ID_xxx", mode)` formula (case-insensitive).
+ * Returns `mode: 1` (aspect-fit) when the optional mode argument is omitted.
+ */
+export function parseDispImgFormula(formula: string | null | undefined): ParsedDispImgFormula | null {
+  if (typeof formula !== "string") return null;
+  const trimmed = formula.trim();
+  if (!trimmed || !trimmed.startsWith("=")) return null;
+  const match = DISPIMG_FORMULA_RE.exec(trimmed);
+  if (!match) return null;
+  const id = match[1]?.trim();
+  if (!id) return null;
+  const mode: XlsxCellImageMode = match[2] === "0" ? 0 : 1;
+  return { id, mode };
+}
+
+/**
+ * Locates the WPS `xl/cellimages.xml` part from `xl/_rels/workbook.xml.rels`
+ * (or falls back directly to `xl/cellimages.xml` when present).
+ */
+export function resolveWpsCellImagesPartPath(archive: ArchiveEntries): string | null {
+  const wbRels = parseRelationships(archive, "xl/_rels/workbook.xml.rels", "xl/workbook.xml");
+  for (const rel of wbRels.values()) {
+    if (rel.type === WPS_CELL_IMAGE_REL_TYPE && rel.targetMode !== "External") {
+      const target = normalizeArchivePath(rel.target);
+      if (archive[target]) return target;
+    }
+  }
+  return archive["xl/cellimages.xml"] ? "xl/cellimages.xml" : null;
+}
+
+/**
+ * Parses WPS `xl/cellimages.xml` and `xl/_rels/cellimages.xml.rels` into a
+ * lookup map keyed by `xdr:cNvPr@name` (the ID referenced by `=DISPIMG(...)`).
+ * Preserves raw XML/rels bytes for lossless `.xlsx` export.
+ */
+export function parseWpsCellImagesArchive(
+  archive: ArchiveEntries,
+  objectUrls: string[] = [],
+  contentTypes?: ContentTypesState,
+): WpsCellImagesState | null {
+  const partPath = resolveWpsCellImagesPartPath(archive);
+  if (!partPath) return null;
+  const rawXmlBytes = archive[partPath];
+  if (!rawXmlBytes) return null;
+  const xml = readArchiveText(archive, partPath);
+  if (!xml) return null;
+  const doc = parseXml(xml);
+  if (!doc) return null;
+
+  const resolvedContentTypes = contentTypes ?? parseContentTypes(archive);
+  const relsPath = relsPathForDocument(partPath);
+  const rawRelsBytes = archive[relsPath] ?? null;
+  const relationships = parseRelationships(archive, relsPath, partPath);
+
+  const byId: Record<string, XlsxCellImageRecord> = {};
+  const mediaPathSet = new Set<string>();
+
+  for (const cellImageEl of getLocalElements(doc, "cellImage")) {
+    const cNvPr = getFirstDescendant(cellImageEl, "cNvPr");
+    const id = cNvPr?.getAttribute("name")?.trim();
+    if (!id) continue;
+    const descr = cNvPr?.getAttribute("descr") ?? undefined;
+    const blip = getFirstDescendant(cellImageEl, "blip");
+    if (!blip) continue;
+    const rId = getEmbeddedRelationshipId(blip);
+    if (!rId) continue;
+    const rel = relationships.get(rId);
+    if (!rel || rel.targetMode === "External") continue;
+    const mediaPath = normalizeArchivePath(rel.target);
+    const mediaBytes = archive[mediaPath];
+    if (!mediaBytes) continue;
+    const mimeType = resolveContentType(resolvedContentTypes, mediaPath);
+    const src = createImageSource(mediaBytes, mimeType, objectUrls);
+    mediaPathSet.add(mediaPath);
+    byId[id] = {
+      id,
+      mediaPath,
+      mimeType,
+      src,
+      ...(descr ? { description: descr } : {}),
+      bytes: cloneBytes(mediaBytes),
+    };
+  }
+
+  return {
+    byId,
+    partPath,
+    relsPath,
+    contentType: resolvedContentTypes.overrideEntries.get(partPath) ?? WPS_CELL_IMAGE_CONTENT_TYPE,
+    mediaPaths: Array.from(mediaPathSet),
+    rawXml: cloneBytes(rawXmlBytes),
+    rawRels: rawRelsBytes ? cloneBytes(rawRelsBytes) : null,
   };
 }

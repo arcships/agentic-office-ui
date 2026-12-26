@@ -10,6 +10,9 @@ export {
   IMAGE_REL_TYPE,
   HYPERLINK_REL_TYPE,
   DRAWING_CONTENT_TYPE,
+  WPS_CELL_IMAGE_REL_TYPE,
+  WPS_CELL_IMAGE_CONTENT_TYPE,
+  WPS_ET_CUSTOM_DATA_NS,
   EMU_PER_PIXEL,
   type DukeWorksheet,
   type ArchiveEntries,
@@ -66,6 +69,9 @@ export {
   pixelsToEmu,
   rectToAbsoluteAnchor,
   anchorFromNodeOrFallback,
+  parseDispImgFormula,
+  resolveWpsCellImagesPartPath,
+  parseWpsCellImagesArchive,
 } from "./image-parser";
 
 // Drawing and shape parsing
@@ -184,6 +190,7 @@ export {
   updateWorkbookShapeAnchor,
   deleteWorkbookImage,
   deleteWorkbookShape,
+  setWorkbookCellImage,
   mergeWorkbookImageAssets,
 } from "./image-export";
 export {

@@ -108,6 +108,13 @@ export {
   updateWorkbookShapeAnchor,
   deleteWorkbookImage,
   deleteWorkbookShape,
+  setWorkbookCellImage,
+  parseDispImgFormula,
+  parseWpsCellImagesArchive,
+  resolveWpsCellImagesPartPath,
+  WPS_CELL_IMAGE_REL_TYPE,
+  WPS_CELL_IMAGE_CONTENT_TYPE,
+  WPS_ET_CUSTOM_DATA_NS,
   cloneWorkbookDrawing,
   createDrawingClipboardGroup,
   createDrawingClipboardItem,
@@ -327,6 +334,10 @@ export type {
   XlsxFormControlInput,
   XlsxFormControlKind,
   XlsxFreezePanes,
+  XlsxCellImageMode,
+  XlsxCellImageRecord,
+  WpsCellImagesState,
+  ParsedDispImgFormula,
   XlsxImage,
   XlsxImageAnchor,
   XlsxImageMarker,
@@ -553,3 +564,156 @@ export type {
   XlsxAgentToolName,
   XlsxAgentToolValidationResult,
 } from "./agent";
+
+// ── Lazy legacy / ODF / tabular format converters (0 KB initial bundle) ──
+
+export type {
+  LegacyCellModel,
+  LegacyCellValue,
+  LegacyEmbeddedImage,
+  LegacyMergedRange,
+  LegacySheetModel,
+  LegacyWorkbookModel,
+} from "./legacy/ooxml-builder";
+export type {
+  LegacySpreadsheetFormat,
+  SpreadsheetSourceInspection,
+} from "./legacy/source-detector";
+export type { ParseHtmlTableOptions } from "./legacy/html-table-reader";
+export type { ParseOdsOptions } from "./odf/ods-reader";
+
+export async function inspectSpreadsheetSourceLazy(
+  bytes: Uint8Array,
+  fileName?: string,
+  contentType?: string,
+) {
+  const mod = await import("./legacy/source-detector");
+  return mod.inspectSpreadsheetSource(bytes, fileName, contentType);
+}
+
+export async function convertHtmlTableToXlsxBytesLazy(
+  input: Uint8Array | string,
+  options?: import("./legacy/html-table-reader").ParseHtmlTableOptions,
+): Promise<Uint8Array> {
+  const mod = await import("./legacy/html-table-reader");
+  return mod.convertHtmlTableToXlsxBytes(input, options);
+}
+
+export async function convertExcelXml2003ToXlsxBytesLazy(
+  input: Uint8Array | string,
+): Promise<Uint8Array> {
+  const mod = await import("./legacy/excel-xml2003");
+  return mod.convertExcelXml2003ToXlsxBytes(input);
+}
+
+export async function convertOdsToXlsxBytesLazy(
+  bytes: Uint8Array,
+  options?: import("./odf/ods-reader").ParseOdsOptions,
+): Promise<Uint8Array> {
+  const mod = await import("./odf/ods-reader");
+  return mod.convertOdsToXlsxBytes(bytes, options);
+}
+
+export async function convertTsvToXlsxBytesLazy(
+  input: Uint8Array | string,
+  options?: { sheetName?: string; delimiter?: string },
+): Promise<Uint8Array> {
+  const mod = await import("./legacy/tsv-reader");
+  return mod.convertTsvToXlsxBytes(input, options);
+}
+
+export interface NormalizedSpreadsheetSource {
+  /** Canonical bytes ready for `Workbook.fromBytes()` (XLSX or validated OLE2 BIFF8). */
+  bytes: Uint8Array;
+  /** Detected source format (e.g. `"xlsx"`, `"et"`, `"ett"`, `"xls"`, `"html-xls"`, `"excel-xml-2003"`, `"ods"`, `"tsv"`). */
+  sourceFormat: string | undefined;
+  /** Always `"xlsx"` for standard export. */
+  defaultExportFormat: "xlsx";
+  /** `true` when converted from legacy/non-OOXML format. */
+  isConvertedFromLegacy: boolean;
+  /** `true` when `bytes` were converted into a fresh OOXML `.xlsx` package. */
+  convertedToXlsx: boolean;
+  /** `true` when source is an OLE2 BIFF8 compound file. */
+  isOle2Biff8: boolean;
+}
+
+/**
+ * Magic-first spreadsheet normalizer with zero initial bundle overhead.
+ * Rejects corrupted/encrypted/cloud-pointer files via `OfficeLoadError`,
+ * dynamically imports the matching legacy/ODF/HTML/XML/TSV reader on demand,
+ * and returns canonical bytes ready for `duke-sheets-wasm`.
+ */
+export async function normalizeSpreadsheetToXlsxBytes(
+  input: Uint8Array,
+  fileName?: string,
+  contentType?: string,
+): Promise<NormalizedSpreadsheetSource> {
+  const { inspectSpreadsheetSource, validateAndPrepareOle2Biff8 } = await import("./legacy/source-detector");
+  const inspection = inspectSpreadsheetSource(input, fileName, contentType);
+  const format = inspection.sourceFormat;
+
+  if (format === "html-xls") {
+    const { convertHtmlTableToXlsxBytes } = await import("./legacy/html-table-reader");
+    return {
+      bytes: convertHtmlTableToXlsxBytes(input),
+      sourceFormat: format,
+      defaultExportFormat: "xlsx",
+      isConvertedFromLegacy: true,
+      convertedToXlsx: true,
+      isOle2Biff8: false,
+    };
+  }
+  if (format === "excel-xml-2003") {
+    const { convertExcelXml2003ToXlsxBytes } = await import("./legacy/excel-xml2003");
+    return {
+      bytes: convertExcelXml2003ToXlsxBytes(input),
+      sourceFormat: format,
+      defaultExportFormat: "xlsx",
+      isConvertedFromLegacy: true,
+      convertedToXlsx: true,
+      isOle2Biff8: false,
+    };
+  }
+  if (format === "ods" || format === "ots") {
+    const { convertOdsToXlsxBytes } = await import("./odf/ods-reader");
+    return {
+      bytes: convertOdsToXlsxBytes(input),
+      sourceFormat: format,
+      defaultExportFormat: "xlsx",
+      isConvertedFromLegacy: true,
+      convertedToXlsx: true,
+      isOle2Biff8: false,
+    };
+  }
+  if (format === "tsv" || format === "tab") {
+    const { convertTsvToXlsxBytes } = await import("./legacy/tsv-reader");
+    return {
+      bytes: convertTsvToXlsxBytes(input, { delimiter: "\t" }),
+      sourceFormat: format,
+      defaultExportFormat: "xlsx",
+      isConvertedFromLegacy: true,
+      convertedToXlsx: true,
+      isOle2Biff8: false,
+    };
+  }
+  if (inspection.isOle2Biff8) {
+    const prepared = validateAndPrepareOle2Biff8(input);
+    return {
+      bytes: prepared.bytes,
+      sourceFormat: format,
+      defaultExportFormat: "xlsx",
+      isConvertedFromLegacy: true,
+      convertedToXlsx: false,
+      isOle2Biff8: true,
+    };
+  }
+
+  return {
+    bytes: input,
+    sourceFormat: format,
+    defaultExportFormat: "xlsx",
+    isConvertedFromLegacy: inspection.isConvertedFromLegacy,
+    convertedToXlsx: false,
+    isOle2Biff8: false,
+  };
+}

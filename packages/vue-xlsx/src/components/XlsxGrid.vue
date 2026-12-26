@@ -2782,6 +2782,65 @@ interface CellPaintState {
   overflowWidth?: number;
   /** Defer text/icon drawing so the caller can repaint it after all cell backgrounds. */
   skipText?: boolean;
+  /** WPS `=DISPIMG("ID", mode)` embedded cell image, when present. */
+  cellImage?: { id: string; mode: 0 | 1; src: string } | null;
+}
+
+const dispImgElementCache = new Map<string, HTMLImageElement | "loading" | "error">();
+
+function drawWpsCellImage(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  cellImage: { id: string; mode: 0 | 1; src: string },
+  onLoaded: () => void,
+): void {
+  const src = cellImage.src;
+  if (!src) return;
+  let cached = dispImgElementCache.get(src);
+  if (!cached && typeof Image === "function") {
+    dispImgElementCache.set(src, "loading");
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      dispImgElementCache.set(src, img);
+      onLoaded();
+    };
+    img.onerror = () => {
+      dispImgElementCache.set(src, "error");
+    };
+    img.src = src;
+    return;
+  }
+  if (!cached || cached === "loading" || cached === "error") return;
+  const pad = 1;
+  const innerX = x + pad;
+  const innerY = y + pad;
+  const innerW = Math.max(0, width - pad * 2);
+  const innerH = Math.max(0, height - pad * 2);
+  if (innerW <= 0 || innerH <= 0) return;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(innerX, innerY, innerW, innerH);
+  ctx.clip();
+  if (cellImage.mode === 0) {
+    // Stretch-fill mode
+    ctx.drawImage(cached, innerX, innerY, innerW, innerH);
+  } else {
+    // Aspect-fit mode (default, mode === 1)
+    const natW = cached.naturalWidth || cached.width || 1;
+    const natH = cached.naturalHeight || cached.height || 1;
+    const scale = Math.min(innerW / natW, innerH / natH);
+    const drawW = natW * scale;
+    const drawH = natH * scale;
+    const drawX = innerX + (innerW - drawW) / 2;
+    const drawY = innerY + (innerH - drawH) / 2;
+    ctx.drawImage(cached, drawX, drawY, drawW, drawH);
+  }
+  ctx.restore();
 }
 
 /**
@@ -2981,7 +3040,13 @@ function drawCellContent(
     ctx.fillRect(x + 1, y + 1, Math.max(0, width - 2), Math.max(0, height - 2));
   }
 
-  if (!state.skipText) drawCellText(ctx, x, y, width, height, state, "#2563eb");
+  if (state.cellImage) {
+    drawWpsCellImage(ctx, x, y, width, height, state.cellImage, () => {
+      schedulePaint();
+    });
+  } else if (!state.skipText) {
+    drawCellText(ctx, x, y, width, height, state, "#2563eb");
+  }
   if (comment) {
     ctx.fillStyle = "#dc2626";
     ctx.beginPath(); ctx.moveTo(x + width - 9, y + 1); ctx.lineTo(x + width - 1, y + 1); ctx.lineTo(x + width - 1, y + 9); ctx.closePath(); ctx.fill();
@@ -4100,6 +4165,7 @@ function createCellPaintStateScratch(): CellPaintState {
     textColor: "",
     overflowWidth: undefined,
     skipText: false,
+    cellImage: null,
   };
 }
 
@@ -4241,16 +4307,21 @@ function paintBody(worksheet: ActiveWorksheet | null) {
     state.comment = commentsByCell.value.get(cellKeyValue);
     state.hyperlink = hyperlinksByCell.value.get(cellKeyValue);
     state.sparkline = sparkline;
-    state.value = value;
-    state.runs = getGridCellRuns(cell);
+    const cellImageInfo = props.controller.getCellImage?.(cell) ?? null;
+    const dispImg = cellImageInfo
+      ? { id: cellImageInfo.id, mode: cellImageInfo.mode, src: cellImageInfo.record?.src ?? "" }
+      : null;
+    state.value = dispImg ? "" : value;
+    state.runs = dispImg ? undefined : getGridCellRuns(cell);
+    state.cellImage = dispImg;
     state.gridLines = Boolean(merge) && sheet.showGridLines !== false;
     state.selected = isCellInRange(cell, sel) || Boolean(merge && sel && rangesIntersect(merge, sel));
     state.selectionFill = selFill;
     state.gridColor = gridColor;
     state.textColor = textColor;
     state.overflowWidth = undefined;
-    state.skipText = false;
-    const overflowWidth = resolveBodyOverflowWidth(displayRow, displayCol, value, merge, style, conditional, sparkline);
+    state.skipText = Boolean(dispImg);
+    const overflowWidth = dispImg ? 0 : resolveBodyOverflowWidth(displayRow, displayCol, value, merge, style, conditional, sparkline);
     if (overflowWidth > colW) {
       // Paint the background now and defer the text until every neighbour has
       // been filled; otherwise the empty neighbour background erases the spill.
@@ -4408,8 +4479,13 @@ function paintFrozenPanes(
     state.comment = commentsByCell.value.get(cellKeyValue);
     state.hyperlink = hyperlinksByCell.value.get(cellKeyValue);
     state.sparkline = sparklinesByCell.value.get(cellKeyValue);
-    state.value = value;
-    state.runs = getGridCellRuns(cell);
+    const cellImageInfoFrozen = props.controller.getCellImage?.(cell) ?? null;
+    const dispImgFrozen = cellImageInfoFrozen
+      ? { id: cellImageInfoFrozen.id, mode: cellImageInfoFrozen.mode, src: cellImageInfoFrozen.record?.src ?? "" }
+      : null;
+    state.value = dispImgFrozen ? "" : value;
+    state.runs = dispImgFrozen ? undefined : getGridCellRuns(cell);
+    state.cellImage = dispImgFrozen;
     state.gridLines = sheet.showGridLines !== false;
     state.selected = isCellInRange(cell, selection.value)
       || Boolean(merge && selection.value && rangesIntersect(merge, selection.value));
@@ -4417,7 +4493,7 @@ function paintFrozenPanes(
     state.gridColor = gridColor;
     state.textColor = textColor;
     state.overflowWidth = undefined;
-    state.skipText = false;
+    state.skipText = Boolean(dispImgFrozen);
     drawCellContent(ctx, x, y, width, height, state);
   };
 

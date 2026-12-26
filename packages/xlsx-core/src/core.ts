@@ -28,6 +28,10 @@ export type {
 } from "./types/chart-types";
 
 export type {
+  ParsedDispImgFormula,
+  WpsCellImagesState,
+  XlsxCellImageMode,
+  XlsxCellImageRecord,
   XlsxFormControl,
   XlsxFormControlKind,
   XlsxImage,
@@ -305,4 +309,22 @@ export function rectToAbsoluteAnchor(rect: DrawingRectEmu): XlsxImageAnchor {
     positionEmu: { x: rect.x, y: rect.y },
     sizeEmu: { cx: rect.cx, cy: rect.cy },
   };
+}
+
+const CORE_DISPIMG_FORMULA_RE = /^=?\s*(?:_xlfn\.)?DISPIMG\s*\(\s*"([^"]+)"(?:\s*,\s*([01]))?\s*\)\s*$/i;
+
+/**
+ * Platform-neutral parser for WPS `=DISPIMG("ID_xxx", mode)` formulas.
+ */
+export function parseDispImgFormula(
+  formula: string | null | undefined,
+): { id: string; mode: 0 | 1 } | null {
+  if (typeof formula !== "string") return null;
+  const trimmed = formula.trim();
+  if (!trimmed || !trimmed.startsWith("=")) return null;
+  const match = CORE_DISPIMG_FORMULA_RE.exec(trimmed);
+  if (!match) return null;
+  const id = match[1]?.trim();
+  if (!id) return null;
+  return { id, mode: match[2] === "0" ? 0 : 1 };
 }
