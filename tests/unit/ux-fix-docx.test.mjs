@@ -530,3 +530,124 @@ test("[P1-17 + P2] DocxViewerRoot spread auto-fit and Page 1 visiblePageRange sy
     globalThis.ResizeObserver = prevRO;
   }
 });
+
+// ── [Peak] DOCX default import Worker idle pool ────────────────────
+test("[Peak] importDocxBuffer pools default worker on success and terminates on error/abort/custom", async () => {
+  const prevWorker = globalThis.Worker;
+  const created = [];
+
+  class FakeWorker {
+    constructor(url) {
+      this.url = String(url);
+      this.terminated = 0;
+      this.listeners = new Map();
+      this.behavior = "success";
+      created.push(this);
+    }
+    addEventListener(type, fn) {
+      if (!this.listeners.has(type)) this.listeners.set(type, new Set());
+      this.listeners.get(type).add(fn);
+    }
+    removeEventListener(type, fn) {
+      this.listeners.get(type)?.delete(fn);
+    }
+    emit(type, event) {
+      for (const fn of [...(this.listeners.get(type) ?? [])]) {
+        fn(event);
+      }
+    }
+    postMessage(msg) {
+      if (this.behavior === "abort") return;
+      queueMicrotask(() => {
+        if (this.behavior === "error") {
+          this.emit("message", {
+            data: { id: msg.id, type: "error", error: { code: "PARSE_FAILED", message: "boom" } },
+          });
+          return;
+        }
+        this.emit("message", {
+          data: {
+            id: msg.id,
+            type: "success",
+            package: { parts: {}, binaryAssets: {} },
+            model: { nodes: [], metadata: {} },
+            timings: { totalMs: 1, parseMs: 1, buildModelMs: 0 },
+          },
+        });
+      });
+    }
+    terminate() {
+      this.terminated += 1;
+    }
+  }
+
+  globalThis.Worker = FakeWorker;
+  try {
+    docxCore.disposeDocxImportWorkerPool();
+    const wasmSource = "https://example.invalid/docx_wasm_bg.wasm";
+
+    // 1. Two consecutive default imports reuse the same warm worker.
+    await docxCore.importDocxBuffer(new ArrayBuffer(8), { wasmSource });
+    assert.equal(created.length, 1);
+    assert.equal(created[0].terminated, 0, "clean success parks worker instead of terminating");
+    assert.equal(created[0].listeners.get("message")?.size ?? 0, 0, "listeners detached before parking");
+
+    await docxCore.importDocxBuffer(new ArrayBuffer(8), { wasmSource });
+    assert.equal(created.length, 1, "second import reuses parked worker");
+    assert.equal(created[0].terminated, 0);
+
+    // 2. Worker error terminates immediately and does not re-park.
+    created[0].behavior = "error";
+    await assert.rejects(
+      () => docxCore.importDocxBuffer(new ArrayBuffer(8), { wasmSource }),
+      /boom/,
+    );
+    assert.equal(created[0].terminated, 1, "error terminates worker immediately");
+
+    // 3. Abort terminates immediately and does not park.
+    const abortCtrl = new AbortController();
+    const abortPromise = docxCore.importDocxBuffer(new ArrayBuffer(8), {
+      wasmSource,
+      signal: abortCtrl.signal,
+    });
+    const abortWorker = created[1];
+    assert.ok(abortWorker, "new worker spawned after prior error");
+    abortWorker.behavior = "abort";
+    abortCtrl.abort();
+    await assert.rejects(() => abortPromise, /aborted/i);
+    assert.equal(abortWorker.terminated, 1, "abort terminates worker immediately");
+
+    // 4. Custom workerFactory bypasses pool and terminates immediately.
+    let customWorker;
+    await docxCore.importDocxBuffer(new ArrayBuffer(8), {
+      wasmSource,
+      workerFactory: () => {
+        customWorker = new FakeWorker("custom://worker");
+        return customWorker;
+      },
+    });
+    assert.equal(customWorker.terminated, 1, "custom workerFactory always terminates");
+
+    // 5. disposeDocxImportWorkerPool terminates parked idle worker cleanly.
+    await docxCore.importDocxBuffer(new ArrayBuffer(8), { wasmSource });
+    const parked = created[created.length - 1];
+    assert.equal(parked.terminated, 0);
+    docxCore.disposeDocxImportWorkerPool();
+    assert.equal(parked.terminated, 1, "disposeDocxImportWorkerPool terminates parked worker");
+  } finally {
+    docxCore.disposeDocxImportWorkerPool();
+    globalThis.Worker = prevWorker;
+  }
+});
+
+// ── [Peak] Incremental edit stability without measureAllPages reset ─
+test("[Peak] DocxViewerRoot preserves pagination measurements across incremental edits", () => {
+  const viewerRoot = readFileSync(
+    resolve(rootDir, "packages/vue-docx/src/components/DocxViewerRoot.vue"),
+    "utf8",
+  );
+  assert.match(viewerRoot, /function resetAllPaginationMeasurements\(/);
+  assert.match(viewerRoot, /if \(measuredParagraphHeightsPxByNodeIndex\.value\[nodeIndex\] === rounded\) return/);
+  assert.match(viewerRoot, /const wholesaleReplace =/);
+  assert.match(viewerRoot, /requestAnimationFrame\(runFlush\)/);
+});
