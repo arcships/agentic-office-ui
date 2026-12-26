@@ -1,0 +1,7 @@
+{
+  "id": "disguised-html-table-as-xls",
+  "oracleSource": "excel-com-16.0",
+  "excelFormulaC6": "=SUM(C3:C5)",
+  "excelTitle": "ERP 月度采购汇总（伪 .xls 实为 HTML Table）",
+  "excelC6": 24000
+}

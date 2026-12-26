@@ -477,7 +477,7 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
 | `xlsx-core` | `XlsxWorkerError` / `XlsxWorkerErrorCode` | `LIMIT_EXCEEDED`、`TIMEOUT`、`INVALID_SOURCE`、`WORKER_FAILED`、`SUPERSEDED` | Worker 内资源超限、超时、输入无效或执行失败，或加载被更新的一次加载取代；资源、输入和串行队列导致的失败会终止该 Worker、不静默转主线程，`SUPERSEDED` 只拒绝被取代的加载 |
 | `xlsx-core/runtime` | `XlsxRuntimeError` / `XlsxRuntimeErrorCode` | `RUNTIME_DISPOSED` | 已销毁的 XLSX Runtime 被再次使用；错误同时保留 `format: "xlsx"` 和 `runtimeId` |
 | `vue-xlsx` | `XlsxFileSizeLimitExceededError` | 类的公开字段 | 本地输入超过控制器允许的文件大小 |
-| `vue-pdf` | `PdfSourceError` / `PdfLoadErrorCode` | `SOURCE_NOT_ALLOWED`、`FETCH_FAILED`、`INVALID_PDF`、`PDF_TOO_LARGE`、`ENCRYPTED`、`ABORTED` | 分别表示来源被拒绝、获取失败、PDF 无效、整份文件超过当前 `maxFileSize`、文档需要密码和取消；体积错误同时提供 `actual`、`allowed` |
+| `vue-pdf` | `PdfSourceError` / `PdfLoadErrorCode` | `SOURCE_NOT_ALLOWED`、`FETCH_FAILED`、`INVALID_PDF`、`PDF_TOO_LARGE`、`ENCRYPTED`、`ABORTED`、`IWORK_PREVIEW_PDF_MISSING` | 分别表示来源被拒绝、获取失败、PDF 无效、整份文件超过当前 `maxFileSize`、文档需要密码、取消和 Apple iWork 缺少有效 `QuickLook/Preview.pdf` 预览快照；体积错误同时提供 `actual`、`allowed` |
 | `vue-ui` | `FileUploadRejection` / `FileUploadRejectionCode` | `FILE_TYPE_NOT_ACCEPTED`、`FILE_TOO_LARGE` | 文件类型不符合 `accept`，或文件超过 `maxSize` |
 | `pptx-core` / `vue-pptx` | `PptxPreviewError`、`PptxPlaybackError` | `ABORTED`、`STALE_RESULT`、`LIMIT_EXCEEDED`、`INVALID_SOURCE`、`PARSE_FAILED` 及播放错误码 | 加载、资源限制、解析、对象匹配、媒体和播放控制错误 |
 
@@ -527,4 +527,11 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
 - **`@arcships/vue-xlsx`**：导出 `useXlsxAgentSession`（实现 `OfficeEditableSession<"xlsx">`，零重载内存执行、`safeCalculate()` 实时重算、`toBytes()` / `saveToLocal()`）、`saveXlsxBytesToLocal` 与可选 `XlsxProposalOverlay`（默认关闭，无待审阅提案时不渲染额外节点）。
 - **`@arcships/pptx-core/editor`**：导出纯 TS 可编辑 PPTX AST、可逆操作日志（`PptxOpLog`、`runPptxTransaction`）、零 `eval` 安全布局脚本沙箱、排版几何审计器、17 个 Agent 工具（`PPTX_AGENT_TOOLS`、`executePptxAgentToolCall`）与脏幻灯片字节保留导出器（`exportPptxDeckBytes`）。
 - **`@arcships/vue-pptx`**：导出原生编辑壳 `PptxEditor`、`PptxEditorStage`、`usePptxEditor`、`usePptxAgentSession`（实现 `OfficeEditableSession<"pptx">`，支持 `Edit <-> Present` 无缝切换、提案高亮与 `toBytes()` / `saveToLocal()`）。
-- **`@arcships/vue-pdf`**：在 PDFium WASM 运行时上激活批注、表单填写、脱敏与应用、页面/批注展平、`saveAsCopy()` 与经典交叉引用增量更新；导出 `PDF_AGENT_TOOLS`（11 个工具）、`createPdfAgentSession`、`usePdfAgentSession`（实现 `OfficeEditableSession<"pdf">`，`toBytes()` / `saveToLocal()` 支持 `incremental` 与 `rewrite` 模式）及增强后的 `PdfEditor`。
+- **`@arcships/vue-pdf`**：在 PDFium WASM 运行时上激活批注、表单填写、脱敏与应用、页面/批注展平、`saveAsCopy()` 与经典交叉引用增量更新；导出 `PDF_AGENT_TOOLS`（11 个工具）、`createPdfAgentSession`、`usePdfAgentSession`（实现 `OfficeEditableSession<"pdf">`，`toBytes()` / `saveToLocal()` 支持 `incremental` 与 `rewrite` 模式）及增强后的 `PdfEditor`。新增 Apple iWork `QuickLook/Preview.pdf` 桥接（`extractIworkPreviewPdf`、`isIworkFileName`、`isIworkFormat`、`resolveIworkSourceFormat`，按需动态导入），在 `PdfViewer` / `PdfSurface` / `PdfEditor` / `usePdfAgentSession` 暴露 `sourceFormat`、`defaultExportFormat: "pdf"`、`isConvertedFromLegacy`，缺失预览快照时抛出 `IWORK_PREVIEW_PDF_MISSING`。
+
+## 9. 五格式扩展：GB/T 33190-2016 OFD 与统一格式嗅探（v2.0）
+
+- **`@arcships/office-runtime/source-format`**（内部运行时）：五级 magic-first 嗅探 `validateAndDetectSourceFormat`（ZIP → `%PDF-` → OLE2 CFB → Text/XML/MIME → 扩展名/MIME），拦截负样本并抛出结构化 `OfficeLoadError`（`WPS_CLOUD_POINTER`、`PASSWORD_REQUIRED`、`UNSUPPORTED_DRM`、`CORRUPT_CFB`、`IWORK_PREVIEW_PDF_MISSING`）。
+- **`@arcships/office-interaction`**：`OfficeFormat` 扩展至 `"docx" | "xlsx" | "pptx" | "pdf" | "ofd"`；`OfficeEditableSessionState` 新增可选只读字段 `sourceFormat`、`defaultExportFormat`、`isConvertedFromLegacy`；新增 `common.legacyConversion` 与 `common.formatErrors` 国际化键。
+- **`@arcships/ofd-core`**：纯 TS/浏览器 GB/T 33190-2016 OFD 解析器（`parseOfdBytes`）、模板页/CTM/Clip/`CGTransform`/`CustomTags`/大纲/附件/签章元数据（`structural-only`）、无签章原位编辑模型（`createOfdDocumentModel`）、增量/重写导出（`exportOfdBytes`）与标准 PDF 转换（`exportOfdAsPdf`）。
+- **`@arcships/vue-ofd`**：导出 `OfdViewer`、`OfdEditor`、`OfdPageCanvas`、`createOfdAgentSession`、`useOfdAgentSession`（实现 `OfficeEditableSession<"ofd">`）、`provideOfdMessages` 及 `ofd-core` 常用函数重导出。

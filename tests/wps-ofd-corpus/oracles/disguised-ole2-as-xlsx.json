@@ -1,0 +1,10 @@
+{
+  "id": "disguised-ole2-as-xlsx",
+  "oracleSource": "excel-com-16.0",
+  "cells": {
+    "B2": 3072
+  },
+  "sheetNames": [
+    "伪装容器测试"
+  ]
+}

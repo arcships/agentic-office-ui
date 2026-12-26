@@ -3,7 +3,7 @@
     <header class="workspace__header">
       <div class="workspace__title">
         <h1>Agentic Office Workspace</h1>
-        <p>统一四格式工作台：可视化对象引用、L1 内存 Agent 工具调用、修订差异审阅、手动编辑与本地字节无损往返验证。</p>
+        <p>统一五格式工作台：支持 50+ 文件格式自动识别、可视化对象引用、L1 内存 Agent 工具调用、修订差异审阅、手动编辑与本地字节无损往返验证。</p>
       </div>
       <div class="workspace__header-actions">
         <div class="workspace__tabs" role="tablist" aria-label="Document format">
@@ -20,11 +20,21 @@
             {{ tab.label }}
           </button>
         </div>
+        <button
+          v-if="activeFormat === 'ofd'"
+          type="button"
+          class="workspace__btn"
+          :disabled="!ofdSource"
+          data-testid="workspace-export-ofd-pdf"
+          @click="handleExportOfdAsPdf"
+        >
+          {{ officeMessages.common.legacyConversion.exportAsPdf }}
+        </button>
         <label class="workspace__upload">
           <span>打开本地文件</span>
           <input
             type="file"
-            :accept="activeAccept"
+            :accept="ALL_FORMATS_ACCEPT"
             data-testid="workspace-file-input"
             @change="onLocalFileChange"
           />
@@ -32,9 +42,30 @@
       </div>
     </header>
 
+    <div
+      v-if="formatErrorBanner"
+      class="workspace__alert workspace__alert--error"
+      role="alert"
+      data-testid="workspace-format-error"
+      :data-error-code="formatErrorBanner.code"
+    >
+      <strong>{{ formatErrorBanner.code }}:</strong>
+      <span>{{ formatErrorBanner.message }}</span>
+      <button type="button" class="workspace__btn workspace__btn--xs" @click="formatErrorBanner = null">关闭</button>
+    </div>
+
+    <div
+      v-if="legacyBannerText && !formatLoadFailed"
+      class="workspace__alert workspace__alert--legacy"
+      role="status"
+      data-testid="workspace-legacy-banner"
+    >
+      <span>{{ legacyBannerText }}</span>
+    </div>
+
     <div class="workspace__status-strip">
-      <span><strong>格式：</strong><code data-testid="workspace-active-format">{{ activeFormat.toUpperCase() }}</code></span>
-      <span><strong>文件：</strong><span data-testid="workspace-active-file">{{ activeFileName }}</span></span>
+      <span><strong>格式：</strong><code data-testid="workspace-active-format">{{ activeFormatLabel }}</code></span>
+      <span><strong>文件：</strong><span data-testid="workspace-active-file">{{ displayedFileName }}</span></span>
       <span><strong>状态：</strong><span data-testid="workspace-status" role="status">{{ statusMessage }}</span></span>
       <span v-if="lastSavedInfo" data-testid="workspace-saved-info">
         <strong>最近导出：</strong>{{ lastSavedInfo.byteLength }} bytes · <code>{{ lastSavedInfo.hash }}</code>
@@ -46,8 +77,18 @@
 
     <div class="workspace__body">
       <section class="workspace__canvas product-surface" aria-label="Document workspace canvas" data-testid="workspace-canvas">
+        <div v-if="formatLoadFailed" class="workspace__canvas-error" role="alert" data-testid="workspace-canvas-error">
+          <strong>{{ formatErrorBanner?.code ?? "LOAD_ERROR" }}</strong>
+          <p>{{ formatErrorBanner?.message ?? statusMessage }}</p>
+        </div>
+
+        <div v-else-if="isLoadingDocument" class="workspace__loading" data-testid="workspace-loading">
+          正在加载文档…
+        </div>
+
         <DocxEditorViewer
-          v-if="activeFormat === 'docx'"
+          v-else-if="activeFormat === 'docx'"
+          :key="docxMountKey"
           :editor="docxEditor"
           :editable="true"
           revision-display="inline"
@@ -79,8 +120,9 @@
           :source="pptxSource"
           :file-name="pptxFileName"
           :is-dark="isDark"
+          :default-inspector-open="false"
           height="100%"
-          :initial-zoom="0.68"
+          :initial-zoom="pptxInitialZoom"
           @save="onPptxSave"
           @error="onChildError"
         />
@@ -99,6 +141,19 @@
           class="workspace__pdf-editor"
           @document-load-success="onPdfLoaded"
           @document-load-error="onPdfError"
+        />
+
+        <OfdEditor
+          v-else-if="activeFormat === 'ofd' && ofdSource"
+          ref="ofdEditorRef"
+          :key="ofdMountKey"
+          :source="ofdSource"
+          :file-name="ofdFileName"
+          locale="zh-CN"
+          class="workspace__ofd-editor"
+          @loaded="onOfdLoaded"
+          @error="onChildError"
+          @session-change="onOfdSessionChange"
         />
 
         <div v-else class="workspace__loading">正在初始化 {{ activeFormat.toUpperCase() }} 编辑器…</div>
@@ -315,16 +370,21 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import { useRoute } from "vue-router"
-import type {
-  OfficeAgentToolDefinition,
-  OfficeEditApplyMode,
-  OfficeEditProposal,
-  OfficeEditableSession,
-  OfficeFormat,
+import {
+  formatOfficeMessage,
+  resolveOfficeMessages,
+  type OfficeAgentToolDefinition,
+  type OfficeEditApplyMode,
+  type OfficeEditProposal,
+  type OfficeEditableSession,
+  type OfficeFormat,
 } from "@arcships/office-interaction"
-import { createBlankDocumentModel } from "@arcships/docx-core"
+import { validateAndDetectSourceFormat } from "@arcships/office-runtime/source-format"
+import { OfficeLoadError } from "@arcships/office-runtime"
+import { createBlankDocumentModel, setWasmSource } from "@arcships/docx-core"
+import { bundledDocxWasmUrl } from "@arcships/docx-core/wasm-url"
 import { DocxEditorViewer, useDocxAgentSession, useDocxEditor } from "@arcships/vue-docx"
 import {
   useXlsxAgentSession,
@@ -335,7 +395,40 @@ import {
 import type { XlsxViewerController } from "@arcships/xlsx-core"
 import { PptxEditor } from "@arcships/vue-pptx"
 import { PdfEditor } from "@arcships/vue-pdf"
+import { createDemoOfdSampleBytes } from "../lib/demo-ofd-sample"
 import { readDemoTheme } from "../lib/demo-visual-settings"
+
+// Lazy-load OFD editor so /agent-workspace adds 0 KB to the initial bundle.
+const OfdEditor = defineAsyncComponent(() =>
+  import("@arcships/vue-ofd").then((mod) => mod.OfdEditor),
+)
+
+// Bonus bugfix: configure DOCX WASM source before any parse/serialize call.
+let docxWasmConfigured = false
+function ensureDocxWasmSource(): void {
+  if (docxWasmConfigured) return
+  try {
+    setWasmSource(bundledDocxWasmUrl)
+  } catch {
+    // Ignore if already initialized by an earlier route/editor instance.
+  }
+  docxWasmConfigured = true
+}
+ensureDocxWasmSource()
+
+const ALL_FORMATS_ACCEPT = [
+  ".docx", ".docm", ".dotx", ".dotm", ".wps", ".wpt", ".doc", ".dot", ".rtf",
+  ".mht", ".mhtml", ".xml", ".odt", ".ott", ".odm", ".otm", ".oth", ".fodt",
+  ".xlsx", ".xlsm", ".xlsb", ".xltx", ".xltm", ".et", ".ett", ".xls", ".xlt",
+  ".html", ".htm", ".ods", ".ots", ".csv", ".tsv", ".tab",
+  ".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm", ".dps", ".dpt",
+  ".ppt", ".pps", ".pot", ".odp", ".otp",
+  ".pdf", ".pages", ".numbers", ".key",
+  ".ofd",
+  ".kdoc", ".ksheet", ".kslide",
+].join(",")
+
+const officeMessages = computed(() => resolveOfficeMessages("zh-CN"))
 
 interface QuickAction {
   id: string
@@ -370,7 +463,12 @@ const DEFAULT_SAMPLES: Record<OfficeFormat, { path: string; name: string; accept
   pdf: {
     path: "/samples/pdf-acroform-annotations.pdf",
     name: "pdf-acroform-annotations.pdf",
-    accept: ".pdf,application/pdf",
+    accept: ".pdf,.pages,.numbers,.key,application/pdf",
+  },
+  ofd: {
+    path: "",
+    name: "demo-sample.ofd",
+    accept: ".ofd,application/ofd,application/vnd.ofd",
   },
 }
 
@@ -379,6 +477,7 @@ const formatTabs: Array<{ id: OfficeFormat; label: string }> = [
   { id: "xlsx", label: "XLSX" },
   { id: "pptx", label: "PPTX" },
   { id: "pdf", label: "PDF" },
+  { id: "ofd", label: "OFD" },
 ]
 
 const REF_PRESETS: Record<OfficeFormat, RefPreset[]> = {
@@ -397,6 +496,10 @@ const REF_PRESETS: Record<OfficeFormat, RefPreset[]> = {
   pdf: [
     { id: "p1", label: "Page 1 Text", tool: "read_page_text", args: { pageIndex: 0 } },
     { id: "fields", label: "Form Fields", tool: "list_form_fields", args: {} },
+  ],
+  ofd: [
+    { id: "tags", label: "Tags & Seals", tool: "read_ofd_outline_and_tags", args: {} },
+    { id: "p1", label: "Page 1 Text", tool: "read_ofd_page_text", args: { pageIndex: 0 } },
   ],
 }
 
@@ -453,6 +556,12 @@ const QUICK_ACTIONS: Record<OfficeFormat, QuickAction[]> = {
     { id: "freetext", label: "添加文本框", tool: "insert_free_text", args: { pageIndex: 0, rect: { x: 72, y: 110, width: 220, height: 34 }, contents: "Approved in workspace" } },
     { id: "redact", label: "标记脱敏", tool: "mark_redaction", args: { pageIndex: 0, rect: { x: 72, y: 160, width: 140, height: 22 }, overlayText: "REDACTED" } },
   ],
+  ofd: [
+    { id: "tags", label: "读取标引与印章", tool: "read_ofd_outline_and_tags", args: {} },
+    { id: "read-p0", label: "读取第 1 页", tool: "read_ofd_page_text", args: { pageIndex: 0 } },
+    { id: "highlight", label: "高亮区域", tool: "highlight_ofd_region", args: { pageIndex: 0, x: 20, y: 24, width: 64, height: 10, remark: "Agent highlight" } },
+    { id: "comment", label: "添加批注", tool: "add_ofd_comment", args: { pageIndex: 0, x: 110, y: 28, remark: "Agent review comment" } },
+  ],
 }
 
 const route = useRoute()
@@ -474,8 +583,16 @@ const lastToolOutput = ref("")
 const isRunningTool = ref(false)
 const lastSavedInfo = ref<{ byteLength: number; hash: string } | null>(null)
 const stateTick = ref(0)
+const formatErrorBanner = ref<{ code: string; message: string } | null>(null)
+const formatLoadFailed = ref(false)
+const lastErrorFileName = ref("")
+const isLoadingDocument = ref(false)
+const uploadedSourceFormat = ref<string | null>(null)
+const uploadedIsLegacy = ref(false)
+let activeLoadSeq = 0
 
 // Format-specific editor & session state
+const docxMountKey = ref(0)
 const docxSourceBytes = shallowRef<Uint8Array | undefined>(undefined)
 const docxFileName = ref(DEFAULT_SAMPLES.docx.name)
 const docxEditor = useDocxEditor({
@@ -501,12 +618,21 @@ const xlsxAgent = shallowRef<XlsxAgentSession | null>(null)
 const pptxMountKey = ref(0)
 const pptxSource = shallowRef<File | Uint8Array | null>(null)
 const pptxFileName = ref(DEFAULT_SAMPLES.pptx.name)
+const pptxInitialZoom = ref(0.56)
 const pptxEditorRef = ref<InstanceType<typeof PptxEditor> | null>(null)
 
 const pdfMountKey = ref(0)
 const pdfSrc = ref<string | null>(null)
 const pdfFileName = ref(DEFAULT_SAMPLES.pdf.name)
 const pdfEditorRef = ref<InstanceType<typeof PdfEditor> | null>(null)
+const ofdMountKey = ref(0)
+const ofdSource = shallowRef<Uint8Array | null>(null)
+const ofdFileName = ref(DEFAULT_SAMPLES.ofd.name)
+const ofdEditorRef = ref<{
+  getSession?: () => OfficeEditableSession<"ofd"> | null
+  exportOfdAsPdf?: () => Uint8Array
+} | null>(null)
+const ofdSession = shallowRef<OfficeEditableSession<"ofd"> | null>(null)
 const pdfUrlPolicy = {
   baseUrl: globalThis.location.href,
   allowRelativeUrl: true,
@@ -516,13 +642,19 @@ const pdfUrlPolicy = {
 }
 let activePdfObjectUrl: string | null = null
 
-const activeAccept = computed(() => DEFAULT_SAMPLES[activeFormat.value].accept)
 const activeFileName = computed(() => {
   if (activeFormat.value === "docx") return docxFileName.value
   if (activeFormat.value === "xlsx") return xlsxFileName.value
   if (activeFormat.value === "pptx") return pptxFileName.value
+  if (activeFormat.value === "ofd") return ofdFileName.value
   return pdfFileName.value
 })
+const displayedFileName = computed(() =>
+  formatLoadFailed.value ? (lastErrorFileName.value || "—") : activeFileName.value,
+)
+const activeFormatLabel = computed(() =>
+  formatLoadFailed.value ? "ERROR" : activeFormat.value.toUpperCase(),
+)
 const currentRefPresets = computed(() => REF_PRESETS[activeFormat.value])
 const currentQuickActions = computed(() => QUICK_ACTIONS[activeFormat.value])
 
@@ -531,6 +663,7 @@ function getActiveSession(): OfficeEditableSession<OfficeFormat> | null {
   if (activeFormat.value === "xlsx") return (xlsxAgent.value as OfficeEditableSession<OfficeFormat> | null)
   if (activeFormat.value === "pptx") return (pptxEditorRef.value?.agentSession as OfficeEditableSession<OfficeFormat> | undefined) ?? null
   if (activeFormat.value === "pdf") return (pdfEditorRef.value?.agentSession as OfficeEditableSession<OfficeFormat> | undefined) ?? null
+  if (activeFormat.value === "ofd") return (ofdSession.value as OfficeEditableSession<OfficeFormat> | null)
   return null
 }
 
@@ -563,6 +696,22 @@ const activeSessionState = computed(() => {
 const activePendingProposals = computed<readonly OfficeEditProposal[]>(() => activeSessionState.value.pendingProposals)
 const activeCanUndo = computed(() => activeSessionState.value.canUndo)
 const activeCanRedo = computed(() => activeSessionState.value.canRedo)
+
+const legacyBannerText = computed(() => {
+  const sessionLegacy = activeSessionState.value.isConvertedFromLegacy === true
+  const isLegacy = uploadedIsLegacy.value || sessionLegacy
+  if (!isLegacy) return ""
+  const srcFmt = (
+    uploadedSourceFormat.value
+    ?? activeSessionState.value.sourceFormat
+    ?? activeFormat.value
+  ).toUpperCase()
+  const target = activeSessionState.value.defaultExportFormat ?? activeFormat.value
+  return formatOfficeMessage(officeMessages.value.common.legacyConversion.convertedFromLegacy, {
+    format: srcFmt,
+    target,
+  })
+})
 
 const activeToolDefinitions = computed<readonly OfficeAgentToolDefinition[]>(() => {
   void stateTick.value
@@ -634,15 +783,20 @@ async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, file
   const copy = new Uint8Array(bytes.byteLength)
   copy.set(bytes)
   if (format === "docx") {
+    ensureDocxWasmSource()
     docxSourceBytes.value = copy
     docxFileName.value = fileName
     const file = new File([copy.buffer], fileName, {
       type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     })
     await docxEditor.importDocxFile(file)
+    if (docxEditor.importError) {
+      throw docxEditor.importError
+    }
     docxEditor.setShowTrackedChanges(true)
     docxEditor.setRevisionDisplay("inline")
     docxAgent.syncFromController()
+    docxMountKey.value += 1
   } else if (format === "xlsx") {
     mountXlsxFromBuffer(copy.buffer, fileName)
   } else if (format === "pptx") {
@@ -651,6 +805,10 @@ async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, file
       type: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     })
     pptxMountKey.value += 1
+  } else if (format === "ofd") {
+    ofdFileName.value = fileName
+    ofdSource.value = copy
+    ofdMountKey.value += 1
   } else {
     setPdfBlobUrl(copy, fileName)
   }
@@ -660,42 +818,130 @@ async function loadBytesIntoFormat(format: OfficeFormat, bytes: Uint8Array, file
 const loadedFormats = new Set<OfficeFormat>()
 async function ensureFormatLoaded(format: OfficeFormat): Promise<void> {
   if (loadedFormats.has(format)) {
+    formatLoadFailed.value = false
+    isLoadingDocument.value = false
     resubscribeActiveSession()
     return
   }
+  const seq = ++activeLoadSeq
+  isLoadingDocument.value = true
+  formatLoadFailed.value = false
   statusMessage.value = `正在加载示例 ${DEFAULT_SAMPLES[format].name}…`
   try {
-    const bytes = await fetchSampleBytes(format)
+    const bytes = format === "ofd"
+      ? createDemoOfdSampleBytes()
+      : await fetchSampleBytes(format)
+    if (seq !== activeLoadSeq) return
     await loadBytesIntoFormat(format, bytes, DEFAULT_SAMPLES[format].name)
+    if (seq !== activeLoadSeq) return
     loadedFormats.add(format)
+    activeFormat.value = format
     statusMessage.value = `已就绪：${DEFAULT_SAMPLES[format].name}`
   } catch (error) {
+    if (seq !== activeLoadSeq) return
+    formatLoadFailed.value = true
+    lastErrorFileName.value = DEFAULT_SAMPLES[format].name
     statusMessage.value = `加载失败：${error instanceof Error ? error.message : String(error)}`
   } finally {
-    setTimeout(resubscribeActiveSession, 50)
+    if (seq === activeLoadSeq) {
+      isLoadingDocument.value = false
+      setTimeout(resubscribeActiveSession, 50)
+    }
   }
 }
 
-function switchFormat(format: OfficeFormat): void {
-  activeFormat.value = format
+function resetTransientWorkspaceState(): void {
   activeRefLabel.value = "未选择"
   lastSavedInfo.value = null
   lastToolOutput.value = ""
   selectedToolName.value = ""
+  formatErrorBanner.value = null
+  formatLoadFailed.value = false
+  lastErrorFileName.value = ""
+  uploadedSourceFormat.value = null
+  uploadedIsLegacy.value = false
+}
+
+function switchFormat(format: OfficeFormat): void {
+  resetTransientWorkspaceState()
+  activeFormat.value = format
   void ensureFormatLoaded(format)
 }
 
+function formatErrorMessageForCode(code: string, fallback: string): string {
+  const dict = officeMessages.value.common.formatErrors as Record<string, string | undefined>
+  return dict[code] ?? fallback
+}
+
 async function onLocalFileChange(event: Event): Promise<void> {
-  const file = (event.target as HTMLInputElement).files?.[0]
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
   if (!file) return
+  const seq = ++activeLoadSeq
+  resetTransientWorkspaceState()
+  isLoadingDocument.value = true
   try {
     const bytes = new Uint8Array(await file.arrayBuffer())
-    await loadBytesIntoFormat(activeFormat.value, bytes, file.name)
-    loadedFormats.add(activeFormat.value)
-    statusMessage.value = `已打开本地文件 ${file.name}（${bytes.byteLength} 字节）`
+    if (seq !== activeLoadSeq) return
+    const detected = validateAndDetectSourceFormat({
+      bytes,
+      fileName: file.name,
+      contentType: file.type,
+    })
+    const targetFormat: OfficeFormat = detected?.family ?? activeFormat.value
+    const sourceFmt = detected?.format ?? targetFormat
+    const isLegacy = Boolean(detected && detected.format !== detected.family)
+
+    // For Apple iWork packages (.pages/.numbers/.key), extract QuickLook/Preview.pdf lazily.
+    let loadBytes = bytes
+    let loadName = file.name
+    let finalLegacy = isLegacy
+    if (
+      targetFormat === "pdf" &&
+      (sourceFmt === "pages" || sourceFmt === "numbers" || sourceFmt === "key")
+    ) {
+      const { extractIworkPreviewPdf } = await import("@arcships/vue-pdf")
+      if (seq !== activeLoadSeq) return
+      const extracted = extractIworkPreviewPdf(bytes, {
+        fileName: file.name,
+        detectedFormat: sourceFmt,
+        sourceKind: "file",
+      })
+      loadBytes = extracted.pdfBytes
+      loadName = file.name.replace(/\.(pages|numbers|key)$/i, ".pdf")
+      finalLegacy = true
+    }
+
+    await loadBytesIntoFormat(targetFormat, loadBytes, loadName)
+    if (seq !== activeLoadSeq) return
+
+    uploadedSourceFormat.value = sourceFmt
+    uploadedIsLegacy.value = finalLegacy
+    loadedFormats.add(targetFormat)
+    activeFormat.value = targetFormat
+    statusMessage.value = `已打开本地文件 ${file.name}（${bytes.byteLength} 字节 · ${sourceFmt.toUpperCase()} → ${targetFormat.toUpperCase()}）`
     setTimeout(resubscribeActiveSession, 50)
   } catch (error) {
-    statusMessage.value = `打开失败：${error instanceof Error ? error.message : String(error)}`
+    if (seq !== activeLoadSeq) return
+    uploadedSourceFormat.value = null
+    uploadedIsLegacy.value = false
+    lastSavedInfo.value = null
+    formatLoadFailed.value = true
+    lastErrorFileName.value = file.name
+    if (error instanceof OfficeLoadError) {
+      const friendly = formatErrorMessageForCode(error.code, error.message)
+      formatErrorBanner.value = { code: error.code, message: friendly }
+      statusMessage.value = `${error.code}: ${friendly}`
+    } else {
+      const msg = error instanceof Error ? error.message : String(error)
+      formatErrorBanner.value = { code: "INVALID_SOURCE", message: msg }
+      statusMessage.value = `打开失败：${msg}`
+    }
+  } finally {
+    if (seq === activeLoadSeq) {
+      isLoadingDocument.value = false
+    }
+    input.value = ""
   }
 }
 
@@ -875,6 +1121,36 @@ function onPdfLoaded(info: { numPages: number }): void {
 
 function onPdfError(message: string): void {
   statusMessage.value = `PDF 加载失败：${message}`
+}
+
+function onOfdLoaded(doc: { pages: readonly unknown[] }): void {
+  statusMessage.value = `OFD 已就绪（${doc.pages.length} 页）`
+  resubscribeActiveSession()
+}
+
+function onOfdSessionChange(session: OfficeEditableSession<"ofd"> | null): void {
+  ofdSession.value = session
+  if (activeFormat.value === "ofd") resubscribeActiveSession()
+}
+
+async function handleExportOfdAsPdf(): Promise<void> {
+  const pdfBytes = ofdEditorRef.value?.exportOfdAsPdf?.()
+  if (!pdfBytes || pdfBytes.byteLength === 0) {
+    statusMessage.value = "当前 OFD 文档尚未就绪，无法导出 PDF"
+    return
+  }
+  const hash = await sha256Short(pdfBytes)
+  lastSavedInfo.value = { byteLength: pdfBytes.byteLength, hash }
+  const copy = new Uint8Array(pdfBytes.byteLength)
+  copy.set(pdfBytes)
+  const blob = new Blob([copy.buffer], { type: "application/pdf" })
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement("a")
+  anchor.href = url
+  anchor.download = ofdFileName.value.replace(/\.ofd$/iu, "") + ".pdf"
+  anchor.click()
+  URL.revokeObjectURL(url)
+  statusMessage.value = `已导出 PDF（${pdfBytes.byteLength} bytes · sha256:${hash}）`
 }
 
 watch(pptxEditorRef, () => {
@@ -1060,8 +1336,77 @@ onBeforeUnmount(() => {
   pointer-events: auto;
 }
 
-.workspace__pdf-editor {
+.workspace__pdf-editor,
+.workspace__ofd-editor {
   height: 100%;
+}
+
+.workspace__canvas :deep(.pptx-editor__stage-wrap) {
+  align-items: safe center;
+  justify-content: safe center;
+  overflow: auto;
+}
+
+.workspace__canvas-error {
+  align-items: center;
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.workspace__canvas-error strong {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+:global(:root[data-theme="dark"]) .workspace__canvas-error strong {
+  color: #fca5a5;
+}
+
+.workspace__canvas-error p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  margin: 0;
+  max-width: 520px;
+}
+
+.workspace__alert {
+  align-items: center;
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 8px 12px;
+  padding: 8px 12px;
+}
+
+.workspace__alert--error {
+  background: #fef2f2;
+  border: 1px solid #dc2626;
+  color: #991b1b;
+}
+
+:global(:root[data-theme="dark"]) .workspace__alert--error {
+  background: #450a0a;
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+.workspace__alert--legacy {
+  background: #fef3c7;
+  border: 1px solid #d97706;
+  color: #78350f;
+}
+
+:global(:root[data-theme="dark"]) .workspace__alert--legacy {
+  background: #451a03;
+  border-color: #f59e0b;
+  color: #fde68a;
 }
 
 .workspace__loading {

@@ -95,10 +95,10 @@ async function uploadViewerFile(root, name) {
 }
 
 test("the public file policy names both Word and OpenDocument text families", () => {
-  for (const name of ["a.docx", "a.docm", "a.dotx", "a.dotm", "A.FODT", "a.odt", "a.ott", "a.odm", "a.otm", "a.oth"]) {
+  for (const name of ["a.docx", "a.docm", "a.dotx", "a.dotm", "a.doc", "a.wps", "A.FODT", "a.odt", "a.ott", "a.odm", "a.otm", "a.oth"]) {
     assert.equal(isSupportedDocumentFileName(name), true, name);
   }
-  for (const name of ["a.doc", "a.ods", "a.odp", "a.pdf", "odt"]) {
+  for (const name of ["a.ods", "a.odp", "a.pdf", "odt"]) {
     assert.equal(isSupportedDocumentFileName(name), false, name);
   }
   assert.equal(isWordFileName("a.docx"), true);
@@ -120,7 +120,7 @@ async function openActionsMenu(root) {
   return findByTestId(root, "docx-actions-menu");
 }
 
-test("DocxViewer shows the view-only reason and disables download for an OpenDocument model", async () => {
+test("DocxViewer opens a converted OpenDocument model editable with download enabled", async () => {
   const model = await odtModel();
   const mounted = await mount(DocxViewer, {
     model,
@@ -133,17 +133,15 @@ test("DocxViewer shows the view-only reason and disables download for an OpenDoc
       "OpenDocument viewer ready",
     );
     const root = findByTestId(mounted.root, "docx-viewer");
-    assert.equal(root.props["data-view-only"], "true");
-    const reason = findByTestId(mounted.root, "docx-view-only-reason");
-    assert.ok(reason, "the reason must be visible, not only exposed as state");
-    assert.equal(textContent(reason).trim(), OPEN_DOCUMENT_VIEW_ONLY_REASON);
+    assert.equal(root.props["data-view-only"], undefined);
+    assert.equal(findByTestId(mounted.root, "docx-view-only-reason"), undefined);
     assert.equal(
       walk(mounted.root).some((node) => node.props?.contenteditable === "true"),
       false,
       "the viewer never becomes editable",
     );
     assert.ok(await openActionsMenu(mounted.root), "the actions menu must open");
-    assert.equal(findByTestId(mounted.root, "docx-download").props.disabled, true);
+    assert.equal(findByTestId(mounted.root, "docx-download").props.disabled, true, "download requires a backing file even when editable");
     assert.ok(
       walk(mounted.root).some((node) => node.props?.["data-docx-page-index"] !== undefined),
       "the OpenDocument document must render at least one page",
@@ -157,7 +155,7 @@ test("DocxViewer shows the view-only reason and disables download for an OpenDoc
   }
 });
 
-test("opening a real .odt renders read-only and leaves .docx download enabled", async () => {
+test("opening a real .odt converts to editable OOXML and leaves .docx download enabled", async () => {
   const odt = await odtModel();
   const openDocumentViewer = await mount(DocxViewer, { runtime: fakeRuntime(odt) });
 
@@ -167,10 +165,10 @@ test("opening a real .odt renders read-only and leaves .docx download enabled", 
       () => findByTestId(openDocumentViewer.root, "docx-viewer")?.props["data-state"] === "ready",
       "OpenDocument upload ready",
     );
-    assert.equal(findByTestId(openDocumentViewer.root, "docx-viewer").props["data-view-only"], "true");
-    assert.ok(findByTestId(openDocumentViewer.root, "docx-view-only-reason"));
+    assert.equal(findByTestId(openDocumentViewer.root, "docx-viewer").props["data-view-only"], undefined);
+    assert.equal(findByTestId(openDocumentViewer.root, "docx-view-only-reason"), undefined);
     assert.ok(await openActionsMenu(openDocumentViewer.root), "the actions menu must open");
-    assert.equal(findByTestId(openDocumentViewer.root, "docx-download").props.disabled, true);
+    assert.equal(findByTestId(openDocumentViewer.root, "docx-download").props.disabled, false);
   } finally {
     openDocumentViewer.app.unmount();
   }
@@ -193,12 +191,37 @@ test("opening a real .odt renders read-only and leaves .docx download enabled", 
   }
 });
 
-test("the editor opens OpenDocument text view-only and refuses edits and export", async () => {
+test("the editor opens converted OpenDocument editable and keeps legacy view-only models guarded", async () => {
   const model = await odtModel();
+  let editableController;
+  const EditableHarness = vue.defineComponent({
+    setup() {
+      editableController = useDocxEditor({ starterModel: model, initialFileName: "sample.odt" });
+      return () => vue.h("div", { "data-testid": "odt-editable-harness" });
+    },
+  });
+  const editableMounted = await mount(EditableHarness);
+  try {
+    await vue.nextTick();
+    assert.equal(editableController.viewOnlyReason, undefined);
+    const beforeEditable = editableController.model.nodes.length;
+    editableController.appendParagraph("editable odt paragraph");
+    assert.equal(editableController.model.nodes.length, beforeEditable + 1);
+  } finally {
+    editableMounted.app.unmount();
+  }
+
+  const viewOnlyModel = {
+    ...model,
+    metadata: {
+      ...model.metadata,
+      sourcePartNames: { document: "content.xml" },
+    },
+  };
   let controller;
   const Harness = vue.defineComponent({
     setup() {
-      controller = useDocxEditor({ starterModel: model, initialFileName: "sample.odt" });
+      controller = useDocxEditor({ starterModel: viewOnlyModel, initialFileName: "sample.odt" });
       return () => vue.h("div", { "data-testid": "odt-editor-harness" });
     },
   });

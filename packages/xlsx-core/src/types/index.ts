@@ -165,6 +165,11 @@ export type {
   XlsxFormControlKind,
   XlsxFormControl,
   XlsxFormControlInput,
+  // WPS cell images (DISPIMG)
+  XlsxCellImageMode,
+  XlsxCellImageRecord,
+  WpsCellImagesState,
+  ParsedDispImgFormula,
   // Image rect / resize
   XlsxImageRect,
   XlsxImageResizeHandlePosition,

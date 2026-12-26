@@ -3,6 +3,9 @@ import type { XlsxChart, XlsxChartElementSelection, XlsxChartFamily, XlsxChartsh
 import type { XlsxThemePalette } from "./theme-types";
 import type { XlsxSelectionStatsQuery, XlsxSelectionSummary } from "../selection-stats";
 import type {
+  XlsxCellImageMode,
+  XlsxCellImageRecord,
+  WpsCellImagesState,
   XlsxFormControl,
   XlsxFormControlInput,
   XlsxImage,
@@ -1801,6 +1804,16 @@ export interface XlsxViewerController extends XlsxViewerAuthoring {
     reason: "unresolved-sheet-refs" | "calculate-trapped" | "recovery-snapshot-unavailable";
     message: string;
   } | null;
+  /** Detected source container format (e.g. `"xlsx"`, `"et"`, `"ett"`, `"xls"`, `"html-xls"`, `"excel-xml-2003"`, `"ods"`, `"tsv"`). */
+  sourceFormat?: string;
+  /** Standard export format target (`"xlsx"`). */
+  defaultExportFormat?: "xlsx";
+  /** `true` when the loaded file was converted from a legacy/non-OOXML format (`.et`, `.ett`, `.xls`, `.ods`, HTML/XML2003, `.tsv`, etc.). */
+  isConvertedFromLegacy?: boolean;
+  /** WPS `=DISPIMG("ID", mode)` cell image lookup map keyed by image id. */
+  cellImagesById?: Record<string, import("./image-types").XlsxCellImageRecord>;
+  /** Returns parsed `{ id, mode }` when the cell contains a WPS `=DISPIMG(...)` formula. */
+  getCellImage?: (cell: XlsxCellAddress) => { id: string; mode: 0 | 1; record: import("./image-types").XlsxCellImageRecord | null } | null;
   canRedo: boolean;
   canUndo: boolean;
   canZoomIn: boolean;

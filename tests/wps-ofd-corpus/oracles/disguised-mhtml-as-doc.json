@@ -1,0 +1,21 @@
+{
+  "id": "disguised-mhtml-as-doc",
+  "oracleSource": "word-com-16.0",
+  "tables": [
+    {
+      "rows": 2,
+      "cols": 2
+    }
+  ],
+  "paragraphs": [
+    "OA 审批单（伪 .doc 实为 MHTML）",
+    "审批单号：OA-2026-088，申请人：合成测试员。",
+    "节点",
+    "结果",
+    "技术评审",
+    "同意",
+    "/"
+  ],
+  "pageCount": 1,
+  "imageCount": 1
+}

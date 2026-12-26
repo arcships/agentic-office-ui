@@ -1,0 +1,16 @@
+{
+  "id": "disguised-excel2003xml-as-xls",
+  "oracleSource": "excel-com-16.0",
+  "mergedRanges": [
+    "A1:C1"
+  ],
+  "cells": {
+    "C3": 600,
+    "C5": 1500,
+    "C4": 900
+  },
+  "formulaC5": "=SUM(C3:C4)",
+  "sheetNames": [
+    "XML2003报表"
+  ]
+}

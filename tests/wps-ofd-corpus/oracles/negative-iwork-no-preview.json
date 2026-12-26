@@ -1,0 +1,7 @@
+{
+  "id": "negative-iwork-no-preview",
+  "oracleSource": "synthetic-negative",
+  "expectedErrorCode": "IWORK_PREVIEW_PDF_MISSING",
+  "maxDetectionMs": 200,
+  "attackVector": "iwork-stripped-preview-pdf"
+}

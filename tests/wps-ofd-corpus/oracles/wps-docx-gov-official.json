@@ -1,0 +1,23 @@
+{
+  "id": "wps-docx-gov-official",
+  "oracleSource": "word-com-16.0",
+  "tableCount": 0,
+  "commentCount": 0,
+  "paragraphs": [
+    "星航示例办公厅红头文件",
+    "\u0001\u0015",
+    "/",
+    "各有关单位：现就推进纯前端 WPS 及 OFD 版式文档兼容工作通知如下。",
+    "一、统一采用魔数优先容器识别机制，确保伪装后缀安全隔离。",
+    "二、旧版二进制格式导入内存编辑后，统一按国际或国家标准格式输出。"
+  ],
+  "pageCount": 1,
+  "expectedFonts": [
+    "方正小标宋简体",
+    "仿宋_GB2312"
+  ],
+  "expectedRedHeaderElements": [
+    "v:line",
+    "wps:txbx"
+  ]
+}

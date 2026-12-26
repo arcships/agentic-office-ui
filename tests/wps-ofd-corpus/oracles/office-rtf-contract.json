@@ -1,0 +1,24 @@
+{
+  "id": "office-rtf-contract",
+  "oracleSource": "word-com-16.0",
+  "tables": [
+    {
+      "rows": 2,
+      "cols": 3
+    }
+  ],
+  "paragraphs": [
+    "技术服务协议（RTF 样本）",
+    "甲方：星航示例科技有限公司",
+    "本协议以标准 RTF 格式存储，导入后应按标准 .docx 输出。",
+    "阶段",
+    "交付物",
+    "验收",
+    "M1",
+    "解析器",
+    "100%",
+    "/"
+  ],
+  "pageCount": 1,
+  "imageCount": 1
+}

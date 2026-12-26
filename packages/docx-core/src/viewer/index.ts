@@ -30,6 +30,16 @@ export * from "./docx-import";
 // OpenDocument text detection (view-only models built without a Word package)
 export { isOpenDocumentModel, OPEN_DOCUMENT_VIEW_ONLY_REASON } from "./open-document";
 
+// Magic-first dynamic import dispatch for non-OOXML documents (0 KB initial parser cost)
+export {
+  detectNonOoxmlDocumentKind,
+  tryImportNonOoxmlDocument,
+} from "./format-dispatch";
+export type {
+  DispatchedDocumentImport,
+  NonOoxmlDocumentKind,
+} from "./format-dispatch";
+
 // DOCX export (dedicated Worker; headless inline fallback)
 export * from "./docx-export";
 

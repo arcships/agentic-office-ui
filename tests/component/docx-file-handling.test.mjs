@@ -31,11 +31,35 @@ const SUPPORTED_EXTENSIONS = [
   ".fodt",
 ];
 const ACCEPT_ATTRIBUTE = [
-  ...SUPPORTED_EXTENSIONS,
+  ".docx",
+  ".docm",
+  ".dotx",
+  ".dotm",
+  ".wps",
+  ".wpt",
+  ".doc",
+  ".dot",
+  ".rtf",
+  ".mht",
+  ".mhtml",
+  ".odt",
+  ".ott",
+  ".odm",
+  ".otm",
+  ".oth",
+  ".fodt",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/vnd.ms-word.document.macroEnabled.12",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
   "application/vnd.ms-word.template.macroEnabled.12",
+  "application/msword",
+  "application/vnd.ms-works",
+  "application/wps-office.wps",
+  "application/wps-office.wpt",
+  "application/rtf",
+  "text/rtf",
+  "message/rfc822",
+  "multipart/related",
   "application/vnd.oasis.opendocument.text",
   "application/vnd.oasis.opendocument.text-template",
   "application/vnd.oasis.opendocument.text-master",
@@ -199,7 +223,7 @@ test("the importer accepts every Word and OpenDocument text extension and reject
       assert.equal(mounted.controller.status, "Ready");
     }
 
-    await mounted.controller.importDocxFile(sampleFile("legacy.doc"));
+    await mounted.controller.importDocxFile(sampleFile("unsupported.xyz"));
     assert.equal(mounted.controller.status, UNSUPPORTED_MESSAGE);
     assert.equal(mounted.controller.isImporting, false);
     assert.equal(mounted.controller.fileName, `sample${SUPPORTED_EXTENSIONS.at(-1)}`);
@@ -248,7 +272,7 @@ test("drag-and-drop accepts every picker extension and reports rejected drops", 
     );
 
     await dropTarget.props.onDrop({
-      dataTransfer: { files: [sampleFile("legacy.doc")] },
+      dataTransfer: { files: [sampleFile("unsupported.xyz")] },
       preventDefault() {},
     });
     assert.equal(controller.status, UNSUPPORTED_MESSAGE);
@@ -271,10 +295,10 @@ test("DocxViewer picker and upload path share the accepted extension policy", as
     );
     assert.ok(fileInput, "viewer must render a file input");
     assert.equal(fileInput.props.accept, ACCEPT_ATTRIBUTE);
-    assert.doesNotMatch(fileInput.props.accept, /\.doc(?:,|$)/);
+    assert.match(fileInput.props.accept, /\.doc(?:,|$)/);
 
     await fileInput.props.onChange({
-      target: { files: [sampleFile("legacy.doc")], value: "legacy.doc" },
+      target: { files: [sampleFile("unsupported.xyz")], value: "unsupported.xyz" },
     });
     assert.equal(errors.length, 1);
     assert.equal(errors[0].message, UNSUPPORTED_MESSAGE);

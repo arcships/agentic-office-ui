@@ -1,3 +1,4 @@
+import { officeMessagesEn } from "@arcships/office-interaction";
 import type {
   OfficeAgentToolCall,
   OfficeAgentToolDefinition,
@@ -338,6 +339,46 @@ const RAW_XLSX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
         author: { type: "string" },
       },
       required: ["cell", "text"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_cell_image",
+    format: "xlsx",
+    readOnly: false,
+    description: officeMessagesEn.xlsx.cellImage.toolSetCellImage,
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        cell: {
+          type: "string",
+          description: "A1 cell reference (e.g. 'B3').",
+        },
+        imageId: {
+          type: "string",
+          description: "Optional DISPIMG identifier (auto-generated when omitted).",
+        },
+        dataUrl: {
+          type: "string",
+          description: "Base64 data URL of the image (e.g. 'data:image/png;base64,...').",
+        },
+        mimeType: {
+          type: "string",
+          description: "Image MIME type (defaults to 'image/png').",
+        },
+        mode: {
+          type: "integer",
+          enum: [0, 1],
+          description: `1 = ${officeMessagesEn.xlsx.cellImage.fitMode}, 0 = ${officeMessagesEn.xlsx.cellImage.stretchMode}.`,
+        },
+        description: {
+          type: "string",
+          description: officeMessagesEn.xlsx.cellImage.alt,
+        },
+      },
+      required: ["cell", "dataUrl"],
       additionalProperties: false,
     },
   },

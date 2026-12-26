@@ -52,15 +52,17 @@ function images(nodes) {
   );
 }
 
-test("a packaged .odt builds a model without a Word package", async () => {
+test("a packaged .odt converts to an editable starter OOXML package", async () => {
   const { package: pkg, model } = await core.buildDocModelFromBytes(
     fixtureBytes("sample-html-features.odt")
   );
 
-  assert.equal(pkg.parts.size, 0, "OpenDocument text has no OOXML parts");
-  assert.equal(pkg.binaryAssets.size, 0);
-  assert.equal(core.isOpenDocumentModel(model), true);
-  assert.deepEqual(model.metadata.sourcePartNames, { document: "content.xml" });
+  assert.ok(pkg.parts.size > 0, "v2.0 converts OpenDocument text into a starter OOXML package");
+  assert.equal(core.isOpenDocumentModel(model), false);
+  assert.deepEqual(model.metadata.sourcePartNames, { document: "word/document.xml", origin: "content.xml" });
+  assert.equal(model.metadata.sourceFormat, "odt");
+  assert.equal(model.metadata.defaultExportFormat, "docx");
+  assert.equal(model.metadata.isConvertedFromLegacy, true);
   assert.equal(model.metadata.documentOpenTag, undefined);
   assert.match(model.metadata.sectionPropertiesXml, /<w:pgSz w:w="11906" w:h="16838"/);
   assert.match(model.metadata.sectionPropertiesXml, /w:pgMar w:top="567"/);
@@ -121,7 +123,8 @@ test("the flat .fodt form reads into the same text and picture", async () => {
   const packaged = await core.buildDocModelFromBytes(fixtureBytes("sample-html-features.odt"));
   const flat = await core.buildDocModelFromBytes(fixtureBytes("sample-html-features.fodt"));
 
-  assert.equal(core.isOpenDocumentModel(flat.model), true);
+  assert.equal(core.isOpenDocumentModel(flat.model), false);
+  assert.deepEqual(flat.model.metadata.sourcePartNames, { document: "word/document.xml", origin: "content.xml" });
   assert.deepEqual(
     paragraphs(flat.model.nodes).map(paragraphText),
     paragraphs(packaged.model.nodes).map(paragraphText),
@@ -156,32 +159,39 @@ test("text frames and page fields survive the flat OpenDocument reader", async (
   assert.equal(paragraphs(footer.nodes).map(paragraphText).join(""), "Page 1 of 1");
 });
 
-test("the runtime import path returns the OpenDocument model and empty package", async () => {
+test("the runtime import path returns the converted OpenDocument starter OOXML package", async () => {
   const result = await core.importDocxBuffer(
     fixtureBytes("sample-html-features.odt"),
     { useWorker: false },
   );
   assert.equal(result.source, "main-thread");
-  assert.equal(result.package.parts.size, 0);
-  assert.equal(core.isOpenDocumentModel(result.model), true);
+  assert.ok(result.package.parts.size > 0, "v2.0 builds a starter OOXML package for editable .odt");
+  assert.equal(core.isOpenDocumentModel(result.model), false);
+  assert.equal(result.model.metadata.sourceFormat, "odt");
+  assert.equal(result.model.metadata.defaultExportFormat, "docx");
   assert.ok(result.timings.totalMs >= 0);
 });
 
-test("OpenDocument models survive cloning and the Word entry point refuses them", async () => {
+test("converted OpenDocument models survive cloning, export as .docx, and preserve legacy view-only detection", async () => {
   const { model } = await core.buildDocModelFromBytes(fixtureBytes("sample-html-features.odt"));
   const clone = core.cloneDocModel(model);
-  assert.equal(core.isOpenDocumentModel(clone), true);
-  assert.deepEqual(clone.metadata.sourcePartNames, { document: "content.xml" });
+  assert.equal(core.isOpenDocumentModel(clone), false);
+  assert.deepEqual(clone.metadata.sourcePartNames, { document: "word/document.xml", origin: "content.xml" });
+  const legacyViewOnly = {
+    ...model,
+    metadata: { ...model.metadata, sourcePartNames: { document: "content.xml" } },
+  };
+  assert.equal(core.isOpenDocumentModel(legacyViewOnly), true);
   assert.equal(core.isOpenDocumentModel(core.createBlankDocumentModel()), false);
 
   await assert.rejects(
     core.parseDocx(fixtureBytes("sample-html-features.odt")),
     /OpenDocument text has no Word package/,
   );
-  await assert.rejects(
-    core.exportDocxBuffer(model),
-    (error) => error.code === "INVALID_MODEL" && /view-only/.test(error.message),
-  );
+  // v2.0 unlocks standard .docx export for OpenDocument models via starter OOXML
+  const exported = new Uint8Array(await core.exportDocxBuffer(model));
+  assert.equal(exported[0], 0x50);
+  assert.equal(exported[1], 0x4b);
 });
 
 test("a non-text OpenDocument package is rejected instead of being read as Word", async () => {

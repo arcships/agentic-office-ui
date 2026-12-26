@@ -150,7 +150,7 @@ const loadError = ref<PdfLoadError | null>(null)
 const droppedSource = ref<PdfSource | null>(null)
 const dropError = ref("")
 const loadErrorMessage = computed(() => loadError.value
-  ? localizePdfErrorMessage(loadError.value, m.value.pdf.errors)
+  ? localizePdfErrorMessage(loadError.value, m.value.pdf.errors, m.value.common.formatErrors)
   : "")
 const pageRenderError = ref("")
 const downloadError = ref("")
@@ -158,6 +158,9 @@ const isLoading = ref(false)
 const numPages = ref(0)
 const verifiedBlob = ref<Blob | null>(null)
 const loadedFileName = ref("")
+const sourceFormat = ref<string>("pdf")
+const defaultExportFormat = "pdf" as const
+const isConvertedFromLegacy = ref(false)
 const renderDocument = ref<PdfRenderDocument | null>(null)
 const pageImageUrl = ref("")
 const pageRenderState = ref<"idle" | "rendering" | "rendered" | "error">("idle")
@@ -1758,6 +1761,8 @@ async function load(): Promise<void> {
     activePage.value = 1
     verifiedBlob.value = verified.blob
     loadedFileName.value = verified.fileName
+    sourceFormat.value = verified.sourceFormat ?? "pdf"
+    isConvertedFromLegacy.value = Boolean(verified.isConvertedFromLegacy)
     // Fit-width/fit-page need the measured scroll frame and the page size, so
     // the default zoom resolves here instead of before the document opens.
     applyInitialZoom()
@@ -1784,7 +1789,7 @@ async function load(): Promise<void> {
     const normalized = toPdfLoadError(error, source.kind, source.kind === "url" ? source.url : undefined)
     const localizedError = {
       ...normalized,
-      message: localizePdfErrorMessage(normalized, m.value.pdf.errors),
+      message: localizePdfErrorMessage(normalized, m.value.pdf.errors, m.value.common.formatErrors),
     }
     loadError.value = localizedError
     pageRenderState.value = "error"
@@ -1940,6 +1945,11 @@ defineExpose({
   rotateBy,
   getPageCount: () => numPages.value,
   getActivePage: () => activePage.value,
+  getSourceFormat: () => sourceFormat.value,
+  getDefaultExportFormat: () => defaultExportFormat,
+  isConvertedFromLegacy: () => isConvertedFromLegacy.value,
+  sourceFormat,
+  defaultExportFormat,
   getRuntime: () => runtimeForDocument,
   getRenderDocument: () => renderDocument.value,
   getPageAnnotations: async (pageIndex?: number) => {

@@ -190,6 +190,38 @@ export interface XlsxFormControlInput {
   zIndex?: number;
 }
 
+// ── WPS Cell Images (`=DISPIMG("ID", mode)`) ─────────────────────────────
+
+export type XlsxCellImageMode = 0 | 1;
+
+export interface ParsedDispImgFormula {
+  id: string;
+  /** `1` = aspect-fit inside cell, `0` = stretch to fill cell. */
+  mode: XlsxCellImageMode;
+}
+
+export interface XlsxCellImageRecord {
+  id: string;
+  mediaPath: string;
+  mimeType: string;
+  src: string;
+  description?: string;
+  mode?: XlsxCellImageMode;
+  bytes?: Uint8Array;
+}
+
+export interface WpsCellImagesState {
+  byId: Record<string, XlsxCellImageRecord>;
+  partPath: string;
+  relsPath: string;
+  contentType: string;
+  mediaPaths: string[];
+  /** Preserved raw XML bytes for lossless round-trip export. */
+  rawXml: Uint8Array;
+  /** Preserved raw relationships bytes for lossless round-trip export. */
+  rawRels: Uint8Array | null;
+}
+
 // ── Image rect / resize ──────────────────────────────────────────────────
 
 export interface XlsxImageRect {

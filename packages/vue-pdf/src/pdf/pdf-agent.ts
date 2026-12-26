@@ -286,12 +286,16 @@ export interface PdfAgentSessionHost {
   onPageMutated?(pageIndex: number): void | Promise<void>
   fileName?: () => string | undefined
   author?: () => string | undefined
+  sourceFormat?: () => string | undefined
+  isConvertedFromLegacy?: () => boolean
 }
 
 export interface PdfAgentSessionOptions {
   defaultAuthor?: string
   defaultMode?: OfficeEditApplyMode
   fileName?: string
+  sourceFormat?: string
+  isConvertedFromLegacy?: boolean
   maxHistory?: number
 }
 
@@ -395,6 +399,11 @@ export function createPdfAgentSession(
     emit()
   }
 
+  const resolveSourceFormat = (): string =>
+    host.sourceFormat?.() ?? options.sourceFormat ?? "pdf"
+  const resolveConvertedFromLegacy = (): boolean =>
+    host.isConvertedFromLegacy?.() ?? options.isConvertedFromLegacy ?? false
+
   const getState = (): OfficeEditableSessionState => {
     const pendingProposals = [...proposals.values()].filter((p) => p.status === "pending")
     return {
@@ -403,6 +412,9 @@ export function createPdfAgentSession(
       canUndo: undoStack.length > 0,
       canRedo: redoStack.length > 0,
       pendingProposals,
+      sourceFormat: resolveSourceFormat(),
+      defaultExportFormat: "pdf",
+      isConvertedFromLegacy: resolveConvertedFromLegacy(),
     }
   }
 

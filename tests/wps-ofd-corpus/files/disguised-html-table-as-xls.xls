@@ -1,0 +1,12 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>ERP 财务导出报表</title></head>
+<body>
+<table border="1" cellspacing="0" cellpadding="4">
+  <tr><td colspan="4" style="font-weight:bold;background:#DCEEFF">ERP 月度采购汇总（伪 .xls 实为 HTML Table）</td></tr>
+  <tr><td>编号</td><td>物料名称</td><td>金额</td><td>备注</td></tr>
+  <tr><td>P001</td><td>边缘计算网关</td><td x:num>12800</td><td>含税</td></tr>
+  <tr><td>P002</td><td>安全加密模块</td><td x:num>6400</td><td>含税</td></tr>
+  <tr><td>P003</td><td>部署实施服务</td><td x:num>4800</td><td>标准包</td></tr>
+  <tr><td>合计</td><td></td><td x:num x:fmla="=SUM(C3:C5)">24000</td><td>自动公式</td></tr>
+</table>
+</body></html>

@@ -83,20 +83,46 @@ function onOff(value: string | undefined): boolean | undefined {
   return undefined;
 }
 
-/** `<wp:extent>` / `<a:ext>` of a drawing, in CSS pixels. */
+/** `<wp:extent>` / `<a:ext>` / VML `style="width:...;height:..."` of a drawing, in CSS pixels. */
 export function drawingExtentPx(
   sourceXml: string,
 ): { widthPx?: number; heightPx?: number } {
   const extent =
     /<wp:extent\b[^>]*>/i.exec(sourceXml)?.[0] ??
     /<a:ext\b[^>]*\bcx="[^"]*"[^>]*>/i.exec(sourceXml)?.[0];
-  if (!extent) return {};
-  const widthPx = emuToPixels(readAttribute(extent, "cx"));
-  const heightPx = emuToPixels(readAttribute(extent, "cy"));
-  return {
-    ...(widthPx ? { widthPx } : {}),
-    ...(heightPx ? { heightPx } : {}),
-  };
+  if (extent) {
+    const widthPx = emuToPixels(readAttribute(extent, "cx"));
+    const heightPx = emuToPixels(readAttribute(extent, "cy"));
+    return {
+      ...(widthPx ? { widthPx } : {}),
+      ...(heightPx ? { heightPx } : {}),
+    };
+  }
+  const vmlTag = /<v:(?:line|shape|rect)\b[^>]*>/i.exec(sourceXml)?.[0];
+  const styleAttr = readAttribute(vmlTag, "style");
+  if (styleAttr) {
+    const parseCssLenPx = (prop: string): number | undefined => {
+      const m = new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*(\\d+(?:\\.\\d+)?)(pt|px|in|cm|mm)`, "i").exec(styleAttr);
+      if (!m) return undefined;
+      const n = Number(m[1]);
+      if (!Number.isFinite(n) || n <= 0) return undefined;
+      const unit = m[2]!.toLowerCase();
+      if (unit === "pt") return Number(((n * 96) / 72).toFixed(3));
+      if (unit === "in") return Number((n * 96).toFixed(3));
+      if (unit === "cm") return Number(((n * 96) / 2.54).toFixed(3));
+      if (unit === "mm") return Number(((n * 96) / 25.4).toFixed(3));
+      return Number(n.toFixed(3));
+    };
+    const widthPx = parseCssLenPx("width");
+    const heightPx = parseCssLenPx("height");
+    if (widthPx !== undefined || heightPx !== undefined) {
+      return {
+        ...(widthPx !== undefined ? { widthPx } : {}),
+        ...(heightPx !== undefined ? { heightPx } : {}),
+      };
+    }
+  }
+  return {};
 }
 
 /** The `wp:anchor` of a drawing as the model's floating anchor. */
@@ -235,16 +261,41 @@ export function parseDrawingShapeStyle(
     }
   }
 
+  // VML `<v:line>` / `<v:shape>` / `<v:rect>` stroke attributes (e.g. GB/T 9704 red divider line).
+  const vmlTag = /<v:(?:line|shape|rect)\b([^>]*)>/i.exec(sourceXml)?.[1];
+  if (vmlTag) {
+    if (!style.strokeColor) {
+      const strokeColor = readAttribute(vmlTag, "strokecolor");
+      if (strokeColor) {
+        style.strokeColor = strokeColor.startsWith("#") ? strokeColor.toUpperCase() : strokeColor;
+      }
+    }
+    if (!style.strokeWidthPx) {
+      const strokeWeight = readAttribute(vmlTag, "strokeweight");
+      const m = strokeWeight ? /(\d+(?:\.\d+)?)\s*(pt|px)?/i.exec(strokeWeight) : null;
+      if (m) {
+        const value = Number(m[1]);
+        const px = m[2]?.toLowerCase() === "px" ? value : (value * 96) / 72;
+        if (Number.isFinite(px) && px > 0) {
+          style.strokeWidthPx = Math.max(1, Math.round(px));
+        }
+      }
+    }
+    if (!style.preset && /<v:line\b/i.test(sourceXml)) {
+      style.preset = "line";
+    }
+  }
+
   return Object.keys(style).length > 0 ? style : undefined;
 }
 
-/** `wp:docPr` / VML `v:shape` identity and description of a drawing. */
+/** `wp:docPr` / VML `v:shape` / `v:line` identity and description of a drawing. */
 export function drawingObjectIdentity(sourceXml: string): {
   name?: string;
   alt?: string;
 } {
   const docPr = /<wp:docPr\b[^>]*>/i.exec(sourceXml)?.[0];
-  const vml = /<v:shape\b[^>]*>/i.exec(sourceXml)?.[0];
+  const vml = /<v:(?:shape|line|rect)\b[^>]*>/i.exec(sourceXml)?.[0];
   const name =
     readAttribute(docPr, "name") ??
     readAttribute(vml, "id") ??
@@ -311,7 +362,7 @@ export function classifyDrawingXml(
   if (/<v:textbox\b/i.test(sourceXml)) {
     return "textBox";
   }
-  if (/<v:shape\b/i.test(sourceXml) || /<v:rect\b/i.test(sourceXml)) {
+  if (/<v:shape\b/i.test(sourceXml) || /<v:rect\b/i.test(sourceXml) || /<v:line\b/i.test(sourceXml)) {
     return /<v:imagedata\b/i.test(sourceXml) ? "picture" : "shape";
   }
   if (/<w:pict\b/i.test(sourceXml)) {
@@ -484,17 +535,30 @@ export function findElementSpan(
   return span;
 }
 
-/** Parses the `w:txbxContent` of a drawing into model paragraphs. */
+/**
+ * Parses ALL `w:txbxContent` blocks of a drawing or `<wpg:wgp>` shape group
+ * into model paragraphs. When `<mc:AlternateContent>` wraps both `<mc:Choice>`
+ * and `<mc:Fallback>`, reads only `<mc:Choice>` to prevent duplicate text.
+ */
 export function parseTextBoxContent(xml: string | undefined): TextBoxContent | undefined {
   if (!xml) return undefined;
-  const span = findElementSpan(xml, "w:txbxContent");
-  if (!span) return undefined;
+  let effectiveXml = xml;
+  if (/<mc:AlternateContent\b/i.test(xml)) {
+    const choiceSpan = findElementSpan(xml, "mc:Choice");
+    if (choiceSpan) {
+      effectiveXml = xml.slice(choiceSpan.innerStart, choiceSpan.innerEnd);
+    }
+  }
+  const spans = findElementSpans(effectiveXml, "w:txbxContent");
+  if (spans.length === 0) return undefined;
   const paragraphs: TextBoxParagraph[] = [];
-  for (const match of xml
-    .slice(span.innerStart, span.innerEnd)
-    .matchAll(/<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g)) {
-    const paragraph = parseTextBoxParagraph(`<w:p>${match[1] ?? ""}</w:p>`);
-    if (paragraph) paragraphs.push(paragraph);
+  for (const span of spans) {
+    for (const match of effectiveXml
+      .slice(span.innerStart, span.innerEnd)
+      .matchAll(/<w:p\b[^>]*>([\s\S]*?)<\/w:p>/g)) {
+      const paragraph = parseTextBoxParagraph(`<w:p>${match[1] ?? ""}</w:p>`);
+      if (paragraph) paragraphs.push(paragraph);
+    }
   }
   if (paragraphs.length === 0) return undefined;
   return { paragraphs };

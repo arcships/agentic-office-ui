@@ -93,6 +93,9 @@ export function readDocxTextHostText(host: HTMLElement): string {
     // Footnote/endnote markers are display-only: their label is not paragraph text.
     if (element.matches?.("[data-docx-note-marker='true']")) return ""
     if (element.matches?.("[data-docx-image-child-index]")) return ""
+    // Drawing/VML shape labels (e.g. redline1) are display-only placeholders,
+    // never editable paragraph text characters.
+    if (element.matches?.("[data-docx-drawing='true']")) return ""
     // Form fields are atomic model runs edited through the field layer, not
     // text characters. Skipping their display value keeps draft text/offsets
     // aligned with paragraphText() and lets an unrelated edit preserve them.

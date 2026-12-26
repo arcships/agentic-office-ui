@@ -2,6 +2,7 @@ import {
   loadOfficeSource,
   sanitizeOfficeUrl,
   toOfficeLoadError,
+  validateAndDetectSourceFormat,
   type OfficeLoadError,
   type OfficeUrlPolicy,
 } from "@arcships/office-runtime"
@@ -44,6 +45,7 @@ export type PdfLoadErrorCode =
   | "PDF_TOO_LARGE"
   | "ENCRYPTED"
   | "ABORTED"
+  | "IWORK_PREVIEW_PDF_MISSING"
 
 export interface PdfLoadError {
   code: PdfLoadErrorCode
@@ -60,6 +62,9 @@ export interface PdfVerifiedDocument {
   fileName: string
   sourceKind: PdfSource["kind"]
   resolvedUrl?: string
+  sourceFormat?: string
+  defaultExportFormat?: "pdf"
+  isConvertedFromLegacy?: boolean
 }
 
 export interface PdfDiagnostic {
@@ -132,6 +137,7 @@ function mapOfficeCode(error: OfficeLoadError): PdfLoadErrorCode {
     case "SOURCE_NOT_ALLOWED": return "SOURCE_NOT_ALLOWED"
     case "FETCH_FAILED": return "FETCH_FAILED"
     case "LIMIT_EXCEEDED": return "PDF_TOO_LARGE"
+    case "IWORK_PREVIEW_PDF_MISSING": return "IWORK_PREVIEW_PDF_MISSING"
     case "ABORTED":
     case "STALE_RESULT": return "ABORTED"
     default: return "INVALID_PDF"
@@ -147,6 +153,7 @@ function pdfMessage(code: PdfLoadErrorCode, actual?: number, allowed?: number): 
       actual: actual ?? messages.unknown,
       allowed: allowed ?? messages.unknown,
     })
+    case "IWORK_PREVIEW_PDF_MISSING": return officeMessagesEn.common.formatErrors.IWORK_PREVIEW_PDF_MISSING
     case "ABORTED": return messages.aborted
     case "ENCRYPTED": return messages.encrypted
     default: return messages.invalidPdf
@@ -157,6 +164,7 @@ function pdfMessage(code: PdfLoadErrorCode, actual?: number, allowed?: number): 
 export function localizePdfErrorMessage(
   error: Pick<PdfLoadError, "code" | "actual" | "allowed">,
   messages: PdfLoadErrorMessages,
+  formatErrors?: Partial<typeof officeMessagesEn.common.formatErrors>,
 ): string {
   switch (error.code) {
     case "SOURCE_NOT_ALLOWED": return messages.sourceNotAllowed
@@ -165,6 +173,9 @@ export function localizePdfErrorMessage(
       actual: error.actual ?? messages.unknown,
       allowed: error.allowed ?? messages.unknown,
     })
+    case "IWORK_PREVIEW_PDF_MISSING":
+      return formatErrors?.IWORK_PREVIEW_PDF_MISSING
+        ?? officeMessagesEn.common.formatErrors.IWORK_PREVIEW_PDF_MISSING
     case "ABORTED": return messages.aborted
     case "ENCRYPTED": return messages.encrypted
     default: return messages.invalidPdf
@@ -231,9 +242,64 @@ const ACCEPTED_PDF_CONTENT_TYPES = new Set([
   "binary/octet-stream",
 ])
 
+const ACCEPTED_IWORK_CONTENT_TYPES = new Set([
+  "application/vnd.apple.pages",
+  "application/vnd.apple.numbers",
+  "application/vnd.apple.keynote",
+  "application/zip",
+  "application/x-zip-compressed",
+  "application/octet-stream",
+  "binary/octet-stream",
+])
+
+function isIworkExtensionName(fileName: string | undefined): boolean {
+  if (!fileName) return false
+  const lower = fileName.trim().toLowerCase()
+  return lower.endsWith(".pages") || lower.endsWith(".numbers") || lower.endsWith(".key")
+}
+
+function isIworkMime(contentType: string | undefined): boolean {
+  const mime = contentType?.split(";", 1)[0]?.trim().toLowerCase()
+  return Boolean(mime && ACCEPTED_IWORK_CONTENT_TYPES.has(mime) && mime.startsWith("application/vnd.apple."))
+}
+
+function toPdfExportFileName(fileName: string): string {
+  const trimmed = fileName.trim()
+  if (trimmed.toLowerCase().endsWith(".pdf")) return trimmed
+  if (isIworkExtensionName(trimmed)) {
+    return trimmed.replace(/\.(pages|numbers|key)$/i, ".pdf")
+  }
+  return `${trimmed}.pdf`
+}
+
+function rawFileNameFromUrl(rawUrl: string): string {
+  let pathname: string
+  try {
+    pathname = new URL(rawUrl).pathname
+  } catch {
+    pathname = rawUrl.split("#", 1)[0]?.split("?", 1)[0] ?? rawUrl
+  }
+  const lastSegment = pathname.split("/").filter(Boolean).pop()
+  let decoded = lastSegment || "document.pdf"
+  try { decoded = decodeURIComponent(decoded) } catch { /* Keep safe escaped text. */ }
+  return decoded
+}
+
+function rawFileNameFromBlob(source: Extract<PdfSource, { kind: "blob" }>): string {
+  if (source.fileName?.trim()) return source.fileName.trim()
+  const file = source.blob as File
+  if (typeof file.name === "string" && file.name.trim()) return file.name.trim()
+  return "document.pdf"
+}
+
 function isAcceptedPdfContentType(contentType: string | undefined): boolean {
   const mime = contentType?.split(";", 1)[0]?.trim().toLowerCase()
   return !mime || ACCEPTED_PDF_CONTENT_TYPES.has(mime)
+}
+
+function isAcceptedIworkContentType(contentType: string | undefined): boolean {
+  const mime = contentType?.split(";", 1)[0]?.trim().toLowerCase()
+  return !mime || ACCEPTED_IWORK_CONTENT_TYPES.has(mime)
 }
 
 function verifyPdfMime(contentType: string | undefined, sourceKind: PdfSource["kind"], url?: string): void {
@@ -246,22 +312,11 @@ function isEncryptedPdfError(error: unknown): boolean {
 }
 
 function fileNameFromUrl(rawUrl: string): string {
-  const url = new URL(rawUrl)
-  const lastSegment = url.pathname.split("/").filter(Boolean).pop()
-  let decoded = lastSegment || "document.pdf"
-  try { decoded = decodeURIComponent(decoded) } catch { /* Keep safe escaped text. */ }
-  return decoded.toLowerCase().endsWith(".pdf") ? decoded : `${decoded}.pdf`
+  return toPdfExportFileName(rawFileNameFromUrl(rawUrl))
 }
 
 function fileNameFromBlob(source: Extract<PdfSource, { kind: "blob" }>): string {
-  if (source.fileName?.trim()) {
-    return source.fileName.toLowerCase().endsWith(".pdf") ? source.fileName : `${source.fileName}.pdf`
-  }
-  const file = source.blob as File
-  if (typeof file.name === "string" && file.name.trim()) {
-    return file.name.toLowerCase().endsWith(".pdf") ? file.name : `${file.name}.pdf`
-  }
-  return "document.pdf"
+  return toPdfExportFileName(rawFileNameFromBlob(source))
 }
 
 export function toPdfLoadError(error: unknown, sourceKind: PdfSource["kind"], url?: string): PdfLoadError {
@@ -289,12 +344,15 @@ export async function loadVerifiedPdfSource(
 ): Promise<PdfVerifiedDocument> {
   const options = normalizeLoadOptions(optionsOrSignal)
   try {
+    const rawName = source.kind === "blob"
+      ? rawFileNameFromBlob(source)
+      : rawFileNameFromUrl(source.url)
     const resolved = source.kind === "blob"
       ? await loadOfficeSource({
           kind: "file",
-          name: fileNameFromBlob(source),
+          name: rawName,
           file: {
-            name: fileNameFromBlob(source),
+            name: rawName,
             type: source.blob.type,
             size: source.blob.size,
             arrayBuffer: () => source.blob.arrayBuffer(),
@@ -310,6 +368,56 @@ export async function loadVerifiedPdfSource(
         )
 
     const sourceKind = source.kind
+    const finalName = sourceKind === "blob"
+      ? rawName
+      : rawFileNameFromUrl(resolved.resolvedUrl ?? source.url)
+    const contentType = sourceKind === "blob" ? source.blob.type : resolved.contentType
+    const rawBytes = new Uint8Array(resolved.buffer)
+
+    const isIworkHint = isIworkExtensionName(finalName) || isIworkMime(contentType)
+    const detected = isIworkHint || rawBytes.byteLength >= 4 && rawBytes[0] === 0x50 && rawBytes[1] === 0x4b
+      ? validateAndDetectSourceFormat({
+          bytes: rawBytes,
+          fileName: finalName,
+          contentType,
+        })
+      : undefined
+    const isDetectedIwork =
+      detected?.family === "pdf" &&
+      (detected.format === "pages" || detected.format === "numbers" || detected.format === "key")
+
+    if (isIworkHint || isDetectedIwork) {
+      if (!isAcceptedIworkContentType(contentType)) {
+        throw new PdfSourceError({
+          code: "INVALID_PDF",
+          message: officeMessagesEn.pdf.errors.invalidPdf,
+          sourceKind,
+          url: resolved.resolvedUrl,
+        })
+      }
+      const { extractIworkPreviewPdf } = await import("./pdf/iwork-preview")
+      const extracted = extractIworkPreviewPdf(rawBytes, {
+        fileName: finalName,
+        detectedFormat: detected?.format,
+        sourceKind: sourceKind === "blob" ? "file" : "url",
+        url: resolved.resolvedUrl,
+        maxSingleEntryBytes: options.maxFileSize,
+      })
+      verifyPdfBytes(extracted.pdfBytes, sourceKind, resolved.resolvedUrl)
+      const safePdfBytes = new Uint8Array(new ArrayBuffer(extracted.pdfBytes.byteLength))
+      safePdfBytes.set(extracted.pdfBytes)
+      return {
+        bytes: safePdfBytes,
+        blob: new Blob([safePdfBytes], { type: "application/pdf" }),
+        fileName: toPdfExportFileName(finalName),
+        sourceKind,
+        ...(resolved.resolvedUrl ? { resolvedUrl: resolved.resolvedUrl } : {}),
+        sourceFormat: extracted.sourceFormat,
+        defaultExportFormat: "pdf",
+        isConvertedFromLegacy: true,
+      }
+    }
+
     if (sourceKind === "blob") {
       const mime = source.blob.type.trim().toLowerCase()
       if (mime && !isAcceptedPdfContentType(mime)) {
@@ -318,7 +426,7 @@ export async function loadVerifiedPdfSource(
     } else {
       verifyPdfMime(resolved.contentType, sourceKind, resolved.resolvedUrl)
     }
-    const bytes = new Uint8Array(resolved.buffer)
+    const bytes = rawBytes
     verifyPdfBytes(bytes, sourceKind, resolved.resolvedUrl)
     return {
       bytes,
@@ -328,6 +436,9 @@ export async function loadVerifiedPdfSource(
         : fileNameFromUrl(resolved.resolvedUrl ?? source.url),
       sourceKind,
       ...(resolved.resolvedUrl ? { resolvedUrl: resolved.resolvedUrl } : {}),
+      sourceFormat: "pdf",
+      defaultExportFormat: "pdf",
+      isConvertedFromLegacy: false,
     }
   } catch (error) {
     if (error instanceof PdfSourceError) throw error

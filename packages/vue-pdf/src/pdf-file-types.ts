@@ -4,9 +4,14 @@
 // PDF is the only container the PDFium renderer opens; anything else is
 // rejected before it reaches the loader.
 
-export const PDF_FILE_EXTENSIONS = [".pdf"] as const
+export const PDF_FILE_EXTENSIONS = [".pdf", ".pages", ".numbers", ".key"] as const
 
-export const PDF_FILE_MIME_TYPES = ["application/pdf"] as const
+export const PDF_FILE_MIME_TYPES = [
+  "application/pdf",
+  "application/vnd.apple.pages",
+  "application/vnd.apple.numbers",
+  "application/vnd.apple.keynote",
+] as const
 
 /** Value for an `<input type="file">` accept attribute. */
 export const PDF_FILE_ACCEPT = [...PDF_FILE_EXTENSIONS, ...PDF_FILE_MIME_TYPES].join(",")

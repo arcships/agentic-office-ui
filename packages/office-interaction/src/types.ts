@@ -1,4 +1,4 @@
-export type OfficeFormat = "docx" | "xlsx" | "pptx" | "pdf"
+export type OfficeFormat = "docx" | "xlsx" | "pptx" | "pdf" | "ofd"
 
 export type OfficeObjectKind =
   | "document" | "page" | "section" | "paragraph" | "heading" | "list-item"
@@ -226,11 +226,20 @@ export type PdfObjectLocator =
       nativeId: string
     }
 
+export type OfdObjectLocator =
+  | { kind: "page"; pageIndex: number }
+  | { kind: "object"; pageIndex: number; objectId: string; objectKind: "text" | "path" | "image" | "composite" }
+  | { kind: "region"; pageIndex: number; rectMm: { x: number; y: number; width: number; height: number } }
+  | { kind: "stamp"; pageIndex: number; signId: string; annotIndex?: number }
+  | { kind: "custom-tag"; tagName: string; path: string }
+  | { kind: "annotation"; pageIndex: number; annotId: string }
+
 export type OfficeObjectLocator =
   | { type: "format"; format: "docx"; value: DocxObjectLocator }
   | { type: "format"; format: "xlsx"; value: XlsxObjectLocator }
   | { type: "format"; format: "pptx"; value: PptxObjectLocator }
   | { type: "format"; format: "pdf"; value: PdfObjectLocator }
+  | { type: "format"; format: "ofd"; value: OfdObjectLocator }
   | { type: "manual-region"; format: OfficeFormat; value: ManualRegionLocator }
 
 export interface OfficeObjectFingerprint {
@@ -266,6 +275,10 @@ export type PdfReferenceKind =
   | "page" | "text-range" | "text-block" | "image" | "table" | "table-row" | "table-cell"
   | "link" | "form-control" | "annotation" | "region" | "action" | "form-rule"
   | "attachment" | "layer" | "signature" | "permission"
+
+export type OfdReferenceKind =
+  | "page" | "text-block" | "shape" | "image" | "group"
+  | "region" | "signature" | "field" | "annotation"
 
 export type FormatLocator<F extends OfficeFormat, L> = { type: "format"; format: F; value: L }
 export type RegionLocator<F extends OfficeFormat, S extends ManualRegionLocator["space"]> = {
@@ -314,6 +327,12 @@ export type OfficeObjectReference =
       "pdf",
       PdfReferenceKind,
       FormatLocator<"pdf", PdfObjectLocator> | RegionLocator<"pdf", "page">,
+      Extract<ManualRegionLocator, { space: "page" }>
+    >
+  | OfficeObjectReferenceBase<
+      "ofd",
+      OfdReferenceKind,
+      FormatLocator<"ofd", OfdObjectLocator> | RegionLocator<"ofd", "page">,
       Extract<ManualRegionLocator, { space: "page" }>
     >
 

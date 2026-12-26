@@ -27,7 +27,7 @@ import {
 } from "./wasm-source";
 import { isUiEnvironment } from "./runtime-environment";
 import { bundledDocxWasmUrl } from "./bundled-assets";
-import { importOpenDocumentBuffer, isOpenDocumentBytes } from "./open-document";
+import { tryImportNonOoxmlDocument } from "./format-dispatch";
 
 export type DocxImportSource = "worker" | "main-thread";
 
@@ -79,6 +79,9 @@ export interface DocxImportResult {
   model: DocModel;
   source: DocxImportSource;
   timings?: DocxImportWorkerTimings;
+  sourceFormat?: string;
+  defaultExportFormat?: "docx";
+  isConvertedFromLegacy?: boolean;
 }
 
 export type DocxImportDiagnosticType =
@@ -136,6 +139,8 @@ export interface DocxImportOptions {
   onSourceGraph?: (graph: DocumentSourceGraph) => void;
   /** Supplied by an instance runtime; direct calls receive a unique id. */
   requestId?: string;
+  /** Optional file name used to distinguish `.wps`/`.wpt`/`.doc`/`.dot` metadata on OLE2 containers. */
+  fileName?: string;
 }
 
 export interface DocxImportWorkerTimings {
@@ -152,6 +157,7 @@ export interface DocxImportWorkerRequest {
   limits: Readonly<DocxRuntimeLimits>;
   /** Build the optional source graph in the Worker rather than the host. */
   sourceGraph?: boolean;
+  fileName?: string;
 }
 
 export interface DocxImportWorkerSuccessResponse {
@@ -161,6 +167,9 @@ export interface DocxImportWorkerSuccessResponse {
   model: DocModel;
   timings: DocxImportWorkerTimings;
   sourceGraph?: DocumentSourceGraph;
+  sourceFormat?: string;
+  defaultExportFormat?: "docx";
+  isConvertedFromLegacy?: boolean;
 }
 
 export interface DocxImportWorkerErrorResponse {
@@ -497,16 +506,22 @@ async function importDocxOnMainThread(
   };
   try {
     assertWithinBudget();
-    if (isOpenDocumentBytes(buffer)) {
-      const openDocument = await importOpenDocumentBuffer(buffer, limits, deadline.signal);
+    const converted = await tryImportNonOoxmlDocument(buffer, limits, {
+      signal: deadline.signal,
+      fileName: options.fileName,
+    });
+    if (converted) {
       assertWithinBudget();
       const finishedAt = performanceNow();
-      assertDocxModelBudget(openDocument.model, limits);
+      assertDocxModelBudget(converted.model, limits);
       assertDocxParseTime(finishedAt - startedAt, limits);
-      const openDocumentResult: DocxImportResult = {
-        package: openDocument.package,
-        model: openDocument.model,
+      const convertedResult: DocxImportResult = {
+        package: converted.package,
+        model: converted.model,
         source: "main-thread",
+        sourceFormat: converted.sourceFormat,
+        defaultExportFormat: converted.defaultExportFormat,
+        isConvertedFromLegacy: converted.isConvertedFromLegacy,
         timings: {
           totalMs: finishedAt - startedAt,
           parseMs: finishedAt - startedAt,
@@ -518,9 +533,9 @@ async function importDocxOnMainThread(
         requestId,
         source: "main-thread",
         wasmUrl: typeof wasmSource === "string" ? wasmSource : undefined,
-        timings: openDocumentResult.timings,
+        timings: convertedResult.timings,
       });
-      return openDocumentResult;
+      return convertedResult;
     }
     let archiveBuffer = buffer;
     try {
@@ -866,6 +881,9 @@ export async function importDocxBuffer(
             model: response.model,
             source: "worker",
             timings: response.timings,
+            ...(response.sourceFormat !== undefined ? { sourceFormat: response.sourceFormat } : {}),
+            ...(response.defaultExportFormat !== undefined ? { defaultExportFormat: response.defaultExportFormat } : {}),
+            ...(response.isConvertedFromLegacy !== undefined ? { isConvertedFromLegacy: response.isConvertedFromLegacy } : {}),
           }),
         true,
       );
@@ -884,6 +902,7 @@ export async function importDocxBuffer(
         wasmSource,
         limits,
         ...(options.onSourceGraph ? { sourceGraph: true } : {}),
+        ...(options.fileName !== undefined ? { fileName: options.fileName } : {}),
       };
       const transfer = options.transferBuffer ? [buffer] : [];
       worker.postMessage(request, transfer);

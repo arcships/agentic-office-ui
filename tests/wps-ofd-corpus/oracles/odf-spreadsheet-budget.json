@@ -1,0 +1,16 @@
+{
+  "id": "odf-spreadsheet-budget",
+  "oracleSource": "excel-com-16.0",
+  "mergedRanges": [
+    "A1:C1"
+  ],
+  "cells": {
+    "B5": 295000,
+    "overviewB1": 630000,
+    "C5": 335000
+  },
+  "sheetNames": [
+    "部门预算",
+    "总览"
+  ]
+}

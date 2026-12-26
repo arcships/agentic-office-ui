@@ -1,0 +1,9 @@
+{
+  "id": "iwork-pages-with-preview",
+  "oracleSource": "spec-analytical",
+  "previewPdfPages": 2,
+  "previewPdfTexts": [
+    "Page 1: Apple iWork Pages QuickLook Preview",
+    "Page 2: Verified Standard PDF Output"
+  ]
+}

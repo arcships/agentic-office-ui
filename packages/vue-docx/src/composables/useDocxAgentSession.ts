@@ -57,6 +57,12 @@ export interface UseDocxAgentSessionOptions {
   documentId?: string
   /** Default filename used by `saveToLocal`. */
   fileName?: string
+  /** Sniffed source format (e.g. `"wps"`, `"doc"`, `"rtf"`, `"mhtml"`, `"odt"`). */
+  sourceFormat?: string
+  /** Target export format; always `"docx"` for the DOCX family. */
+  defaultExportFormat?: "docx"
+  /** True when the document was converted into an editable starter `.docx` package. */
+  isConvertedFromLegacy?: boolean
   /** Default apply mode for `applyAgentTransaction`. Defaults to `"review"`. */
   defaultMode?: OfficeEditApplyMode
   /** Default author stamped on tracked changes and comments. Defaults to `"agent"`. */
@@ -125,7 +131,24 @@ interface SessionUndoEntry {
 function ensureDocxFileName(fileName: string | undefined): string {
   const trimmed = fileName?.trim()
   if (!trimmed) return DEFAULT_DOCX_FILE_NAME
-  return /\.[a-z0-9]+$/i.test(trimmed) ? trimmed : `${trimmed}.docx`
+  const match = /\.([^./\\]+)$/.exec(trimmed)
+  if (!match) return `${trimmed}.docx`
+  const ext = match[1]!.toLowerCase()
+  if (ext === "docx" || ext === "docm" || ext === "dotx" || ext === "dotm") {
+    return trimmed
+  }
+  return `${trimmed.slice(0, -(ext.length + 1))}.docx`
+}
+
+function isZipBytes(bytes: Uint8Array | undefined): boolean {
+  return Boolean(
+    bytes &&
+    bytes.byteLength >= 4 &&
+    bytes[0] === 0x50 &&
+    bytes[1] === 0x4b &&
+    bytes[2] === 0x03 &&
+    bytes[3] === 0x04,
+  )
 }
 
 function resolveSourceBytes(input: DocxSourceBytesInput | undefined): Uint8Array | undefined {
@@ -367,9 +390,26 @@ export function useDocxAgentSession(
     dirtyNodes.value = [...dirtySet].sort((a, b) => a - b)
   }
 
+  function resolveSourceFormat(): string | undefined {
+    return options.sourceFormat ?? modelRef.value.metadata?.sourceFormat
+  }
+
+  function resolveIsConvertedFromLegacy(): boolean | undefined {
+    return options.isConvertedFromLegacy ?? modelRef.value.metadata?.isConvertedFromLegacy
+  }
+
+  function resolveDefaultExportFormat(): "docx" {
+    return options.defaultExportFormat ?? modelRef.value.metadata?.defaultExportFormat ?? "docx"
+  }
+
   function buildState(): OfficeEditableSessionState {
+    const sourceFormat = resolveSourceFormat()
+    const isConvertedFromLegacy = resolveIsConvertedFromLegacy()
     return {
       format: "docx",
+      ...(sourceFormat !== undefined ? { sourceFormat } : {}),
+      defaultExportFormat: resolveDefaultExportFormat(),
+      ...(isConvertedFromLegacy !== undefined ? { isConvertedFromLegacy } : {}),
       isDirty: isDirtyFlag || controller.isDirty === true || dirtySet.size > 0,
       canUndo: undoStack.length > 0 || controller.canUndo === true,
       canRedo: redoStack.length > 0 || controller.canRedo === true,
@@ -612,13 +652,20 @@ export function useDocxAgentSession(
     collectTrackedChangesFromModel(modelRef.value),
   )
 
-  const state = computed<OfficeEditableSessionState>(() => ({
-    format: "docx",
-    isDirty: isDirtyFlag || controller.isDirty === true || dirtyNodes.value.length > 0,
-    canUndo: undoStack.length > 0 || controller.canUndo === true,
-    canRedo: redoStack.length > 0 || controller.canRedo === true,
-    pendingProposals: pendingProposals.value,
-  }))
+  const state = computed<OfficeEditableSessionState>(() => {
+    const sourceFormat = resolveSourceFormat()
+    const isConvertedFromLegacy = resolveIsConvertedFromLegacy()
+    return {
+      format: "docx",
+      ...(sourceFormat !== undefined ? { sourceFormat } : {}),
+      defaultExportFormat: resolveDefaultExportFormat(),
+      ...(isConvertedFromLegacy !== undefined ? { isConvertedFromLegacy } : {}),
+      isDirty: isDirtyFlag || controller.isDirty === true || dirtyNodes.value.length > 0,
+      canUndo: undoStack.length > 0 || controller.canUndo === true,
+      canRedo: redoStack.length > 0 || controller.canRedo === true,
+      pendingProposals: pendingProposals.value,
+    }
+  })
 
   async function applyAgentTransaction(
     txn: OfficeAgentTransactionInput,
@@ -1220,7 +1267,8 @@ export function useDocxAgentSession(
     syncExternalModelIfChanged()
     const baseBytes = resolveSourceBytes(options.sourceBytes)
     const basePackage = resolveBasePackage(options.basePackage) ?? controllerHooks?.getBasePackage()
-    if (baseBytes && exportOptions?.mode !== "rewrite") {
+    const convertedFromLegacy = resolveIsConvertedFromLegacy() === true
+    if (baseBytes && !convertedFromLegacy && isZipBytes(baseBytes) && exportOptions?.mode !== "rewrite") {
       return exportDocxBytePreserving(modelRef.value, {
         baseBytes,
         basePackage,
@@ -1273,6 +1321,15 @@ export function useDocxAgentSession(
 
   return {
     format: "docx",
+    get sourceFormat() {
+      return resolveSourceFormat()
+    },
+    get defaultExportFormat() {
+      return resolveDefaultExportFormat()
+    },
+    get isConvertedFromLegacy() {
+      return resolveIsConvertedFromLegacy()
+    },
     model: modelRef,
     trackedChanges,
     proposals,

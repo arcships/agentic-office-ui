@@ -1,0 +1,7 @@
+{
+  "id": "negative-ole2-encrypted",
+  "oracleSource": "synthetic-negative",
+  "expectedErrorCode": "PASSWORD_REQUIRED",
+  "maxDetectionMs": 200,
+  "attackVector": "ole2-encryption-info"
+}

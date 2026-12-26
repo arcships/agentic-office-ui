@@ -1,0 +1,62 @@
+{
+  "id": "ofd-gov-redheader-sealed",
+  "oracleSource": "spec-analytical",
+  "pageCount": 2,
+  "pages": [
+    {
+      "pageIndex": 0,
+      "widthMm": 210,
+      "heightMm": 297,
+      "texts": [
+        "星航示例办公厅文件",
+        "星办发〔2026〕18号",
+        "关于推进纯前端版式办公的通知",
+        "一、总体目标"
+      ],
+      "pathCount": 1,
+      "imageCount": 0,
+      "usesTemplateId": "50"
+    },
+    {
+      "pageIndex": 1,
+      "widthMm": 210,
+      "heightMm": 297,
+      "texts": [
+        "二、验收标准",
+        "批注增量保存后，原始公文页面与电子印章字节摘要保持不变。",
+        "星航示例办公厅",
+        "2026年12月26日"
+      ],
+      "pathCount": 0,
+      "imageCount": 0
+    }
+  ],
+  "outlines": [
+    "一、总体目标",
+    "二、验收标准"
+  ],
+  "seals": [
+    {
+      "signId": "Sign_0",
+      "pictureType": "ofd",
+      "pageIndex": 1,
+      "boundaryMm": {
+        "x": 124,
+        "y": 102,
+        "width": 42,
+        "height": 42
+      },
+      "sealName": "星航示例办公厅矢量公章"
+    }
+  ],
+  "immutablePartSha256": {
+    "OFD.xml": "1559278c6cfba4365455cc13593a6274d5087ab7eba6700da38d66a9e89f4ef4",
+    "Doc_0/Document.xml": "4a570d079976817925ee4ff79b89dcdf9ee7b429335b85174309f9f4a170b885",
+    "Doc_0/Pages/Page_0/Content.xml": "29e3f4ee49a35daea16583de132d93d9cd8336cea253ab4bbdccedde2854694d",
+    "Doc_0/Pages/Page_1/Content.xml": "a92fd7c91dad8aa099861c273523139736dd402202be9848ef115b8cf278ff16",
+    "Doc_0/Signs/Signatures.xml": "c9d1d35f7f8622eea89a0326a3c6372224906722d11951bc5fe4c4263aff4b7d",
+    "Doc_0/Signs/Sign_0/Signature.xml": "33ff927f39ecf4b71cf01a7a8c0f0d1158b950fc9bcdfa7b1d04948e3f32b024",
+    "Doc_0/Signs/Sign_0/Seal.esl": "0893959f37f10afeff0f0ef26a3f3907d5e8cb3e591186e795484a792d808b6e",
+    "Doc_0/Signs/Sign_0/SignedValue.dat": "0203365a179fec25da40b89d2737224a177d406e765f45bbd7c78bc1a37c0c96"
+  }
+}

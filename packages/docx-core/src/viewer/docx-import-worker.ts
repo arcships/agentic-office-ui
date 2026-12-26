@@ -7,7 +7,7 @@ import {
 } from "../engine/wasm";
 import { buildDocumentSourceGraph } from "../blocks/source-graph";
 import type { DocumentSourceGraph } from "../blocks/source-graph";
-import { importOpenDocumentBuffer, isOpenDocumentBytes } from "./open-document";
+import { tryImportNonOoxmlDocument } from "./format-dispatch";
 import {
   OfficeLoadError,
   validateOfficeArchive,
@@ -80,6 +80,8 @@ function serializeError(error: unknown): {
   };
 }
 
+let workerWasmSourceConfigured = false;
+
 self.addEventListener(
   "message",
   async (event: MessageEvent<DocxImportWorkerRequest>) => {
@@ -89,20 +91,26 @@ self.addEventListener(
     }
 
     try {
-      if (request.wasmSource !== undefined) {
+      if (request.wasmSource !== undefined && !workerWasmSourceConfigured) {
         setWasmSource(request.wasmSource);
+        workerWasmSourceConfigured = true;
       }
       const startedAt = performanceNow();
-      if (isOpenDocumentBytes(request.buffer)) {
-        const openDocument = await importOpenDocumentBuffer(request.buffer, request.limits);
+      const converted = await tryImportNonOoxmlDocument(request.buffer, request.limits, {
+        fileName: request.fileName,
+      });
+      if (converted) {
         const finishedAt = performanceNow();
-        assertDocxModelBudget(openDocument.model, request.limits);
+        assertDocxModelBudget(converted.model, request.limits);
         assertDocxParseTime(finishedAt - startedAt, request.limits);
         const response: DocxImportWorkerResponse = {
           id: request.id,
           type: "success",
-          package: openDocument.package,
-          model: openDocument.model,
+          package: converted.package,
+          model: converted.model,
+          sourceFormat: converted.sourceFormat,
+          defaultExportFormat: converted.defaultExportFormat,
+          isConvertedFromLegacy: converted.isConvertedFromLegacy,
           timings: {
             totalMs: finishedAt - startedAt,
             parseMs: finishedAt - startedAt,

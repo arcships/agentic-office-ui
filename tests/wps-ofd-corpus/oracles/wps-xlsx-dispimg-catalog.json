@@ -1,0 +1,54 @@
+{
+  "id": "wps-xlsx-dispimg-catalog",
+  "oracleSource": "excel-com-16.0",
+  "sheetNames": [
+    "产品目录"
+  ],
+  "cellImages": [
+    {
+      "id": "ID_PROD_001",
+      "mediaPath": "xl/media/image1.png",
+      "formulaCells": [
+        "B3"
+      ],
+      "mode": 1
+    },
+    {
+      "id": "ID_PROD_002",
+      "mediaPath": "xl/media/image2.png",
+      "formulaCells": [
+        "B4"
+      ],
+      "mode": 0
+    },
+    {
+      "id": "ID_PROD_003",
+      "mediaPath": "xl/media/image3.png",
+      "formulaCells": [
+        "B5"
+      ],
+      "mode": 1
+    }
+  ],
+  "expectedFormulas": {
+    "E3": 2394.0,
+    "E4": 3600.0,
+    "E5": 1320.0,
+    "C6": 35,
+    "E6": 7314.0
+  },
+  "mergedRanges": [
+    "A1:E1"
+  ],
+  "floatingImageCount": 1,
+  "excelMeasured": {
+    "excelE3": 2394,
+    "excelE6": 7314,
+    "excelE5": 1320,
+    "sheetNames": [
+      "产品目录"
+    ],
+    "excelE4": 3600,
+    "excelC6": 35
+  }
+}

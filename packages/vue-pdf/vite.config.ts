@@ -66,6 +66,7 @@ export default defineConfig({
       },
       external: [
         "vue",
+        "fflate",
         "@arcships/office-interaction",
         "@arcships/vue-ui",
         "@embedpdf/core",

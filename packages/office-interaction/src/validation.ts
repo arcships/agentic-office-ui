@@ -5,6 +5,7 @@ import type {
   DocxPathSegment,
   ManualRegionLocator,
   NormalizedRect,
+  OfdObjectLocator,
   OfficeDocumentRevision,
   OfficeFormat,
   OfficeObjectKind,
@@ -58,7 +59,7 @@ export type OfficeSafeParseResult<T> =
 
 type RecordValue = Record<string, unknown>
 
-const formats = new Set<OfficeFormat>(["docx", "xlsx", "pptx", "pdf"])
+const formats = new Set<OfficeFormat>(["docx", "xlsx", "pptx", "pdf", "ofd"])
 const recognitionSources = new Set<RecognitionSource>(["native", "structural", "visual", "manual"])
 const reliabilityLevels = new Set(["exact", "likely", "uncertain", "unknown"])
 const selectionTriggers = new Set(["pointer", "keyboard", "touch", "programmatic"])
@@ -514,6 +515,48 @@ function validatePdfLocator(value: unknown, path: string): PdfObjectLocator {
   return input as unknown as PdfObjectLocator
 }
 
+function validateOfdLocator(value: unknown, path: string): OfdObjectLocator {
+  const input = record(value, path)
+  switch (input.kind) {
+    case "page":
+      integer(input.pageIndex, `${path}.pageIndex`)
+      break
+    case "object":
+      integer(input.pageIndex, `${path}.pageIndex`)
+      stringValue(input.objectId, `${path}.objectId`, { max: 512 })
+      enumValue(input.objectKind, new Set(["text", "path", "image", "composite"]), `${path}.objectKind`)
+      break
+    case "region": {
+      integer(input.pageIndex, `${path}.pageIndex`)
+      const rect = record(input.rectMm, `${path}.rectMm`)
+      finite(rect.x, `${path}.rectMm.x`)
+      finite(rect.y, `${path}.rectMm.y`)
+      const width = finite(rect.width, `${path}.rectMm.width`)
+      const height = finite(rect.height, `${path}.rectMm.height`)
+      if (width <= 0 || height <= 0) {
+        fail("INVALID_VALUE", `${path}.rectMm`, "width and height must be greater than zero")
+      }
+      break
+    }
+    case "stamp":
+      integer(input.pageIndex, `${path}.pageIndex`)
+      stringValue(input.signId, `${path}.signId`, { max: 512 })
+      if (input.annotIndex !== undefined) integer(input.annotIndex, `${path}.annotIndex`)
+      break
+    case "custom-tag":
+      stringValue(input.tagName, `${path}.tagName`, { max: 512 })
+      stringValue(input.path, `${path}.path`, { max: 1_024 })
+      break
+    case "annotation":
+      integer(input.pageIndex, `${path}.pageIndex`)
+      stringValue(input.annotId, `${path}.annotId`, { max: 512 })
+      break
+    default:
+      fail("INVALID_VALUE", `${path}.kind`, "contains an unsupported OFD locator")
+  }
+  return input as unknown as OfdObjectLocator
+}
+
 function validateDocument(value: unknown, path: string): OfficeDocumentRevision {
   const input = record(value, path)
   enumValue(input.format, formats, `${path}.format`)
@@ -622,7 +665,7 @@ function validateKindLocator(
       const segments = value.path as readonly RecordValue[]
       allowed = [segments[segments.length - 1]?.kind as OfficeObjectKind]
     } else if (value.kind === "behavior") allowed = [behaviorKind(format, value)!]
-  } else {
+  } else if (format === "pdf") {
     if (value.kind === "page") allowed = ["page"]
     else if (value.kind === "text-range") allowed = ["text-range"]
     else if (value.kind === "native-object") allowed = [{ link: "link", form: "form-control", annotation: "annotation" }[String(value.objectType)] as OfficeObjectKind]
@@ -630,6 +673,14 @@ function validateKindLocator(
       allowed = ["text-block", "image", "table", "table-row", "table-cell"]
       if (source !== "visual") fail("KIND_LOCATOR_MISMATCH", path, "PDF visual objects require source=visual")
     } else if (value.kind === "behavior") allowed = [behaviorKind(format, value)!]
+  } else {
+    if (value.kind === "page") allowed = ["page"]
+    else if (value.kind === "object") {
+      allowed = [{ text: "text-block", path: "shape", image: "image", composite: "group" }[String(value.objectKind)] as OfficeObjectKind]
+    } else if (value.kind === "region") allowed = ["region"]
+    else if (value.kind === "stamp") allowed = ["signature"]
+    else if (value.kind === "custom-tag") allowed = ["field"]
+    else if (value.kind === "annotation") allowed = ["annotation"]
   }
   if (!allowed.includes(kind)) {
     fail("KIND_LOCATOR_MISMATCH", path, `kind=${kind} is incompatible with the selected ${format} locator`)
@@ -641,13 +692,14 @@ function validateLocator(value: unknown, document: OfficeDocumentRevision, kind:
   if (input.format !== document.format) fail("FORMAT_MISMATCH", `${path}.format`, "must match document.format")
   if (input.type === "manual-region") {
     const region = validateManualRegion(input.value, `${path}.value`)
-    const expectedSpace = { docx: "page", xlsx: "sheet", pptx: "slide", pdf: "page" }[document.format]
+    const expectedSpace = { docx: "page", xlsx: "sheet", pptx: "slide", pdf: "page", ofd: "page" }[document.format]
     if (region.space !== expectedSpace) fail("FORMAT_MISMATCH", `${path}.value.space`, `must be ${expectedSpace} for ${document.format}`)
   } else if (input.type === "format") {
     if (document.format === "docx") validateDocxLocator(input.value, `${path}.value`)
     else if (document.format === "xlsx") validateXlsxLocator(input.value, `${path}.value`)
     else if (document.format === "pptx") validatePptxLocator(input.value, `${path}.value`)
-    else validatePdfLocator(input.value, `${path}.value`)
+    else if (document.format === "pdf") validatePdfLocator(input.value, `${path}.value`)
+    else validateOfdLocator(input.value, `${path}.value`)
   } else {
     fail("INVALID_VALUE", `${path}.type`, "contains an unsupported locator type")
   }
@@ -666,7 +718,7 @@ function validateReferenceInternal(value: unknown, path: string, assertJson = tr
   if (input.fingerprint !== undefined) validateFingerprint(input.fingerprint, `${path}.fingerprint`)
   if (input.fallbackRegion !== undefined) {
     const region = validateManualRegion(input.fallbackRegion, `${path}.fallbackRegion`)
-    const expectedSpace = { docx: "page", xlsx: "sheet", pptx: "slide", pdf: "page" }[document.format]
+    const expectedSpace = { docx: "page", xlsx: "sheet", pptx: "slide", pdf: "page", ofd: "page" }[document.format]
     if (region.space !== expectedSpace) fail("FORMAT_MISMATCH", `${path}.fallbackRegion.space`, `must be ${expectedSpace} for ${document.format}`)
   }
   validateReliability(input.reliability, `${path}.reliability`)

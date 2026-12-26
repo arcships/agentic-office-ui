@@ -1,0 +1,19 @@
+{
+  "id": "disguised-word2003xml-as-doc",
+  "oracleSource": "word-com-16.0",
+  "tables": [
+    {
+      "rows": 2,
+      "cols": 2
+    }
+  ],
+  "paragraphs": [
+    "动态模板输出（伪 .doc 实为 Word 2003 XML）",
+    "模板引擎生成的 Flat XML 文档，保存时输出标准 .docx。",
+    "字段",
+    "值",
+    "版本",
+    "v2.0"
+  ],
+  "pageCount": 1
+}

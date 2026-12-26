@@ -102,7 +102,13 @@ export interface OfficeSaveLocalResult {
   fileName: string
 }
 
-export interface OfficeEditableSessionState {
+export interface OfficeSessionFormatMetadata {
+  readonly sourceFormat?: string
+  readonly defaultExportFormat?: OfficeFormat
+  readonly isConvertedFromLegacy?: boolean
+}
+
+export interface OfficeEditableSessionState extends OfficeSessionFormatMetadata {
   format: OfficeFormat
   isDirty: boolean
   canUndo: boolean
@@ -110,7 +116,8 @@ export interface OfficeEditableSessionState {
   pendingProposals: readonly OfficeEditProposal[]
 }
 
-export interface OfficeEditableSession<TFormat extends OfficeFormat = OfficeFormat> {
+export interface OfficeEditableSession<TFormat extends OfficeFormat = OfficeFormat>
+  extends OfficeSessionFormatMetadata {
   readonly format: TFormat
   getState(): OfficeEditableSessionState
   subscribe(listener: (state: OfficeEditableSessionState) => void): () => void
@@ -191,7 +198,8 @@ function assertValidProposal(proposal: OfficeEditProposal): void {
     proposal.format !== "docx" &&
     proposal.format !== "xlsx" &&
     proposal.format !== "pptx" &&
-    proposal.format !== "pdf"
+    proposal.format !== "pdf" &&
+    proposal.format !== "ofd"
   ) {
     throw new RangeError(`unsupported proposal format: ${String(proposal.format)}`)
   }

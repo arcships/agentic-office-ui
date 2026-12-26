@@ -1,0 +1,9 @@
+{
+  "id": "disguised-rtf-as-doc",
+  "oracleSource": "word-com-16.0",
+  "paragraphs": [
+    "银行回单（伪 .doc 实为 RTF）",
+    "流水号：20261226-RTF-001，金额：10600.00 元。"
+  ],
+  "pageCount": 1
+}

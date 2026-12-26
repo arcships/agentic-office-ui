@@ -297,6 +297,8 @@ const agentSession = usePdfAgentSession(
     },
     fileName: () => displayFileName.value,
     author: () => props.annotationAuthor,
+    sourceFormat: () => viewer.value?.getSourceFormat() ?? "pdf",
+    isConvertedFromLegacy: () => viewer.value?.isConvertedFromLegacy() ?? false,
   },
   {
     defaultAuthor: props.annotationAuthor,
@@ -1152,6 +1154,9 @@ defineExpose<{
   getAnnotations: (pageIndex?: number) => Promise<readonly PdfRenderAnnotation[]>
   getFormFields: (pageIndex?: number) => Promise<readonly PdfRenderAnnotation[]>
   refreshPage: (pageIndex?: number) => Promise<void>
+  getSourceFormat: () => string
+  getDefaultExportFormat: () => "pdf"
+  isConvertedFromLegacy: () => boolean
   getState: PdfEditableSession["getState"]
 }>({
   agentSession: agentSession.session,
@@ -1188,6 +1193,9 @@ defineExpose<{
     return formFieldsList.value.filter((f) => f.pageIndex === pageIndex)
   },
   refreshPage: async (pageIndex) => { await viewer.value?.refreshPage(pageIndex) },
+  getSourceFormat: () => viewer.value?.getSourceFormat() ?? "pdf",
+  getDefaultExportFormat: () => viewer.value?.getDefaultExportFormat() ?? "pdf",
+  isConvertedFromLegacy: () => viewer.value?.isConvertedFromLegacy() ?? false,
   getState: () => agentSession.session.getState(),
 })
 

@@ -7,11 +7,18 @@
 export const XLSX_FILE_EXTENSIONS = [
   ".xlsx",
   ".xls",
+  ".xlt",
   ".xlsm",
   ".xlsb",
   ".xltx",
   ".xltm",
+  ".et",
+  ".ett",
+  ".ods",
+  ".ots",
   ".csv",
+  ".tsv",
+  ".tab",
 ] as const
 
 export const XLSX_FILE_MIME_TYPES = [
@@ -21,7 +28,12 @@ export const XLSX_FILE_MIME_TYPES = [
   "application/vnd.ms-excel.sheet.binary.macroEnabled.12",
   "application/vnd.openxmlformats-officedocument.spreadsheetml.template",
   "application/vnd.ms-excel.template.macroEnabled.12",
+  "application/wps-office.et",
+  "application/wps-office.ett",
+  "application/vnd.oasis.opendocument.spreadsheet",
+  "application/vnd.oasis.opendocument.spreadsheet-template",
   "text/csv",
+  "text/tab-separated-values",
 ] as const
 
 /** Value for an `<input type="file">` accept attribute. */

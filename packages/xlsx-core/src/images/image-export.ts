@@ -1,5 +1,7 @@
-import { strToU8, unzipSync, zipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import type {
+  WpsCellImagesState,
+  XlsxCellImageMode,
   XlsxFormControl,
   XlsxImage,
   XlsxShape,
@@ -9,20 +11,27 @@ import {
   CONTENT_TYPES_NS,
   DRAWING_CONTENT_TYPE,
   DRAWING_REL_TYPE,
+  IMAGE_REL_TYPE,
   PKG_REL_NS,
   SPREADSHEET_NS,
   REL_NS,
+  WPS_CELL_IMAGE_CONTENT_TYPE,
+  WPS_CELL_IMAGE_REL_TYPE,
+  WPS_ET_CUSTOM_DATA_NS,
   type WorkbookFormControlOrigin,
   type WorkbookImageOrigin,
   type WorkbookImageSheetOrigin,
   type WorkbookShapeOrigin,
   cloneBytes,
   createImageAnchorNodes,
+  createImageSource,
   getChildElements,
   getFirstDescendant,
   getLocalElements,
   normalizeArchivePath,
+  parseContentTypes,
   parseRelationships,
+  parseWpsCellImagesArchive,
   parseXml,
   readArchiveText,
   relativeArchivePath,
@@ -253,8 +262,11 @@ export function parseWorkbookImageAssets(bytes: Uint8Array, limits?: XlsxRuntime
         : null;
     });
 
+    const cellImages = parseWpsCellImagesArchive(archive, objectUrls, contentTypes);
+
     return {
       archive,
+      cellImages,
       chartsheetOrigins,
       formControlOriginsById,
       formControlsByWorkbookSheetIndex,
@@ -901,15 +913,234 @@ function buildMergedDrawingPart(
   return mergedDrawingPath;
 }
 
+export function setWorkbookCellImage(
+  assets: WorkbookImageAssets,
+  options: {
+    id: string;
+    bytes: Uint8Array;
+    mimeType?: string;
+    description?: string;
+    mode?: XlsxCellImageMode;
+  },
+): { id: string; mediaPath: string; mimeType: string; src: string } {
+  const id = options.id.trim();
+  if (!id) {
+    throw new Error("Cell image id must be non-empty.");
+  }
+  const mimeType = options.mimeType?.trim() || "image/png";
+  const ext = mimeType === "image/jpeg" || mimeType === "image/jpg"
+    ? "jpg"
+    : mimeType === "image/webp"
+      ? "webp"
+      : mimeType === "image/gif"
+        ? "gif"
+        : mimeType === "image/svg+xml"
+          ? "svg"
+          : "png";
+
+  const partPath = assets.cellImages?.partPath ?? "xl/cellimages.xml";
+  const relsPath = assets.cellImages?.relsPath ?? relsPathForDocument(partPath);
+  const contentType = assets.cellImages?.contentType ?? WPS_CELL_IMAGE_CONTENT_TYPE;
+
+  const existingXml = assets.cellImages?.rawXml
+    ? strFromU8(assets.cellImages.rawXml)
+    : readArchiveText(assets.archive, partPath);
+  const doc = (existingXml ? parseXml(existingXml) : null) ?? parseXml(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><etc:cellImages xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:r="${REL_NS}" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:etc="${WPS_ET_CUSTOM_DATA_NS}"></etc:cellImages>`,
+  )!;
+  const relDoc = ensureRelationshipsDocument(assets.archive, relsPath)!;
+
+  // Choose unique media path (reuse existing path if replacing same id)
+  const existingRecord = assets.cellImages?.byId[id];
+  let mediaPath = existingRecord?.mediaPath;
+  if (!mediaPath) {
+    let idx = 1;
+    while (assets.archive[`xl/media/cellimage${idx}.${ext}`]) {
+      idx += 1;
+    }
+    mediaPath = `xl/media/cellimage${idx}.${ext}`;
+  }
+  const mediaBytes = cloneBytes(options.bytes);
+  assets.archive[mediaPath] = mediaBytes;
+
+  // Find or create relationship entry in cellimages.xml.rels
+  const targetRelPath = relativeArchivePath(partPath, mediaPath);
+  let rId: string | null = null;
+  for (const relNode of getLocalElements(relDoc, "Relationship")) {
+    if (relNode.getAttribute("Target") === targetRelPath && relNode.getAttribute("Type") === IMAGE_REL_TYPE) {
+      rId = relNode.getAttribute("Id");
+      break;
+    }
+  }
+  if (!rId) {
+    const usedIds = new Set(
+      getLocalElements(relDoc, "Relationship")
+        .map((n) => n.getAttribute("Id"))
+        .filter((v): v is string => Boolean(v)),
+    );
+    let n = 1;
+    while (usedIds.has(`rId${n}`)) n += 1;
+    rId = `rId${n}`;
+    const relEl = relDoc.createElementNS(PKG_REL_NS, "Relationship");
+    relEl.setAttribute("Id", rId);
+    relEl.setAttribute("Type", IMAGE_REL_TYPE);
+    relEl.setAttribute("Target", targetRelPath);
+    relDoc.documentElement?.appendChild(relEl);
+  }
+
+  // Remove prior <etc:cellImage> node with same name
+  let maxNumericId = 1;
+  for (const node of getLocalElements(doc, "cellImage")) {
+    const cNvPr = getFirstDescendant(node, "cNvPr");
+    const numericId = Number(cNvPr?.getAttribute("id") ?? 0);
+    if (Number.isFinite(numericId) && numericId > maxNumericId) maxNumericId = numericId;
+    if (cNvPr?.getAttribute("name") === id) {
+      node.parentNode?.removeChild(node);
+    }
+  }
+
+  const xdrNs = "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing";
+  const aNs = "http://schemas.openxmlformats.org/drawingml/2006/main";
+  const cellImageEl = doc.createElementNS(WPS_ET_CUSTOM_DATA_NS, "etc:cellImage");
+  const picEl = doc.createElementNS(xdrNs, "xdr:pic");
+  const nvPicPrEl = doc.createElementNS(xdrNs, "xdr:nvPicPr");
+  const cNvPrEl = doc.createElementNS(xdrNs, "xdr:cNvPr");
+  cNvPrEl.setAttribute("id", String(maxNumericId + 1));
+  cNvPrEl.setAttribute("name", id);
+  if (options.description) cNvPrEl.setAttribute("descr", options.description);
+  const cNvPicPrEl = doc.createElementNS(xdrNs, "xdr:cNvPicPr");
+  nvPicPrEl.appendChild(cNvPrEl);
+  nvPicPrEl.appendChild(cNvPicPrEl);
+  const blipFillEl = doc.createElementNS(xdrNs, "xdr:blipFill");
+  const blipEl = doc.createElementNS(aNs, "a:blip");
+  blipEl.setAttributeNS(REL_NS, "r:embed", rId);
+  const stretchEl = doc.createElementNS(aNs, "a:stretch");
+  const fillRectEl = doc.createElementNS(aNs, "a:fillRect");
+  stretchEl.appendChild(fillRectEl);
+  blipFillEl.appendChild(blipEl);
+  blipFillEl.appendChild(stretchEl);
+  const spPrEl = doc.createElementNS(xdrNs, "xdr:spPr");
+  const xfrmEl = doc.createElementNS(aNs, "a:xfrm");
+  const offEl = doc.createElementNS(aNs, "a:off");
+  offEl.setAttribute("x", "0");
+  offEl.setAttribute("y", "0");
+  const extEl = doc.createElementNS(aNs, "a:ext");
+  extEl.setAttribute("cx", "609600");
+  extEl.setAttribute("cy", "609600");
+  xfrmEl.appendChild(offEl);
+  xfrmEl.appendChild(extEl);
+  const prstGeomEl = doc.createElementNS(aNs, "a:prstGeom");
+  prstGeomEl.setAttribute("prst", "rect");
+  prstGeomEl.appendChild(doc.createElementNS(aNs, "a:avLst"));
+  spPrEl.appendChild(xfrmEl);
+  spPrEl.appendChild(prstGeomEl);
+  picEl.appendChild(nvPicPrEl);
+  picEl.appendChild(blipFillEl);
+  picEl.appendChild(spPrEl);
+  cellImageEl.appendChild(picEl);
+  doc.documentElement?.appendChild(cellImageEl);
+
+  const rawXml = strToU8(serializeXml(doc));
+  const rawRels = strToU8(serializeXml(relDoc));
+  assets.archive[partPath] = rawXml;
+  assets.archive[relsPath] = rawRels;
+
+  const src = createImageSource(mediaBytes, mimeType, assets.objectUrls);
+  const nextById = { ...(assets.cellImages?.byId ?? {}) };
+  nextById[id] = {
+    id,
+    mediaPath,
+    mimeType,
+    src,
+    ...(options.description ? { description: options.description } : {}),
+    ...(options.mode !== undefined ? { mode: options.mode } : {}),
+    bytes: mediaBytes,
+  };
+  const mediaPaths = Array.from(new Set([...(assets.cellImages?.mediaPaths ?? []), mediaPath]));
+  assets.cellImages = {
+    byId: nextById,
+    partPath,
+    relsPath,
+    contentType,
+    mediaPaths,
+    rawXml,
+    rawRels,
+  };
+
+  return { id, mediaPath, mimeType, src };
+}
+
+function mergeWpsCellImages(
+  targetArchive: ArchiveEntries,
+  sourceAssets: WorkbookImageAssets,
+  targetContentTypesDocument: XMLDocument,
+  originalContentTypesDocument: XMLDocument | null,
+) {
+  const cellImages = sourceAssets.cellImages;
+  if (!cellImages) return;
+
+  const partPath = normalizeArchivePath(cellImages.partPath);
+  const relsPath = normalizeArchivePath(cellImages.relsPath);
+  const xmlBytes = sourceAssets.archive[partPath] ?? cellImages.rawXml;
+  if (!xmlBytes) return;
+
+  targetArchive[partPath] = cloneBytes(xmlBytes);
+  ensureContentTypeOverride(targetContentTypesDocument, partPath, cellImages.contentType || WPS_CELL_IMAGE_CONTENT_TYPE);
+
+  const relsBytes = sourceAssets.archive[relsPath] ?? cellImages.rawRels;
+  if (relsBytes) {
+    targetArchive[relsPath] = cloneBytes(relsBytes);
+    mergeContentTypeForPath(targetContentTypesDocument, originalContentTypesDocument, relsPath);
+  }
+
+  for (const mediaPath of cellImages.mediaPaths) {
+    const normalized = normalizeArchivePath(mediaPath);
+    const mediaBytes = sourceAssets.archive[normalized]
+      ?? Object.values(cellImages.byId).find((entry) => normalizeArchivePath(entry.mediaPath) === normalized)?.bytes;
+    if (mediaBytes) {
+      targetArchive[normalized] = cloneBytes(mediaBytes);
+      mergeContentTypeForPath(targetContentTypesDocument, originalContentTypesDocument, normalized);
+    }
+  }
+
+  // Ensure xl/_rels/workbook.xml.rels references cellimages.xml with WPS cellImage rel type.
+  const wbRelsPath = "xl/_rels/workbook.xml.rels";
+  const wbRelDoc = ensureRelationshipsDocument(targetArchive, wbRelsPath);
+  if (wbRelDoc?.documentElement) {
+    const relTarget = relativeArchivePath("xl/workbook.xml", partPath);
+    const alreadyLinked = getLocalElements(wbRelDoc, "Relationship").some(
+      (node) => node.getAttribute("Type") === WPS_CELL_IMAGE_REL_TYPE
+        || normalizeArchivePath(node.getAttribute("Target") ?? "") === normalizeArchivePath(relTarget),
+    );
+    if (!alreadyLinked) {
+      const existingIds = new Set(
+        getLocalElements(wbRelDoc, "Relationship")
+          .map((node) => node.getAttribute("Id"))
+          .filter((value): value is string => Boolean(value)),
+      );
+      let idx = 1;
+      while (existingIds.has(`rIdWpsCellImage${idx}`)) idx += 1;
+      const relNode = wbRelDoc.createElementNS(PKG_REL_NS, "Relationship");
+      relNode.setAttribute("Id", `rIdWpsCellImage${idx}`);
+      relNode.setAttribute("Type", WPS_CELL_IMAGE_REL_TYPE);
+      relNode.setAttribute("Target", relTarget);
+      wbRelDoc.documentElement.appendChild(relNode);
+      targetArchive[wbRelsPath] = strToU8(serializeXml(wbRelDoc));
+    }
+  }
+}
+
 export function mergeWorkbookImageAssets(
   savedBytes: Uint8Array,
   sourceAssets: WorkbookImageAssets | null,
   sheetOrigins: Array<WorkbookImageSheetOrigin | null>
 ) {
+  const hasCellImages = Boolean(sourceAssets?.cellImages?.rawXml);
   if (
     !sourceAssets
     || (
-      sheetOrigins.every((origin) => !origin?.attachments.length)
+      !hasCellImages
+      && sheetOrigins.every((origin) => !origin?.attachments.length)
       && (sourceAssets.chartsheetOrigins ?? []).every((origin) => !origin?.attachments.length)
     )
   ) {
@@ -995,6 +1226,10 @@ export function mergeWorkbookImageAssets(
           mergeContentTypeForPath(targetContentTypesDocument, originalContentTypesDocument, path);
         }
       }
+    }
+
+    if (hasCellImages) {
+      mergeWpsCellImages(archive, sourceAssets, targetContentTypesDocument, originalContentTypesDocument);
     }
 
     archive["[Content_Types].xml"] = strToU8(serializeXml(targetContentTypesDocument));

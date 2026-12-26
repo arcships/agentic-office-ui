@@ -26,7 +26,7 @@ import {
   editorElementToObjectKey,
   exportPptxDeckBytes,
   findElementInDeck,
-  parseEditablePptxDeck,
+  loadPptxPresentation,
   pxToEmu,
   resolveEditorElementByLocator,
   runPptxTransaction,
@@ -106,6 +106,9 @@ export interface UsePptxEditorReturn {
   readonly canUndo: Readonly<Ref<boolean>>
   readonly canRedo: Readonly<Ref<boolean>>
   readonly isDirty: ComputedRef<boolean>
+  readonly sourceFormat: ComputedRef<string>
+  readonly defaultExportFormat: "pptx"
+  readonly isConvertedFromLegacy: ComputedRef<boolean>
 
   // Loading
   loadBlank(options?: CreateBlankPptxDeckOptions, loadOptions?: { fileName?: string }): EditablePptxDeck
@@ -290,6 +293,16 @@ export function usePptxEditor(options: UsePptxEditorOptions = {}): UsePptxEditor
     return false
   })
 
+  const sourceFormat = computed<string>(() => {
+    void revision.value
+    return deck.value.sourceFormat ?? "pptx"
+  })
+
+  const isConvertedFromLegacy = computed<boolean>(() => {
+    void revision.value
+    return Boolean(deck.value.isConvertedFromLegacy)
+  })
+
   function emitMutation(): void {
     for (const listener of [...mutationListeners]) {
       listener()
@@ -404,8 +417,11 @@ export function usePptxEditor(options: UsePptxEditorOptions = {}): UsePptxEditor
       } else {
         throw new TypeError("Unsupported PPTX editor source")
       }
-      const parsed = parseEditablePptxDeck(bytes)
-      return replaceDeck(parsed, derivedName || fileName.value)
+      const loaded = await loadPptxPresentation(bytes, {
+        ...(derivedName ? { fileName: derivedName } : {}),
+        ...(isBlobLike(source) && source.type ? { contentType: source.type } : {}),
+      })
+      return replaceDeck(loaded.deck, derivedName || fileName.value)
     } catch (caught) {
       const err = caught instanceof Error ? caught : new Error(String(caught))
       error.value = err
@@ -874,6 +890,9 @@ export function usePptxEditor(options: UsePptxEditorOptions = {}): UsePptxEditor
     canUndo,
     canRedo,
     isDirty,
+    sourceFormat,
+    defaultExportFormat: "pptx" as const,
+    isConvertedFromLegacy,
     loadBlank,
     loadFromSource,
     setActiveSlide,

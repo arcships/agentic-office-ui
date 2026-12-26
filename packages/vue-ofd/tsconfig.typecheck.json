@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "rootDir": "..",
+    "baseUrl": ".",
+    "paths": {
+      "@arcships/ofd-core": ["../ofd-core/src/index.ts"],
+      "@arcships/ofd-core/core": ["../ofd-core/src/core.ts"],
+      "@arcships/office-interaction": ["../office-interaction/src/index.ts"],
+      "@arcships/vue-ui": ["../vue-ui/src/index.ts"]
+    }
+  }
+}

@@ -1,4 +1,4 @@
-export type OfficeFormat = "docx" | "xlsx" | "pptx" | "pdf";
+export type OfficeFormat = "docx" | "xlsx" | "pptx" | "pdf" | "ofd";
 
 export type OfficeSourceKind = "file" | "bytes" | "url";
 
@@ -17,7 +17,12 @@ export type OfficeLoadErrorCode =
   | "WORKER_UNAVAILABLE"
   | "WORKER_FAILED"
   | "WASM_LOAD_FAILED"
-  | "TIMEOUT";
+  | "TIMEOUT"
+  | "WPS_CLOUD_POINTER"
+  | "PASSWORD_REQUIRED"
+  | "UNSUPPORTED_DRM"
+  | "CORRUPT_CFB"
+  | "IWORK_PREVIEW_PDF_MISSING";
 
 export interface OfficeLoadErrorInit {
   code: OfficeLoadErrorCode;

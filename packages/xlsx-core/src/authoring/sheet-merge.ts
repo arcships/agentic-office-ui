@@ -32,7 +32,7 @@ import {
 } from "./sheet-authoring";
 
 const AUTHORING_FRAGMENT_PATTERN =
-  /<(?:[A-Za-z0-9]+:)?(pane|hyperlinks|conditionalFormatting|dataValidations|tableParts|pivotTableParts|slicerList|legacyDrawing)[\s>/]/;
+  /<(?:[A-Za-z0-9]+:)?(pane|hyperlinks|conditionalFormatting|dataValidations|tableParts|pivotTableParts|slicerList|legacyDrawing)[\s>/]|rightToLeft\s*=\s*["'](?:1|true)["']/i;
 
 const PIVOT_TABLE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotTable";
 const PIVOT_CACHE_DEFINITION_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotCacheDefinition";
@@ -215,6 +215,18 @@ function setRelationshipId(element: Element, relationshipId: string) {
 function clearRelationshipId(element: Element) {
   element.removeAttributeNS(REL_NS, "id");
   element.removeAttribute("r:id");
+}
+
+function applyRightToLeft(sourceDocument: XMLDocument, savedDocument: XMLDocument) {
+  const sourceSheetView = getLocalElements(sourceDocument, "sheetView")[0] ?? null;
+  if (!sourceSheetView) {
+    return;
+  }
+  const raw = sourceSheetView.getAttribute("rightToLeft")?.trim().toLowerCase();
+  if (raw === "1" || raw === "true") {
+    const savedSheetView = ensureSheetView(savedDocument);
+    savedSheetView.setAttribute("rightToLeft", "1");
+  }
 }
 
 function applyFreezePane(sourceDocument: XMLDocument, savedDocument: XMLDocument) {
@@ -1158,6 +1170,7 @@ export function mergeWorkbookSheetAuthoringAssets(
       }
 
       applyFreezePane(sourceDocument, savedDocument);
+      applyRightToLeft(sourceDocument, savedDocument);
       applyHyperlinks(sourceDocument, sourceRelationships, savedDocument, savedRelationships);
       applyConditionalFormats(sourceDocument, savedDocument);
       applyDataValidations(sourceDocument, savedDocument);

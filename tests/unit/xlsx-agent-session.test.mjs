@@ -141,7 +141,7 @@ function readCell(controller, row, col, sheetIndex = controller.activeSheet?.wor
   }
 }
 
-test("XLSX_AGENT_TOOLS exposes all 10 required tools with valid JSON schemas", () => {
+test("XLSX_AGENT_TOOLS exposes all 11 required tools with valid JSON schemas", () => {
   const expected = [
     "read_workbook_summary",
     "read_range",
@@ -153,6 +153,7 @@ test("XLSX_AGENT_TOOLS exposes all 10 required tools with valid JSON schemas", (
     "set_data_validation",
     "set_freeze_panes",
     "add_comment",
+    "set_cell_image",
   ];
   const names = XLSX_AGENT_TOOLS.map((t) => t.name);
   assert.deepEqual(names, expected);
@@ -353,7 +354,7 @@ test("useXlsxAgentSession reads summary & range, edits cells + formulas in memor
     const session = useXlsxAgentSession(controller, { fileName: "model-edited.xlsx" });
     assert.equal(session.format, "xlsx");
     assert.equal(session.getState().isDirty, false);
-    assert.equal(session.getAgentTools().length, 10);
+    assert.equal(session.getAgentTools().length, 11);
 
     const events = [];
     const unsub = session.subscribe((state) => events.push(state));

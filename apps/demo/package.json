@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@arcships/docx-core": "workspace:*",
+    "@arcships/ofd-core": "workspace:*",
     "@arcships/pptx-core": "workspace:*",
     "@arcships/vue-docx": "workspace:*",
+    "@arcships/vue-ofd": "workspace:*",
     "@arcships/vue-pdf": "workspace:*",
     "@arcships/vue-pptx": "workspace:*",
     "@arcships/vue-ui": "workspace:*",

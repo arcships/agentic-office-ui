@@ -1,0 +1,19 @@
+{
+  "id": "odf-text-editable",
+  "oracleSource": "word-com-16.0",
+  "tables": [
+    {
+      "rows": 2,
+      "cols": 2
+    }
+  ],
+  "paragraphs": [
+    "信创开放文档样本（.odt 可编辑）",
+    "本样本解除历史只读限制后，应支持编辑、Agent 修订并导出标准 .docx。",
+    "格式",
+    "输出",
+    ".odt",
+    ".docx"
+  ],
+  "pageCount": 1
+}

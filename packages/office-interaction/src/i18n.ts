@@ -234,6 +234,20 @@ export interface OfficeCommonMessages {
     permission: string
   }
   chrome: OfficeChromeMessages
+  legacyConversion: {
+    /** Template with `{format}` and `{target}` placeholders. */
+    convertedFromLegacy: string
+    saveAsStandard: string
+    exportAsPdf: string
+    sourceFormatLabel: string
+  }
+  formatErrors: {
+    WPS_CLOUD_POINTER: string
+    PASSWORD_REQUIRED: string
+    UNSUPPORTED_DRM: string
+    CORRUPT_CFB: string
+    IWORK_PREVIEW_PDF_MISSING: string
+  }
 }
 
 export interface OfficeDocxMessages {
@@ -1381,6 +1395,17 @@ export interface OfficeXlsxMessages {
     /** Template with a `{summary}` placeholder. */
     rejectAria: string
   }
+  cellImage: {
+    title: string
+    alt: string
+    insert: string
+    replace: string
+    fitMode: string
+    stretchMode: string
+    toolSetCellImage: string
+    toolGetCellImage: string
+    toolRemoveCellImage: string
+  }
 }
 
 export interface OfficePptxMessages {
@@ -1845,12 +1870,130 @@ export interface OfficePdfMessages {
   }
 }
 
+export interface OfficeOfdMessages {
+  viewer: {
+    title: string
+    loadingTitle: string
+    loadingDetail: string
+    errorTitle: string
+    emptyTitle: string
+    emptyDescription: string
+    openAnother: string
+    /** Template with a `{page}` placeholder. */
+    pageAlt: string
+    /** Template with `{current}` and `{total}` placeholders. */
+    pageIndicator: string
+    zoomIn: string
+    zoomOut: string
+    fitWidth: string
+    fitPage: string
+    actualSize: string
+    readOnlyReason: string
+    signedReadOnlyNotice: string
+  }
+  editor: {
+    save: string
+    saving: string
+    saved: string
+    saveFailed: string
+    undo: string
+    redo: string
+    dirtyIndicator: string
+    editText: string
+    addAnnotation: string
+    deleteAnnotation: string
+    unsignedTextEdit: string
+    unsignedTextEditTitle: string
+    unsignedTextEditHint: string
+    unsignedTextEditBlockedBySeal: string
+    exportIncremental: string
+    exportRewrite: string
+    exportPdf: string
+    exporting: string
+    exported: string
+  }
+  toolbar: {
+    label: string
+    thumbnails: string
+    seals: string
+    customTags: string
+    annotations: string
+    outlines: string
+    attachments: string
+    toggleSidebar: string
+    searchPlaceholder: string
+    previousPage: string
+    nextPage: string
+    moreActions: string
+  }
+  thumbnails: {
+    label: string
+    /** Template with a `{page}` placeholder. */
+    pageLabel: string
+    empty: string
+  }
+  seals: {
+    label: string
+    empty: string
+    validStructure: string
+    invalidStructure: string
+    signerLabel: string
+    signTimeLabel: string
+    sealIdLabel: string
+    digestLabel: string
+    /** Template with a `{page}` placeholder. */
+    pageLabel: string
+    subOfdSeal: string
+    rasterSeal: string
+    structuralOnlyDisclaimer: string
+  }
+  customTags: {
+    label: string
+    empty: string
+    tagName: string
+    tagPath: string
+    tagValue: string
+    copyValue: string
+    copied: string
+    invoiceSection: string
+  }
+  annotations: {
+    label: string
+    empty: string
+    addHighlight: string
+    addText: string
+    addStamp: string
+    addInk: string
+    authorLabel: string
+    delete: string
+    clearAll: string
+  }
+  tools: {
+    readPageText: string
+    listSeals: string
+    listCustomTags: string
+    addAnnotation: string
+    deleteAnnotation: string
+    replaceTextObject: string
+    exportPdf: string
+  }
+  states: {
+    noDocument: string
+    noPages: string
+    loadError: string
+    invalidOfd: string
+    sealedDocumentWarning: string
+    nestedSealDepthExceeded: string
+  }
+}
+
 export interface OfficeMessages {
   common: OfficeCommonMessages
   docx: OfficeDocxMessages
   xlsx: OfficeXlsxMessages
   pptx: OfficePptxMessages
   pdf: OfficePdfMessages
+  ofd: OfficeOfdMessages
   vueUi: {
     primitives: {
       /** Accessible name for the dialog/sheet dismiss control and the primitive close label. */
@@ -2312,6 +2455,19 @@ export const officeMessagesEn: OfficeMessages = {
       errorDescription: "Check the file and try again.",
       loadingTitle: "Opening document",
       loadingDescription: "Preparing the document…",
+    },
+    legacyConversion: {
+      convertedFromLegacy: "Imported from {format} — saves as standard .{target}",
+      saveAsStandard: "Save as standard format",
+      exportAsPdf: "Export as PDF",
+      sourceFormatLabel: "Source format",
+    },
+    formatErrors: {
+      WPS_CLOUD_POINTER: "This is a WPS cloud link file and does not contain the document content. Download the full file from WPS Cloud and try again.",
+      PASSWORD_REQUIRED: "This document is encrypted or password-protected. Remove the password in the original application and try again.",
+      UNSUPPORTED_DRM: "This document is protected by unsupported DRM restrictions and cannot be opened in the browser.",
+      CORRUPT_CFB: "This legacy Office binary file is corrupted or structurally invalid and cannot be safely parsed.",
+      IWORK_PREVIEW_PDF_MISSING: "This Apple iWork file does not include a QuickLook/Preview.pdf snapshot. Re-save it with preview enabled or export it as PDF.",
     },
   },
   docx: {
@@ -3348,6 +3504,17 @@ export const officeMessagesEn: OfficeMessages = {
       acceptAria: "Accept proposal: {summary}",
       rejectAria: "Reject proposal: {summary}",
     },
+    cellImage: {
+      title: "Cell image (DISPIMG)",
+      alt: "Embedded cell image",
+      insert: "Insert cell image",
+      replace: "Replace cell image",
+      fitMode: "Fit proportionally",
+      stretchMode: "Stretch to cell",
+      toolSetCellImage: "Insert or replace a WPS DISPIMG cell image.",
+      toolGetCellImage: "Inspect metadata for a cell image.",
+      toolRemoveCellImage: "Remove the DISPIMG image from a cell.",
+    },
   },
   pptx: {
     viewer: {
@@ -3752,6 +3919,118 @@ export const officeMessagesEn: OfficeMessages = {
       outline: "PDF outline",
       documentClose: "PDF document close",
       runtimeDestroy: "PDF runtime destroy",
+    },
+  },
+  ofd: {
+    viewer: {
+      title: "OFD Viewer",
+      loadingTitle: "Opening OFD",
+      loadingDetail: "Loading GB/T 33190 document…",
+      errorTitle: "Unable to open OFD document",
+      emptyTitle: "No OFD document open",
+      emptyDescription: "Open a .ofd file to inspect pages, seals, and custom tags.",
+      openAnother: "Open another OFD file",
+      pageAlt: "OFD page {page}",
+      pageIndicator: "{current} / {total}",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      fitWidth: "Fit width",
+      fitPage: "Fit page",
+      actualSize: "Actual size",
+      readOnlyReason: "This OFD document is read-only.",
+      signedReadOnlyNotice: "This document contains electronic seals. Original pages are locked to preserve seal integrity.",
+    },
+    editor: {
+      save: "Save OFD",
+      saving: "Saving OFD…",
+      saved: "OFD saved",
+      saveFailed: "Failed to save OFD",
+      undo: "Undo",
+      redo: "Redo",
+      dirtyIndicator: "Unsaved changes",
+      editText: "Edit text",
+      addAnnotation: "Add annotation",
+      deleteAnnotation: "Delete annotation",
+      unsignedTextEdit: "Edit unsigned text",
+      unsignedTextEditTitle: "Modify text object (unsigned documents only)",
+      unsignedTextEditHint: "Directly updates TextCode content when the document has no electronic seals.",
+      unsignedTextEditBlockedBySeal: "Text modification is disabled because electronic seals are present. Add annotations instead to preserve seals.",
+      exportIncremental: "Save incremental (.ofd, preserves seals)",
+      exportRewrite: "Rewrite and export (.ofd)",
+      exportPdf: "Export as PDF (.pdf)",
+      exporting: "Exporting…",
+      exported: "Export complete",
+    },
+    toolbar: {
+      label: "OFD toolbar",
+      thumbnails: "Thumbnails",
+      seals: "Seals",
+      customTags: "Custom tags",
+      annotations: "Annotations",
+      outlines: "Outlines",
+      attachments: "Attachments",
+      toggleSidebar: "Toggle sidebar",
+      searchPlaceholder: "Search in OFD…",
+      previousPage: "Previous page",
+      nextPage: "Next page",
+      moreActions: "More actions",
+    },
+    thumbnails: {
+      label: "Page thumbnails",
+      pageLabel: "Page {page}",
+      empty: "No pages available.",
+    },
+    seals: {
+      label: "Electronic seals",
+      empty: "No electronic seals found.",
+      validStructure: "Structure valid",
+      invalidStructure: "Structure invalid",
+      signerLabel: "Signer",
+      signTimeLabel: "Signed at",
+      sealIdLabel: "Seal ID",
+      digestLabel: "Digest",
+      pageLabel: "Page {page}",
+      subOfdSeal: "Vector sub-OFD seal",
+      rasterSeal: "Raster image seal",
+      structuralOnlyDisclaimer: "Structural integrity & byte digest verified only; does not perform CA root certificate SM2/SM3 cryptographic verification",
+    },
+    customTags: {
+      label: "Custom tags",
+      empty: "No custom tags found.",
+      tagName: "Tag",
+      tagPath: "Path",
+      tagValue: "Value",
+      copyValue: "Copy value",
+      copied: "Copied",
+      invoiceSection: "Structured invoice metadata",
+    },
+    annotations: {
+      label: "Annotations",
+      empty: "No annotations yet.",
+      addHighlight: "Add highlight",
+      addText: "Add text note",
+      addStamp: "Add stamp",
+      addInk: "Add ink",
+      authorLabel: "Author",
+      delete: "Delete",
+      clearAll: "Clear all",
+    },
+    tools: {
+      readPageText: "Read extracted text from an OFD page.",
+      listSeals: "List electronic seals and structural integrity digests.",
+      listCustomTags: "List custom XML metadata tags such as e-invoice fields.",
+      addAnnotation: "Add an annotation to an OFD page without modifying signed pages.",
+      deleteAnnotation: "Delete an annotation by ID.",
+      replaceTextObject: "Replace text inside a TextObject on an unsigned OFD document.",
+      exportPdf: "Export the OFD document as a standard PDF.",
+    },
+    states: {
+      noDocument: "No OFD document loaded.",
+      noPages: "This OFD document contains no pages.",
+      loadError: "Failed to load OFD document.",
+      invalidOfd: "Invalid OFD package: missing or malformed OFD.xml.",
+      sealedDocumentWarning: "Electronic seals detected. Incremental save preserves signed byte streams.",
+      nestedSealDepthExceeded: "Nested sub-OFD seal exceeded maximum allowed recursion depth.",
     },
   },
   vueUi: {
@@ -4172,6 +4451,19 @@ export const officeMessagesZhCN: OfficeMessages = {
       errorDescription: "请检查文件后重试。",
       loadingTitle: "正在打开文档",
       loadingDescription: "正在准备文档…",
+    },
+    legacyConversion: {
+      convertedFromLegacy: "兼容导入自 {format} — 保存将按标准 .{target} 输出",
+      saveAsStandard: "保存为标准格式",
+      exportAsPdf: "导出为 PDF",
+      sourceFormatLabel: "原始格式",
+    },
+    formatErrors: {
+      WPS_CLOUD_POINTER: "这是一个 WPS 云文档链接指针文件，不包含正文内容。请在 WPS 云端下载完整文件后重试。",
+      PASSWORD_REQUIRED: "此文档已加密或受密码保护，请在原软件中解除密码后重试。",
+      UNSUPPORTED_DRM: "此文档受不支持的 DRM 权限保护，无法在浏览器中打开。",
+      CORRUPT_CFB: "此旧版 Office 二进制文件已损坏或结构异常，无法安全解析。",
+      IWORK_PREVIEW_PDF_MISSING: "此 Apple iWork 文件不包含 QuickLook/Preview.pdf 预览快照，请开启预览重新保存或导出为 PDF。",
     },
   },
   docx: {
@@ -5207,6 +5499,17 @@ export const officeMessagesZhCN: OfficeMessages = {
       acceptAria: "接受提案：{summary}",
       rejectAria: "拒绝提案：{summary}",
     },
+    cellImage: {
+      title: "单元格图片 (DISPIMG)",
+      alt: "嵌入单元格图片",
+      insert: "插入单元格图片",
+      replace: "替换单元格图片",
+      fitMode: "等比缩放",
+      stretchMode: "拉伸填充",
+      toolSetCellImage: "插入或替换 WPS DISPIMG 单元格图片。",
+      toolGetCellImage: "读取单元格图片元数据。",
+      toolRemoveCellImage: "移除单元格中的 DISPIMG 图片。",
+    },
   },
   pptx: {
     viewer: {
@@ -5611,6 +5914,118 @@ export const officeMessagesZhCN: OfficeMessages = {
       outline: "PDF 大纲",
       documentClose: "PDF 文档关闭",
       runtimeDestroy: "PDF 运行时销毁",
+    },
+  },
+  ofd: {
+    viewer: {
+      title: "OFD 阅读器",
+      loadingTitle: "正在打开 OFD",
+      loadingDetail: "正在加载 GB/T 33190 版式文档…",
+      errorTitle: "无法打开 OFD 文档",
+      emptyTitle: "未打开 OFD 文档",
+      emptyDescription: "打开 .ofd 文件以查看页面、电子印章与自定义标引。",
+      openAnother: "打开其他 OFD 文件",
+      pageAlt: "OFD 第 {page} 页",
+      pageIndicator: "{current} / {total}",
+      zoomIn: "放大",
+      zoomOut: "缩小",
+      fitWidth: "适合宽度",
+      fitPage: "适合页面",
+      actualSize: "实际大小",
+      readOnlyReason: "此 OFD 文档为只读状态。",
+      signedReadOnlyNotice: "文档包含电子印章，原始页面已锁定以保持签章完整性。",
+    },
+    editor: {
+      save: "保存 OFD",
+      saving: "正在保存 OFD…",
+      saved: "OFD 已保存",
+      saveFailed: "保存 OFD 失败",
+      undo: "撤销",
+      redo: "重做",
+      dirtyIndicator: "有未保存修改",
+      editText: "编辑文本",
+      addAnnotation: "添加批注",
+      deleteAnnotation: "删除批注",
+      unsignedTextEdit: "修改无签章文本",
+      unsignedTextEditTitle: "直接修改文本对象（仅限无签章文档）",
+      unsignedTextEditHint: "文档不含电子印章时，可直接更新 TextCode 文本内容。",
+      unsignedTextEditBlockedBySeal: "文档存在电子印章，已禁用原文修改。请使用批注功能以保留签章完整性。",
+      exportIncremental: "增量保存 (.ofd，保留签章)",
+      exportRewrite: "重写导出 (.ofd)",
+      exportPdf: "导出为 PDF (.pdf)",
+      exporting: "正在导出…",
+      exported: "导出完成",
+    },
+    toolbar: {
+      label: "OFD 工具栏",
+      thumbnails: "缩略图",
+      seals: "电子印章",
+      customTags: "自定义标引",
+      annotations: "批注",
+      outlines: "大纲",
+      attachments: "附件",
+      toggleSidebar: "切换侧栏",
+      searchPlaceholder: "在 OFD 中搜索…",
+      previousPage: "上一页",
+      nextPage: "下一页",
+      moreActions: "更多操作",
+    },
+    thumbnails: {
+      label: "页面缩略图",
+      pageLabel: "第 {page} 页",
+      empty: "暂无页面。",
+    },
+    seals: {
+      label: "电子印章",
+      empty: "未检测到电子印章。",
+      validStructure: "结构有效",
+      invalidStructure: "结构异常",
+      signerLabel: "签署方",
+      signTimeLabel: "签署时间",
+      sealIdLabel: "印章编号",
+      digestLabel: "摘要",
+      pageLabel: "第 {page} 页",
+      subOfdSeal: "嵌套 OFD 矢量印章",
+      rasterSeal: "光栅图片印章",
+      structuralOnlyDisclaimer: "仅校验结构完整性与字节摘要，不执行 CA 根证书国密 SM2/SM3 密码学验签",
+    },
+    customTags: {
+      label: "自定义标引",
+      empty: "未检测到自定义标引。",
+      tagName: "标引名称",
+      tagPath: "路径",
+      tagValue: "标引值",
+      copyValue: "复制值",
+      copied: "已复制",
+      invoiceSection: "电子发票结构化信息",
+    },
+    annotations: {
+      label: "批注列表",
+      empty: "暂无批注。",
+      addHighlight: "添加高亮",
+      addText: "添加文字批注",
+      addStamp: "添加图章",
+      addInk: "添加墨迹",
+      authorLabel: "作者",
+      delete: "删除",
+      clearAll: "清空全部",
+    },
+    tools: {
+      readPageText: "读取 OFD 指定页面的提取文本。",
+      listSeals: "列出电子印章及结构完整性摘要。",
+      listCustomTags: "列出自定义 XML 标引（如电子发票字段）。",
+      addAnnotation: "在不修改原签章页面的前提下添加批注。",
+      deleteAnnotation: "按 ID 删除批注。",
+      replaceTextObject: "在无签章 OFD 文档中替换文本对象内容。",
+      exportPdf: "将 OFD 文档导出为标准 PDF。",
+    },
+    states: {
+      noDocument: "未加载 OFD 文档。",
+      noPages: "此 OFD 文档不包含页面。",
+      loadError: "加载 OFD 文档失败。",
+      invalidOfd: "无效的 OFD 文件：缺少或损坏的 OFD.xml。",
+      sealedDocumentWarning: "检测到电子印章，增量保存将保持已签章字节流不变。",
+      nestedSealDepthExceeded: "嵌套子 OFD 印章超过最大允许递归深度。",
     },
   },
   vueUi: {

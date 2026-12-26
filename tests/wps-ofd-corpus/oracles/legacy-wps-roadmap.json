@@ -1,0 +1,85 @@
+{
+  "id": "legacy-wps-roadmap",
+  "oracleSource": "powerpoint-com-16.0",
+  "slideSizePt": {
+    "height": 405,
+    "width": 720
+  },
+  "slideCount": 3,
+  "slides": [
+    {
+      "shapes": [
+        {
+          "name": "TextBox 1",
+          "text": "WPS 演示老格式兼容性路线图",
+          "heightPt": 43.62,
+          "topPt": 120,
+          "widthPt": 600,
+          "leftPt": 60
+        },
+        {
+          "name": "TextBox 2",
+          "text": "合成 [MS-PPT] 二进制测试样本（.dps -> .pptx）",
+          "heightPt": 26.66,
+          "topPt": 215,
+          "widthPt": 600,
+          "leftPt": 60
+        }
+      ],
+      "imageCount": 0,
+      "index": 0
+    },
+    {
+      "shapes": [
+        {
+          "name": "TextBox 1",
+          "text": "核心设计原则",
+          "heightPt": 36.35,
+          "topPt": 32,
+          "widthPt": 624,
+          "leftPt": 48
+        },
+        {
+          "name": "TextBox 2",
+          "text": "魔数优先识别\r纯前端解析 CFB\r零服务端依赖",
+          "heightPt": 65.43,
+          "topPt": 108,
+          "widthPt": 290,
+          "leftPt": 48
+        },
+        {
+          "name": "TextBox 3",
+          "text": "编辑态实时刷新\r按标准 .pptx 输出\r保留布局几何",
+          "heightPt": 65.43,
+          "topPt": 108,
+          "widthPt": 290,
+          "leftPt": 382
+        }
+      ],
+      "imageCount": 0,
+      "index": 1
+    },
+    {
+      "shapes": [
+        {
+          "name": "TextBox 1",
+          "text": "架构示意",
+          "heightPt": 36.35,
+          "topPt": 32,
+          "widthPt": 624,
+          "leftPt": 48
+        },
+        {
+          "name": "Picture 3",
+          "text": "",
+          "heightPt": 216,
+          "topPt": 110,
+          "widthPt": 360,
+          "leftPt": 180
+        }
+      ],
+      "imageCount": 1,
+      "index": 2
+    }
+  ]
+}
