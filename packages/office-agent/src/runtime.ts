@@ -19,6 +19,7 @@ import {
 } from "@arcships/office-interaction"
 import { detectSourceFormat } from "@arcships/office-runtime/source-format"
 import { extractIWorkPreviewPdf, isIworkFormat } from "./iwork-preview"
+import type { PreviewCaptureHook } from "./preview-capture"
 import {
   OfficeAgentError,
   type OfficeAgentEvent,
@@ -26,6 +27,44 @@ import {
   type OfficeAgentPolicy,
   type OfficeSessionSummary,
 } from "./protocol"
+import { colIndexToLetters } from "./query-engine"
+import { createZipArchive, encodeXmlEntities } from "./zip-utils"
+
+export type CreateDocumentSpec =
+  | {
+      format: "docx"
+      markdown?: string
+      spec?: Readonly<Record<string, unknown>>
+      fileName?: string
+    }
+  | {
+      format: "xlsx"
+      sheets?: ReadonlyArray<{ name: string; rows?: ReadonlyArray<ReadonlyArray<unknown>> }>
+      fileName?: string
+    }
+  | {
+      format: "pptx"
+      outline?: ReadonlyArray<{ title?: string; bullets?: readonly string[]; body?: string }>
+      fileName?: string
+    }
+  | {
+      format: "ofd"
+      pages?: ReadonlyArray<{ title?: string; text?: string; lines?: readonly string[] }>
+      fileName?: string
+    }
+
+export interface RuntimeInternals {
+  reloadSessionFromBytes(sessionId: string, bytes: Uint8Array): Promise<string | undefined>
+  getSessionBytes(sessionId: string): Promise<Uint8Array>
+  getSessionOverrideBytes(sessionId: string): Uint8Array | undefined
+  getCapturePreviewHook(sessionId: string): PreviewCaptureHook | undefined
+}
+
+const RUNTIME_INTERNALS = new WeakMap<OfficeAgentRuntime, RuntimeInternals>()
+
+export function getRuntimeInternals(runtime: OfficeAgentRuntime): RuntimeInternals | undefined {
+  return RUNTIME_INTERNALS.get(runtime)
+}
 
 export type OfficeSessionSourceObject = {
   bytes: Uint8Array | ArrayBuffer
@@ -95,6 +134,7 @@ export interface AttachOfficeSessionOptions {
   defaultExportFormat?: OfficeFormat
   isConvertedFromLegacy?: boolean
   metadata?: Readonly<Record<string, unknown>>
+  capturePreview?: PreviewCaptureHook
 }
 
 export interface ManagedOfficeSession extends OfficeEditableSession {
@@ -123,6 +163,7 @@ export interface ManagedOfficeSession extends OfficeEditableSession {
 
 export interface OfficeAgentRuntime {
   open(source: OfficeSessionSource, options?: OpenOfficeSessionOptions): Promise<ManagedOfficeSession>
+  create(spec: CreateDocumentSpec, options?: OpenOfficeSessionOptions): Promise<ManagedOfficeSession>
   attach(session: OfficeEditableSession, options?: AttachOfficeSessionOptions): ManagedOfficeSession
   detach(sessionId: string): boolean
   close(sessionId: string): Promise<boolean>
@@ -311,6 +352,359 @@ function createDefaultLoaders(): OfficeFormatLoaders {
   }
 }
 
+function createFallbackDocxFromMarkdown(markdown = ""): Promise<Uint8Array<ArrayBuffer>> {
+  const lines = markdown.replace(/\r\n/gu, "\n").split("\n")
+  const bodyParts: string[] = []
+  let i = 0
+  while (i < lines.length) {
+    const line = lines[i]!.trim()
+    if (!line) {
+      i += 1
+      continue
+    }
+    if (line.startsWith("|") && i + 1 < lines.length && /^\|[\s|:-]+\|$/u.test(lines[i + 1]!.trim())) {
+      const tableLines: string[] = [line]
+      i += 2 // skip separator
+      while (i < lines.length && lines[i]!.trim().startsWith("|")) {
+        tableLines.push(lines[i]!.trim())
+        i += 1
+      }
+      const rowsXml = tableLines
+        .map((rowLine) => {
+          const cells = rowLine
+            .replace(/^\||\|$/gu, "")
+            .split("|")
+            .map((c) => c.trim())
+          const tcXml = cells
+            .map((cell) => `<w:tc><w:tcPr/><w:p><w:r><w:t>${encodeXmlEntities(cell)}</w:t></w:r></w:p></w:tc>`)
+            .join("")
+          return `<w:tr>${tcXml}</w:tr>`
+        })
+        .join("")
+      bodyParts.push(`<w:tbl><w:tblPr/><w:tblGrid/>${rowsXml}</w:tbl>`)
+      continue
+    }
+    const headingMatch = /^(#{1,6})\s+(.*)$/u.exec(line)
+    if (headingMatch) {
+      const level = headingMatch[1]!.length
+      bodyParts.push(
+        `<w:p><w:pPr><w:pStyle w:val="Heading${level}"/></w:pPr><w:r><w:t>${encodeXmlEntities(headingMatch[2]!)}</w:t></w:r></w:p>`,
+      )
+    } else {
+      // Minimal bold run split (**text**)
+      const runs: string[] = []
+      const boldRegex = /\*\*([^*]+)\*\*/gu
+      let last = 0
+      let bm: RegExpExecArray | null
+      while ((bm = boldRegex.exec(line)) !== null) {
+        if (bm.index > last) {
+          const plain = line.slice(last, bm.index)
+          runs.push(`<w:r><w:t xml:space="preserve">${encodeXmlEntities(plain)}</w:t></w:r>`)
+        }
+        runs.push(`<w:r><w:rPr><w:b/></w:rPr><w:t>${encodeXmlEntities(bm[1]!)}</w:t></w:r>`)
+        last = bm.index + bm[0].length
+      }
+      if (last < line.length) {
+        runs.push(`<w:r><w:t xml:space="preserve">${encodeXmlEntities(line.slice(last))}</w:t></w:r>`)
+      }
+      bodyParts.push(`<w:p>${runs.join("")}</w:p>`)
+    }
+    i += 1
+  }
+  if (bodyParts.length === 0) bodyParts.push("<w:p><w:r><w:t></w:t></w:r></w:p>")
+
+  return createZipArchive({
+    "[Content_Types].xml":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+      `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+      `<Default Extension="xml" ContentType="application/xml"/>` +
+      `<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>` +
+      `<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>` +
+      `</Types>`,
+    "_rels/.rels":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>` +
+      `</Relationships>`,
+    "word/_rels/document.xml.rels":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>` +
+      `</Relationships>`,
+    "word/styles.xml":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>`,
+    "word/document.xml":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">` +
+      `<w:body>${bodyParts.join("")}<w:sectPr/></w:body></w:document>`,
+  })
+}
+
+function createFallbackXlsx(
+  sheets: ReadonlyArray<{ name: string; rows?: ReadonlyArray<ReadonlyArray<unknown>> }> = [{ name: "Sheet1", rows: [] }],
+): Promise<Uint8Array<ArrayBuffer>> {
+  const normalizedSheets = sheets.length > 0 ? sheets : [{ name: "Sheet1", rows: [] }]
+  const files: Record<string, string> = {}
+  const overrides: string[] = [
+    `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>`,
+    `<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>`,
+  ]
+  const wbRels: string[] = [
+    `<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`,
+  ]
+  const sheetTags: string[] = []
+
+  normalizedSheets.forEach((sheet, idx) => {
+    const num = idx + 1
+    const rId = `rId${num}`
+    overrides.push(
+      `<Override PartName="/xl/worksheets/sheet${num}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`,
+    )
+    wbRels.push(
+      `<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${num}.xml"/>`,
+    )
+    sheetTags.push(`<sheet name="${encodeXmlEntities(sheet.name)}" sheetId="${num}" r:id="${rId}"/>`)
+    const rowsXml = (sheet.rows ?? [])
+      .map((row, rIdx) => {
+        const rNum = rIdx + 1
+        const cellsXml = row
+          .map((val, cIdx) => {
+            const ref = `${colIndexToLetters(cIdx)}${rNum}`
+            if (typeof val === "string" && val.startsWith("=")) {
+              return `<c r="${ref}"><f>${encodeXmlEntities(val.slice(1))}</f></c>`
+            }
+            if (typeof val === "number" && Number.isFinite(val)) {
+              return `<c r="${ref}"><v>${val}</v></c>`
+            }
+            if (typeof val === "boolean") {
+              return `<c r="${ref}" t="b"><v>${val ? 1 : 0}</v></c>`
+            }
+            if (val === null || val === undefined) {
+              return `<c r="${ref}"/>`
+            }
+            return `<c r="${ref}" t="inlineStr"><is><t>${encodeXmlEntities(String(val))}</t></is></c>`
+          })
+          .join("")
+        return `<row r="${rNum}">${cellsXml}</row>`
+      })
+      .join("")
+    files[`xl/worksheets/sheet${num}.xml`] =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rowsXml}</sheetData></worksheet>`
+  })
+
+  files["[Content_Types].xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+    `<Default Extension="xml" ContentType="application/xml"/>` +
+    overrides.join("") +
+    `</Types>`
+  files["_rels/.rels"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>` +
+    `</Relationships>`
+  files["xl/_rels/workbook.xml.rels"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    wbRels.join("") +
+    `</Relationships>`
+  files["xl/workbook.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+    `<sheets>${sheetTags.join("")}</sheets></workbook>`
+  files["xl/styles.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"/>`
+
+  return createZipArchive(files)
+}
+
+function createFallbackPptx(
+  outline: ReadonlyArray<{ title?: string; bullets?: readonly string[]; body?: string }> = [{ title: "Slide 1" }],
+): Promise<Uint8Array<ArrayBuffer>> {
+  const slides = outline.length > 0 ? outline : [{ title: "Slide 1" }]
+  const files: Record<string, string> = {}
+  const overrides: string[] = [
+    `<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>`,
+  ]
+  const presRels: string[] = []
+  const sldIds: string[] = []
+
+  slides.forEach((slide, idx) => {
+    const num = idx + 1
+    const rId = `rId${num}`
+    overrides.push(
+      `<Override PartName="/ppt/slides/slide${num}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`,
+    )
+    presRels.push(
+      `<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${num}.xml"/>`,
+    )
+    sldIds.push(`<p:sldId id="${255 + num}" r:id="${rId}"/>`)
+    const shapes: string[] = []
+    if (slide.title) {
+      shapes.push(
+        `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
+          `<p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="10820400" cy="914400"/></a:xfrm></p:spPr>` +
+          `<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr sz="3200" b="1"/><a:t>${encodeXmlEntities(slide.title)}</a:t></a:r></a:p></p:txBody></p:sp>`,
+      )
+    }
+    const bodyLines = [...(slide.bullets ?? []), ...(slide.body ? [slide.body] : [])]
+    if (bodyLines.length > 0) {
+      const paras = bodyLines
+        .map((line) => `<a:p><a:r><a:rPr sz="1800"/><a:t>${encodeXmlEntities(line)}</a:t></a:r></a:p>`)
+        .join("")
+      shapes.push(
+        `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
+          `<p:spPr><a:xfrm><a:off x="685800" y="1600200"/><a:ext cx="10820400" cy="4200000"/></a:xfrm></p:spPr>` +
+          `<p:txBody><a:bodyPr/><a:lstStyle/>${paras}</p:txBody></p:sp>`,
+      )
+    }
+    files[`ppt/slides/slide${num}.xml`] =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">` +
+      `<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${shapes.join("")}</p:spTree></p:cSld></p:sld>`
+  })
+
+  files["[Content_Types].xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+    `<Default Extension="xml" ContentType="application/xml"/>` +
+    overrides.join("") +
+    `</Types>`
+  files["_rels/.rels"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>` +
+    `</Relationships>`
+  files["ppt/_rels/presentation.xml.rels"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    presRels.join("") +
+    `</Relationships>`
+  files["ppt/presentation.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">` +
+    `<p:sldIdLst>${sldIds.join("")}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`
+
+  return createZipArchive(files)
+}
+
+function createFallbackOfd(
+  pages: ReadonlyArray<{ title?: string; text?: string; lines?: readonly string[] }> = [{ text: "" }],
+): Promise<Uint8Array<ArrayBuffer>> {
+  const list = pages.length > 0 ? pages : [{ text: "" }]
+  const files: Record<string, string> = {
+    "OFD.xml":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<ofd:OFD xmlns:ofd="http://www.ofdspec.org/2016" Version="1.1" DocType="OFD">` +
+      `<ofd:DocBody><ofd:DocInfo/><ofd:DocRoot>Doc_0/Document.xml</ofd:DocRoot></ofd:DocBody></ofd:OFD>`,
+    "Doc_0/PublicRes.xml":
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<ofd:Res xmlns:ofd="http://www.ofdspec.org/2016" BaseLoc="Res">` +
+      `<ofd:Fonts><ofd:Font ID="1" FontName="SimSun" FamilyName="SimSun"/></ofd:Fonts></ofd:Res>`,
+  }
+  const pageRefs: string[] = []
+  list.forEach((p, idx) => {
+    pageRefs.push(`<ofd:Page ID="${idx + 1}" BaseLoc="Pages/Page_${idx}/Content.xml"/>`)
+    const lines = [...(p.title ? [p.title] : []), ...(p.text ? [p.text] : []), ...(p.lines ?? [])]
+    const objs = lines
+      .map(
+        (line, li) =>
+          `<ofd:TextObject ID="${10 + li}" Boundary="20 ${20 + li * 10} 170 8" Font="1" Size="4">` +
+          `<ofd:TextCode X="0" Y="5">${encodeXmlEntities(line)}</ofd:TextCode></ofd:TextObject>`,
+      )
+      .join("")
+    files[`Doc_0/Pages/Page_${idx}/Content.xml`] =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<ofd:Page xmlns:ofd="http://www.ofdspec.org/2016">` +
+      `<ofd:Area><ofd:PhysicalBox>0 0 210 297</ofd:PhysicalBox></ofd:Area>` +
+      `<ofd:Content><ofd:Layer ID="1" Type="Body">${objs}</ofd:Layer></ofd:Content></ofd:Page>`
+  })
+  files["Doc_0/Document.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<ofd:Document xmlns:ofd="http://www.ofdspec.org/2016">` +
+    `<ofd:CommonData><ofd:MaxUnitID>100</ofd:MaxUnitID><ofd:PageArea><ofd:PhysicalBox>0 0 210 297</ofd:PhysicalBox></ofd:PageArea>` +
+    `<ofd:PublicRes>PublicRes.xml</ofd:PublicRes></ofd:CommonData>` +
+    `<ofd:Pages>${pageRefs.join("")}</ofd:Pages></ofd:Document>`
+
+  return createZipArchive(files)
+}
+
+async function synthesizeDocumentBytes(spec: CreateDocumentSpec): Promise<Uint8Array<ArrayBuffer>> {
+  switch (spec.format) {
+    case "docx": {
+      try {
+        const mod = await importOptionalPeer("@arcships/docx-core/agent")
+        if (spec.markdown !== undefined && typeof mod.createDocxFromMarkdown === "function") {
+          const out = await mod.createDocxFromMarkdown(spec.markdown)
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+        if (typeof mod.createDocxDocument === "function") {
+          const out = await mod.createDocxDocument(spec.spec ?? {})
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+      } catch {
+        // Fallback to pure-TS minimal valid DOCX
+      }
+      return createFallbackDocxFromMarkdown(spec.markdown ?? "")
+    }
+    case "xlsx": {
+      try {
+        const mod = await importOptionalPeer("@arcships/xlsx-core/agent")
+        if (spec.sheets && typeof mod.createXlsxFromJson === "function") {
+          const out = await mod.createXlsxFromJson({ sheets: spec.sheets })
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+        if (typeof mod.createBlankXlsxWorkbook === "function") {
+          const out = await mod.createBlankXlsxWorkbook()
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+      } catch {
+        // Fallback to pure-TS minimal valid XLSX
+      }
+      return createFallbackXlsx(spec.sheets)
+    }
+    case "pptx": {
+      try {
+        const mod = await importOptionalPeer("@arcships/pptx-core/editor")
+        if (spec.outline && typeof mod.createPptxFromOutline === "function") {
+          const out = await mod.createPptxFromOutline(spec.outline)
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+        if (typeof mod.createBlankPptxDeck === "function") {
+          const out = await mod.createBlankPptxDeck()
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+      } catch {
+        // Fallback to pure-TS minimal valid PPTX
+      }
+      return createFallbackPptx(spec.outline)
+    }
+    case "ofd": {
+      try {
+        const mod = await importOptionalPeer("@arcships/ofd-core/agent")
+        if (typeof mod.createOfdDocument === "function") {
+          const out = await mod.createOfdDocument({ pages: spec.pages })
+          if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+        }
+      } catch {
+        // Fallback to pure-TS minimal valid OFD
+      }
+      return createFallbackOfd(spec.pages)
+    }
+    default:
+      throw new OfficeAgentError(
+        "FORMAT_UNSUPPORTED",
+        `createDocument does not support format "${String((spec as { format?: unknown }).format)}".`,
+      )
+  }
+}
+
 function getInnerRevision(session: OfficeEditableSession): OfficeDocumentRevision | undefined {
   if (typeof session.getDocumentRevision === "function") {
     return session.getDocumentRevision()
@@ -428,12 +822,17 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
     inner: OfficeEditableSession
     attached: boolean
     disposed: boolean
+    overrideBytes?: Uint8Array<ArrayBuffer>
+    revisionBump: number
+    capturePreview?: PreviewCaptureHook
+    reloadContext?: Omit<OfficeFormatLoaderContext, "bytes">
     detachOnly(): void
     disposeInternal(): Promise<void>
+    reloadFromBytes(bytes: Uint8Array): Promise<string | undefined>
   }
 
   function wrapSession(
-    inner: OfficeEditableSession,
+    innerInitial: OfficeEditableSession,
     meta: {
       sessionId: string
       attached: boolean
@@ -442,8 +841,11 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
       defaultExportFormat?: OfficeFormat
       isConvertedFromLegacy?: boolean
       metadata?: Readonly<Record<string, unknown>>
+      capturePreview?: PreviewCaptureHook
+      reloadContext?: Omit<OfficeFormatLoaderContext, "bytes">
     },
   ): InternalSessionEntry {
+    let inner = innerInitial
     const createdAt = nowIso()
     const sourceFormat = meta.sourceFormat ?? inner.sourceFormat
     const defaultExportFormat = meta.defaultExportFormat ?? inner.defaultExportFormat ?? inner.format
@@ -451,6 +853,19 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
     const frozenMetadata = meta.metadata ? Object.freeze({ ...meta.metadata }) : undefined
     let queue: Promise<unknown> = Promise.resolve()
     let entryDisposed = false
+    let overrideBytes: Uint8Array<ArrayBuffer> | undefined
+    let revisionBump = 0
+
+    function getEffectiveRevision(): OfficeDocumentRevision | undefined {
+      const base = getInnerRevision(inner)
+      if (revisionBump === 0) return base
+      const revStr = base?.revision ? `${base.revision}+xml${revisionBump}` : `xml-${revisionBump}`
+      return {
+        format: inner.format,
+        documentId: base?.documentId ?? meta.sessionId,
+        revision: revStr,
+      }
+    }
 
     function enqueue<T>(task: () => Promise<T> | T): Promise<T> {
       const next = queue.then(task, task)
@@ -482,7 +897,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
 
     function buildSummary(): OfficeSessionSummary {
       const state = buildState()
-      const rev = getInnerRevision(inner)
+      const rev = getEffectiveRevision()
       return {
         sessionId: meta.sessionId,
         format: inner.format,
@@ -639,7 +1054,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
         return inner.getAgentTools()
       },
       getDocumentRevision() {
-        return getInnerRevision(inner)
+        return getEffectiveRevision()
       },
       applyAgentTransaction(txn: OfficeAgentTransactionInput, options?: { mode?: OfficeEditApplyMode; author?: string }) {
         return enqueue(async () => {
@@ -658,7 +1073,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
             )
           }
 
-          const currentRevision = getInnerRevision(inner)
+          const currentRevision = getEffectiveRevision()
           if (
             txn.expectedRevision !== undefined &&
             currentRevision?.revision !== txn.expectedRevision
@@ -729,7 +1144,11 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
             mode: effectiveMode,
             author,
           })
-          const nextRevision = result.documentRevision ?? getInnerRevision(inner)
+          if (result.applied) {
+            overrideBytes = undefined
+            entry.overrideBytes = undefined
+          }
+          const nextRevision = result.documentRevision ?? getEffectiveRevision()
           emit({
             type: "transaction:applied",
             sessionId: meta.sessionId,
@@ -867,6 +1286,9 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
       toBytes(options?: OfficeExportBytesOptions) {
         return enqueue(async () => {
           ensureAlive()
+          if (overrideBytes) {
+            return overrideBytes
+          }
           return inner.toBytes(options)
         })
       },
@@ -906,6 +1328,10 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
       inner,
       attached: meta.attached,
       disposed: false,
+      overrideBytes: undefined,
+      revisionBump: 0,
+      capturePreview: meta.capturePreview,
+      reloadContext: meta.reloadContext,
       detachOnly() {
         if (entryDisposed) return
         entryDisposed = true
@@ -913,6 +1339,40 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
         removeFromRegistry("detached")
       },
       disposeInternal,
+      reloadFromBytes(nextBytes: Uint8Array) {
+        return enqueue(async () => {
+          ensureAlive()
+          const standalone = toStandaloneBytes(nextBytes)
+          revisionBump += 1
+          entry.revisionBump = revisionBump
+          if (!meta.attached && meta.reloadContext) {
+            try {
+              const reloaded = await loaders[meta.reloadContext.format]({
+                ...meta.reloadContext,
+                bytes: standalone,
+              })
+              const prevInner = inner
+              inner = reloaded
+              entry.inner = reloaded
+              overrideBytes = undefined
+              entry.overrideBytes = undefined
+              if (typeof prevInner.dispose === "function") {
+                try {
+                  await prevInner.dispose()
+                } catch {
+                  // Best-effort cleanup of replaced inner session
+                }
+              }
+              return getEffectiveRevision()?.revision
+            } catch {
+              // Fallback: keep standalone override bytes so rawGet/query/toBytes stay consistent
+            }
+          }
+          overrideBytes = standalone
+          entry.overrideBytes = standalone
+          return getEffectiveRevision()?.revision
+        })
+      },
     }
 
     return entry
@@ -972,9 +1432,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
         }
       }
 
-      const loader = loaders[targetFormat]
-      const inner = await loader({
-        bytes: loaderBytes,
+      const reloadContext: Omit<OfficeFormatLoaderContext, "bytes"> = {
         format: targetFormat,
         sourceFormat,
         defaultExportFormat,
@@ -992,6 +1450,11 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
         defaultMode: policy.forceMode ?? options.defaultMode ?? config.defaultMode,
         defaultAuthor: options.defaultAuthor ?? config.defaultAuthor,
         documentId: options.documentId ?? sessionId,
+      }
+      const loader = loaders[targetFormat]
+      const inner = await loader({
+        ...reloadContext,
+        bytes: loaderBytes,
       })
 
       const entry = wrapSession(inner, {
@@ -1002,6 +1465,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
         defaultExportFormat: isConvertedFromLegacy ? defaultExportFormat : (inner.defaultExportFormat ?? defaultExportFormat),
         isConvertedFromLegacy: isConvertedFromLegacy || inner.isConvertedFromLegacy === true,
         metadata: options.metadata,
+        reloadContext,
       })
       sessions.set(sessionId, entry)
 
@@ -1012,6 +1476,19 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
       })
 
       return entry.session
+    },
+    async create(spec, options = {}) {
+      assertRuntimeAlive()
+      if (policy.readOnly) {
+        throw new OfficeAgentError("POLICY_DENIED", "runtime.create() is blocked because runtime policy is readOnly.")
+      }
+      const bytes = await synthesizeDocumentBytes(spec)
+      const fileName = options.fileName ?? spec.fileName ?? `untitled.${spec.format}`
+      return runtime.open(bytes, {
+        ...options,
+        format: spec.format,
+        fileName,
+      })
     },
     attach(session, options = {}) {
       assertRuntimeAlive()
@@ -1030,6 +1507,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
         defaultExportFormat: options.defaultExportFormat,
         isConvertedFromLegacy: options.isConvertedFromLegacy,
         metadata: options.metadata,
+        capturePreview: options.capturePreview,
       })
       sessions.set(sessionId, entry)
 
@@ -1101,6 +1579,29 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
       await runtime.dispose()
     },
   }
+
+  RUNTIME_INTERNALS.set(runtime, {
+    async reloadSessionFromBytes(sessionId, bytes) {
+      const entry = sessions.get(sessionId)
+      if (!entry) {
+        throw new OfficeAgentError("SESSION_NOT_FOUND", `Session "${sessionId}" was not found.`)
+      }
+      return entry.reloadFromBytes(bytes)
+    },
+    async getSessionBytes(sessionId) {
+      const entry = sessions.get(sessionId)
+      if (!entry) {
+        throw new OfficeAgentError("SESSION_NOT_FOUND", `Session "${sessionId}" was not found.`)
+      }
+      return entry.session.toBytes()
+    },
+    getSessionOverrideBytes(sessionId) {
+      return sessions.get(sessionId)?.overrideBytes
+    },
+    getCapturePreviewHook(sessionId) {
+      return sessions.get(sessionId)?.capturePreview
+    },
+  })
 
   return runtime
 }

@@ -11,6 +11,7 @@ export interface LlmToolAdapterOptions {
   namespace?: string
   separator?: string
   strict?: boolean
+  compact?: boolean
 }
 
 export interface OpenAIToolDefinition {
@@ -75,6 +76,32 @@ export function parseNamespacedToolName(
   }
 }
 
+function compactDescription(desc: string, compact?: boolean): string {
+  if (!compact) return desc
+  const firstSentence = desc.split(/(?<=\.)\s+/u)[0] ?? desc
+  return firstSentence.length > 72 ? `${firstSentence.slice(0, 69)}...` : firstSentence
+}
+
+function compactParameters(
+  params: OfficeAgentToolParameterSchema,
+  compact?: boolean,
+): OfficeAgentToolParameterSchema {
+  if (!compact) return params
+  const properties: Record<string, Record<string, unknown>> = {}
+  for (const [key, prop] of Object.entries(params.properties ?? {})) {
+    const entry: Record<string, unknown> = {}
+    if ("type" in prop) entry.type = (prop as Record<string, unknown>).type
+    if ("enum" in prop) entry.enum = (prop as Record<string, unknown>).enum
+    if ("items" in prop) entry.items = (prop as Record<string, unknown>).items
+    properties[key] = entry
+  }
+  return {
+    type: "object",
+    properties,
+    ...(params.required ? { required: params.required } : {}),
+  }
+}
+
 export function toOpenAITools(
   tools: readonly OfficeAgentToolDefinition[],
   options: LlmToolAdapterOptions = {},
@@ -84,8 +111,8 @@ export function toOpenAITools(
     type: "function",
     function: {
       name: formatNamespacedToolName(tool.name, options.namespace, separator),
-      description: tool.description,
-      parameters: tool.parameters,
+      description: compactDescription(tool.description, options.compact),
+      parameters: compactParameters(tool.parameters, options.compact),
       ...(options.strict !== undefined ? { strict: options.strict } : {}),
     },
   }))
@@ -98,8 +125,8 @@ export function toAnthropicTools(
   const separator = options.separator ?? DEFAULT_SEPARATOR
   return tools.map((tool) => ({
     name: formatNamespacedToolName(tool.name, options.namespace, separator),
-    description: tool.description,
-    input_schema: tool.parameters,
+    description: compactDescription(tool.description, options.compact),
+    input_schema: compactParameters(tool.parameters, options.compact),
   }))
 }
 
@@ -111,8 +138,8 @@ export function toGeminiTools(
   return {
     functionDeclarations: tools.map((tool) => ({
       name: formatNamespacedToolName(tool.name, options.namespace, separator),
-      description: tool.description,
-      parameters: tool.parameters,
+      description: compactDescription(tool.description, options.compact),
+      parameters: compactParameters(tool.parameters, options.compact),
     })),
   }
 }

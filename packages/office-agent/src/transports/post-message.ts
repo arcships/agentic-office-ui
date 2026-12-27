@@ -210,7 +210,7 @@ export function attachWindowMessageBridge(
             id,
             OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED,
             "Unauthorized postMessage request: invalid or missing authToken.",
-            { errorCode: "POLICY_DENIED" },
+            { errorCode: "UNAUTHORIZED" },
           ),
         } satisfies PostMessageEnvelope,
         replyOrigin,
@@ -264,7 +264,7 @@ export function attachMessagePortBridge(
           id,
           OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED,
           "Unauthorized MessagePort request: invalid or missing authToken.",
-          { errorCode: "POLICY_DENIED" },
+          { errorCode: "UNAUTHORIZED" },
         ),
       } satisfies PostMessageEnvelope)
       return
