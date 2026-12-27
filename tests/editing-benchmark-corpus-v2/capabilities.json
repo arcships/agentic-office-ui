@@ -1,0 +1,220 @@
+{
+  "schemaVersion": "2.0.0",
+  "scoreScale": [0, 0.5, 1.0],
+  "categories": [
+    {
+      "id": "V2.A",
+      "name": "Read-Write Isomorphism & Dual Coordinates",
+      "weight": 25
+    },
+    {
+      "id": "V2.V",
+      "name": "Out-of-Band Multimodal & Native Content Blocks",
+      "weight": 25
+    },
+    {
+      "id": "V2.AV",
+      "name": "Video & Audio Lifecycle & Timeline",
+      "weight": 25
+    },
+    {
+      "id": "V2.S",
+      "name": "4-Class Embedded Script & Macro Governance",
+      "weight": 25
+    }
+  ],
+  "items": [
+    {
+      "id": "V2.A.01",
+      "category": "V2.A",
+      "format": "all",
+      "weight": 7,
+      "label": "Unified CanonicalHandle parser/formatter (docx/xlsx/pptx/ofd/pdf)",
+      "probe": {
+        "kind": "export",
+        "package": "@arcships/office-agent",
+        "names": ["parseCanonicalHandle", "formatCanonicalHandle"]
+      }
+    },
+    {
+      "id": "V2.A.02",
+      "category": "V2.A",
+      "format": "all",
+      "weight": 6,
+      "label": "Explicit capabilities & preservation manifest RPC (office/getCapabilities)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/getCapabilities"]
+      }
+    },
+    {
+      "id": "V2.A.03",
+      "category": "V2.A",
+      "format": "all",
+      "weight": 6,
+      "label": "Canonical handle & dual-coordinate query RPCs (office/query, office/get)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/query", "office/get"]
+      }
+    },
+    {
+      "id": "V2.A.04",
+      "category": "V2.A",
+      "format": "all",
+      "weight": 6,
+      "label": "Canonical handle mutation RPCs (office/mutate, office/batch)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/mutate", "office/batch"]
+      }
+    },
+    {
+      "id": "V2.V.01",
+      "category": "V2.V",
+      "format": "all",
+      "weight": 7,
+      "label": "Out-of-band media read returning native image/audio blocks (office/readMedia)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/readMedia"]
+      }
+    },
+    {
+      "id": "V2.V.02",
+      "category": "V2.V",
+      "format": "all",
+      "weight": 6,
+      "label": "OpenAI native multimodal tool result adapter (toOpenAIToolResult)",
+      "probe": {
+        "kind": "export",
+        "package": "@arcships/office-agent",
+        "names": ["toOpenAIToolResult"]
+      }
+    },
+    {
+      "id": "V2.V.03",
+      "category": "V2.V",
+      "format": "all",
+      "weight": 6,
+      "label": "Anthropic native multimodal tool result adapter (toAnthropicToolResult)",
+      "probe": {
+        "kind": "export",
+        "package": "@arcships/office-agent",
+        "names": ["toAnthropicToolResult"]
+      }
+    },
+    {
+      "id": "V2.V.04",
+      "category": "V2.V",
+      "format": "all",
+      "weight": 6,
+      "label": "Gemini native multimodal tool result adapter (toGeminiToolResult)",
+      "probe": {
+        "kind": "export",
+        "package": "@arcships/office-agent",
+        "names": ["toGeminiToolResult"]
+      }
+    },
+    {
+      "id": "V2.AV.01",
+      "category": "V2.AV",
+      "format": "pptx",
+      "weight": 7,
+      "label": "Media inventory & metadata inspection (office/listMedia, office/inspectMedia)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/listMedia", "office/inspectMedia"]
+      }
+    },
+    {
+      "id": "V2.AV.02",
+      "category": "V2.AV",
+      "format": "pptx",
+      "weight": 6,
+      "label": "Lossless media extraction & in-place replacement (office/extractMedia, office/replaceMedia)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/extractMedia", "office/replaceMedia"]
+      }
+    },
+    {
+      "id": "V2.AV.03",
+      "category": "V2.AV",
+      "format": "pptx",
+      "weight": 6,
+      "label": "Non-destructive playback & sampling (office/updateMediaPlayback, office/sampleMedia)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/updateMediaPlayback", "office/sampleMedia"]
+      }
+    },
+    {
+      "id": "V2.AV.04",
+      "category": "V2.AV",
+      "format": "pptx",
+      "weight": 6,
+      "label": "Presentation timeline inspection & mutation (office/inspectTimeline, office/updateTimeline)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/inspectTimeline", "office/updateTimeline"]
+      }
+    },
+    {
+      "id": "V2.S.01",
+      "category": "V2.S",
+      "format": "all",
+      "weight": 6,
+      "label": "4-class script inventory & read-only audit (office/listScripts, office/readScript)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/listScripts", "office/readScript"]
+      }
+    },
+    {
+      "id": "V2.S.02",
+      "category": "V2.S",
+      "format": "xlsm",
+      "weight": 6,
+      "label": "Pure-TS CFBF / MS-OVBA source extraction (extractVbaSourcesFromProjectBin)",
+      "probe": {
+        "kind": "export",
+        "package": "@arcships/office-agent",
+        "names": ["extractVbaSourcesFromProjectBin"]
+      }
+    },
+    {
+      "id": "V2.S.03",
+      "category": "V2.S",
+      "format": "all",
+      "weight": 7,
+      "label": "Explicit safe script stripping (office/stripScripts: vba, pdf_js)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/stripScripts"]
+      }
+    },
+    {
+      "id": "V2.S.04",
+      "category": "V2.S",
+      "format": "all",
+      "weight": 6,
+      "label": "Class D zero-eval declarative batch DSL with budgets & rollback (office/runBatchScript)",
+      "probe": {
+        "kind": "rpc",
+        "package": "@arcships/office-agent",
+        "names": ["office/runBatchScript"]
+      }
+    }
+  ]
+}

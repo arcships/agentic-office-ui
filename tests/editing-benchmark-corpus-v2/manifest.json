@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "generatorScript": "scripts/fixtures/generate-editing-benchmark-corpus-v2.mjs",
+  "fixedZipTimestamp": "2026-01-01T00:00:00.000Z",
+  "syntheticFixtures": [
+    {
+      "id": "syn-v2-docx-align-mixed",
+      "format": "docx",
+      "path": "tests/editing-benchmark-corpus-v2/files/align-docx-mixed-table.docx",
+      "bytes": 4123,
+      "sha256": "2fe4dc9ea1f630a55ec870e03b3879fb90a332d47785b7a6afd2b00971174044",
+      "role": "canonical-handle-alignment-mixed-table-and-field-codes",
+      "expectedComOpen": true,
+      "embeddedAssets": {
+        "word/media/image1.png": {
+          "bytes": 609,
+          "sha256": "bcc27d8dad6e107acb7c821eb601e7410b74fa0e47fa09ee379188dd8c1442ff"
+        }
+      },
+      "fieldCodes": [
+        "MERGEFIELD CustomerName",
+        "DATE",
+        "IF"
+      ],
+      "blastRadiusUntouchedParts": [
+        "docProps/custom.xml",
+        "word/styles.xml"
+      ]
+    },
+    {
+      "id": "syn-v2-pptx-media-av",
+      "format": "pptx",
+      "path": "tests/editing-benchmark-corpus-v2/files/media-pptx-av-deck.pptx",
+      "bytes": 12980,
+      "sha256": "9c3353ef99ba57b4fa2419301934495ce84a34c5e2deaff6b0a1306534c46370",
+      "role": "video-audio-lifecycle-timing-and-untouched-slide-guard",
+      "expectedComOpen": true,
+      "embeddedAssets": {
+        "ppt/media/media1.webm": {
+          "bytes": 2085,
+          "sha256": "d9e62a35a964196cb376c65e41eed4ed7ab54e0084e23bf7cd2d5144cef2bcdc"
+        },
+        "ppt/media/media2.wav": {
+          "bytes": 64044,
+          "sha256": "8731812716b414517be39b56085da3ab83757ab3a4d218290d890496ad6e3e21"
+        },
+        "ppt/media/image1.png": {
+          "bytes": 609,
+          "sha256": "bcc27d8dad6e107acb7c821eb601e7410b74fa0e47fa09ee379188dd8c1442ff"
+        },
+        "ppt/media/captions1.vtt": {
+          "bytes": 61,
+          "sha256": "0fd5b8b24be33c16a4fe659c2b5d86f7b7af6f4bd692d92cb8a6bf5e8ef87722"
+        }
+      },
+      "blastRadiusUntouchedParts": [
+        "ppt/slides/slide3.xml",
+        "ppt/theme/theme1.xml"
+      ]
+    },
+    {
+      "id": "syn-v2-xlsx-macro-pq",
+      "format": "xlsm",
+      "comFormat": "xlsx",
+      "path": "tests/editing-benchmark-corpus-v2/files/macro-xlsx-vba-and-pq.xlsm",
+      "bytes": 8220,
+      "sha256": "0bd0aedaf364f9f4e903ee10a1dbdb489ebd1d5ce30eb2ae191fe31e5db951e8",
+      "role": "vba-passthrough-cfbf-audit-power-query-and-strip",
+      "expectedComOpen": true,
+      "preserveVbaProject": true,
+      "vbaProjectPart": "xl/vbaProject.bin",
+      "vbaProjectSha256": "7a6296a1101d1e230eb6562e413079cb67c8a1d8b292934c8edaa6863534f5d6",
+      "vbaProjectBytes": 10752,
+      "vbaStreamEncoding": "plaintext-stub",
+      "vbaSourceSubstrings": [
+        "Attribute VB_Name = \"Module1\"",
+        "Attribute VB_Name = \"ThisWorkbook\""
+      ],
+      "powerQueryPart": "customXml/item1.xml",
+      "excelCells": [
+        {
+          "sheet": "Model",
+          "cell": "B2",
+          "expected": 100,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Model",
+          "cell": "B3",
+          "expected": 200,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Model",
+          "cell": "B4",
+          "expected": 300,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Model",
+          "cell": "B5",
+          "expected": 600,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Untouched",
+          "cell": "B1",
+          "expected": 999,
+          "tolerance": 1e-9
+        }
+      ],
+      "embeddedAssets": {
+        "xl/media/image1.png": {
+          "bytes": 609,
+          "sha256": "bcc27d8dad6e107acb7c821eb601e7410b74fa0e47fa09ee379188dd8c1442ff"
+        }
+      },
+      "blastRadiusUntouchedParts": [
+        "xl/vbaProject.bin",
+        "xl/worksheets/sheet2.xml",
+        "xl/styles.xml"
+      ]
+    },
+    {
+      "id": "syn-v2-pdf-acroform-js",
+      "format": "pdf",
+      "path": "tests/editing-benchmark-corpus-v2/files/script-pdf-acroform-js.pdf",
+      "bytes": 1194,
+      "sha256": "d593efe92a7583da0f2ca289a6b6d32f28d17a034c84ddf57fe1d7167b963fc5",
+      "role": "pdf-acroform-javascript-audit-and-strip",
+      "expectedComOpen": false,
+      "scriptMarkers": [
+        "app.alert(\"audit-target-doc-js\");",
+        "AFNumber_Keystroke(2,0,0,0,\"\",true);"
+      ]
+    }
+  ],
+  "referencedFixtures": [
+    {
+      "id": "ref-xlsx-macros",
+      "format": "xlsm",
+      "path": "apps/demo/public/samples/xlsx-macros.xlsm",
+      "role": "macro-preservation-source",
+      "tags": [
+        "xlsm",
+        "vba",
+        "cfbf",
+        "macro"
+      ],
+      "bytes": 5446,
+      "sha256": "015736efc09b7ca00c522c18945e1d9c75ba8ec952cbf460be997260344b05c9"
+    },
+    {
+      "id": "ref-pptx-av",
+      "format": "pptx",
+      "path": "tests/fixtures/pptx/playback/media-audio-video.pptx",
+      "role": "playback-media-source",
+      "tags": [
+        "pptx",
+        "video",
+        "audio",
+        "webm",
+        "wav",
+        "timing"
+      ],
+      "bytes": 53444,
+      "sha256": "66c6b93d62700aab35cbb3b6aceb9a866b9e7dcd675634d788d244d90e7cce21"
+    },
+    {
+      "id": "ref-pptx-trigger",
+      "format": "pptx",
+      "path": "tests/fixtures/pptx/playback/trigger-shape-click.pptx",
+      "role": "interactive-trigger-timing",
+      "tags": [
+        "pptx",
+        "timing",
+        "trigger"
+      ],
+      "bytes": 53445,
+      "sha256": "236d192655e2057a592f579779f5a9972d67427ca17bf097f45f404446181757"
+    }
+  ]
+}

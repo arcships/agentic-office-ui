@@ -41,6 +41,7 @@
 | [testing/visual-audit.md](testing/visual-audit.md) | L3 视觉差异审计：vision 盲评、tile/coverage、DOM/组件确认、证据上传与修复后视觉验收（#212） |
 | [testing/visual-audit-calibration.md](testing/visual-audit-calibration.md) | L3 校准：PDF 旧 pair 的 text-only vs vision 结果、幻觉/漏报、locale 混淆与生产审计前置条件（#212） |
 | [testing/route-references-215.md](testing/route-references-215.md) | DOCX/PPTX/XLSX viewer 的 #215 reference route、fixture、URL、region 与已知组合差异 |
+| [testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md](testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md) | Agentic Office UI v2 技术 RFC：CanonicalHandle 同构寻址、双坐标、原生多模态块、音视频生命周期、四类脚本治理与 `C2 × M2 × P2` 基准 |
 
 
 
