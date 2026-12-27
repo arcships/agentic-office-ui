@@ -42,6 +42,7 @@ export function renderParagraphMarkChange(options: {
         minWidth: "0.65em",
         textAlign: "center",
         userSelect: "none",
+        textIndent: 0,
       },
     },
     "\u00b6"

@@ -711,8 +711,13 @@ export function buildParagraphNumberingLabels(
     const paragraphStyleRunStyle = paragraph.style?.styleId
       ? paragraphStyleById.get(paragraph.style.styleId)?.runStyle
       : undefined;
-    const baseNumberingTextStyle =
+    const inheritedRunStyle =
       firstStyledRun?.style ?? paragraphStyleRunStyle;
+    // Run-level character borders (`w:bdr`) apply to the text run, not the
+    // generated list marker, unless explicitly set on the level's own `rPr`.
+    const baseNumberingTextStyle = inheritedRunStyle
+      ? (({ runBorder: _runBorder, ...rest }) => rest)(inheritedRunStyle)
+      : undefined;
     const numberingTextStyle = level?.runStyle
       ? { ...(baseNumberingTextStyle ?? {}), ...level.runStyle }
       : baseNumberingTextStyle;

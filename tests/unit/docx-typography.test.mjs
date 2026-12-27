@@ -262,3 +262,83 @@ test("theme fonts from the imported package are attached to the model", async ()
   assert.equal(run.style.fontFamily, "Calibri");
   assert.equal(run.style.fontFamilyEastAsia, "Microsoft YaHei");
 });
+
+test("bordered runs stay inline, preserve hairline widths, and scaled runs reset textIndent", () => {
+  const hairline = core.runStyleToCss({
+    runBorder: { type: "single", sizeEighthPt: 2, color: "#E2E8F0", spacePt: 0 },
+  });
+  assert.equal(hairline.borderStyle, "solid");
+  assert.equal(hairline.borderWidth, "0.5px");
+  assert.equal(hairline.display, undefined);
+  assert.equal(hairline.boxDecorationBreak, "clone");
+
+  const scaled = core.runStyleToCss({
+    characterScalePercent: 125,
+    runBorder: { type: "single", sizeEighthPt: 4, color: "#94A3B8" },
+  });
+  assert.equal(scaled.display, "inline-block");
+  assert.equal(scaled.textIndent, 0);
+  assert.equal(scaled.transform, "scaleX(1.25)");
+});
+
+test("generated list markers do not inherit runBorder from the first text run", async () => {
+  const documentXml =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<w:document xmlns:w="${WORD_NS}"><w:body>` +
+    "<w:p><w:pPr><w:numPr><w:ilvl w:val=\"0\"/><w:numId w:val=\"1\"/></w:numPr></w:pPr>" +
+    "<w:r><w:rPr><w:b/><w:bdr w:val=\"single\" w:sz=\"2\" w:space=\"0\" w:color=\"E2E8F0\"/></w:rPr><w:t>Item</w:t></w:r>" +
+    "</w:p></w:body></w:document>";
+  const numberingXml =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<w:numbering xmlns:w="${WORD_NS}">` +
+    '<w:abstractNum w:abstractNumId="1"><w:lvl w:ilvl="0">' +
+    '<w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="\uf0b7"/>' +
+    '<w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr>' +
+    "</w:lvl></w:abstractNum>" +
+    '<w:num w:numId="1"><w:abstractNumId w:val="1"/></w:num>' +
+    "</w:numbering>";
+
+  const pkg = core.createMinimalDocxPackage(documentXml);
+  pkg.parts.set("word/numbering.xml", {
+    name: "word/numbering.xml",
+    content: numberingXml,
+  });
+  const model = await core.buildDocModel(pkg);
+  const label = core.buildParagraphNumberingLabels(model).get("p:0");
+  assert.ok(label);
+  assert.equal(label.style?.runBorder, undefined);
+  assert.equal(label.style?.bold, true);
+});
+
+test("paragraphsMergeBorders matches adjacent paragraphs with identical borders and indents", () => {
+  const sharedBorder = { type: "single", sizeEighthPt: 2, color: "#E2E8F0", spacePt: 0 };
+  const borders = {
+    top: sharedBorder,
+    right: sharedBorder,
+    bottom: sharedBorder,
+    left: sharedBorder,
+  };
+  const first = {
+    type: "paragraph",
+    style: { borders, indent: { leftTwips: 720, hangingTwips: 360 } },
+    children: [{ type: "text", text: "First" }],
+  };
+  const second = {
+    type: "paragraph",
+    style: { borders: { ...borders }, indent: { leftTwips: 720, hangingTwips: 360 } },
+    children: [{ type: "text", text: "Second" }],
+  };
+  const nested = {
+    type: "paragraph",
+    style: { borders: { ...borders }, indent: { leftTwips: 1440, hangingTwips: 360 } },
+    children: [{ type: "text", text: "Nested" }],
+  };
+  const plain = {
+    type: "paragraph",
+    children: [{ type: "text", text: "Plain" }],
+  };
+
+  assert.equal(core.paragraphsMergeBorders(first, second), true);
+  assert.equal(core.paragraphsMergeBorders(first, nested), false);
+  assert.equal(core.paragraphsMergeBorders(first, plain), false);
+});
