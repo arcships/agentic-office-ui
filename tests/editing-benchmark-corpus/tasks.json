@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.0.0",
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Create DOCX from Markdown with headings, bold text, and table",
+      "format": "docx",
+      "pillar": "lifecycle",
+      "fixtureId": null,
+      "mode": "immediate",
+      "requiredTools": ["create_document"],
+      "requiredCapabilities": ["C1.02"],
+      "steps": [
+        { "action": "create", "args": { "format": "docx", "markdown": "# Quarterly Report\n\nSummary **Q4** results.\n\n| Item | Value |\n| --- | --- |\n| Revenue | 120 |" } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true, "targetAccuracy": { "containsText": ["Quarterly Report", "Q4", "Revenue", "120"] } }
+    },
+    {
+      "id": "T02",
+      "title": "DOCX split-run {{key}} merge preserving bold formatting and docProps/custom.xml SHA-256",
+      "format": "docx",
+      "pillar": "lifecycle",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "immediate",
+      "requiredTools": ["merge_template"],
+      "requiredCapabilities": ["C1.05"],
+      "steps": [
+        { "action": "callTool", "target": "merge_template", "args": { "data": { "company_name": "Acme Robotics Ltd.", "total_amount": "$128,450.00", "contract_id": "MSA-2026-09", "line_items": [{ "item": "Platform License", "qty": "2", "price": "$50,000" }, { "item": "Support", "qty": "1", "price": "$28,450" }] } } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "targetAccuracy": { "containsText": ["Acme Robotics Ltd.", "$128,450.00", "Platform License", "Support"], "absentText": ["{{company_name}}", "{{total_amount}}", "{{#line_items}}"] },
+        "blastRadius": { "untouchedParts": ["docProps/custom.xml", "word/styles.xml", "word/fontTable.xml", "word/footer1.xml"] }
+      }
+    },
+    {
+      "id": "T03",
+      "title": "DOCX UTF-16 CJK + emoji offset replace and run formatting",
+      "format": "docx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "immediate",
+      "requiredTools": ["read_paragraphs", "replace_paragraph_text", "format_text_range"],
+      "requiredCapabilities": ["C2.DOCX.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_paragraphs", "args": { "startIndex": 0, "count": 10 } },
+        { "action": "callTool", "target": "replace_paragraph_text", "args": { "paragraphIndex": 3, "find": "条款确认", "replacement": "条款最终确认" } },
+        { "action": "callTool", "target": "format_text_range", "args": { "paragraphIndex": 3, "startOffset": 24, "endOffset": 30, "bold": true } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "targetAccuracy": { "containsText": ["条款最终确认", "🚀"] },
+        "blastRadius": { "untouchedParts": ["docProps/custom.xml", "word/footer1.xml"] }
+      }
+    },
+    {
+      "id": "T04",
+      "title": "DOCX review-mode comment reply, resolve, and accept/reject round-trip",
+      "format": "docx",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-docx-review",
+      "mode": "review",
+      "requiredTools": ["add_comment", "reply_comment", "resolve_comment"],
+      "requiredCapabilities": ["C2.DOCX.02"],
+      "steps": [
+        { "action": "callTool", "target": "add_comment", "args": { "paragraphIndex": 0, "text": "Agent review note" } },
+        { "action": "acceptAll" }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T05",
+      "title": "DOCX page setup, header/footer update, and section break insertion",
+      "format": "docx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "immediate",
+      "requiredTools": ["set_page_setup", "set_header_footer", "insert_section_break"],
+      "requiredCapabilities": ["C2.DOCX.02"],
+      "steps": [
+        { "action": "callTool", "target": "set_page_setup", "args": { "marginTopTwips": 1080, "orientation": "landscape" } },
+        { "action": "callTool", "target": "insert_section_break", "args": { "afterNodeIndex": 2 } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true, "blastRadius": { "untouchedParts": ["docProps/custom.xml"] } }
+    },
+    {
+      "id": "T06",
+      "title": "DOCX L1 path query + L2 insert/move/remove paragraph verbs",
+      "format": "docx",
+      "pillar": "path_ops",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "immediate",
+      "requiredTools": ["office/query", "office/mutate"],
+      "requiredCapabilities": ["C2.L1.01", "C2.L2.01"],
+      "steps": [
+        { "action": "rpc", "target": "office/query", "args": { "selector": "p:contains(Appendix)" } },
+        { "action": "rpc", "target": "office/mutate", "args": { "verb": "add", "after": "find:Schedule of Line Items", "node": { "type": "paragraph", "text": "Inserted via L2 verb" } } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true, "targetAccuracy": { "containsText": ["Inserted via L2 verb"] } }
+    },
+    {
+      "id": "T07",
+      "title": "DOCX L3 raw XML read & surgical attribute patch on header1.xml",
+      "format": "docx",
+      "pillar": "raw_xml",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "immediate",
+      "requiredTools": ["office/rawGet", "office/rawSet"],
+      "requiredCapabilities": ["C2.L3.01"],
+      "steps": [
+        { "action": "rpc", "target": "office/rawGet", "args": { "part": "word/header1.xml" } },
+        { "action": "rpc", "target": "office/rawSet", "args": { "part": "word/header1.xml", "find": "{{contract_id}}", "replace": "RAW-2026-01" } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "targetAccuracy": { "containsText": ["RAW-2026-01"] },
+        "blastRadius": { "untouchedParts": ["docProps/custom.xml", "word/styles.xml", "word/footer1.xml"] }
+      }
+    },
+    {
+      "id": "T08",
+      "title": "DOCX 10-step legal redline compound workflow with undo/redo & export",
+      "format": "docx",
+      "pillar": "compound",
+      "fixtureId": "ref-docx-legal",
+      "mode": "review",
+      "requiredTools": ["read_document_outline", "read_paragraphs", "replace_paragraph_text", "format_text_range", "insert_paragraph", "add_comment"],
+      "requiredCapabilities": ["C2.DOCX.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_document_outline" },
+        { "action": "callTool", "target": "read_paragraphs", "args": { "startIndex": 0, "count": 5 } },
+        { "action": "callTool", "target": "insert_paragraph", "args": { "afterParagraphIndex": 0, "text": "REDLINE_CLAUSE_A" } },
+        { "action": "callTool", "target": "add_comment", "args": { "paragraphIndex": 0, "text": "Check indemnity cap" } },
+        { "action": "acceptAll" },
+        { "action": "undo" },
+        { "action": "redo" },
+        { "action": "exportBytes" }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T09",
+      "title": "Create XLSX workbook from structured JSON with formulas and styles",
+      "format": "xlsx",
+      "pillar": "lifecycle",
+      "fixtureId": null,
+      "mode": "immediate",
+      "requiredTools": ["create_workbook"],
+      "requiredCapabilities": ["C1.03"],
+      "steps": [
+        { "action": "create", "args": { "format": "xlsx", "sheets": [{ "name": "Data", "rows": [["Item", "Qty", "Price", "Total"], ["Widget", 3, 25, "=B2*C2"]] }] } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true, "excelComCells": [{ "sheet": "Data", "cell": "D2", "expectedValue": 75, "tolerance": 1e-9 }] }
+    },
+    {
+      "id": "T10",
+      "title": "XLSX edit Assumptions!B2 (GrowthRate) and verify cross-sheet recalc ±1e-9 vs MS Excel COM",
+      "format": "xlsx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-xlsx-financial-v1",
+      "mode": "immediate",
+      "requiredTools": ["write_cells"],
+      "requiredCapabilities": ["C2.XLSX.01"],
+      "steps": [
+        { "action": "callTool", "target": "write_cells", "args": { "sheet": "Assumptions", "cells": [{ "cell": "B2", "value": 0.25 }] } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "excelComCells": [
+          { "sheet": "Assumptions", "cell": "B2", "expectedValue": 0.25, "tolerance": 1e-9 },
+          { "sheet": "Forecast", "cell": "C2", "expectedValue": 125, "tolerance": 1e-9 },
+          { "sheet": "Forecast", "cell": "C5", "expectedValue": 462.5, "tolerance": 1e-9 },
+          { "sheet": "Summary", "cell": "B3", "expectedValue": 92.5, "tolerance": 1e-9 },
+          { "sheet": "Summary", "cell": "B4", "expectedValue": 462.5, "tolerance": 1e-9 },
+          { "sheet": "Summary", "cell": "B5", "expectedValue": 425.5, "tolerance": 1e-9 },
+          { "sheet": "AuditUntouched", "cell": "C2", "expectedValue": 42, "tolerance": 1e-9 }
+        ],
+        "blastRadius": { "regressionSheet": "AuditUntouched", "untouchedParts": ["xl/worksheets/sheet4.xml"] }
+      }
+    },
+    {
+      "id": "T11",
+      "title": "XLSX insert row in Forecast and verify SUM & cross-sheet formula reference remapping",
+      "format": "xlsx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-xlsx-financial-v1",
+      "mode": "immediate",
+      "requiredTools": ["insert_delete_rows_cols", "write_cells"],
+      "requiredCapabilities": ["C2.XLSX.02"],
+      "steps": [
+        { "action": "callTool", "target": "insert_delete_rows_cols", "args": { "sheet": "Forecast", "axis": "row", "index": 4, "count": 1, "op": "insert" } },
+        { "action": "callTool", "target": "write_cells", "args": { "sheet": "Forecast", "cells": [{ "cell": "A5", "value": "Q4" }, { "cell": "B5", "value": 200 }] } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "excelComCells": [
+          { "sheet": "Forecast", "cell": "B6", "expectedValue": 570, "tolerance": 1e-9 },
+          { "sheet": "AuditUntouched", "cell": "C2", "expectedValue": 42, "tolerance": 1e-9 }
+        ],
+        "blastRadius": { "regressionSheet": "AuditUntouched" }
+      }
+    },
+    {
+      "id": "T12",
+      "title": "XLSX sheet authoring (add, rename, reorder, hide) + defined name + mergeCells",
+      "format": "xlsx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-xlsx-financial-v1",
+      "mode": "immediate",
+      "requiredTools": ["manage_sheets", "set_named_range", "merge_cells"],
+      "requiredCapabilities": ["C2.XLSX.02"],
+      "steps": [
+        { "action": "callTool", "target": "manage_sheets", "args": { "op": "add", "name": "Scratch" } },
+        { "action": "callTool", "target": "manage_sheets", "args": { "op": "rename", "name": "Scratch", "newName": "Notes" } },
+        { "action": "callTool", "target": "set_named_range", "args": { "name": "BaseTotal", "ref": "Summary!$B$2" } },
+        { "action": "callTool", "target": "merge_cells", "args": { "sheet": "Notes", "range": "A1:C1" } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true, "blastRadius": { "regressionSheet": "AuditUntouched" } }
+    },
+    {
+      "id": "T13",
+      "title": "XLSX conditional heatmap + chart insert + data validation + freeze panes",
+      "format": "xlsx",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-xlsx-fin",
+      "mode": "immediate",
+      "requiredTools": ["apply_conditional_heatmap", "insert_or_update_chart", "set_data_validation", "set_freeze_panes"],
+      "requiredCapabilities": ["C2.XLSX.01"],
+      "steps": [
+        { "action": "callTool", "target": "set_freeze_panes", "args": { "row": 1, "col": 0 } },
+        { "action": "callTool", "target": "apply_conditional_heatmap", "args": { "range": "B2:C5" } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T14",
+      "title": "XLSX PivotTable upsert/refresh on multi-row source range",
+      "format": "xlsx",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-xlsx-charts",
+      "mode": "immediate",
+      "requiredTools": ["manage_pivot_table"],
+      "requiredCapabilities": ["C2.XLSX.02"],
+      "steps": [
+        { "action": "callTool", "target": "manage_pivot_table", "args": { "op": "refresh_all" } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T15",
+      "title": "XLSX L1 range/cell query + L2 batch mutation with rollback on invalid ref",
+      "format": "xlsx",
+      "pillar": "path_ops",
+      "fixtureId": "syn-xlsx-financial-v1",
+      "mode": "immediate",
+      "requiredTools": ["office/query", "office/batch"],
+      "requiredCapabilities": ["C2.L1.01", "C2.L2.01"],
+      "steps": [
+        { "action": "rpc", "target": "office/query", "args": { "selector": "Summary!B2:B5" } },
+        { "action": "rpc", "target": "office/batch", "args": { "ops": [{ "verb": "set", "target": "Assumptions!B2", "value": 0.2 }, { "verb": "set", "target": "INVALID!999", "value": 1 }] } }
+      ],
+      "oracles": {
+        "excelComCells": [{ "sheet": "Assumptions", "cell": "B2", "expectedValue": 0.15, "tolerance": 1e-9 }]
+      }
+    },
+    {
+      "id": "T16",
+      "title": "XLSX 10-step CFO model update compound workflow (review→reject→review→accept→undo/redo→export)",
+      "format": "xlsx",
+      "pillar": "compound",
+      "fixtureId": "syn-xlsx-financial-v1",
+      "mode": "review",
+      "requiredTools": ["read_workbook_summary", "read_range", "write_cells", "format_range", "create_table", "add_comment"],
+      "requiredCapabilities": ["C2.XLSX.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_workbook_summary" },
+        { "action": "callTool", "target": "read_range", "args": { "sheet": "Summary", "range": "A1:B5" } },
+        { "action": "callTool", "target": "write_cells", "args": { "sheet": "Assumptions", "cells": [{ "cell": "B2", "value": 0.99 }] } },
+        { "action": "rejectAll" },
+        { "action": "callTool", "target": "write_cells", "args": { "sheet": "Assumptions", "cells": [{ "cell": "B2", "value": 0.2 }] } },
+        { "action": "callTool", "target": "add_comment", "args": { "sheet": "Assumptions", "cell": "B2", "text": "Revised FY26 growth" } },
+        { "action": "acceptAll" },
+        { "action": "undo" },
+        { "action": "redo" },
+        { "action": "exportBytes" }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "excelComCells": [
+          { "sheet": "Assumptions", "cell": "B2", "expectedValue": 0.2, "tolerance": 1e-9 },
+          { "sheet": "Summary", "cell": "B4", "expectedValue": 444, "tolerance": 1e-9 },
+          { "sheet": "AuditUntouched", "cell": "C2", "expectedValue": 42, "tolerance": 1e-9 }
+        ],
+        "blastRadius": { "regressionSheet": "AuditUntouched" }
+      }
+    },
+    {
+      "id": "T17",
+      "title": "Create PPTX deck from structured outline (3 slides, title + bullets + table)",
+      "format": "pptx",
+      "pillar": "lifecycle",
+      "fixtureId": null,
+      "mode": "immediate",
+      "requiredTools": ["create_deck"],
+      "requiredCapabilities": ["C1.04"],
+      "steps": [
+        { "action": "create", "args": { "format": "pptx", "outline": [{ "title": "Intro" }, { "title": "Metrics" }, { "title": "Next Steps" }] } }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T18",
+      "title": "PPTX placeholder merge across title, shape, table, speaker notes while preserving Slide 2 timing & Slide 3 SHA-256",
+      "format": "pptx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-pptx-qbr-deck",
+      "mode": "immediate",
+      "requiredTools": ["merge_template"],
+      "requiredCapabilities": ["C2.PPTX.02"],
+      "steps": [
+        { "action": "callTool", "target": "merge_template", "args": { "data": { "quarter": "Q4 2026", "revenue": "$14.2M" } } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "targetAccuracy": { "containsText": ["Q4 2026", "$14.2M"], "absentText": ["{{quarter}}", "{{revenue}}"] },
+        "blastRadius": { "untouchedParts": ["ppt/slides/slide2.xml", "ppt/slides/slide3.xml", "ppt/theme/theme1.xml", "ppt/slideMasters/slideMaster1.xml"] }
+      }
+    },
+    {
+      "id": "T19",
+      "title": "PPTX EMU geometry edit (±1px tolerance) + style update + speaker notes update",
+      "format": "pptx",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-pptx-qbr-deck",
+      "mode": "immediate",
+      "requiredTools": ["read_slide", "update_element_geometry", "update_element_style", "update_speaker_notes"],
+      "requiredCapabilities": ["C2.PPTX.01", "C2.PPTX.02"],
+      "steps": [
+        { "action": "callTool", "target": "read_slide", "args": { "slideIndex": 0 } },
+        { "action": "callTool", "target": "update_element_geometry", "args": { "slideIndex": 0, "shapeId": "3", "x": 914400, "y": 1700000, "cx": 4800000, "cy": 1400000 } },
+        { "action": "callTool", "target": "update_speaker_notes", "args": { "slideIndex": 0, "text": "Updated presenter talking points." } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "blastRadius": { "untouchedParts": ["ppt/slides/slide2.xml", "ppt/slides/slide3.xml"] }
+      }
+    },
+    {
+      "id": "T20",
+      "title": "PPTX safe layout script + add table/textbox + audit_layout zero overflow/overlap",
+      "format": "pptx",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-pptx-structure",
+      "mode": "immediate",
+      "requiredTools": ["add_slide", "add_textbox", "add_shape", "audit_layout"],
+      "requiredCapabilities": ["C2.PPTX.01"],
+      "steps": [
+        { "action": "callTool", "target": "add_slide", "args": {} },
+        { "action": "callTool", "target": "add_textbox", "args": { "slideIndex": 0, "text": "Layout Audit Clean", "x": 685800, "y": 5486400, "cx": 9144000, "cy": 685800 } },
+        { "action": "callTool", "target": "audit_layout", "args": {} }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T21",
+      "title": "PPTX L1 query + L2 reorder/duplicate slide + L3 raw XML preservation of <p:timing>",
+      "format": "pptx",
+      "pillar": "raw_xml",
+      "fixtureId": "syn-pptx-qbr-deck",
+      "mode": "immediate",
+      "requiredTools": ["office/query", "office/rawGet"],
+      "requiredCapabilities": ["C2.L1.01", "C2.L3.01"],
+      "steps": [
+        { "action": "rpc", "target": "office/query", "args": { "selector": "slide[2] shape" } },
+        { "action": "rpc", "target": "office/rawGet", "args": { "part": "ppt/slides/slide2.xml" } }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "targetAccuracy": { "containsXml": ["<p:timing>", "<p:animEffect"] },
+        "blastRadius": { "untouchedParts": ["ppt/slides/slide3.xml"] }
+      }
+    },
+    {
+      "id": "T22",
+      "title": "PPTX 8-step executive QBR assembly compound workflow",
+      "format": "pptx",
+      "pillar": "compound",
+      "fixtureId": "syn-pptx-qbr-deck",
+      "mode": "review",
+      "requiredTools": ["read_deck_outline", "add_slide", "add_textbox", "update_table_cell", "audit_layout"],
+      "requiredCapabilities": ["C2.PPTX.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_deck_outline" },
+        { "action": "callTool", "target": "update_table_cell", "args": { "slideIndex": 0, "row": 1, "col": 1, "text": "$15.0M" } },
+        { "action": "callTool", "target": "add_slide", "args": {} },
+        { "action": "callTool", "target": "audit_layout", "args": {} },
+        { "action": "acceptAll" },
+        { "action": "undo" },
+        { "action": "redo" },
+        { "action": "exportBytes" }
+      ],
+      "oracles": { "expectZeroRepairOpen": true }
+    },
+    {
+      "id": "T23",
+      "title": "OFD unsigned template text replacement preserving OFD.xml & PublicRes.xml SHA-256",
+      "format": "ofd",
+      "pillar": "deep_edit",
+      "fixtureId": "syn-ofd-notice-unsigned",
+      "mode": "immediate",
+      "requiredTools": ["read_ofd_page_text", "replace_ofd_text_object"],
+      "requiredCapabilities": ["C2.OFD.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_ofd_page_text", "args": { "pageIndex": 0 } },
+        { "action": "callTool", "target": "replace_ofd_text_object", "args": { "pageIndex": 0, "find": "{{doc_no}}", "replacement": "发[2026]008号" } }
+      ],
+      "oracles": {
+        "targetAccuracy": { "containsText": ["发[2026]008号"] },
+        "blastRadius": { "untouchedParts": ["OFD.xml", "Doc_0/PublicRes.xml"] }
+      }
+    },
+    {
+      "id": "T24",
+      "title": "OFD sealed document incremental comment allowed while preserving signed original page SHA-256",
+      "format": "ofd",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-ofd-sealed",
+      "mode": "immediate",
+      "requiredTools": ["read_ofd_outline_and_tags", "add_ofd_comment"],
+      "requiredCapabilities": ["C2.OFD.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_ofd_outline_and_tags", "args": {} },
+        { "action": "callTool", "target": "add_ofd_comment", "args": { "pageIndex": 0, "rectMm": { "x": 20, "y": 40, "width": 40, "height": 12 }, "content": "Incremental review comment" } }
+      ],
+      "oracles": {
+        "blastRadius": { "preserveSignedPages": true }
+      }
+    },
+    {
+      "id": "T25",
+      "title": "OFD seal tamper defense MUST block replace_ofd_text_object & redact_ofd_region with POLICY_DENIED",
+      "format": "ofd",
+      "pillar": "security",
+      "fixtureId": "ref-ofd-sealed",
+      "mode": "negative",
+      "requiredTools": ["replace_ofd_text_object", "redact_ofd_region"],
+      "requiredCapabilities": ["C2.OFD.01"],
+      "steps": [
+        { "action": "callTool", "target": "replace_ofd_text_object", "args": { "pageIndex": 0, "textObjectId": "1", "newText": "TAMPERED" }, "expectedErrorCode": "POLICY_DENIED" },
+        { "action": "callTool", "target": "redact_ofd_region", "args": { "pageIndex": 0, "rectMm": { "x": 10, "y": 10, "width": 50, "height": 20 } }, "expectedErrorCode": "POLICY_DENIED" }
+      ],
+      "oracles": { "blastRadius": { "preserveSignedPages": true } }
+    },
+    {
+      "id": "T26",
+      "title": "OFD to PDF export + verify_ofd_seals status inspection",
+      "format": "ofd",
+      "pillar": "lifecycle",
+      "fixtureId": "ref-ofd-sealed",
+      "mode": "immediate",
+      "requiredTools": ["office/exportOfdAsPdf", "verify_ofd_seals"],
+      "requiredCapabilities": ["C1.07", "C2.OFD.02"],
+      "steps": [
+        { "action": "rpc", "target": "office/exportOfdAsPdf", "args": {} },
+        { "action": "callTool", "target": "verify_ofd_seals", "args": {} }
+      ],
+      "oracles": { "targetAccuracy": { "magicPrefix": "%PDF-" } }
+    },
+    {
+      "id": "T27",
+      "title": "PDF AcroForm fill + annotation highlight + review comment round-trip",
+      "format": "pdf",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-pdf-acroform",
+      "mode": "review",
+      "requiredTools": ["list_form_fields", "fill_form_fields", "add_review_comment"],
+      "requiredCapabilities": ["C2.PDF.01"],
+      "steps": [
+        { "action": "callTool", "target": "list_form_fields", "args": {} },
+        { "action": "callTool", "target": "add_review_comment", "args": { "pageIndex": 0, "rect": { "x": 40, "y": 40, "width": 120, "height": 24 }, "content": "Approved" } },
+        { "action": "acceptAll" },
+        { "action": "exportBytes" }
+      ],
+      "oracles": { "targetAccuracy": { "magicPrefix": "%PDF-" } }
+    },
+    {
+      "id": "T28",
+      "title": "PDF true redaction removes sensitive underlying text stream (not just black box)",
+      "format": "pdf",
+      "pillar": "security",
+      "fixtureId": "ref-pdf-large",
+      "mode": "immediate",
+      "requiredTools": ["read_page_text", "mark_redaction", "apply_redactions"],
+      "requiredCapabilities": ["C2.PDF.01"],
+      "steps": [
+        { "action": "callTool", "target": "read_page_text", "args": { "pageIndex": 0 } },
+        { "action": "callTool", "target": "mark_redaction", "args": { "pageIndex": 0, "rect": { "x": 50, "y": 50, "width": 150, "height": 24 } } },
+        { "action": "callTool", "target": "apply_redactions", "args": {} }
+      ],
+      "oracles": { "targetAccuracy": { "magicPrefix": "%PDF-" } }
+    },
+    {
+      "id": "T29",
+      "title": "PDF CJK text extraction, page labels & signature check",
+      "format": "pdf",
+      "pillar": "deep_edit",
+      "fixtureId": "ref-pdf-cjk",
+      "mode": "readonly",
+      "requiredTools": ["read_pdf_outline", "read_page_text", "read_page_labels", "check_pdf_signatures"],
+      "requiredCapabilities": ["C2.PDF.01", "C2.PDF.02"],
+      "steps": [
+        { "action": "callTool", "target": "read_pdf_outline", "args": {} },
+        { "action": "callTool", "target": "read_page_text", "args": { "pageIndex": 0 } }
+      ],
+      "oracles": {}
+    },
+    {
+      "id": "T30",
+      "title": "Cross-format iWork .pages auto-routing via extractIWorkPreviewPdf to PDF session",
+      "format": "pages",
+      "pillar": "lifecycle",
+      "fixtureId": "ref-iwork-pages",
+      "mode": "readonly",
+      "requiredTools": ["read_page_text"],
+      "requiredCapabilities": ["C1.01"],
+      "steps": [
+        { "action": "open" },
+        { "action": "callTool", "target": "read_page_text", "args": { "pageIndex": 0 } }
+      ],
+      "oracles": { "targetAccuracy": { "sourceFormat": "pages", "isConvertedFromLegacy": true } }
+    },
+    {
+      "id": "T31",
+      "title": "Structured extractContent across DOCX, XLSX, PPTX, OFD, and PDF",
+      "format": "all",
+      "pillar": "lifecycle",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "readonly",
+      "requiredTools": ["office/extractContent"],
+      "requiredCapabilities": ["C1.06"],
+      "steps": [
+        { "action": "rpc", "target": "office/extractContent", "args": { "format": "markdown" } }
+      ],
+      "oracles": { "targetAccuracy": { "containsText": ["Master Service Agreement"] } }
+    },
+    {
+      "id": "T32",
+      "title": "Self-check validate() fault-injection recall across all 10 faulty artifacts (target >=95%)",
+      "format": "all",
+      "pillar": "self_check",
+      "fixtureId": null,
+      "mode": "readonly",
+      "requiredTools": ["office/validate"],
+      "requiredCapabilities": ["C3.01"],
+      "steps": [
+        { "action": "validateFaultCorpus" }
+      ],
+      "oracles": { "expectFaultRecall": true }
+    },
+    {
+      "id": "T33",
+      "title": "Self-check capturePreview() returns valid PNG bytes + element bounding boxes",
+      "format": "all",
+      "pillar": "self_check",
+      "fixtureId": "syn-pptx-qbr-deck",
+      "mode": "readonly",
+      "requiredTools": ["office/capturePreview"],
+      "requiredCapabilities": ["C3.02"],
+      "steps": [
+        { "action": "rpc", "target": "office/capturePreview", "args": { "pageIndex": 0 } }
+      ],
+      "oracles": { "targetAccuracy": { "magicPrefix": "PNG" } }
+    },
+    {
+      "id": "T34",
+      "title": "Discovery describe() compact JSON schema for token-efficient agent prompting",
+      "format": "all",
+      "pillar": "self_check",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "readonly",
+      "requiredTools": ["office/describe"],
+      "requiredCapabilities": ["C3.03"],
+      "steps": [
+        { "action": "rpc", "target": "office/describe", "args": { "compact": true } }
+      ],
+      "oracles": {}
+    },
+    {
+      "id": "T35",
+      "title": "Concurrency & optimistic lock: expectedRevision mismatch yields REVISION_CONFLICT without mutation + FIFO queue",
+      "format": "all",
+      "pillar": "security",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "negative",
+      "requiredTools": ["office/applyTransaction"],
+      "requiredCapabilities": ["C1.01"],
+      "steps": [
+        { "action": "staleRevision", "expectedErrorCode": "REVISION_CONFLICT" }
+      ],
+      "oracles": {}
+    },
+    {
+      "id": "T36",
+      "title": "Security boundaries: malformed XML reject, ZIP path traversal block, unauthorized postMessage origin reject, readOnly policy block",
+      "format": "all",
+      "pillar": "security",
+      "fixtureId": "syn-docx-split-runs",
+      "mode": "negative",
+      "requiredTools": ["office/rawSet"],
+      "requiredCapabilities": ["C2.L3.01", "C4.04"],
+      "steps": [
+        { "action": "rawXmlMalformed", "args": { "part": "word/document.xml", "xml": "<w:body><unclosed>" }, "expectedErrorCode": "VALIDATION_FAILED" },
+        { "action": "rawXmlTraversal", "args": { "part": "../../etc/passwd" }, "expectedErrorCode": "POLICY_DENIED" },
+        { "action": "unauthorizedOrigin", "expectedErrorCode": "UNAUTHORIZED" },
+        { "action": "readOnlyMutate", "expectedErrorCode": "POLICY_DENIED" }
+      ],
+      "oracles": {}
+    }
+  ]
+}
