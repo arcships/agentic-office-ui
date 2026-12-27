@@ -7,17 +7,36 @@ import {
 import type { Workbook, Worksheet } from "@arcships/duke-sheets-wasm";
 import { DOMParser as XmldomParser, Node as XmldomNode, XMLSerializer as XmldomSerializer } from "@xmldom/xmldom";
 import { columnLabel, rangeToA1 } from "../core";
+import { strToU8, unzipSync, zipSync } from "fflate";
 import {
   addWorkbookConditionalFormatRule,
   addWorkbookTable,
+  applyWorkbookDefinedNames,
+  applyWorkbookSheetOrder,
+  applyWorkbookSheetRename,
+  applyWorkbookSheetVisibility,
   createConditionalFormatRuleFromDraft,
   mergeWorkbookSheetAuthoringAssets,
   normalizeWorkbookDefinedNames,
   setWorkbookCellComment,
+  setWorkbookCellHyperlink,
   setWorkbookDataValidation,
   setWorkbookFreezePanes,
+  setWorkbookPageSetup,
+  validateWorksheetName,
   type XlsxCellCommentInput,
+  type XlsxPageSetupInput,
 } from "../authoring";
+import { insertSheetChild } from "../authoring/sheet-authoring";
+import { applyWorkbookRowColShift } from "./structure-shift";
+import {
+  getChildElements,
+  getLocalElements,
+  parseWorkbookSheets,
+  parseXml,
+  readArchiveText,
+  serializeXml,
+} from "../images";
 import {
   changeWorkbookChartType,
   insertWorkbookChart,
@@ -125,6 +144,12 @@ export interface XlsxAgentRecalculateResult {
  * Seam between the framework-neutral XLSX Agent session engine and either a
  * Vue `XlsxViewerController` adapter or an in-memory headless `Workbook` driver.
  */
+export interface XlsxBlastRadiusTrackingState {
+  touchedWorkbookSheetIndexes: number[];
+  stylesTouched: boolean;
+  structureChanged: boolean;
+}
+
 export interface XlsxAgentDriver {
   getWorkbook(): Workbook | null;
   getImageAssets(): WorkbookImageAssets | null;
@@ -159,6 +184,13 @@ export interface XlsxAgentDriver {
   setDataValidation?(range: XlsxCellRange, input: XlsxDataValidationInput | null): boolean;
   setFreezePanes?(freeze: XlsxFreezePanes | null): boolean;
   setCellComment?(cell: XlsxCellAddress, input: XlsxCellCommentInput | null): boolean;
+  markSheetTouched?(workbookSheetIndex: number): void;
+  markStylesTouched?(): void;
+  markStructureChanged?(): void;
+  snapshotTrackingState?(): XlsxBlastRadiusTrackingState;
+  restoreTrackingState?(state: XlsxBlastRadiusTrackingState): void;
+  captureFormulaCalcValues?(): Map<number, Map<string, string>>;
+  markSheetsWithChangedFormulas?(before: Map<number, Map<string, string>>): void;
   canControllerUndo?(): boolean;
   canControllerRedo?(): boolean;
   controllerUndo?(): boolean | void;
@@ -210,12 +242,14 @@ type CellRollbackRecord = {
   snapshots: XlsxAgentCellMutationSnapshot[];
   styleOnly: boolean;
   recalculate: boolean;
+  beforeTracking?: XlsxBlastRadiusTrackingState;
 };
 
 type BytesRollbackRecord = {
   kind: "bytes";
   sheetIndex: number;
   beforeBytes: Uint8Array;
+  beforeTracking?: XlsxBlastRadiusTrackingState;
 };
 
 type PendingProposalRecord = {
@@ -231,6 +265,8 @@ type AtomicUndoEntry =
       beforeBytes: Uint8Array;
       afterBytes: Uint8Array;
       activeSheetIndex: number;
+      beforeTracking?: XlsxBlastRadiusTrackingState;
+      afterTracking?: XlsxBlastRadiusTrackingState;
     }
   | {
       kind: "cells";
@@ -240,6 +276,8 @@ type AtomicUndoEntry =
       after: XlsxAgentCellMutationSnapshot[];
       styleOnly: boolean;
       recalculate: boolean;
+      beforeTracking?: XlsxBlastRadiusTrackingState;
+      afterTracking?: XlsxBlastRadiusTrackingState;
     };
 
 type UndoEntry =
@@ -996,6 +1034,8 @@ export function createXlsxAgentSessionFromDriver(
         const uniqueCells = Array.from(
           new Map(writes.map((w) => [`${w.cell.row}:${w.cell.col}`, w.cell])).values(),
         );
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeFormulaCalc = driver.captureFormulaCalcValues?.();
         const before = captureCellSnapshots(target.sheet.workbookSheetIndex, uniqueCells);
 
         withWorksheet(target.sheet.workbookSheetIndex, (ws) => {
@@ -1021,7 +1061,12 @@ export function createXlsxAgentSessionFromDriver(
 
         const calcOutcome = driver.recalculateInPlace();
         const recalculated = calcOutcome.calculated;
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        if (beforeFormulaCalc) {
+          driver.markSheetsWithChangedFormulas?.(beforeFormulaCalc);
+        }
         driver.refreshWorkbookState();
+        const afterTracking = driver.snapshotTrackingState?.();
 
         const after = captureCellSnapshots(target.sheet.workbookSheetIndex, uniqueCells);
         const diffs = computeXlsxCellDiffs(before.full, after.full);
@@ -1064,6 +1109,7 @@ export function createXlsxAgentSessionFromDriver(
                 snapshots: before.rollback,
                 styleOnly: false,
                 recalculate: true,
+                beforeTracking,
               }
             : null,
           undoEntry: {
@@ -1074,6 +1120,8 @@ export function createXlsxAgentSessionFromDriver(
             after: after.rollback,
             styleOnly: false,
             recalculate: true,
+            beforeTracking,
+            afterTracking,
           },
         };
       }
@@ -1091,13 +1139,17 @@ export function createXlsxAgentSessionFromDriver(
         if (Object.keys(styleInput).length === 0) {
           return { error: "format_range requires at least one style property." };
         }
+        const beforeTracking = driver.snapshotTrackingState?.();
         const cells = expandRangeCells(normRange.range, DEFAULT_WRITE_MAX_CELLS);
         const before = captureCellSnapshots(target.sheet.workbookSheetIndex, cells);
 
         withWorksheet(target.sheet.workbookSheetIndex, (ws) => {
           ws.setRangeStyle(normRange.a1, styleInput);
         });
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.markStylesTouched?.();
         driver.refreshWorkbookState();
+        const afterTracking = driver.snapshotTrackingState?.();
         const after = captureCellSnapshots(target.sheet.workbookSheetIndex, cells);
         const styleSummary = Object.keys(styleInput).join(", ");
 
@@ -1132,6 +1184,7 @@ export function createXlsxAgentSessionFromDriver(
                 snapshots: before.rollback,
                 styleOnly: true,
                 recalculate: false,
+                beforeTracking,
               }
             : null,
           undoEntry: {
@@ -1142,6 +1195,8 @@ export function createXlsxAgentSessionFromDriver(
             after: after.rollback,
             styleOnly: true,
             recalculate: false,
+            beforeTracking,
+            afterTracking,
           },
         };
       }
@@ -1155,6 +1210,7 @@ export function createXlsxAgentSessionFromDriver(
         if (!target) {
           return { error: "Target worksheet not found." };
         }
+        const beforeTracking = driver.snapshotTrackingState?.();
         const beforeBytes = captureSavedBytes();
         const kind = (args.kind ?? "colorScale") as XlsxConditionalFormatDraft["kind"];
         const draft: XlsxConditionalFormatDraft = {
@@ -1176,6 +1232,9 @@ export function createXlsxAgentSessionFromDriver(
         if (!ok) {
           return { error: "Failed to apply conditional formatting rule (sheet may be read-only or worker-backed)." };
         }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.markStylesTouched?.();
+        const afterTracking = driver.snapshotTrackingState?.();
         const afterBytes = captureSavedBytes();
 
         return {
@@ -1202,10 +1261,10 @@ export function createXlsxAgentSessionFromDriver(
             a1: normRange.a1,
           },
           rollback: mode === "review" && beforeBytes
-            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes }
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
             : null,
           undoEntry: beforeBytes && afterBytes
-            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex }
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
             : null,
         };
       }
@@ -1325,6 +1384,7 @@ export function createXlsxAgentSessionFromDriver(
         if (!inserted) {
           return { error: "Failed to insert chart (ensure a valid data range and editable main-thread workbook)." };
         }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
         const afterBytes = captureSavedBytes();
 
         return {
@@ -1385,6 +1445,7 @@ export function createXlsxAgentSessionFromDriver(
         if (!table) {
           return { error: "Failed to create table." };
         }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
         const afterBytes = captureSavedBytes();
 
         return {
@@ -1481,6 +1542,7 @@ export function createXlsxAgentSessionFromDriver(
         if (!ok) {
           return { error: "Failed to apply data validation rule." };
         }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
         const afterBytes = captureSavedBytes();
 
         return {
@@ -1537,6 +1599,7 @@ export function createXlsxAgentSessionFromDriver(
             return { error: "Failed to update freeze panes." };
           }
         }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
         const afterBytes = captureSavedBytes();
 
         return {
@@ -1578,6 +1641,7 @@ export function createXlsxAgentSessionFromDriver(
         if (!target) {
           return { error: "Target worksheet not found." };
         }
+        const beforeTracking = driver.snapshotTrackingState?.();
         const beforeBytes = captureSavedBytes();
         const prevComment = target.sheet.comments?.find(
           (c) => c.cell.row === normCell.cell.row && c.cell.col === normCell.cell.col,
@@ -1595,6 +1659,8 @@ export function createXlsxAgentSessionFromDriver(
         if (!ok) {
           return { error: input ? "Failed to add comment." : "No existing comment to remove." };
         }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        const afterTracking = driver.snapshotTrackingState?.();
         const afterBytes = captureSavedBytes();
         const range: XlsxCellRange = { start: normCell.cell, end: normCell.cell };
 
@@ -1626,10 +1692,10 @@ export function createXlsxAgentSessionFromDriver(
             commentText: input?.text,
           },
           rollback: mode === "review" && beforeBytes
-            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes }
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
             : null,
           undoEntry: beforeBytes && afterBytes
-            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex }
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
             : null,
         };
       }
@@ -1681,6 +1747,7 @@ export function createXlsxAgentSessionFromDriver(
           ws.setFormula(normCell.a1, formula);
         });
         driver.recalculateInPlace();
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
         driver.refreshWorkbookState();
         const afterBytes = captureSavedBytes();
         const range: XlsxCellRange = { start: normCell.cell, end: normCell.cell };
@@ -1723,6 +1790,1089 @@ export function createXlsxAgentSessionFromDriver(
         };
       }
 
+      case "manage_sheets": {
+        const workbook = getWorkbook();
+        if (!workbook) {
+          return { error: "No workbook is currently loaded." };
+        }
+        const op = String(args.op ?? "");
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        const currentSheet = resolveTargetSheet({})?.sheet ?? driver.getSheets()[0]!;
+
+        const findSheetIndexAll = (nameArg?: string, indexArg?: unknown): number => {
+          if (typeof indexArg === "number" && Number.isInteger(indexArg)) {
+            if (indexArg >= 0 && indexArg < workbook.sheetCount) return indexArg;
+            return -1;
+          }
+          if (typeof nameArg === "string" && nameArg.trim()) {
+            const lower = nameArg.trim().toLowerCase();
+            return workbook.sheetNames.findIndex((n) => n.toLowerCase() === lower);
+          }
+          return currentSheet?.workbookSheetIndex ?? 0;
+        };
+
+        if (op === "add") {
+          const existingNames = [...workbook.sheetNames];
+          let targetName = typeof args.name === "string" ? args.name.trim() : "";
+          if (!targetName) {
+            let n = existingNames.length + 1;
+            while (existingNames.some((e) => e.toLowerCase() === `sheet${n}`)) n += 1;
+            targetName = `Sheet${n}`;
+          }
+          const issue = validateWorksheetName(targetName, existingNames);
+          if (issue) {
+            return { error: `Invalid sheet name "${targetName}": ${issue}` };
+          }
+          const newIndex = workbook.addSheet(targetName);
+          driver.markStructureChanged?.();
+          const saved = captureSavedBytes();
+          if (saved) {
+            driver.restoreWorkbookFromBytes(saved, { activeSheetIndex: driver.getActiveSheetIndex() });
+          } else {
+            driver.refreshWorkbookState();
+          }
+          const addedSheet = driver.getSheets().find((s) => s.name === targetName) ?? currentSheet;
+          const afterTracking = driver.snapshotTrackingState?.();
+          return {
+            result: {
+              tool: "manage_sheets",
+              ok: true,
+              data: { op, name: targetName, sheetIndex: newIndex, sheetCount: getWorkbook()?.sheetCount ?? 0 },
+            },
+            summary: `Add worksheet "${targetName}"`,
+            targetSheet: addedSheet,
+            beforePreview: `${existingNames.length} sheet(s)`,
+            afterPreview: `${existingNames.length + 1} sheet(s) (+ "${targetName}")`,
+            metadata: {
+              tool: "manage_sheets",
+              sheetIndex: addedSheet.workbookSheetIndex,
+              sheetName: addedSheet.name,
+            },
+            rollback: mode === "review" && beforeBytes
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: beforeBytes && saved
+              ? { kind: "bytes", beforeBytes, afterBytes: saved, activeSheetIndex: driver.getActiveSheetIndex(), beforeTracking, afterTracking }
+              : null,
+          };
+        }
+
+        if (op === "remove") {
+          if (workbook.sheetCount <= 1) {
+            return { error: "Cannot remove the only worksheet in the workbook." };
+          }
+          const idx = findSheetIndexAll(
+            typeof args.name === "string" ? args.name : undefined,
+            args.sheetIndex,
+          );
+          if (idx < 0 || idx >= workbook.sheetCount) {
+            return { error: "Target worksheet not found." };
+          }
+          const removedName = workbook.sheetNames[idx] ?? `Sheet${idx + 1}`;
+          workbook.removeSheet(idx);
+          driver.markStructureChanged?.();
+          const saved = captureSavedBytes();
+          if (saved) {
+            driver.restoreWorkbookFromBytes(saved, { activeSheetIndex: Math.max(0, Math.min(driver.getActiveSheetIndex(), driver.getSheets().length - 1)) });
+          } else {
+            driver.refreshWorkbookState();
+          }
+          const afterTracking = driver.snapshotTrackingState?.();
+          const fallbackSheet = driver.getSheets()[0] ?? currentSheet;
+          return {
+            result: {
+              tool: "manage_sheets",
+              ok: true,
+              data: { op, name: removedName, sheetIndex: idx, sheetCount: getWorkbook()?.sheetCount ?? 0 },
+            },
+            summary: `Remove worksheet "${removedName}"`,
+            targetSheet: fallbackSheet,
+            beforePreview: `sheet "${removedName}" present`,
+            afterPreview: `sheet "${removedName}" removed`,
+            metadata: {
+              tool: "manage_sheets",
+              sheetIndex: fallbackSheet.workbookSheetIndex,
+              sheetName: fallbackSheet.name,
+            },
+            rollback: mode === "review" && beforeBytes
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: beforeBytes && saved
+              ? { kind: "bytes", beforeBytes, afterBytes: saved, activeSheetIndex: driver.getActiveSheetIndex(), beforeTracking, afterTracking }
+              : null,
+          };
+        }
+
+        if (op === "rename") {
+          const idx = findSheetIndexAll(
+            typeof args.name === "string" ? args.name : undefined,
+            args.sheetIndex,
+          );
+          if (idx < 0 || idx >= workbook.sheetCount) {
+            return { error: "Target worksheet not found." };
+          }
+          const oldName = workbook.sheetNames[idx]!;
+          const newName = typeof args.newName === "string" ? args.newName.trim() : "";
+          const otherNames = workbook.sheetNames.filter((_, i) => i !== idx);
+          const issue = validateWorksheetName(newName, otherNames);
+          if (issue) {
+            return { error: `Invalid new sheet name "${newName}": ${issue}` };
+          }
+          if (!beforeBytes) {
+            return { error: "Unable to snapshot workbook bytes for rename." };
+          }
+          const renamed = applyWorkbookSheetRename(beforeBytes, idx, newName);
+          if (!renamed) {
+            return { error: `Failed to rename worksheet "${oldName}" to "${newName}".` };
+          }
+          driver.markStructureChanged?.();
+          if (!driver.restoreWorkbookFromBytes(renamed, { activeSheetIndex: driver.getActiveSheetIndex() })) {
+            return { error: "Failed to reload workbook after rename." };
+          }
+          const afterTracking = driver.snapshotTrackingState?.();
+          const renamedSheet = driver.getSheets().find((s) => s.name === newName) ?? currentSheet;
+          return {
+            result: {
+              tool: "manage_sheets",
+              ok: true,
+              data: { op, oldName, newName, sheetIndex: idx },
+            },
+            summary: `Rename worksheet "${oldName}" to "${newName}"`,
+            targetSheet: renamedSheet,
+            beforePreview: oldName,
+            afterPreview: newName,
+            metadata: {
+              tool: "manage_sheets",
+              sheetIndex: renamedSheet.workbookSheetIndex,
+              sheetName: renamedSheet.name,
+            },
+            rollback: mode === "review"
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: {
+              kind: "bytes",
+              beforeBytes,
+              afterBytes: renamed,
+              activeSheetIndex: driver.getActiveSheetIndex(),
+              beforeTracking,
+              afterTracking,
+            },
+          };
+        }
+
+        if (op === "reorder") {
+          const fromIdx = findSheetIndexAll(
+            typeof args.name === "string" ? args.name : undefined,
+            args.sheetIndex,
+          );
+          const total = workbook.totalSheetCount || workbook.sheetCount;
+          const toIdx = typeof args.toIndex === "number" && Number.isInteger(args.toIndex)
+            ? args.toIndex
+            : -1;
+          if (fromIdx < 0 || fromIdx >= total || toIdx < 0 || toIdx >= total) {
+            return { error: `Invalid reorder indexes (from=${fromIdx}, to=${toIdx}, total=${total}).` };
+          }
+          if (!beforeBytes) {
+            return { error: "Unable to snapshot workbook bytes for reorder." };
+          }
+          const order = Array.from({ length: total }, (_, i) => i);
+          const [moved] = order.splice(fromIdx, 1);
+          order.splice(toIdx, 0, moved!);
+          const reordered = applyWorkbookSheetOrder(beforeBytes, order);
+          if (!reordered) {
+            return { error: "Failed to reorder worksheets." };
+          }
+          driver.markStructureChanged?.();
+          if (!driver.restoreWorkbookFromBytes(reordered, { activeSheetIndex: toIdx })) {
+            return { error: "Failed to reload workbook after reorder." };
+          }
+          const afterTracking = driver.snapshotTrackingState?.();
+          const movedSheet = driver.getSheets()[toIdx] ?? driver.getSheets()[0] ?? currentSheet;
+          return {
+            result: {
+              tool: "manage_sheets",
+              ok: true,
+              data: { op, fromIndex: fromIdx, toIndex: toIdx, order },
+            },
+            summary: `Reorder worksheet from index ${fromIdx} to ${toIdx}`,
+            targetSheet: movedSheet,
+            beforePreview: `index ${fromIdx}`,
+            afterPreview: `index ${toIdx}`,
+            metadata: {
+              tool: "manage_sheets",
+              sheetIndex: movedSheet.workbookSheetIndex,
+              sheetName: movedSheet.name,
+            },
+            rollback: mode === "review"
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: {
+              kind: "bytes",
+              beforeBytes,
+              afterBytes: reordered,
+              activeSheetIndex: toIdx,
+              beforeTracking,
+              afterTracking,
+            },
+          };
+        }
+
+        if (op === "set_visibility") {
+          const idx = findSheetIndexAll(
+            typeof args.name === "string" ? args.name : undefined,
+            args.sheetIndex,
+          );
+          if (idx < 0 || idx >= workbook.sheetCount) {
+            return { error: "Target worksheet not found." };
+          }
+          const targetName = workbook.sheetNames[idx]!;
+          const visibility = normalizeVisibility(args.visibility);
+          if (visibility !== "visible") {
+            let visibleCount = 0;
+            for (let i = 0; i < workbook.sheetCount; i += 1) {
+              const ws = workbook.getSheet(i);
+              try {
+                if (normalizeVisibility(ws.visibility) === "visible") visibleCount += 1;
+              } finally {
+                ws.free();
+              }
+            }
+            const targetWs = workbook.getSheet(idx);
+            let isTargetVisible = false;
+            try {
+              isTargetVisible = normalizeVisibility(targetWs.visibility) === "visible";
+            } finally {
+              targetWs.free();
+            }
+            if (isTargetVisible && visibleCount <= 1) {
+              return { error: "Cannot hide the last visible worksheet." };
+            }
+          }
+          if (!beforeBytes) {
+            return { error: "Unable to snapshot workbook bytes for visibility change." };
+          }
+          const updated = applyWorkbookSheetVisibility(beforeBytes, targetName, visibility);
+          if (!updated) {
+            return { error: `Failed to set visibility "${visibility}" on "${targetName}".` };
+          }
+          driver.markStructureChanged?.();
+          if (!driver.restoreWorkbookFromBytes(updated, { activeSheetIndex: driver.getActiveSheetIndex() })) {
+            return { error: "Failed to reload workbook after visibility change." };
+          }
+          const afterTracking = driver.snapshotTrackingState?.();
+          return {
+            result: {
+              tool: "manage_sheets",
+              ok: true,
+              data: { op, name: targetName, visibility },
+            },
+            summary: `Set visibility of "${targetName}" to ${visibility}`,
+            targetSheet: currentSheet,
+            beforePreview: `sheet "${targetName}"`,
+            afterPreview: `sheet "${targetName}" (${visibility})`,
+            metadata: {
+              tool: "manage_sheets",
+              sheetIndex: idx,
+              sheetName: targetName,
+            },
+            rollback: mode === "review"
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: {
+              kind: "bytes",
+              beforeBytes,
+              afterBytes: updated,
+              activeSheetIndex: driver.getActiveSheetIndex(),
+              beforeTracking,
+              afterTracking,
+            },
+          };
+        }
+
+        return { error: `Unsupported manage_sheets op: "${op}"` };
+      }
+
+      case "insert_delete_rows_cols": {
+        const target = resolveTargetSheet(args);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const axis = args.axis === "col" ? "column" : args.axis === "row" ? "row" : null;
+        const kind = args.op === "insert" || args.op === "delete" ? args.op : null;
+        const index = typeof args.index === "number" && Number.isInteger(args.index) && args.index >= 0
+          ? args.index
+          : -1;
+        const count = typeof args.count === "number" && Number.isInteger(args.count) && args.count >= 1
+          ? args.count
+          : 1;
+        if (!axis || !kind || index < 0) {
+          return { error: "insert_delete_rows_cols requires valid axis ('row'|'col'), op ('insert'|'delete'), and non-negative integer index." };
+        }
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        if (!beforeBytes) {
+          return { error: "Unable to snapshot workbook bytes for row/column shift." };
+        }
+        const shifted = applyWorkbookRowColShift(beforeBytes, target.sheet.workbookSheetIndex, {
+          axis,
+          kind,
+          index,
+          count,
+        });
+        if (!shifted) {
+          return { error: `Failed to ${kind} ${count} ${axis}(s) at index ${index} on "${target.sheet.name}".` };
+        }
+        driver.markStructureChanged?.();
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        if (!driver.restoreWorkbookFromBytes(shifted, { activeSheetIndex: target.visibleIndex })) {
+          return { error: "Failed to reload workbook after row/column shift." };
+        }
+        driver.recalculateInPlace();
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.refreshWorkbookState();
+        const afterBytes = captureSavedBytes() ?? shifted;
+        const afterTracking = driver.snapshotTrackingState?.();
+        return {
+          result: {
+            tool: "insert_delete_rows_cols",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              axis: args.axis,
+              op: kind,
+              index,
+              count,
+            },
+          },
+          summary: `${kind === "insert" ? "Insert" : "Delete"} ${count} ${axis}(s) at ${index} on ${target.sheet.name}`,
+          targetSheet: target.sheet,
+          beforePreview: `${axis} index ${index}`,
+          afterPreview: `${kind} ${count} ${axis}(s) at ${index}`,
+          metadata: {
+            tool: "insert_delete_rows_cols",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+          },
+          rollback: mode === "review"
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: {
+            kind: "bytes",
+            beforeBytes,
+            afterBytes,
+            activeSheetIndex: target.visibleIndex,
+            beforeTracking,
+            afterTracking,
+          },
+        };
+      }
+
+      case "merge_cells": {
+        const normRange = normalizeXlsxAgentRange(String(args.range ?? ""));
+        if (!normRange) {
+          return { error: `Invalid range reference: "${String(args.range ?? "")}"` };
+        }
+        const target = resolveTargetSheet(args, normRange.sheetName);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const unmerge = args.unmerge === true;
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        withWorksheet(target.sheet.workbookSheetIndex, (ws) => {
+          if (unmerge) {
+            ws.unmergeCells(normRange.a1);
+          } else {
+            ws.mergeCells(normRange.a1);
+          }
+        });
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.refreshWorkbookState();
+        const afterBytes = captureSavedBytes();
+        const afterTracking = driver.snapshotTrackingState?.();
+        return {
+          result: {
+            tool: "merge_cells",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              range: normRange.a1,
+              unmerge,
+            },
+          },
+          summary: `${unmerge ? "Unmerge" : "Merge"} ${target.sheet.name}!${normRange.a1}`,
+          targetSheet: target.sheet,
+          targetRange: normRange.range,
+          beforePreview: `${normRange.a1}: ${unmerge ? "merged" : "unmerged"}`,
+          afterPreview: `${normRange.a1}: ${unmerge ? "unmerged" : "merged"}`,
+          metadata: {
+            tool: "merge_cells",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+            range: normRange.range,
+            a1: normRange.a1,
+          },
+          rollback: mode === "review" && beforeBytes
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: beforeBytes && afterBytes
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
+            : null,
+        };
+      }
+
+      case "set_named_range": {
+        const name = typeof args.name === "string" ? args.name.trim() : "";
+        if (!name) {
+          return { error: "Parameter 'name' must be a non-empty string." };
+        }
+        const remove = args.remove === true;
+        const ref = typeof args.ref === "string" ? args.ref.trim().replace(/^=/, "") : "";
+        if (!remove && !ref) {
+          return { error: "Parameter 'ref' is required unless remove=true." };
+        }
+        const localSheetId = typeof args.localSheetId === "number" && Number.isInteger(args.localSheetId) && args.localSheetId >= 0
+          ? args.localSheetId
+          : undefined;
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        if (!beforeBytes) {
+          return { error: "Unable to snapshot workbook bytes for defined name update." };
+        }
+        const existing = normalizeWorkbookDefinedNames(getWorkbook()?.namedRanges ?? []);
+        const filtered = existing.filter(
+          (entry) => !(
+            entry.name.toLowerCase() === name.toLowerCase()
+            && entry.sheetIndex === localSheetId
+          ),
+        );
+        const nextNames = remove
+          ? filtered
+          : [...filtered, { name, refersTo: ref, sheetIndex: localSheetId }];
+        const updated = applyWorkbookDefinedNames(beforeBytes, nextNames);
+        if (!driver.restoreWorkbookFromBytes(updated, { activeSheetIndex: driver.getActiveSheetIndex() })) {
+          return { error: "Failed to reload workbook after defined name update." };
+        }
+        driver.refreshWorkbookState();
+        const afterTracking = driver.snapshotTrackingState?.();
+        const currentSheet = resolveTargetSheet({})?.sheet ?? driver.getSheets()[0]!;
+        return {
+          result: {
+            tool: "set_named_range",
+            ok: true,
+            data: { name, ref: remove ? null : ref, removed: remove, localSheetId: localSheetId ?? null },
+          },
+          summary: remove ? `Remove defined name "${name}"` : `Set defined name "${name}" = ${ref}`,
+          targetSheet: currentSheet,
+          beforePreview: name,
+          afterPreview: remove ? "(removed)" : `${name} = ${ref}`,
+          metadata: {
+            tool: "set_named_range",
+            sheetIndex: currentSheet.workbookSheetIndex,
+            sheetName: currentSheet.name,
+          },
+          rollback: mode === "review"
+            ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+            : null,
+          undoEntry: {
+            kind: "bytes",
+            beforeBytes,
+            afterBytes: updated,
+            activeSheetIndex: driver.getActiveSheetIndex(),
+            beforeTracking,
+            afterTracking,
+          },
+        };
+      }
+
+      case "manage_pivot_table": {
+        const workbook = getWorkbook();
+        if (!workbook) {
+          return { error: "No workbook is currently loaded." };
+        }
+        const op = String(args.op ?? "");
+        const currentSheet = resolveTargetSheet(args)?.sheet ?? driver.getSheets()[0]!;
+        const pivotList = Array.isArray(workbook.pivotTables) ? workbook.pivotTables : [];
+
+        if (op === "list") {
+          return {
+            result: {
+              tool: "manage_pivot_table",
+              ok: true,
+              data: { op, count: pivotList.length, pivotTables: pivotList },
+            },
+            summary: `List ${pivotList.length} pivot table(s)`,
+            targetSheet: currentSheet,
+            metadata: {
+              tool: "manage_pivot_table",
+              sheetIndex: currentSheet.workbookSheetIndex,
+              sheetName: currentSheet.name,
+            },
+            rollback: null,
+            undoEntry: null,
+          };
+        }
+
+        if (op === "refresh_all") {
+          const beforeTracking = driver.snapshotTrackingState?.();
+          const beforeBytes = captureSavedBytes();
+          let refreshedCount = 0;
+          const errors: string[] = [];
+          for (const pt of pivotList) {
+            const ptId = typeof (pt as { id?: unknown; name?: unknown }).id === "string"
+              ? (pt as { id: string }).id
+              : typeof (pt as { name?: unknown }).name === "string"
+                ? (pt as { name: string }).name
+                : "";
+            if (!ptId) continue;
+            try {
+              workbook.refreshPivotTable(ptId);
+              refreshedCount += 1;
+            } catch (err) {
+              errors.push(err instanceof Error ? err.message : String(err));
+            }
+          }
+          if (refreshedCount > 0) {
+            driver.recalculateInPlace();
+          }
+          driver.refreshWorkbookState();
+          const afterBytes = captureSavedBytes();
+          const afterTracking = driver.snapshotTrackingState?.();
+          return {
+            result: {
+              tool: "manage_pivot_table",
+              ok: true,
+              data: {
+                op,
+                pivotCount: pivotList.length,
+                refreshedCount,
+                ...(errors.length > 0 ? { warnings: errors } : {}),
+              },
+            },
+            summary: `Refresh ${refreshedCount} pivot table(s)`,
+            targetSheet: currentSheet,
+            beforePreview: `${pivotList.length} pivot table(s)`,
+            afterPreview: `${refreshedCount} refreshed`,
+            metadata: {
+              tool: "manage_pivot_table",
+              sheetIndex: currentSheet.workbookSheetIndex,
+              sheetName: currentSheet.name,
+            },
+            rollback: mode === "review" && beforeBytes && refreshedCount > 0
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: beforeBytes && afterBytes && refreshedCount > 0
+              ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: driver.getActiveSheetIndex(), beforeTracking, afterTracking }
+              : null,
+          };
+        }
+
+        if (op === "create") {
+          const sourceRange = typeof args.sourceRange === "string" ? args.sourceRange.trim() : "";
+          const destCell = typeof args.destCell === "string" ? args.destCell.trim() : "";
+          if (!sourceRange || !destCell) {
+            return { error: "manage_pivot_table op='create' requires 'sourceRange' and 'destCell'." };
+          }
+          const beforeTracking = driver.snapshotTrackingState?.();
+          const beforeBytes = captureSavedBytes();
+          const ptName = typeof args.name === "string" && args.name.trim()
+            ? args.name.trim()
+            : `PivotTable${pivotList.length + 1}`;
+          try {
+            workbook.upsertPivotTable({
+              name: ptName,
+              sourceRange,
+              targetSheet: currentSheet.name,
+              targetCell: destCell,
+            });
+          } catch (err) {
+            return { error: `Failed to create pivot table: ${err instanceof Error ? err.message : String(err)}` };
+          }
+          driver.markSheetTouched?.(currentSheet.workbookSheetIndex);
+          driver.refreshWorkbookState();
+          const afterBytes = captureSavedBytes();
+          const afterTracking = driver.snapshotTrackingState?.();
+          return {
+            result: {
+              tool: "manage_pivot_table",
+              ok: true,
+              data: { op, name: ptName, sourceRange, destCell, sheet: currentSheet.name },
+            },
+            summary: `Create pivot table "${ptName}" at ${currentSheet.name}!${destCell}`,
+            targetSheet: currentSheet,
+            metadata: {
+              tool: "manage_pivot_table",
+              sheetIndex: currentSheet.workbookSheetIndex,
+              sheetName: currentSheet.name,
+            },
+            rollback: mode === "review" && beforeBytes
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: beforeBytes && afterBytes
+              ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: driver.getActiveSheetIndex(), beforeTracking, afterTracking }
+              : null,
+          };
+        }
+
+        if (op === "delete") {
+          const ptName = typeof args.name === "string" ? args.name.trim() : "";
+          if (!ptName) {
+            return { error: "manage_pivot_table op='delete' requires 'name'." };
+          }
+          const beforeTracking = driver.snapshotTrackingState?.();
+          const beforeBytes = captureSavedBytes();
+          const removed = workbook.removePivotTable(ptName);
+          if (!removed) {
+            return { error: `Pivot table "${ptName}" not found.` };
+          }
+          driver.markSheetTouched?.(currentSheet.workbookSheetIndex);
+          driver.refreshWorkbookState();
+          const afterBytes = captureSavedBytes();
+          const afterTracking = driver.snapshotTrackingState?.();
+          return {
+            result: {
+              tool: "manage_pivot_table",
+              ok: true,
+              data: { op, name: ptName, removed: true },
+            },
+            summary: `Delete pivot table "${ptName}"`,
+            targetSheet: currentSheet,
+            metadata: {
+              tool: "manage_pivot_table",
+              sheetIndex: currentSheet.workbookSheetIndex,
+              sheetName: currentSheet.name,
+            },
+            rollback: mode === "review" && beforeBytes
+              ? { kind: "bytes", sheetIndex: driver.getActiveSheetIndex(), beforeBytes, beforeTracking }
+              : null,
+            undoEntry: beforeBytes && afterBytes
+              ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: driver.getActiveSheetIndex(), beforeTracking, afterTracking }
+              : null,
+          };
+        }
+
+        return { error: `Unsupported manage_pivot_table op: "${op}"` };
+      }
+
+      case "set_hyperlink": {
+        const normCell = normalizeXlsxAgentCell(String(args.cell ?? ""));
+        if (!normCell) {
+          return { error: `Invalid cell reference: "${String(args.cell ?? "")}"` };
+        }
+        const target = resolveTargetSheet(args, normCell.sheetName);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const imageAssets = driver.getImageAssets();
+        if (!imageAssets?.archive) {
+          return { error: "Workbook archive assets are unavailable for set_hyperlink." };
+        }
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        const targetUrl = String(args.target ?? "").trim();
+        const tooltip = typeof args.tooltip === "string" ? args.tooltip.trim() : undefined;
+        const hyperlinks = setWorkbookCellHyperlink(
+          imageAssets,
+          target.sheet.workbookSheetIndex,
+          normCell.cell,
+          targetUrl ? { target: targetUrl, tooltip } : null,
+        );
+        if (!hyperlinks) {
+          return { error: "Failed to update hyperlink." };
+        }
+        const sheetState = imageAssets.sheetStatesByWorkbookSheetIndex[target.sheet.workbookSheetIndex];
+        if (sheetState) {
+          imageAssets.sheetStatesByWorkbookSheetIndex[target.sheet.workbookSheetIndex] = {
+            ...sheetState,
+            hyperlinks,
+          };
+        }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.refreshWorkbookState();
+        const afterBytes = captureSavedBytes();
+        const afterTracking = driver.snapshotTrackingState?.();
+        const range: XlsxCellRange = { start: normCell.cell, end: normCell.cell };
+        return {
+          result: {
+            tool: "set_hyperlink",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              cell: normCell.a1,
+              target: targetUrl || null,
+              tooltip: tooltip ?? null,
+            },
+          },
+          summary: targetUrl
+            ? `Set hyperlink on ${target.sheet.name}!${normCell.a1} -> ${targetUrl}`
+            : `Remove hyperlink on ${target.sheet.name}!${normCell.a1}`,
+          targetSheet: target.sheet,
+          targetRange: range,
+          beforePreview: `${normCell.a1}`,
+          afterPreview: targetUrl || "(removed)",
+          metadata: {
+            tool: "set_hyperlink",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+            range,
+            a1: normCell.a1,
+          },
+          rollback: mode === "review" && beforeBytes
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: beforeBytes && afterBytes
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
+            : null,
+        };
+      }
+
+      case "set_auto_filter": {
+        const clear = args.clear === true;
+        const rawRange = typeof args.range === "string" ? args.range.trim() : "";
+        const normRange = rawRange ? normalizeXlsxAgentRange(rawRange) : null;
+        if (!clear && !normRange) {
+          return { error: "set_auto_filter requires a valid 'range' unless clear=true." };
+        }
+        const target = resolveTargetSheet(args, normRange?.sheetName);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        if (!beforeBytes) {
+          return { error: "Unable to snapshot workbook bytes for auto-filter update." };
+        }
+        const archive = unzipSync(beforeBytes);
+        const wsSheets = parseWorkbookSheets(archive).filter((s) => s.kind === "worksheet");
+        const wsMeta = wsSheets[target.sheet.workbookSheetIndex];
+        if (!wsMeta) {
+          return { error: "Target worksheet part not found in archive." };
+        }
+        const xml = readArchiveText(archive, wsMeta.path);
+        const doc = xml ? parseXml(xml) : null;
+        if (!doc?.documentElement) {
+          return { error: "Failed to parse target worksheet XML." };
+        }
+        for (const existing of getLocalElements(doc, "autoFilter")) {
+          existing.parentNode?.removeChild(existing);
+        }
+        if (!clear && normRange) {
+          const ns = doc.documentElement.namespaceURI ?? "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+          const af = doc.createElementNS(ns, "autoFilter");
+          af.setAttribute("ref", normRange.a1);
+          insertSheetChild(doc, af);
+        }
+        archive[wsMeta.path] = strToU8(serializeXml(doc));
+        const updated = zipSync(archive, { level: 6 });
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        if (!driver.restoreWorkbookFromBytes(updated, { activeSheetIndex: target.visibleIndex })) {
+          return { error: "Failed to reload workbook after auto-filter update." };
+        }
+        const afterTracking = driver.snapshotTrackingState?.();
+        return {
+          result: {
+            tool: "set_auto_filter",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              range: clear ? null : normRange!.a1,
+              cleared: clear,
+            },
+          },
+          summary: clear
+            ? `Clear AutoFilter on ${target.sheet.name}`
+            : `Set AutoFilter ${normRange!.a1} on ${target.sheet.name}`,
+          targetSheet: target.sheet,
+          targetRange: normRange?.range,
+          beforePreview: "AutoFilter",
+          afterPreview: clear ? "(cleared)" : normRange!.a1,
+          metadata: {
+            tool: "set_auto_filter",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+            range: normRange?.range,
+            a1: normRange?.a1,
+          },
+          rollback: mode === "review"
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: {
+            kind: "bytes",
+            beforeBytes,
+            afterBytes: updated,
+            activeSheetIndex: target.visibleIndex,
+            beforeTracking,
+            afterTracking,
+          },
+        };
+      }
+
+      case "set_column_row_size": {
+        const target = resolveTargetSheet(args);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const axis = args.axis === "row" || args.axis === "col" ? args.axis : null;
+        const index = typeof args.index === "number" && Number.isInteger(args.index) && args.index >= 0
+          ? args.index
+          : -1;
+        const hasSize = typeof args.size === "number" && Number.isFinite(args.size) && args.size >= 0;
+        const hasHidden = typeof args.hidden === "boolean";
+        if (!axis || index < 0 || (!hasSize && !hasHidden)) {
+          return { error: "set_column_row_size requires axis ('row'|'col'), non-negative integer index, and size or hidden." };
+        }
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        if (hasSize) {
+          withWorksheet(target.sheet.workbookSheetIndex, (ws) => {
+            if (axis === "row") {
+              ws.setRowHeight(index, args.size as number);
+            } else {
+              ws.setColumnWidth(index, args.size as number);
+            }
+          });
+        }
+        let updatedBytes: Uint8Array | null = null;
+        if (hasHidden) {
+          const baseBytes = captureSavedBytes();
+          if (baseBytes) {
+            const archive = unzipSync(baseBytes);
+            const wsSheets = parseWorkbookSheets(archive).filter((s) => s.kind === "worksheet");
+            const wsMeta = wsSheets[target.sheet.workbookSheetIndex];
+            const xml = wsMeta ? readArchiveText(archive, wsMeta.path) : null;
+            const doc = xml ? parseXml(xml) : null;
+            if (wsMeta && doc?.documentElement) {
+              const ns = doc.documentElement.namespaceURI ?? "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+              const hiddenVal = args.hidden ? "1" : "0";
+              if (axis === "row") {
+                const rowNum = index + 1;
+                const sheetData = getLocalElements(doc, "sheetData")[0];
+                if (sheetData) {
+                  let rowNode = getChildElements(sheetData, "row").find(
+                    (r) => Number.parseInt(r.getAttribute("r") ?? "0", 10) === rowNum,
+                  );
+                  if (!rowNode) {
+                    rowNode = doc.createElementNS(ns, "row");
+                    rowNode.setAttribute("r", String(rowNum));
+                    sheetData.appendChild(rowNode);
+                  }
+                  if (args.hidden) {
+                    rowNode.setAttribute("hidden", "1");
+                  } else {
+                    rowNode.removeAttribute("hidden");
+                  }
+                }
+              } else {
+                const colNum = index + 1;
+                let cols = getLocalElements(doc, "cols")[0];
+                if (!cols) {
+                  cols = doc.createElementNS(ns, "cols");
+                  insertSheetChild(doc, cols);
+                }
+                let colNode = getChildElements(cols, "col").find(
+                  (c) => Number.parseInt(c.getAttribute("min") ?? "0", 10) === colNum
+                    && Number.parseInt(c.getAttribute("max") ?? "0", 10) === colNum,
+                );
+                if (!colNode) {
+                  colNode = doc.createElementNS(ns, "col");
+                  colNode.setAttribute("min", String(colNum));
+                  colNode.setAttribute("max", String(colNum));
+                  if (hasSize) colNode.setAttribute("width", String(args.size));
+                  cols.appendChild(colNode);
+                }
+                if (hiddenVal === "1") {
+                  colNode.setAttribute("hidden", "1");
+                } else {
+                  colNode.removeAttribute("hidden");
+                }
+              }
+              archive[wsMeta.path] = strToU8(serializeXml(doc));
+              updatedBytes = zipSync(archive, { level: 6 });
+              driver.restoreWorkbookFromBytes(updatedBytes, { activeSheetIndex: target.visibleIndex });
+            }
+          }
+        }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.refreshWorkbookState();
+        const afterBytes = updatedBytes ?? captureSavedBytes();
+        const afterTracking = driver.snapshotTrackingState?.();
+        return {
+          result: {
+            tool: "set_column_row_size",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              axis,
+              index,
+              ...(hasSize ? { size: args.size } : {}),
+              ...(hasHidden ? { hidden: args.hidden } : {}),
+            },
+          },
+          summary: `Update ${axis} ${index} on ${target.sheet.name}`,
+          targetSheet: target.sheet,
+          metadata: {
+            tool: "set_column_row_size",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+          },
+          rollback: mode === "review" && beforeBytes
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: beforeBytes && afterBytes
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
+            : null,
+        };
+      }
+
+      case "set_sheet_protection": {
+        const target = resolveTargetSheet(args);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const isProtected = args.protected === true;
+        const password = typeof args.password === "string" && args.password.length > 0
+          ? args.password
+          : undefined;
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        withWorksheet(target.sheet.workbookSheetIndex, (ws) => {
+          if (isProtected) {
+            ws.setProtection({
+              protected: true,
+              password,
+              selectLockedCells: typeof args.allowSelectLockedCells === "boolean"
+                ? args.allowSelectLockedCells
+                : true,
+              selectUnlockedCells: typeof args.allowSelectUnlockedCells === "boolean"
+                ? args.allowSelectUnlockedCells
+                : true,
+            });
+          } else {
+            ws.setProtection(null);
+          }
+        });
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.refreshWorkbookState();
+        const afterBytes = captureSavedBytes();
+        const afterTracking = driver.snapshotTrackingState?.();
+        return {
+          result: {
+            tool: "set_sheet_protection",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              protected: isProtected,
+            },
+          },
+          summary: `${isProtected ? "Protect" : "Unprotect"} worksheet "${target.sheet.name}"`,
+          targetSheet: target.sheet,
+          beforePreview: isProtected ? "unprotected" : "protected",
+          afterPreview: isProtected ? "protected" : "unprotected",
+          metadata: {
+            tool: "set_sheet_protection",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+          },
+          rollback: mode === "review" && beforeBytes
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: beforeBytes && afterBytes
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
+            : null,
+        };
+      }
+
+      case "set_page_setup": {
+        const target = resolveTargetSheet(args);
+        if (!target) {
+          return { error: "Target worksheet not found." };
+        }
+        const imageAssets = driver.getImageAssets();
+        if (!imageAssets?.archive) {
+          return { error: "Workbook archive assets are unavailable for set_page_setup." };
+        }
+        const beforeTracking = driver.snapshotTrackingState?.();
+        const beforeBytes = captureSavedBytes();
+        const input: XlsxPageSetupInput = {};
+        const pageSetupPatch: NonNullable<XlsxPageSetupInput["pageSetup"]> = {};
+        if (args.orientation === "portrait" || args.orientation === "landscape") {
+          pageSetupPatch.orientation = args.orientation;
+        }
+        if (typeof args.paperSize === "number" && Number.isFinite(args.paperSize)) {
+          pageSetupPatch.paperSize = args.paperSize;
+        }
+        if (typeof args.fitToPage === "boolean") {
+          pageSetupPatch.fitToPage = args.fitToPage;
+        }
+        if (typeof args.fitToWidth === "number" && Number.isFinite(args.fitToWidth)) {
+          pageSetupPatch.fitToWidth = args.fitToWidth;
+        }
+        if (typeof args.fitToHeight === "number" && Number.isFinite(args.fitToHeight)) {
+          pageSetupPatch.fitToHeight = args.fitToHeight;
+        }
+        if (typeof args.scale === "number" && Number.isFinite(args.scale)) {
+          pageSetupPatch.scale = args.scale;
+        }
+        if (Object.keys(pageSetupPatch).length > 0) {
+          input.pageSetup = pageSetupPatch;
+        }
+        if (args.pageMargins && typeof args.pageMargins === "object") {
+          input.pageMargins = args.pageMargins as NonNullable<XlsxPageSetupInput["pageMargins"]>;
+        }
+        if (Array.isArray(args.printAreas)) {
+          const parsedAreas: XlsxCellRange[] = [];
+          for (const raw of args.printAreas) {
+            if (typeof raw === "string") {
+              const norm = normalizeXlsxAgentRange(raw);
+              if (norm) parsedAreas.push(norm.range);
+            } else if (raw && typeof raw === "object" && "start" in raw && "end" in raw) {
+              const norm = normalizeXlsxAgentRange(raw as XlsxCellRange);
+              if (norm) parsedAreas.push(norm.range);
+            }
+          }
+          input.printAreas = parsedAreas;
+        }
+        const ok = setWorkbookPageSetup(imageAssets, target.sheet.workbookSheetIndex, input);
+        if (!ok) {
+          return { error: "Failed to update page setup." };
+        }
+        driver.markSheetTouched?.(target.sheet.workbookSheetIndex);
+        driver.refreshWorkbookState();
+        const afterBytes = captureSavedBytes();
+        const afterTracking = driver.snapshotTrackingState?.();
+        return {
+          result: {
+            tool: "set_page_setup",
+            ok: true,
+            data: {
+              sheet: target.sheet.name,
+              sheetIndex: target.visibleIndex,
+              applied: input,
+            },
+          },
+          summary: `Update page setup on ${target.sheet.name}`,
+          targetSheet: target.sheet,
+          metadata: {
+            tool: "set_page_setup",
+            sheetIndex: target.visibleIndex,
+            sheetName: target.sheet.name,
+          },
+          rollback: mode === "review" && beforeBytes
+            ? { kind: "bytes", sheetIndex: target.visibleIndex, beforeBytes, beforeTracking }
+            : null,
+          undoEntry: beforeBytes && afterBytes
+            ? { kind: "bytes", beforeBytes, afterBytes, activeSheetIndex: target.visibleIndex, beforeTracking, afterTracking }
+            : null,
+        };
+      }
+
       default:
         return { error: `Unsupported XLSX agent tool: "${call.tool}"` };
     }
@@ -1737,11 +2887,18 @@ export function createXlsxAgentSessionFromDriver(
         rollback.styleOnly,
         rollback.recalculate,
       );
+      if (rollback.beforeTracking) {
+        driver.restoreTrackingState?.(rollback.beforeTracking);
+      }
       return true;
     }
-    return driver.restoreWorkbookFromBytes(rollback.beforeBytes, {
+    const ok = driver.restoreWorkbookFromBytes(rollback.beforeBytes, {
       activeSheetIndex: rollback.sheetIndex,
     });
+    if (ok && rollback.beforeTracking) {
+      driver.restoreTrackingState?.(rollback.beforeTracking);
+    }
+    return ok;
   }
 
   function replayPendingFrom(index: number): void {
@@ -1821,6 +2978,11 @@ export function createXlsxAgentSessionFromDriver(
             errorCode: "TOOL_FAILED",
             error: outcome.error,
           });
+          continue;
+        }
+
+        if (call.tool === "manage_pivot_table" && call.args.op === "list") {
+          results.push(outcome.result);
           continue;
         }
 
@@ -2051,6 +3213,7 @@ export function createXlsxAgentSessionFromDriver(
   }
 
   function applyAtomicUndo(entry: AtomicUndoEntry, direction: "undo" | "redo"): boolean {
+    const tracking = direction === "undo" ? entry.beforeTracking : entry.afterTracking;
     if (entry.kind === "cells") {
       applyCellSnapshots(
         entry.workbookSheetIndex,
@@ -2058,12 +3221,19 @@ export function createXlsxAgentSessionFromDriver(
         entry.styleOnly,
         entry.recalculate,
       );
+      if (tracking) {
+        driver.restoreTrackingState?.(tracking);
+      }
       return true;
     }
-    return driver.restoreWorkbookFromBytes(
+    const ok = driver.restoreWorkbookFromBytes(
       direction === "undo" ? entry.beforeBytes : entry.afterBytes,
       { activeSheetIndex: entry.activeSheetIndex },
     );
+    if (ok && tracking) {
+      driver.restoreTrackingState?.(tracking);
+    }
+    return ok;
   }
 
   function undo(): boolean {
@@ -2628,6 +3798,71 @@ export async function createXlsxAgentSession(
   );
   let activeSheetIndex = 0;
   let revision = 0;
+  const touchedWorkbookSheetIndexes = new Set<number>();
+  let stylesTouched = false;
+  let structureChanged = false;
+
+  function captureFormulaCalcValues(): Map<number, Map<string, string>> {
+    const result = new Map<number, Map<string, string>>();
+    if (!workbook) return result;
+    for (let i = 0; i < workbook.sheetCount; i += 1) {
+      const ws = workbook.getSheet(i);
+      try {
+        const formulaCells = ws.formulaCells;
+        if (!Array.isArray(formulaCells) || formulaCells.length === 0) {
+          continue;
+        }
+        const sheetMap = new Map<string, string>();
+        for (const fc of formulaCells) {
+          const row = typeof fc?.row === "number" ? fc.row : -1;
+          const col = typeof fc?.col === "number" ? fc.col : -1;
+          if (row < 0 || col < 0) continue;
+          const calc = ws.getCalculatedValueAt(row, col);
+          try {
+            const val = calc.is_empty ? "" : calc.is_error ? (calc.asError() ?? "") : calc.toString();
+            sheetMap.set(`${row}:${col}`, val);
+          } finally {
+            if (typeof calc?.free === "function") calc.free();
+          }
+        }
+        if (sheetMap.size > 0) {
+          result.set(i, sheetMap);
+        }
+      } finally {
+        ws.free();
+      }
+    }
+    return result;
+  }
+
+  function markSheetsWithChangedFormulas(before: Map<number, Map<string, string>>): void {
+    if (!workbook || before.size === 0) return;
+    for (const [sheetIdx, beforeMap] of before) {
+      if (sheetIdx < 0 || sheetIdx >= workbook.sheetCount) continue;
+      if (touchedWorkbookSheetIndexes.has(sheetIdx)) continue;
+      const ws = workbook.getSheet(sheetIdx);
+      try {
+        for (const [key, prevVal] of beforeMap) {
+          const [rStr, cStr] = key.split(":");
+          const row = Number.parseInt(rStr!, 10);
+          const col = Number.parseInt(cStr!, 10);
+          const calc = ws.getCalculatedValueAt(row, col);
+          let nextVal = "";
+          try {
+            nextVal = calc.is_empty ? "" : calc.is_error ? (calc.asError() ?? "") : calc.toString();
+          } finally {
+            if (typeof calc?.free === "function") calc.free();
+          }
+          if (nextVal !== prevVal) {
+            touchedWorkbookSheetIndexes.add(sheetIdx);
+            break;
+          }
+        }
+      } finally {
+        ws.free();
+      }
+    }
+  }
 
   function patchSheetState(
     workbookSheetIndex: number,
@@ -2752,9 +3987,50 @@ export async function createXlsxAgentSession(
         throw new Error("No workbook is currently loaded.");
       }
       const raw = toExactUint8Array(workbook.saveXlsxBytes());
-      const authored = mergeWorkbookSheetAuthoringAssets(raw, imageAssets?.archive ?? null);
+      const preserveOptions = !structureChanged
+        ? {
+            untouchedSheetIndexes: new Set(
+              Array.from({ length: workbook.sheetCount }, (_, i) => i)
+                .filter((i) => !touchedWorkbookSheetIndexes.has(i)),
+            ),
+            preserveStyles: !stylesTouched,
+          }
+        : undefined;
+      const authored = mergeWorkbookSheetAuthoringAssets(
+        raw,
+        imageAssets?.archive ?? null,
+        preserveOptions,
+      );
       return mergeWorkbookImageAssets(authored, imageAssets, imageAssets?.sheetOrigins ?? []);
     },
+    markSheetTouched(workbookSheetIndex: number) {
+      if (Number.isInteger(workbookSheetIndex) && workbookSheetIndex >= 0) {
+        touchedWorkbookSheetIndexes.add(workbookSheetIndex);
+      }
+    },
+    markStylesTouched() {
+      stylesTouched = true;
+    },
+    markStructureChanged() {
+      structureChanged = true;
+    },
+    snapshotTrackingState(): XlsxBlastRadiusTrackingState {
+      return {
+        touchedWorkbookSheetIndexes: [...touchedWorkbookSheetIndexes],
+        stylesTouched,
+        structureChanged,
+      };
+    },
+    restoreTrackingState(state: XlsxBlastRadiusTrackingState) {
+      touchedWorkbookSheetIndexes.clear();
+      for (const idx of state.touchedWorkbookSheetIndexes) {
+        touchedWorkbookSheetIndexes.add(idx);
+      }
+      stylesTouched = state.stylesTouched;
+      structureChanged = state.structureChanged;
+    },
+    captureFormulaCalcValues,
+    markSheetsWithChangedFormulas,
     recalculateInPlace() {
       if (!workbook) {
         return { calculated: false, safeToRefresh: false, skipReason: "no-workbook" };

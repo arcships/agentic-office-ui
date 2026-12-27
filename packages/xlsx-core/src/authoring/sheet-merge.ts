@@ -29,10 +29,30 @@ import {
   ensureContentTypeDefault,
   ensureContentTypeOverride,
   insertSheetChild,
+  removeContentTypeOverride,
 } from "./sheet-authoring";
 
+const SHARED_STRINGS_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings";
+const SHARED_STRINGS_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml";
+const SPREADSHEET_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+
+export interface MergeWorkbookSheetAuthoringOptions {
+  /**
+   * Zero-based workbook sheet indexes whose worksheet XML part may be copied
+   * byte-for-byte from `sourceArchive` when shared strings and styles remain
+   * compatible.
+   */
+  untouchedSheetIndexes?: ReadonlySet<number>;
+  /**
+   * When `true` and `sourceArchive["xl/styles.xml"]` exists, preserve
+   * `xl/styles.xml` byte-for-byte if every `s="..."` index used by modified
+   * sheets is valid and semantically equivalent (or safely remappable).
+   */
+  preserveStyles?: boolean;
+}
+
 const AUTHORING_FRAGMENT_PATTERN =
-  /<(?:[A-Za-z0-9]+:)?(pane|hyperlinks|conditionalFormatting|dataValidations|tableParts|pivotTableParts|slicerList|legacyDrawing)[\s>/]|rightToLeft\s*=\s*["'](?:1|true)["']/i;
+  /<(?:[A-Za-z0-9]+:)?(pane|autoFilter|hyperlinks|conditionalFormatting|dataValidations|tableParts|pivotTableParts|slicerList|legacyDrawing)[\s>/]|rightToLeft\s*=\s*["'](?:1|true)["']/i;
 
 const PIVOT_TABLE_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotTable";
 const PIVOT_CACHE_DEFINITION_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotCacheDefinition";
@@ -571,6 +591,15 @@ function applySlicerParts(options: {
   extLst.appendChild(importedExt);
 }
 
+function applyAutoFilter(sourceDocument: XMLDocument, savedDocument: XMLDocument) {
+  const sourceAutoFilter = getLocalElements(sourceDocument, "autoFilter")[0] ?? null;
+  if (!sourceAutoFilter) {
+    return;
+  }
+  removeSheetElement(savedDocument, "autoFilter");
+  insertSheetChild(savedDocument, savedDocument.importNode(sourceAutoFilter, true) as Element);
+}
+
 function applyCommentParts(options: {
   sourceArchive: ArchiveEntries;
   sourceDocument: XMLDocument;
@@ -583,10 +612,20 @@ function applyCommentParts(options: {
 }) {
   const sourceLegacyDrawing = getLocalElements(options.sourceDocument, "legacyDrawing")[0] ?? null;
   removeSheetElement(options.savedDocument, "legacyDrawing");
-  removeRelationshipsByType(
-    options.savedRelationships,
-    new Set([COMMENTS_REL_TYPE, VML_DRAWING_REL_TYPE])
-  );
+  const replacedRelTypes = new Set([COMMENTS_REL_TYPE, VML_DRAWING_REL_TYPE]);
+  for (const node of getLocalElements(options.savedRelationships, "Relationship")) {
+    const relType = node.getAttribute("Type") ?? "";
+    if (!replacedRelTypes.has(relType)) {
+      continue;
+    }
+    const target = node.getAttribute("Target");
+    if (target && !target.startsWith("#")) {
+      const partPath = resolvePartPath(options.savedSheetPath, target);
+      delete options.savedArchive[partPath];
+      removeContentTypeOverride(options.savedArchive, partPath);
+    }
+  }
+  removeRelationshipsByType(options.savedRelationships, replacedRelTypes);
 
   const commentsRelationship = [...options.sourceRelationships.values()].find(
     (relationship) => relationship.type === COMMENTS_REL_TYPE
@@ -1000,12 +1039,14 @@ function applyWorkbookPivotParts(sourceArchive: ArchiveEntries, savedArchive: Ar
 
 function applyWorksheetPrintLayouts(
   sourceArchive: ArchiveEntries,
-  savedArchive: ArchiveEntries
+  savedArchive: ArchiveEntries,
+  skipSheetIndexes?: ReadonlySet<number>,
 ) {
   const sourceSheets = parseWorkbookSheets(sourceArchive);
   const savedSheets = parseWorkbookSheets(savedArchive);
   let changed = false;
   for (let index = 0; index < Math.min(sourceSheets.length, savedSheets.length); index += 1) {
+    if (skipSheetIndexes?.has(index)) continue;
     const sourceSheet = sourceSheets[index];
     const savedSheet = savedSheets[index];
     const sourceXml = readArchiveText(sourceArchive, sourceSheet.path);
@@ -1112,6 +1153,423 @@ function applyWorkbookTableStyles(
   return true;
 }
 
+// ── Blast-radius preservation helpers ────────────────────────────────────────
+
+function parseSharedStringEntries(archive: ArchiveEntries): string[] | null {
+  const xml = readArchiveText(archive, "xl/sharedStrings.xml");
+  if (!xml) {
+    return null;
+  }
+  const document = parseXml(xml);
+  if (!document?.documentElement) {
+    return null;
+  }
+  return getLocalElements(document, "si").map((node) => serializeXml(node as unknown as XMLDocument));
+}
+
+function collectSharedStringIndexesFromSheetXml(xml: string): Set<number> {
+  const indexes = new Set<number>();
+  const cellRegex = /<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g;
+  let match: RegExpExecArray | null;
+  while ((match = cellRegex.exec(xml)) !== null) {
+    const attrs = match[1] ?? "";
+    const body = match[2];
+    if (!body || !/\bt\s*=\s*["']s["']/.test(attrs)) {
+      continue;
+    }
+    const vMatch = /<(?:\w+:)?v(?:\s[^>]*)?>\s*(\d+)\s*<\/(?:\w+:)?v>/.exec(body);
+    if (vMatch) {
+      indexes.add(Number.parseInt(vMatch[1]!, 10));
+    }
+  }
+  return indexes;
+}
+
+function normalizeSiKey(serializedSi: string): string {
+  // Normalize namespace declarations emitted by serializer so equivalent <si> nodes match.
+  return serializedSi
+    .replace(/\s+xmlns(?::\w+)?="[^"]*"/g, "")
+    .replace(/<(\w+):/g, "<")
+    .replace(/<\/(\w+):/g, "</")
+    .trim();
+}
+
+function extractSiText(serializedSi: string): string {
+  const doc = parseXml(serializedSi);
+  if (!doc?.documentElement) {
+    return serializedSi;
+  }
+  const tNodes = getLocalElements(doc, "t");
+  return tNodes.map((n) => n.textContent ?? "").join("");
+}
+
+function ensureWorkbookSharedStringsRelationship(archive: ArchiveEntries): void {
+  const relsPath = "xl/_rels/workbook.xml.rels";
+  const relsDoc = ensureRelationshipsXml(archive, relsPath);
+  if (!relsDoc?.documentElement) {
+    return;
+  }
+  const hasRel = getLocalElements(relsDoc, "Relationship").some(
+    (node) => node.getAttribute("Type") === SHARED_STRINGS_REL_TYPE,
+  );
+  if (!hasRel) {
+    addRelationship(relsDoc, SHARED_STRINGS_REL_TYPE, "sharedStrings.xml", null);
+    archive[relsPath] = strToU8(serializeXml(relsDoc));
+  }
+  ensureContentTypeOverride(archive, "xl/sharedStrings.xml", SHARED_STRINGS_CONTENT_TYPE);
+}
+
+function remapSharedStringIndexesInSheetXml(
+  xml: string,
+  indexMap: readonly number[],
+): string {
+  const cellRegex = /<(?:\w+:)?c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?c>)/g;
+  return xml.replace(cellRegex, (full, attrs: string, body: string | undefined) => {
+    if (body === undefined || !/\bt\s*=\s*["']s["']/.test(attrs)) {
+      return full;
+    }
+    const nextBody = body.replace(
+      /(<(?:\w+:)?v(?:\s[^>]*)?>\s*)(\d+)(\s*<\/(?:\w+:)?v>)/,
+      (vFull, prefix: string, rawIdx: string, suffix: string) => {
+        const idx = Number.parseInt(rawIdx, 10);
+        const mapped = indexMap[idx];
+        return mapped !== undefined ? `${prefix}${mapped}${suffix}` : vFull;
+      },
+    );
+    if (nextBody === body) {
+      return full;
+    }
+    const openEnd = full.indexOf(">") + 1;
+    const closeStart = full.length - (full.length - full.lastIndexOf("</"));
+    return `${full.slice(0, openEnd)}${nextBody}${full.slice(closeStart)}`;
+  });
+}
+
+function collectStyleIndexesFromSheetXml(xml: string): Set<number> {
+  const indexes = new Set<number>();
+  const styleAttrRegex = /<(?:\w+:)?(?:c|row|col)\b[^>]*\bs\s*=\s*["'](\d+)["']/g;
+  let match: RegExpExecArray | null;
+  while ((match = styleAttrRegex.exec(xml)) !== null) {
+    indexes.add(Number.parseInt(match[1]!, 10));
+  }
+  return indexes;
+}
+
+function remapStyleIndexesInSheetXml(
+  xml: string,
+  styleMap: ReadonlyMap<number, number>,
+): string {
+  return xml.replace(
+    /(<(?:\w+:)?(?:c|row|col)\b[^>]*\bs\s*=\s*["'])(\d+)(["'])/g,
+    (full, prefix: string, rawIdx: string, suffix: string) => {
+      const idx = Number.parseInt(rawIdx, 10);
+      const mapped = styleMap.get(idx);
+      return mapped !== undefined ? `${prefix}${mapped}${suffix}` : full;
+    },
+  );
+}
+
+function normalizeXmlNodeKey(node: Element | null | undefined): string {
+  if (!node) {
+    return "";
+  }
+  const attrs = Array.from(node.attributes ?? [])
+    .filter((a) => !a.name.startsWith("xmlns"))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((a) => `${a.name}="${a.value}"`)
+    .join(" ");
+  const children = Array.from(node.childNodes)
+    .filter((c) => c.nodeType === 1)
+    .map((c) => normalizeXmlNodeKey(c as Element))
+    .join("");
+  const text = children ? "" : (node.textContent ?? "").trim();
+  return `<${node.localName}${attrs ? ` ${attrs}` : ""}>${children}${text}</${node.localName}>`;
+}
+
+function normalizeFillKey(fillNode: Element): string {
+  const pf = getFirstChild(fillNode, "patternFill");
+  if (!pf) {
+    return normalizeXmlNodeKey(fillNode);
+  }
+  const patternType = pf.getAttribute("patternType") ?? "none";
+  if (patternType === "none" || patternType === "gray125") {
+    return `<fill><patternFill patternType="${patternType}"/></fill>`;
+  }
+  const fg = getFirstChild(pf, "fgColor");
+  const bg = getFirstChild(pf, "bgColor");
+  const isDefaultBg = patternType === "solid" && bg !== null && (
+    bg.getAttribute("indexed") === "64" || bg.getAttribute("auto") === "1"
+  );
+  const fgKey = fg ? normalizeXmlNodeKey(fg) : "";
+  const bgKey = bg && !isDefaultBg ? normalizeXmlNodeKey(bg) : "";
+  return `<fill><patternFill patternType="${patternType}">${fgKey}${bgKey}</patternFill></fill>`;
+}
+
+function parseCanonicalCellXfs(stylesXml: string): string[] | null {
+  const doc = parseXml(stylesXml);
+  if (!doc?.documentElement) {
+    return null;
+  }
+  const numFmtCodes = new Map<string, string>();
+  const numFmtsNode = getLocalElements(doc, "numFmts")[0];
+  if (numFmtsNode) {
+    for (const nf of getChildElements(numFmtsNode, "numFmt")) {
+      const id = nf.getAttribute("numFmtId");
+      const code = nf.getAttribute("formatCode");
+      if (id !== null && code !== null) {
+        numFmtCodes.set(id, code);
+      }
+    }
+  }
+  const fontsNode = getLocalElements(doc, "fonts")[0];
+  const fillsNode = getLocalElements(doc, "fills")[0];
+  const bordersNode = getLocalElements(doc, "borders")[0];
+  const fonts = fontsNode ? getChildElements(fontsNode, "font").map(normalizeXmlNodeKey) : [];
+  const fills = fillsNode ? getChildElements(fillsNode, "fill").map(normalizeFillKey) : [];
+  const borders = bordersNode ? getChildElements(bordersNode, "border").map(normalizeXmlNodeKey) : [];
+
+  const cellXfsNode = getLocalElements(doc, "cellXfs")[0];
+  if (!cellXfsNode) {
+    return null;
+  }
+  const xfs = getChildElements(cellXfsNode, "xf");
+  return xfs.map((xf) => {
+    const numFmtId = xf.getAttribute("numFmtId") ?? "0";
+    const resolvedNumFmt = numFmtCodes.get(numFmtId) ?? `builtin:${numFmtId}`;
+    const fontId = Number.parseInt(xf.getAttribute("fontId") ?? "0", 10);
+    const fillId = Number.parseInt(xf.getAttribute("fillId") ?? "0", 10);
+    const borderId = Number.parseInt(xf.getAttribute("borderId") ?? "0", 10);
+    const applyNumFmt = xf.getAttribute("applyNumberFormat") ?? "";
+    const applyFont = xf.getAttribute("applyFont") ?? "";
+    const applyFill = xf.getAttribute("applyFill") ?? "";
+    const applyBorder = xf.getAttribute("applyBorder") ?? "";
+    const applyAlignment = xf.getAttribute("applyAlignment") ?? "";
+    const applyProtection = xf.getAttribute("applyProtection") ?? "";
+    const alignmentKey = normalizeXmlNodeKey(getFirstChild(xf, "alignment"));
+    const protectionKey = normalizeXmlNodeKey(getFirstChild(xf, "protection"));
+    return JSON.stringify({
+      nf: resolvedNumFmt,
+      font: fonts[fontId] ?? "",
+      fill: fills[fillId] ?? "",
+      border: borders[borderId] ?? "",
+      align: alignmentKey,
+      prot: protectionKey,
+      aNf: applyNumFmt,
+      aF: applyFont,
+      aFl: applyFill,
+      aB: applyBorder,
+      aA: applyAlignment,
+      aP: applyProtection,
+    });
+  });
+}
+
+function tryPreserveStyles(
+  sourceArchive: ArchiveEntries,
+  savedArchive: ArchiveEntries,
+  modifiedSheetPaths: readonly string[],
+): boolean {
+  const sourceStylesBytes = sourceArchive["xl/styles.xml"];
+  if (!sourceStylesBytes) {
+    return false;
+  }
+  const sourceStylesXml = readArchiveText(sourceArchive, "xl/styles.xml");
+  const savedStylesXml = readArchiveText(savedArchive, "xl/styles.xml");
+  if (!sourceStylesXml || !savedStylesXml) {
+    return false;
+  }
+  if (sourceStylesXml === savedStylesXml) {
+    savedArchive["xl/styles.xml"] = cloneBytes(sourceStylesBytes);
+    return true;
+  }
+  const sourceXfs = parseCanonicalCellXfs(sourceStylesXml);
+  const savedXfs = parseCanonicalCellXfs(savedStylesXml);
+  if (!sourceXfs || !savedXfs) {
+    return false;
+  }
+
+  const sourceIndexByKey = new Map<string, number>();
+  for (let i = 0; i < sourceXfs.length; i += 1) {
+    if (!sourceIndexByKey.has(sourceXfs[i]!)) {
+      sourceIndexByKey.set(sourceXfs[i]!, i);
+    }
+  }
+
+  const remap = new Map<number, number>();
+  let needsRemap = false;
+  for (const sheetPath of modifiedSheetPaths) {
+    const xml = readArchiveText(savedArchive, sheetPath);
+    if (!xml) {
+      continue;
+    }
+    const usedIndexes = collectStyleIndexesFromSheetXml(xml);
+    for (const savedIdx of usedIndexes) {
+      if (remap.has(savedIdx)) {
+        continue;
+      }
+      const savedKey = savedXfs[savedIdx];
+      if (!savedKey) {
+        return false;
+      }
+      if (sourceXfs[savedIdx] === savedKey) {
+        remap.set(savedIdx, savedIdx);
+        continue;
+      }
+      const matchingSourceIdx = sourceIndexByKey.get(savedKey);
+      if (matchingSourceIdx === undefined) {
+        return false;
+      }
+      remap.set(savedIdx, matchingSourceIdx);
+      needsRemap = true;
+    }
+  }
+
+  if (needsRemap) {
+    for (const sheetPath of modifiedSheetPaths) {
+      const xml = readArchiveText(savedArchive, sheetPath);
+      if (!xml) {
+        continue;
+      }
+      const remapped = remapStyleIndexesInSheetXml(xml, remap);
+      if (remapped !== xml) {
+        savedArchive[sheetPath] = strToU8(remapped);
+      }
+    }
+  }
+  savedArchive["xl/styles.xml"] = cloneBytes(sourceStylesBytes);
+  return true;
+}
+
+/**
+ * Ensures every `t="s"` shared-string index used by `untouchedIndexes` resolves
+ * to the exact same string in `savedArchive["xl/sharedStrings.xml"]` as in
+ * `sourceArchive["xl/sharedStrings.xml"]`.
+ *
+ * When `duke-sheets-wasm` drops or reorders `sharedStrings.xml`, reconstructs a
+ * source-prefix-preserving `sharedStrings.xml` and remaps `t="s"` references on
+ * modified sheets.
+ */
+function ensureSharedStringsCompatibleForUntouchedSheets(
+  sourceArchive: ArchiveEntries,
+  savedArchive: ArchiveEntries,
+  sourceSheets: ReturnType<typeof parseWorkbookSheets>,
+  savedSheets: ReturnType<typeof parseWorkbookSheets>,
+  untouchedIndexes: ReadonlySet<number>,
+): boolean {
+  const referencedByUntouched = new Set<number>();
+  for (const idx of untouchedIndexes) {
+    const sourceSheet = sourceSheets[idx];
+    if (!sourceSheet) continue;
+    const xml = readArchiveText(sourceArchive, sourceSheet.path);
+    if (!xml) continue;
+    for (const ssIdx of collectSharedStringIndexesFromSheetXml(xml)) {
+      referencedByUntouched.add(ssIdx);
+    }
+  }
+  if (referencedByUntouched.size === 0) {
+    return true;
+  }
+
+  const sourceStrings = parseSharedStringEntries(sourceArchive);
+  if (!sourceStrings) {
+    return false;
+  }
+  const savedStrings = parseSharedStringEntries(savedArchive);
+
+  // Fast path: every referenced index already matches identically in savedArchive.
+  if (savedStrings) {
+    let allMatch = true;
+    for (const idx of referencedByUntouched) {
+      const srcEntry = sourceStrings[idx];
+      const savEntry = savedStrings[idx];
+      if (srcEntry === undefined || savEntry === undefined) {
+        allMatch = false;
+        break;
+      }
+      if (
+        normalizeSiKey(srcEntry) !== normalizeSiKey(savEntry)
+        && extractSiText(srcEntry) !== extractSiText(savEntry)
+      ) {
+        allMatch = false;
+        break;
+      }
+    }
+    if (allMatch) {
+      return true;
+    }
+  }
+
+  // Reconstruct a source-prefix-preserving sharedStrings.xml.
+  const merged = [...sourceStrings];
+  const mergedIndexByNormKey = new Map<string, number>();
+  const mergedIndexByPlainText = new Map<string, number>();
+  for (let i = 0; i < merged.length; i += 1) {
+    const normKey = normalizeSiKey(merged[i]!);
+    if (!mergedIndexByNormKey.has(normKey)) {
+      mergedIndexByNormKey.set(normKey, i);
+    }
+    const plain = extractSiText(merged[i]!);
+    if (!merged[i]!.includes("<r>") && !mergedIndexByPlainText.has(plain)) {
+      mergedIndexByPlainText.set(plain, i);
+    }
+  }
+
+  if (savedStrings && savedStrings.length > 0) {
+    const savedToMerged: number[] = new Array(savedStrings.length);
+    for (let j = 0; j < savedStrings.length; j += 1) {
+      const entry = savedStrings[j]!;
+      const normKey = normalizeSiKey(entry);
+      const existingByKey = mergedIndexByNormKey.get(normKey);
+      if (existingByKey !== undefined) {
+        savedToMerged[j] = existingByKey;
+        continue;
+      }
+      if (!entry.includes("<r>")) {
+        const plain = extractSiText(entry);
+        const existingByText = mergedIndexByPlainText.get(plain);
+        if (existingByText !== undefined) {
+          savedToMerged[j] = existingByText;
+          continue;
+        }
+      }
+      const nextIdx = merged.length;
+      merged.push(entry);
+      mergedIndexByNormKey.set(normKey, nextIdx);
+      if (!entry.includes("<r>")) {
+        const plain = extractSiText(entry);
+        if (!mergedIndexByPlainText.has(plain)) {
+          mergedIndexByPlainText.set(plain, nextIdx);
+        }
+      }
+      savedToMerged[j] = nextIdx;
+    }
+
+    for (let i = 0; i < savedSheets.length; i += 1) {
+      if (untouchedIndexes.has(i)) {
+        continue;
+      }
+      const sheetPath = savedSheets[i]!.path;
+      const xml = readArchiveText(savedArchive, sheetPath);
+      if (!xml) continue;
+      const remapped = remapSharedStringIndexesInSheetXml(xml, savedToMerged);
+      if (remapped !== xml) {
+        savedArchive[sheetPath] = strToU8(remapped);
+      }
+    }
+  }
+
+  const count = merged.length;
+  const serializedItems = merged
+    .map((item) => item.replace(/^\s*<\?xml[^>]*\?>\s*/, ""))
+    .join("");
+  savedArchive["xl/sharedStrings.xml"] = strToU8(
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
+    + `<sst xmlns="${SPREADSHEET_NS}" count="${count}" uniqueCount="${count}">${serializedItems}</sst>`,
+  );
+  ensureWorkbookSharedStringsRelationship(savedArchive);
+  return true;
+}
+
 /**
  * Writes the authored worksheet objects — freeze pane, hyperlinks, conditional
  * formats, data validations, comments, tables and print set-up — into freshly
@@ -1126,7 +1584,8 @@ function applyWorkbookTableStyles(
  */
 export function mergeWorkbookSheetAuthoringAssets(
   savedBytes: Uint8Array,
-  sourceArchive: ArchiveEntries | null | undefined
+  sourceArchive: ArchiveEntries | null | undefined,
+  preserveOptions?: MergeWorkbookSheetAuthoringOptions,
 ) {
   if (!sourceArchive || !sourceArchive["xl/workbook.xml"]) {
     return cloneBytes(savedBytes);
@@ -1146,7 +1605,64 @@ export function mergeWorkbookSheetAuthoringAssets(
 
     let changed = false;
     const sheetCount = Math.min(sourceSheets.length, savedSheets.length);
+    const canPreserveStructure = sourceSheets.length === savedSheets.length;
+    const requestedUntouched = canPreserveStructure && preserveOptions?.untouchedSheetIndexes
+      ? new Set(
+          [...preserveOptions.untouchedSheetIndexes].filter(
+            (idx) => Number.isInteger(idx) && idx >= 0 && idx < sheetCount,
+          ),
+        )
+      : new Set<number>();
+
+    const modifiedSheetPaths: string[] = [];
     for (let index = 0; index < sheetCount; index += 1) {
+      if (!requestedUntouched.has(index)) {
+        modifiedSheetPaths.push(savedSheets[index]!.path);
+      }
+    }
+
+    // Check style preservation first so untouched sheets can rely on exact style indices.
+    let stylesPreserved = false;
+    if (canPreserveStructure && preserveOptions?.preserveStyles === true) {
+      stylesPreserved = tryPreserveStyles(sourceArchive, savedArchive, modifiedSheetPaths);
+      if (stylesPreserved) {
+        changed = true;
+      }
+    }
+
+    // Copy untouched sheets byte-for-byte when styles and shared strings are compatible.
+    const preservedSheetIndexes = new Set<number>();
+    if (requestedUntouched.size > 0) {
+      const stylesCompatible = stylesPreserved
+        || (readArchiveText(sourceArchive, "xl/styles.xml") === readArchiveText(savedArchive, "xl/styles.xml"));
+      if (
+        stylesCompatible
+        && ensureSharedStringsCompatibleForUntouchedSheets(
+          sourceArchive,
+          savedArchive,
+          sourceSheets,
+          savedSheets,
+          requestedUntouched,
+        )
+      ) {
+        for (const index of requestedUntouched) {
+          const sourceSheet = sourceSheets[index]!;
+          const savedSheet = savedSheets[index]!;
+          const sourceBytes = sourceArchive[sourceSheet.path];
+          if (!sourceBytes) {
+            continue;
+          }
+          savedArchive[savedSheet.path] = cloneBytes(sourceBytes);
+          preservedSheetIndexes.add(index);
+          changed = true;
+        }
+      }
+    }
+
+    for (let index = 0; index < sheetCount; index += 1) {
+      if (preservedSheetIndexes.has(index)) {
+        continue;
+      }
       const sourceSheet = sourceSheets[index];
       const savedSheet = savedSheets[index];
       const sourceXml = readArchiveText(sourceArchive, sourceSheet.path);
@@ -1171,6 +1687,7 @@ export function mergeWorkbookSheetAuthoringAssets(
 
       applyFreezePane(sourceDocument, savedDocument);
       applyRightToLeft(sourceDocument, savedDocument);
+      applyAutoFilter(sourceDocument, savedDocument);
       applyHyperlinks(sourceDocument, sourceRelationships, savedDocument, savedRelationships);
       applyConditionalFormats(sourceDocument, savedDocument);
       applyDataValidations(sourceDocument, savedDocument);
@@ -1220,9 +1737,15 @@ export function mergeWorkbookSheetAuthoringAssets(
       changed = true;
     }
 
-    const tableStylesChanged = applyWorkbookTableStyles(sourceArchive, savedArchive);
-    if (tableStylesChanged) changed = true;
-    const printLayoutsChanged = applyWorksheetPrintLayouts(sourceArchive, savedArchive);
+    if (!stylesPreserved) {
+      const tableStylesChanged = applyWorkbookTableStyles(sourceArchive, savedArchive);
+      if (tableStylesChanged) changed = true;
+    }
+    const printLayoutsChanged = applyWorksheetPrintLayouts(
+      sourceArchive,
+      savedArchive,
+      preservedSheetIndexes,
+    );
     if (printLayoutsChanged) changed = true;
     const pivotPartsChanged = applyWorkbookPivotParts(sourceArchive, savedArchive);
     if (pivotPartsChanged) changed = true;
