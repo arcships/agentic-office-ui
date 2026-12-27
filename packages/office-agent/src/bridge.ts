@@ -10,6 +10,9 @@ import {
   type OfficeFormat,
   type OfficeSaveMode,
 } from "@arcships/office-interaction"
+import { describeOfficeAgent } from "./describe"
+import { extractSessionContent, type ExtractContentFormat } from "./extract-content"
+import { captureSessionPreview } from "./preview-capture"
 import {
   base64ToBytes,
   bytesToBase64,
@@ -24,7 +27,16 @@ import {
   type OfficeAgentRpcMethod,
   type OfficeSessionSummary,
 } from "./protocol"
-import type { OfficeAgentRuntime, OfficeSessionSource } from "./runtime"
+import { getSessionItem, querySession } from "./query-engine"
+import { rawGet, rawListParts, rawSet } from "./raw-xml"
+import {
+  getRuntimeInternals,
+  type CreateDocumentSpec,
+  type OfficeAgentRuntime,
+  type OfficeSessionSource,
+} from "./runtime"
+import { batchMutateSession, mutateSession, type MutateOp } from "./structural-verbs"
+import { validateDocumentBytes } from "./validator"
 
 export interface OfficeAgentBridgeOptions {
   defaultBinaryEncoding?: "bytes" | "base64"
@@ -330,6 +342,225 @@ export function createOfficeAgentBridge(
         const encoding = optionalEncoding(params, defaultBinaryEncoding)
         const bytes = await session.exportOfdAsPdf()
         return normalizeBinaryResult(sessionId, "pdf", bytes, encoding)
+      }
+
+      case "office/createDocument": {
+        const format = requireString(params, "format") as CreateDocumentSpec["format"]
+        if (format !== "docx" && format !== "xlsx" && format !== "pptx" && format !== "ofd") {
+          throw new OfficeAgentError(
+            "FORMAT_UNSUPPORTED",
+            `office/createDocument does not support format "${format}".`,
+          )
+        }
+        const spec = {
+          format,
+          ...(typeof params.markdown === "string" ? { markdown: params.markdown } : {}),
+          ...(params.spec && typeof params.spec === "object" ? { spec: params.spec as Record<string, unknown> } : {}),
+          ...(Array.isArray(params.sheets) ? { sheets: params.sheets } : {}),
+          ...(Array.isArray(params.outline) ? { outline: params.outline } : {}),
+          ...(Array.isArray(params.pages) ? { pages: params.pages } : {}),
+          ...(optionalString(params, "fileName") ? { fileName: optionalString(params, "fileName") } : {}),
+        } as CreateDocumentSpec
+        const session = await runtime.create(spec, {
+          sessionId: optionalString(params, "sessionId"),
+          documentId: optionalString(params, "documentId"),
+          fileName: optionalString(params, "fileName"),
+          defaultMode: optionalMode(params, "defaultMode"),
+          defaultAuthor: optionalString(params, "defaultAuthor"),
+          metadata:
+            params.metadata && typeof params.metadata === "object" && !Array.isArray(params.metadata)
+              ? (params.metadata as Readonly<Record<string, unknown>>)
+              : undefined,
+        })
+        return { session: session.getSummary() }
+      }
+
+      case "office/mergeTemplate": {
+        const sessionId = requireString(params, "sessionId")
+        const session = runtime.requireSession(sessionId)
+        const data = asRecord(params.data, 'Parameter "data" must be a plain object.')
+        const toolName = session.format === "ofd" ? "merge_ofd_template" : "merge_template"
+        const toolNames = new Set(session.getAgentTools().map((t) => t.name))
+        if (!toolNames.has(toolName)) {
+          throw new OfficeAgentError(
+            "FORMAT_UNSUPPORTED",
+            `Session "${sessionId}" (${session.format}) does not expose "${toolName}".`,
+          )
+        }
+        return session.callTool(toolName, { data }, {
+          id: optionalString(params, "id"),
+          mode: optionalMode(params, "mode") ?? "immediate",
+          author: optionalString(params, "author"),
+          expectedRevision: optionalString(params, "expectedRevision"),
+        })
+      }
+
+      case "office/extractContent": {
+        const sessionId = requireString(params, "sessionId")
+        const session = runtime.requireSession(sessionId)
+        const fmtRaw = optionalString(params, "format") ?? "markdown"
+        if (fmtRaw !== "markdown" && fmtRaw !== "json" && fmtRaw !== "text") {
+          throw new OfficeAgentError(
+            "INVALID_PARAMS",
+            'office/extractContent "format" must be "markdown", "json", or "text".',
+          )
+        }
+        const internals = getRuntimeInternals(runtime)
+        const overrideBytes = internals?.getSessionOverrideBytes(sessionId)
+        return extractSessionContent(session, fmtRaw as ExtractContentFormat, overrideBytes)
+      }
+
+      case "office/query": {
+        const sessionId = requireString(params, "sessionId")
+        const selector = requireString(params, "selector")
+        const session = runtime.requireSession(sessionId)
+        const internals = getRuntimeInternals(runtime)
+        return querySession(session, selector, internals?.getSessionOverrideBytes(sessionId))
+      }
+
+      case "office/get": {
+        const sessionId = requireString(params, "sessionId")
+        const selector = requireString(params, "selector")
+        const session = runtime.requireSession(sessionId)
+        const internals = getRuntimeInternals(runtime)
+        return getSessionItem(session, selector, internals?.getSessionOverrideBytes(sessionId))
+      }
+
+      case "office/mutate": {
+        const sessionId = requireString(params, "sessionId")
+        const session = runtime.requireSession(sessionId)
+        const internals = getRuntimeInternals(runtime)
+        const op: MutateOp = {
+          verb: params.verb as MutateOp["verb"],
+          ...(optionalString(params, "target") !== undefined ? { target: optionalString(params, "target") } : {}),
+          ...(optionalString(params, "after") !== undefined ? { after: optionalString(params, "after") } : {}),
+          ...(optionalString(params, "before") !== undefined ? { before: optionalString(params, "before") } : {}),
+          ...(optionalString(params, "to") !== undefined ? { to: optionalString(params, "to") } : {}),
+          ...(optionalString(params, "with") !== undefined ? { with: optionalString(params, "with") } : {}),
+          ...(params.value !== undefined ? { value: params.value } : {}),
+          ...(params.node && typeof params.node === "object" && !Array.isArray(params.node)
+            ? { node: params.node as MutateOp["node"] }
+            : {}),
+          ...(optionalString(params, "find") !== undefined ? { find: optionalString(params, "find") } : {}),
+          ...(optionalString(params, "replace") !== undefined ? { replace: optionalString(params, "replace") } : {}),
+        }
+        return mutateSession(session, op, {
+          mode: optionalMode(params, "mode"),
+          author: optionalString(params, "author"),
+          readOnly: Boolean(runtime.getPolicy().readOnly),
+          getBytes: () => session.toBytes(),
+          reloadBytes: (nextBytes) =>
+            internals ? internals.reloadSessionFromBytes(sessionId, nextBytes) : Promise.resolve(undefined),
+        })
+      }
+
+      case "office/batch": {
+        const sessionId = requireString(params, "sessionId")
+        const session = runtime.requireSession(sessionId)
+        if (!Array.isArray(params.ops)) {
+          throw new OfficeAgentError("INVALID_PARAMS", 'office/batch requires an "ops" array.')
+        }
+        const internals = getRuntimeInternals(runtime)
+        return batchMutateSession(session, params.ops as readonly MutateOp[], {
+          atomic: params.atomic !== false,
+          mode: optionalMode(params, "mode"),
+          author: optionalString(params, "author"),
+          readOnly: Boolean(runtime.getPolicy().readOnly),
+          getBytes: () => session.toBytes(),
+          reloadBytes: (nextBytes) =>
+            internals ? internals.reloadSessionFromBytes(sessionId, nextBytes) : Promise.resolve(undefined),
+        })
+      }
+
+      case "office/rawListParts": {
+        const sessionId = requireString(params, "sessionId")
+        const session = runtime.requireSession(sessionId)
+        const bytes = await session.toBytes()
+        const parts = await rawListParts(bytes)
+        return { sessionId, format: session.format, count: parts.length, parts }
+      }
+
+      case "office/rawGet": {
+        const sessionId = requireString(params, "sessionId")
+        const part = requireString(params, "part")
+        const session = runtime.requireSession(sessionId)
+        const bytes = await session.toBytes()
+        const res = await rawGet(bytes, part)
+        return { sessionId, format: session.format, ...res }
+      }
+
+      case "office/rawSet": {
+        const sessionId = requireString(params, "sessionId")
+        const part = requireString(params, "part")
+        const session = runtime.requireSession(sessionId)
+        const bytes = await session.toBytes()
+        const patched = await rawSet(bytes, {
+          part,
+          ...(typeof params.xml === "string" ? { xml: params.xml } : {}),
+          ...(typeof params.find === "string" ? { find: params.find } : {}),
+          ...(typeof params.replace === "string" ? { replace: params.replace } : {}),
+          allowCreate: params.allowCreate === true,
+          format: session.format,
+          readOnly: Boolean(runtime.getPolicy().readOnly),
+        })
+        const internals = getRuntimeInternals(runtime)
+        const revision = internals
+          ? await internals.reloadSessionFromBytes(sessionId, patched.bytes)
+          : undefined
+        return {
+          ok: true,
+          sessionId,
+          format: session.format,
+          part: patched.part,
+          byteLength: patched.byteLength,
+          replacedCount: patched.replacedCount,
+          ...(revision ? { revision } : {}),
+        }
+      }
+
+      case "office/validate": {
+        let bytes: Uint8Array
+        let hintFormat = optionalString(params, "format") as OfficeFormat | undefined
+        if (typeof params.sessionId === "string" && params.sessionId.trim()) {
+          const session = runtime.requireSession(params.sessionId)
+          bytes = await session.toBytes()
+          hintFormat = hintFormat ?? session.format
+        } else if (params.bytes instanceof Uint8Array || params.bytes instanceof ArrayBuffer) {
+          bytes = params.bytes instanceof ArrayBuffer ? new Uint8Array(params.bytes) : params.bytes
+        } else if (typeof params.base64 === "string") {
+          bytes = base64ToBytes(params.base64)
+        } else {
+          throw new OfficeAgentError(
+            "INVALID_PARAMS",
+            'office/validate requires "sessionId", "bytes", or "base64".',
+          )
+        }
+        return validateDocumentBytes(bytes, hintFormat)
+      }
+
+      case "office/capturePreview": {
+        const sessionId = requireString(params, "sessionId")
+        const session = runtime.requireSession(sessionId)
+        const internals = getRuntimeInternals(runtime)
+        const encoding = optionalEncoding(params, defaultBinaryEncoding)
+        const pageIndex = typeof params.pageIndex === "number" ? params.pageIndex : 0
+        const width = typeof params.width === "number" ? params.width : undefined
+        const height = typeof params.height === "number" ? params.height : undefined
+        return captureSessionPreview(session, {
+          pageIndex,
+          width,
+          height,
+          encoding,
+          hook: internals?.getCapturePreviewHook(sessionId),
+          overrideBytes: internals?.getSessionOverrideBytes(sessionId),
+        })
+      }
+
+      case "office/describe": {
+        return describeOfficeAgent(runtime, {
+          sessionId: optionalString(params, "sessionId"),
+          compact: params.compact === true,
+        })
       }
 
       default:

@@ -6,6 +6,7 @@ import {
   createJsonRpcSuccess,
   isJsonRpcRequest,
   JSON_RPC_ERROR_CODES,
+  OFFICE_AGENT_RPC_METHODS,
   OfficeAgentError,
   type McpJsonRpcRequest,
   type McpJsonRpcResponse,
@@ -22,6 +23,7 @@ export interface McpHandlerOptions {
   protocolVersion?: string
   separator?: string
   resourceScheme?: string
+  includeBuiltInTools?: boolean
 }
 
 export interface McpHandler {
@@ -48,6 +50,49 @@ function serializeToolResult(result: OfficeAgentTransactionResult): McpToolCallR
   }
 }
 
+const BUILTIN_RPC_METHOD_SET = new Set<string>(OFFICE_AGENT_RPC_METHODS)
+
+function builtInMcpToolDefinitions(): McpToolDefinition[] {
+  const newMethods = OFFICE_AGENT_RPC_METHODS.filter(
+    (m) =>
+      m === "office/createDocument" ||
+      m === "office/mergeTemplate" ||
+      m === "office/extractContent" ||
+      m === "office/query" ||
+      m === "office/get" ||
+      m === "office/mutate" ||
+      m === "office/batch" ||
+      m === "office/rawGet" ||
+      m === "office/rawSet" ||
+      m === "office/rawListParts" ||
+      m === "office/validate" ||
+      m === "office/capturePreview" ||
+      m === "office/describe",
+  )
+  return newMethods.map((method) => ({
+    name: method.replace("/", "_"),
+    description: `Built-in Office Agent RPC: ${method}`,
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: true,
+    },
+    annotations: {
+      rpcMethod: method,
+      builtIn: true,
+    },
+  }))
+}
+
+function resolveBuiltInRpcMethod(name: string): string | undefined {
+  if (BUILTIN_RPC_METHOD_SET.has(name)) return name
+  if (name.startsWith("office_")) {
+    const candidate = `office/${name.slice("office_".length)}`
+    if (BUILTIN_RPC_METHOD_SET.has(candidate)) return candidate
+  }
+  return undefined
+}
+
 export function createMcpHandler(
   bridge: OfficeAgentBridge,
   options: McpHandlerOptions = {},
@@ -57,10 +102,11 @@ export function createMcpHandler(
   const protocolVersion = options.protocolVersion ?? DEFAULT_PROTOCOL_VERSION
   const separator = options.separator ?? DEFAULT_SEPARATOR
   const scheme = options.resourceScheme ?? DEFAULT_SCHEME
+  const includeBuiltInTools = options.includeBuiltInTools === true
 
   async function listTools(): Promise<McpToolDefinition[]> {
     const response = await bridge.invoke<{ tools: OfficeAgentToolWithSession[] }>("office/listTools")
-    return response.tools.map((tool) => ({
+    const sessionTools: McpToolDefinition[] = response.tools.map((tool) => ({
       name: formatNamespacedToolName(tool.name, tool.sessionId, separator),
       description: `[${tool.format}:${tool.sessionId}] ${tool.description}`,
       inputSchema: {
@@ -78,6 +124,7 @@ export function createMcpHandler(
         toolName: tool.name,
       },
     }))
+    return includeBuiltInTools ? [...sessionTools, ...builtInMcpToolDefinitions()] : sessionTools
   }
 
   async function listResources(): Promise<McpResource[]> {
@@ -199,6 +246,16 @@ export function createMcpHandler(
             params?.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments)
               ? (params.arguments as Readonly<Record<string, unknown>>)
               : {}
+
+          const builtInMethod = resolveBuiltInRpcMethod(rawName)
+          if (builtInMethod) {
+            const rpcResult = await bridge.invoke(builtInMethod, rawArgs)
+            return createJsonRpcSuccess(id, {
+              content: [{ type: "text", text: JSON.stringify(rpcResult) }],
+              isError: false,
+              structuredContent: rpcResult,
+            } satisfies McpToolCallResult)
+          }
 
           const parsed = parseNamespacedToolName(rawName, separator)
           let sessionId = parsed.sessionId

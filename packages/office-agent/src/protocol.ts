@@ -62,7 +62,8 @@ export const OFFICE_AGENT_RPC_ERROR_CODES = Object.freeze({
   ABORTED: -32007,
   UNAUTHORIZED: -32008,
   SESSION_LIMIT_EXCEEDED: -32009,
-} as const satisfies Readonly<Record<OfficeAgentErrorCode | "UNAUTHORIZED" | "SESSION_LIMIT_EXCEEDED", number>>)
+  VALIDATION_FAILED: -32010,
+} as const satisfies Readonly<Record<OfficeAgentErrorCode | "UNAUTHORIZED" | "SESSION_LIMIT_EXCEEDED" | "VALIDATION_FAILED", number>>)
 
 export function officeErrorCodeToRpcCode(code: OfficeAgentErrorCode): number {
   return OFFICE_AGENT_RPC_ERROR_CODES[code] ?? JSON_RPC_ERROR_CODES.INTERNAL_ERROR
@@ -77,9 +78,12 @@ export function rpcCodeToOfficeErrorCode(code: number): OfficeAgentErrorCode | u
     case OFFICE_AGENT_RPC_ERROR_CODES.SESSION_DISPOSED:
       return "SESSION_DISPOSED"
     case OFFICE_AGENT_RPC_ERROR_CODES.POLICY_DENIED:
-    case OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED:
     case OFFICE_AGENT_RPC_ERROR_CODES.SESSION_LIMIT_EXCEEDED:
       return "POLICY_DENIED"
+    case OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED:
+      return "UNAUTHORIZED"
+    case OFFICE_AGENT_RPC_ERROR_CODES.VALIDATION_FAILED:
+      return "VALIDATION_FAILED"
     case OFFICE_AGENT_RPC_ERROR_CODES.FORMAT_UNSUPPORTED:
       return "FORMAT_UNSUPPORTED"
     case OFFICE_AGENT_RPC_ERROR_CODES.INVALID_PARAMS:
@@ -127,6 +131,19 @@ export type OfficeAgentRpcMethod =
   | "office/redo"
   | "office/exportBytes"
   | "office/exportOfdAsPdf"
+  | "office/createDocument"
+  | "office/mergeTemplate"
+  | "office/extractContent"
+  | "office/query"
+  | "office/get"
+  | "office/mutate"
+  | "office/batch"
+  | "office/rawGet"
+  | "office/rawSet"
+  | "office/rawListParts"
+  | "office/validate"
+  | "office/capturePreview"
+  | "office/describe"
 
 export const OFFICE_AGENT_RPC_METHODS: readonly OfficeAgentRpcMethod[] = Object.freeze([
   "office/listSessions",
@@ -144,6 +161,19 @@ export const OFFICE_AGENT_RPC_METHODS: readonly OfficeAgentRpcMethod[] = Object.
   "office/redo",
   "office/exportBytes",
   "office/exportOfdAsPdf",
+  "office/createDocument",
+  "office/mergeTemplate",
+  "office/extractContent",
+  "office/query",
+  "office/get",
+  "office/mutate",
+  "office/batch",
+  "office/rawGet",
+  "office/rawSet",
+  "office/rawListParts",
+  "office/validate",
+  "office/capturePreview",
+  "office/describe",
 ])
 
 export interface OfficeAgentMutationContext {
@@ -158,6 +188,11 @@ export interface OfficeAgentMutationContext {
     | "rejectAllProposals"
     | "undo"
     | "redo"
+    | "rawSet"
+    | "mutate"
+    | "batch"
+    | "createDocument"
+    | "mergeTemplate"
   call?: OfficeAgentToolCall
   mode?: OfficeEditApplyMode
   author?: string
