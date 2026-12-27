@@ -24,6 +24,20 @@ export {
   createXlsxAgentSessionFromDriver,
 } from "./session";
 
+export {
+  createBlankXlsxWorkbook,
+  createXlsxFromJson,
+  extractXlsxContent,
+} from "./create-xlsx";
+export type {
+  CreateBlankXlsxWorkbookOptions,
+  CreateXlsxFromJsonSpec,
+  XlsxExtractFormat,
+  XlsxExtractedSheet,
+  XlsxExtractedWorkbook,
+  XlsxJsonSheetSpec,
+} from "./create-xlsx";
+
 export type {
   OfficeAgentToolCall,
   OfficeAgentToolCallResult,

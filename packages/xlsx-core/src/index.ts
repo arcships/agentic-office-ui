@@ -528,10 +528,13 @@ export {
   buildXlsxCellStyleInputFromArgs,
   computeXlsxCellDiffs,
   countRangeCells,
+  createBlankXlsxWorkbook,
   createXlsxAgentId,
   createXlsxAgentSession,
   createXlsxAgentSessionFromDriver,
+  createXlsxFromJson,
   expandRangeCells,
+  extractXlsxContent,
   formatXlsxDiffPreview,
   getXlsxAgentToolDefinition,
   isXlsxAgentToolName,
@@ -542,6 +545,8 @@ export {
   validateXlsxAgentToolCall,
 } from "./agent";
 export type {
+  CreateBlankXlsxWorkbookOptions,
+  CreateXlsxFromJsonSpec,
   OfficeAgentToolCall,
   OfficeAgentToolCallResult,
   OfficeAgentToolDefinition,
@@ -569,9 +574,13 @@ export type {
   XlsxAgentToolName,
   XlsxAgentToolValidationResult,
   XlsxDriverSessionOptions,
+  XlsxExtractFormat,
+  XlsxExtractedSheet,
+  XlsxExtractedWorkbook,
   XlsxHeadlessAgentSession,
   XlsxHeadlessSessionOptions,
   XlsxHeadlessSessionSource,
+  XlsxJsonSheetSpec,
 } from "./agent";
 
 // ── Lazy legacy / ODF / tabular format converters (0 KB initial bundle) ──

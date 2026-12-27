@@ -414,6 +414,32 @@ function ensureContentTypeOverride(archive: ArchiveEntries, partPath: string, co
   return true;
 }
 
+function removeContentTypeOverride(archive: ArchiveEntries, partPath: string) {
+  const existing = readArchiveText(archive, "[Content_Types].xml");
+  if (!existing) {
+    return false;
+  }
+  const document = parseXml(existing);
+  const root = document?.documentElement;
+  if (!document || !root) {
+    return false;
+  }
+  const partName = `/${normalizeArchivePath(partPath)}`;
+  const normalizedLower = partName.toLowerCase();
+  let removed = false;
+  for (const node of getLocalElements(document, "Override")) {
+    const candidate = node.getAttribute("PartName") ?? "";
+    if (candidate === partName || candidate.toLowerCase() === normalizedLower) {
+      node.parentNode?.removeChild(node);
+      removed = true;
+    }
+  }
+  if (removed) {
+    writeContentTypesDocument(archive, document);
+  }
+  return removed;
+}
+
 function ensureContentTypeDefault(archive: ArchiveEntries, extension: string, contentType: string) {
   const document = ensureContentTypesDocument(archive);
   const root = document?.documentElement;
@@ -973,9 +999,11 @@ function buildCommentsXml(entries: XlsxCellComment[]) {
         authors.push(author);
         authorIndex.set(author, index);
       }
-      const authorAttribute = author ? ` authorId="${index}"` : "";
-      return `<comment ref="${cellAddressToA1(comment.cell)}"${authorAttribute}><text><r><t xml:space="preserve">${escapeXmlText(comment.text)}</t></r></text></comment>`;
+      return `<comment ref="${cellAddressToA1(comment.cell)}" authorId="${index}"><text><r><t xml:space="preserve">${escapeXmlText(comment.text)}</t></r></text></comment>`;
     });
+  if (authors.length === 0) {
+    authors.push("");
+  }
   const authorNodes = authors.map((author) => `<author>${escapeXmlText(author)}</author>`).join("");
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><comments xmlns="${SPREADSHEET_NS}"><authors>${authorNodes}</authors><commentList>${rows.join("")}</commentList></comments>`;
 }
@@ -1007,6 +1035,7 @@ function removeCommentParts(
       continue;
     }
     delete assets.archive[relationship.target];
+    removeContentTypeOverride(assets.archive, relationship.target);
     removeRelationshipById(relationshipsDocument, id);
   }
   removeSheetChildren(document, "legacyDrawing");
@@ -2050,5 +2079,6 @@ export {
   VML_CONTENT_TYPE,
   ensureContentTypeDefault,
   ensureContentTypeOverride,
+  removeContentTypeOverride,
   insertSheetChild
 };
