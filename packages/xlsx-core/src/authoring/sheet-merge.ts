@@ -36,6 +36,26 @@ const SHARED_STRINGS_REL_TYPE = "http://schemas.openxmlformats.org/officeDocumen
 const SHARED_STRINGS_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml";
 const SPREADSHEET_NS = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 
+const VBA_PROJECT_REL_TYPE = "http://schemas.microsoft.com/office/2006/relationships/vbaProject";
+const VBA_DATA_REL_TYPE = "http://schemas.microsoft.com/office/2006/relationships/vbaData";
+const VBA_SIGNATURE_REL_TYPE = "http://schemas.microsoft.com/office/2006/relationships/vbaProjectSignature";
+const VBA_PROJECT_CONTENT_TYPE = "application/vnd.ms-office.vbaProject";
+const VBA_DATA_CONTENT_TYPE = "application/vnd.ms-excel.vbaData+xml";
+const VBA_SIGNATURE_CONTENT_TYPE = "application/vnd.ms-office.vbaProjectSignature";
+const MACRO_ENABLED_MAIN_CONTENT_TYPE = "application/vnd.ms-excel.sheet.macroEnabled.main+xml";
+const CUSTOM_XML_REL_TYPE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXml";
+const CUSTOM_XML_PROPS_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.customXmlProperties+xml";
+const WORKBOOK_RELS_PATH = "xl/_rels/workbook.xml.rels";
+const VBA_PART_PATH_PATTERN = /^xl\/(?:_rels\/)?vba(?:Project|ProjectSignature|Data)[^/]*\.(?:bin|xml|rels)$/i;
+const CUSTOM_XML_PART_PATH_PATTERN = /^customXml\//i;
+const CUSTOM_XML_PROPS_PATH_PATTERN = /^customXml\/itemProps\d*\.xml$/i;
+const PRESERVED_WORKBOOK_REL_TYPES = new Set([
+  VBA_PROJECT_REL_TYPE,
+  VBA_DATA_REL_TYPE,
+  VBA_SIGNATURE_REL_TYPE,
+  CUSTOM_XML_REL_TYPE,
+]);
+
 export interface MergeWorkbookSheetAuthoringOptions {
   /**
    * Zero-based workbook sheet indexes whose worksheet XML part may be copied
@@ -810,6 +830,370 @@ const PRINT_DEFINED_NAME_PATTERN = /^_xlnm\.(?:print_area|print_titles)$/i;
  * keeps multi-area print ranges and `localSheetId` assignments exact after a
  * sheet reorder.
  */
+function addRelationshipWithPreferredId(
+  document: XMLDocument,
+  type: string,
+  target: string,
+  targetMode: string | null,
+  preferredId?: string | null,
+  ownerPath = "xl/workbook.xml",
+) {
+  const root = document.documentElement;
+  if (!root) {
+    return null;
+  }
+  const normalizedTarget = targetMode === "External"
+    ? target
+    : resolvePartPath(ownerPath, target).toLowerCase();
+  const existingNodes = getLocalElements(document, "Relationship");
+  const existingIds = new Set<string>();
+  for (const existing of existingNodes) {
+    const existingId = existing.getAttribute("Id");
+    if (existingId) {
+      existingIds.add(existingId);
+    }
+    const existingType = existing.getAttribute("Type") ?? "";
+    const existingTarget = existing.getAttribute("Target") ?? "";
+    const existingTargetMode = existing.getAttribute("TargetMode");
+    const existingNormalizedTarget = existingTargetMode === "External"
+      ? existingTarget
+      : resolvePartPath(ownerPath, existingTarget).toLowerCase();
+    if (existingType === type && existingNormalizedTarget === normalizedTarget) {
+      return existingId;
+    }
+  }
+  const id = preferredId && !existingIds.has(preferredId)
+    ? preferredId
+    : nextRelationshipId(document);
+  const node = document.createElementNS(PKG_REL_NS, "Relationship");
+  node.setAttribute("Id", id);
+  node.setAttribute("Type", type);
+  node.setAttribute("Target", target);
+  if (targetMode) {
+    node.setAttribute("TargetMode", targetMode);
+  }
+  root.appendChild(node);
+  return id;
+}
+
+function getSourceContentTypeMaps(sourceArchive: ArchiveEntries) {
+  const overrides = new Map<string, string>();
+  const defaults = new Map<string, string>();
+  const xml = readArchiveText(sourceArchive, "[Content_Types].xml");
+  const doc = xml ? parseXml(xml) : null;
+  if (!doc?.documentElement) {
+    return { defaults, overrides };
+  }
+  for (const node of getLocalElements(doc, "Override")) {
+    const partName = node.getAttribute("PartName");
+    const contentType = node.getAttribute("ContentType");
+    if (partName && contentType) {
+      overrides.set(partName.toLowerCase(), contentType);
+    }
+  }
+  for (const node of getLocalElements(doc, "Default")) {
+    const extension = node.getAttribute("Extension");
+    const contentType = node.getAttribute("ContentType");
+    if (extension && contentType) {
+      defaults.set(extension.toLowerCase(), contentType);
+    }
+  }
+  return { defaults, overrides };
+}
+
+function fallbackVbaContentType(path: string): string | null {
+  const lower = path.toLowerCase();
+  if (lower.endsWith("vbaprojectsignature.bin")) {
+    return VBA_SIGNATURE_CONTENT_TYPE;
+  }
+  if (lower.endsWith("vbaproject.bin")) {
+    return VBA_PROJECT_CONTENT_TYPE;
+  }
+  if (lower.endsWith("vbadata.xml")) {
+    return VBA_DATA_CONTENT_TYPE;
+  }
+  return null;
+}
+
+function preservePackageContentTypeForPart(
+  savedArchive: ArchiveEntries,
+  partPath: string,
+  sourceContentTypes: { defaults: Map<string, string>; overrides: Map<string, string> },
+  fallbackOverrideContentType?: string | null,
+) {
+  const normalized = normalizeArchivePath(partPath);
+  const overrideType = sourceContentTypes.overrides.get(`/${normalized}`.toLowerCase());
+  if (overrideType) {
+    ensureContentTypeOverride(savedArchive, normalized, overrideType);
+    return true;
+  }
+  const dotIndex = normalized.lastIndexOf(".");
+  const extension = dotIndex >= 0 ? normalized.slice(dotIndex + 1).toLowerCase() : "";
+  const defaultType = extension ? sourceContentTypes.defaults.get(extension) : undefined;
+  if (defaultType && extension !== "xml" && extension !== "rels") {
+    ensureContentTypeDefault(savedArchive, extension, defaultType);
+    return true;
+  }
+  if (fallbackOverrideContentType) {
+    ensureContentTypeOverride(savedArchive, normalized, fallbackOverrideContentType);
+    return true;
+  }
+  return false;
+}
+
+function copyWorkbookRelationshipsByTypes(
+  sourceArchive: ArchiveEntries,
+  savedArchive: ArchiveEntries,
+  relsPath: string,
+  ownerPath: string,
+  relTypes: ReadonlySet<string>,
+) {
+  const sourceRels = readRawRelationships(sourceArchive, relsPath);
+  const matching = [...sourceRels.entries()].filter(([, rel]) => relTypes.has(rel.type));
+  if (matching.length === 0) {
+    return false;
+  }
+  const savedRelsDoc = ensureRelationshipsXml(savedArchive, relsPath);
+  if (!savedRelsDoc?.documentElement) {
+    return false;
+  }
+  const before = serializeXml(savedRelsDoc);
+  for (const [id, rel] of matching) {
+    if (rel.targetMode !== "External") {
+      const targetPart = resolvePartPath(ownerPath, rel.target);
+      if (!savedArchive[targetPart]) {
+        continue;
+      }
+    }
+    addRelationshipWithPreferredId(
+      savedRelsDoc,
+      rel.type,
+      rel.target,
+      rel.targetMode,
+      id,
+      ownerPath,
+    );
+  }
+  const after = serializeXml(savedRelsDoc);
+  if (after === before) {
+    return false;
+  }
+  savedArchive[relsPath] = strToU8(after);
+  return true;
+}
+
+function applyWorkbookCodeNames(
+  sourceArchive: ArchiveEntries,
+  savedArchive: ArchiveEntries,
+  preservedSheetIndexes: ReadonlySet<number>,
+) {
+  const sourceXml = readArchiveText(sourceArchive, "xl/workbook.xml");
+  const savedXml = readArchiveText(savedArchive, "xl/workbook.xml");
+  if (!sourceXml || !savedXml) {
+    return false;
+  }
+  const sourceDoc = parseXml(sourceXml);
+  const savedDoc = parseXml(savedXml);
+  if (!sourceDoc?.documentElement || !savedDoc?.documentElement) {
+    return false;
+  }
+
+  let changed = false;
+  const sourceWorkbookPr = getLocalElements(sourceDoc, "workbookPr")[0] ?? null;
+  const workbookCodeName = sourceWorkbookPr?.getAttribute("codeName");
+  if (workbookCodeName) {
+    let savedWorkbookPr = getLocalElements(savedDoc, "workbookPr")[0] ?? null;
+    if (!savedWorkbookPr) {
+      savedWorkbookPr = savedDoc.createElementNS(
+        savedDoc.documentElement.namespaceURI ?? SPREADSHEET_NS,
+        "workbookPr",
+      );
+      insertWorkbookChild(savedDoc, savedWorkbookPr);
+    }
+    if (savedWorkbookPr.getAttribute("codeName") !== workbookCodeName) {
+      savedWorkbookPr.setAttribute("codeName", workbookCodeName);
+      changed = true;
+    }
+  }
+
+  const sourceSheets = getLocalElements(sourceDoc, "sheet");
+  const savedSheets = getLocalElements(savedDoc, "sheet");
+  const savedById = new Map<string, Element>();
+  const savedByName = new Map<string, Element>();
+  for (const sheet of savedSheets) {
+    const id = sheet.getAttribute("sheetId");
+    const name = sheet.getAttribute("name");
+    if (id) savedById.set(id, sheet);
+    if (name) savedByName.set(name, sheet);
+  }
+  for (let i = 0; i < sourceSheets.length; i += 1) {
+    const srcSheet = sourceSheets[i]!;
+    const codeName = srcSheet.getAttribute("codeName");
+    if (!codeName) {
+      continue;
+    }
+    const targetSheet =
+      savedById.get(srcSheet.getAttribute("sheetId") ?? "")
+      ?? savedByName.get(srcSheet.getAttribute("name") ?? "")
+      ?? (sourceSheets.length === savedSheets.length ? savedSheets[i] : undefined);
+    if (targetSheet && targetSheet.getAttribute("codeName") !== codeName) {
+      targetSheet.setAttribute("codeName", codeName);
+      changed = true;
+    }
+  }
+
+  if (changed) {
+    savedArchive["xl/workbook.xml"] = strToU8(serializeXml(savedDoc));
+  }
+
+  const sourceSheetRefs = parseWorkbookSheets(sourceArchive);
+  const savedSheetRefs = parseWorkbookSheets(savedArchive);
+  if (sourceSheetRefs.length === savedSheetRefs.length) {
+    for (let i = 0; i < sourceSheetRefs.length; i += 1) {
+      if (preservedSheetIndexes.has(i)) {
+        continue;
+      }
+      const srcSheetXml = readArchiveText(sourceArchive, sourceSheetRefs[i]!.path);
+      const savedSheetXml = readArchiveText(savedArchive, savedSheetRefs[i]!.path);
+      if (!srcSheetXml || !savedSheetXml || !/codeName\s*=/i.test(srcSheetXml)) {
+        continue;
+      }
+      const srcSheetDoc = parseXml(srcSheetXml);
+      const savedSheetDoc = parseXml(savedSheetXml);
+      const srcSheetPr = srcSheetDoc ? getLocalElements(srcSheetDoc, "sheetPr")[0] ?? null : null;
+      const sheetCodeName = srcSheetPr?.getAttribute("codeName");
+      if (!sheetCodeName || !savedSheetDoc?.documentElement) {
+        continue;
+      }
+      let savedSheetPr = getLocalElements(savedSheetDoc, "sheetPr")[0] ?? null;
+      if (!savedSheetPr) {
+        savedSheetPr = createSheetElement(savedSheetDoc, "sheetPr");
+        insertSheetChild(savedSheetDoc, savedSheetPr);
+      }
+      if (savedSheetPr.getAttribute("codeName") !== sheetCodeName) {
+        savedSheetPr.setAttribute("codeName", sheetCodeName);
+        savedArchive[savedSheetRefs[i]!.path] = strToU8(serializeXml(savedSheetDoc));
+        changed = true;
+      }
+    }
+  }
+
+  return changed;
+}
+
+/**
+ * Preserves `.xlsm` VBA binary/signature/metadata parts, macro-enabled
+ * `[Content_Types].xml` entries, workbook relationships, `codeName`
+ * attributes, and `customXml/**` (e.g. Power Query mashup / custom XML data
+ * stores) byte-for-byte across engine saves.
+ *
+ * Returns `false` without mutating `savedArchive` for plain `.xlsx` workbooks
+ * that contain none of those parts or attributes.
+ */
+function applyWorkbookVbaAndCustomXml(
+  sourceArchive: ArchiveEntries,
+  savedArchive: ArchiveEntries,
+  preservedSheetIndexes: ReadonlySet<number>,
+) {
+  const sourceContentTypes = getSourceContentTypeMaps(sourceArchive);
+  const sourceWorkbookMainType = sourceContentTypes.overrides.get("/xl/workbook.xml") ?? "";
+  const isSourceMacroEnabled = /macroEnabled/i.test(sourceWorkbookMainType);
+
+  const sourceWorkbookRels = readRawRelationships(sourceArchive, WORKBOOK_RELS_PATH);
+  const vbaPartPaths = new Set<string>();
+  const customXmlPartPaths = new Set<string>();
+
+  for (const path of Object.keys(sourceArchive)) {
+    const normalized = normalizeArchivePath(path);
+    if (VBA_PART_PATH_PATTERN.test(normalized)) {
+      vbaPartPaths.add(normalized);
+    } else if (CUSTOM_XML_PART_PATH_PATTERN.test(normalized)) {
+      customXmlPartPaths.add(normalized);
+    }
+  }
+  for (const rel of sourceWorkbookRels.values()) {
+    if (rel.targetMode === "External") {
+      continue;
+    }
+    if (
+      rel.type === VBA_PROJECT_REL_TYPE
+      || rel.type === VBA_DATA_REL_TYPE
+      || rel.type === VBA_SIGNATURE_REL_TYPE
+    ) {
+      const targetPart = resolvePartPath("xl/workbook.xml", rel.target);
+      if (sourceArchive[targetPart]) {
+        vbaPartPaths.add(targetPart);
+      }
+    }
+  }
+
+  const hasVba = vbaPartPaths.size > 0;
+  const hasCustomXml = customXmlPartPaths.size > 0;
+  let changed = false;
+
+  if (hasVba || isSourceMacroEnabled) {
+    const targetMainType = isSourceMacroEnabled
+      ? sourceWorkbookMainType
+      : MACRO_ENABLED_MAIN_CONTENT_TYPE;
+    ensureContentTypeOverride(savedArchive, "xl/workbook.xml", targetMainType);
+    changed = true;
+  }
+
+  for (const partPath of vbaPartPaths) {
+    savedArchive[partPath] = cloneBytes(sourceArchive[partPath]!);
+    preservePackageContentTypeForPart(
+      savedArchive,
+      partPath,
+      sourceContentTypes,
+      fallbackVbaContentType(partPath),
+    );
+    changed = true;
+  }
+
+  for (const partPath of customXmlPartPaths) {
+    savedArchive[partPath] = cloneBytes(sourceArchive[partPath]!);
+    const fallback = CUSTOM_XML_PROPS_PATH_PATTERN.test(partPath)
+      ? CUSTOM_XML_PROPS_CONTENT_TYPE
+      : null;
+    preservePackageContentTypeForPart(savedArchive, partPath, sourceContentTypes, fallback);
+    changed = true;
+  }
+
+  if (hasVba || hasCustomXml) {
+    const wbRelsChanged = copyWorkbookRelationshipsByTypes(
+      sourceArchive,
+      savedArchive,
+      WORKBOOK_RELS_PATH,
+      "xl/workbook.xml",
+      PRESERVED_WORKBOOK_REL_TYPES,
+    );
+    if (wbRelsChanged) {
+      changed = true;
+    }
+    const pkgRelsChanged = copyWorkbookRelationshipsByTypes(
+      sourceArchive,
+      savedArchive,
+      "_rels/.rels",
+      "",
+      new Set([CUSTOM_XML_REL_TYPE]),
+    );
+    if (pkgRelsChanged) {
+      changed = true;
+    }
+  }
+
+  const codeNamesChanged = applyWorkbookCodeNames(
+    sourceArchive,
+    savedArchive,
+    preservedSheetIndexes,
+  );
+  if (codeNamesChanged) {
+    changed = true;
+  }
+
+  return changed;
+}
+
 function applyWorkbookPrintDefinedNames(
   sourceArchive: ArchiveEntries,
   savedArchive: ArchiveEntries
@@ -1755,6 +2139,12 @@ export function mergeWorkbookSheetAuthoringAssets(
     if (pivotPartsChanged) changed = true;
     const workbookChanged = applyWorkbookPrintDefinedNames(sourceArchive, savedArchive);
     if (workbookChanged) changed = true;
+    const vbaAndCustomXmlChanged = applyWorkbookVbaAndCustomXml(
+      sourceArchive,
+      savedArchive,
+      preservedSheetIndexes,
+    );
+    if (vbaAndCustomXmlChanged) changed = true;
     return changed ? zipSync(savedArchive, { level: 6 }) : cloneBytes(savedBytes);
   } catch {
     return cloneBytes(savedBytes);
