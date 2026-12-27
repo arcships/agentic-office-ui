@@ -871,6 +871,13 @@ interface PreviewCapturePayload {
 const FALLBACK_PNG_BASE64 =
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
 
+function decodePngBase64(b64: string): Uint8Array {
+  const bin = atob(b64)
+  const out = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i)
+  return out
+}
+
 function clearPreviewCapture(): void {
   previewDataUrl.value = ""
   previewMetaLabel.value = "预览截图"
@@ -1166,12 +1173,26 @@ function syncBridgeAttachedSession(): void {
   }
   if (session) {
     try {
-      // Structural cast keeps attach() compatible with both pre-merge and post-merge
-      // office-agent AttachOfficeSessionOptions (capturePreview hook landed separately).
       const attachOptions = {
         fileName: activeFileName.value,
-        capturePreview: captureViewerPreview,
-      } as Parameters<typeof bridgeRuntime.attach>[1]
+        capturePreview: () => {
+          const payload = captureViewerPreview()
+          return {
+            bytes: decodePngBase64(payload.base64),
+            width: payload.width,
+            height: payload.height,
+            boxes: payload.boxes.map((b) => ({
+              id: b.id,
+              type: b.role,
+              x: b.x,
+              y: b.y,
+              width: b.width,
+              height: b.height,
+              ...(b.label ? { label: b.label } : {}),
+            })),
+          }
+        },
+      }
       const managed = bridgeRuntime.attach(session, attachOptions)
       attachedSessionId = typeof managed === "string"
         ? managed

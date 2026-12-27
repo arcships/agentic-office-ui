@@ -147,7 +147,7 @@ test("Headless DOCX session full round-trip: review/reject/accept/immediate/conf
   assert.equal(session.format, "docx");
   assert.equal(session.defaultExportFormat, "docx");
   assert.equal(session.isConvertedFromLegacy, false);
-  assert.equal(session.getAgentTools().length, 11);
+  assert.equal(session.getAgentTools().length, 23);
 
   const rev0 = session.getDocumentRevision();
   assert.equal(rev0.format, "docx");
@@ -329,7 +329,7 @@ test("Headless PPTX session full round-trip: review/reject/accept/immediate/conf
   assert.equal(session.sourceFormat, "pptx");
   assert.equal(session.defaultExportFormat, "pptx");
   assert.equal(session.isConvertedFromLegacy, false);
-  assert.equal(session.getAgentTools().length, 17);
+  assert.equal(session.getAgentTools().length, 22);
 
   const deck0 = session.getDeck();
   const slide0Id = deck0.slides[0].id;

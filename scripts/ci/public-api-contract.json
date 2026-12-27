@@ -55,8 +55,8 @@
         "setWasmSource"
       ],
       "rootDeclarationFingerprint": {
-        "count": 1727,
-        "sha256": "a1822a5588020686a5c59bf01c09ffb612ffde42cdcb1394bbae53e11de602e2"
+        "count": 1749,
+        "sha256": "f4780413aab5b95d8f33b78799f92a26a53a9890a1f045641b9000139c088f66"
       }
     },
     {
@@ -99,8 +99,8 @@
         "getSheetsWasmModule"
       ],
       "rootDeclarationFingerprint": {
-        "count": 523,
-        "sha256": "fef75699131e0aa5a2adb406b4d052a6c9dacc2cb4b187b4a14dbf5364935cbc"
+        "count": 532,
+        "sha256": "5a084ad6631c1ccddf6794769770407f6c08ab434229e455b7808e0002d827b7"
       }
     },
     {
@@ -304,8 +304,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 97,
-        "sha256": "3f0d952d0fcfff6448b61430cfbfd0768944ccdf4db3acb53eeaeca1bee30ad4"
+        "count": 102,
+        "sha256": "7e63d5af8542f847f467ae1b0237aa0b9614b1fb4726ee9ad81e433d156a6aae"
       }
     },
     {
@@ -348,8 +348,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 101,
-        "sha256": "da70a279fdacba1a7d8c3aa2d4191593646d7c89ed073888554d16e9d2073365"
+        "count": 150,
+        "sha256": "319ea24c25e0ffba0d9093a2a42f67a12b9759bba0ca4d0d858b424e7afa96ca"
       }
     }
   ],
