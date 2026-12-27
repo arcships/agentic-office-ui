@@ -13,6 +13,7 @@ export * from "./journal"
 export * from "./script-sandbox"
 export * from "./layout-audit"
 export * from "./exporter"
+export * from "./extract"
 export * from "./agent-tools"
 export {
   createPptxAgentSession,
