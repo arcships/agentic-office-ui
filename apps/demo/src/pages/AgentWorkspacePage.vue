@@ -1196,7 +1196,9 @@ function syncBridgeAttachedSession(): void {
       const managed = bridgeRuntime.attach(session, attachOptions)
       attachedSessionId = typeof managed === "string"
         ? managed
-        : (managed as unknown as { id: string }).id
+        : ((managed as unknown as { sessionId?: string; id?: string }).sessionId
+          ?? (managed as unknown as { id?: string }).id
+          ?? null)
       attachedSessionRef = session
     } catch {
       attachedSessionId = null

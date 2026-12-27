@@ -1652,6 +1652,10 @@ export function mergeWorkbookSheetAuthoringAssets(
           if (!sourceBytes) {
             continue;
           }
+          const sourceXml = readArchiveText(sourceArchive, sourceSheet.path) ?? "";
+          if (/\br:id\s*=/i.test(sourceXml) || sourceArchive[relsPathForDocument(sourceSheet.path)]) {
+            continue;
+          }
           savedArchive[savedSheet.path] = cloneBytes(sourceBytes);
           preservedSheetIndexes.add(index);
           changed = true;

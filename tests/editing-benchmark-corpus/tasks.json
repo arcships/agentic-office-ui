@@ -237,7 +237,7 @@
       "title": "XLSX PivotTable upsert/refresh on multi-row source range",
       "format": "xlsx",
       "pillar": "deep_edit",
-      "fixtureId": "ref-xlsx-charts",
+      "fixtureId": "syn-xlsx-financial-v1",
       "mode": "immediate",
       "requiredTools": ["manage_pivot_table"],
       "requiredCapabilities": ["C2.XLSX.02"],

@@ -101,12 +101,19 @@ export type OfficeFormatLoader = (
 
 export type OfficeFormatLoaders = Record<OfficeFormat, OfficeFormatLoader>
 
+export type OfficeFormatCreator = (
+  spec: CreateDocumentSpec,
+) => Promise<Uint8Array | ArrayBuffer> | Uint8Array | ArrayBuffer
+
+export type OfficeFormatCreators = Partial<Record<"docx" | "xlsx" | "pptx" | "ofd", OfficeFormatCreator>>
+
 export interface OfficeAgentRuntimeConfig {
   maxSessions?: number
   defaultMode?: OfficeEditApplyMode
   defaultAuthor?: string
   policy?: OfficeAgentPolicy
   loaders?: Partial<OfficeFormatLoaders>
+  creators?: OfficeFormatCreators
   wasmSources?: {
     xlsx?: unknown
     pdf?: string
@@ -530,8 +537,14 @@ function createFallbackPptx(
   const files: Record<string, string> = {}
   const overrides: string[] = [
     `<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>`,
+    `<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>`,
+    `<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>`,
+    `<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>`,
   ]
-  const presRels: string[] = []
+  const presRels: string[] = [
+    `<Relationship Id="rIdMaster1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>`,
+    `<Relationship Id="rIdTheme1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>`,
+  ]
   const sldIds: string[] = []
 
   slides.forEach((slide, idx) => {
@@ -548,26 +561,81 @@ function createFallbackPptx(
     if (slide.title) {
       shapes.push(
         `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
-          `<p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="10820400" cy="914400"/></a:xfrm></p:spPr>` +
-          `<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr sz="3200" b="1"/><a:t>${encodeXmlEntities(slide.title)}</a:t></a:r></a:p></p:txBody></p:sp>`,
+          `<p:spPr><a:xfrm><a:off x="685800" y="457200"/><a:ext cx="10820400" cy="914400"/></a:xfrm>` +
+          `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
+          `<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="3200" b="1"/><a:t>${encodeXmlEntities(slide.title)}</a:t></a:r></a:p></p:txBody></p:sp>`,
       )
     }
     const bodyLines = [...(slide.bullets ?? []), ...(slide.body ? [slide.body] : [])]
     if (bodyLines.length > 0) {
       const paras = bodyLines
-        .map((line) => `<a:p><a:r><a:rPr sz="1800"/><a:t>${encodeXmlEntities(line)}</a:t></a:r></a:p>`)
+        .map((line) => `<a:p><a:r><a:rPr lang="en-US" sz="1800"/><a:t>${encodeXmlEntities(line)}</a:t></a:r></a:p>`)
         .join("")
       shapes.push(
         `<p:sp><p:nvSpPr><p:cNvPr id="3" name="Content"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>` +
-          `<p:spPr><a:xfrm><a:off x="685800" y="1600200"/><a:ext cx="10820400" cy="4200000"/></a:xfrm></p:spPr>` +
+          `<p:spPr><a:xfrm><a:off x="685800" y="1600200"/><a:ext cx="10820400" cy="4200000"/></a:xfrm>` +
+          `<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>` +
           `<p:txBody><a:bodyPr/><a:lstStyle/>${paras}</p:txBody></p:sp>`,
       )
     }
     files[`ppt/slides/slide${num}.xml`] =
       `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
       `<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">` +
-      `<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${shapes.join("")}</p:spTree></p:cSld></p:sld>`
+      `<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>` +
+      `<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>` +
+      `${shapes.join("")}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`
+    files[`ppt/slides/_rels/slide${num}.xml.rels`] =
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+      `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>` +
+      `</Relationships>`
   })
+
+  files["ppt/theme/theme1.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme">` +
+    `<a:themeElements><a:clrScheme name="Office">` +
+    `<a:dk1><a:srgbClr val="1F2937"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>` +
+    `<a:dk2><a:srgbClr val="374151"/></a:dk2><a:lt2><a:srgbClr val="F3F4F6"/></a:lt2>` +
+    `<a:accent1><a:srgbClr val="2563EB"/></a:accent1><a:accent2><a:srgbClr val="0EA5E9"/></a:accent2>` +
+    `<a:accent3><a:srgbClr val="10B981"/></a:accent3><a:accent4><a:srgbClr val="F59E0B"/></a:accent4>` +
+    `<a:accent5><a:srgbClr val="8B5CF6"/></a:accent5><a:accent6><a:srgbClr val="EF4444"/></a:accent6>` +
+    `<a:hlink><a:srgbClr val="2563EB"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink>` +
+    `</a:clrScheme><a:fontScheme name="Office">` +
+    `<a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>` +
+    `<a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>` +
+    `</a:fontScheme><a:fmtScheme name="Office">` +
+    `<a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>` +
+    `<a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="38100"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>` +
+    `<a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>` +
+    `<a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst>` +
+    `</a:fmtScheme></a:themeElements><a:objectDefaults/><a:extraClrSchemeLst/></a:theme>`
+
+  files["ppt/slideMasters/slideMaster1.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">` +
+    `<p:cSld><p:bg><p:bgRef idx="1001"><a:schemeClr val="bg1"/></p:bgRef></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>` +
+    `<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>` +
+    `<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>` +
+    `<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>`
+  files["ppt/slideMasters/_rels/slideMaster1.xml.rels"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>` +
+    `<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>` +
+    `</Relationships>`
+
+  files["ppt/slideLayouts/slideLayout1.xml"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">` +
+    `<p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>` +
+    `<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>` +
+    `<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>`
+  files["ppt/slideLayouts/_rels/slideLayout1.xml.rels"] =
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>` +
+    `</Relationships>`
 
   files["[Content_Types].xml"] =
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
@@ -589,6 +657,7 @@ function createFallbackPptx(
   files["ppt/presentation.xml"] =
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
     `<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">` +
+    `<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdMaster1"/></p:sldMasterIdLst>` +
     `<p:sldIdLst>${sldIds.join("")}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>`
 
   return createZipArchive(files)
@@ -635,7 +704,17 @@ function createFallbackOfd(
   return createZipArchive(files)
 }
 
-async function synthesizeDocumentBytes(spec: CreateDocumentSpec): Promise<Uint8Array<ArrayBuffer>> {
+async function synthesizeDocumentBytes(
+  spec: CreateDocumentSpec,
+  creators?: OfficeFormatCreators,
+): Promise<Uint8Array<ArrayBuffer>> {
+  const customCreator = creators?.[spec.format]
+  if (typeof customCreator === "function") {
+    const out = await customCreator(spec)
+    if (out instanceof Uint8Array || out instanceof ArrayBuffer) {
+      return toStandaloneBytes(out)
+    }
+  }
   switch (spec.format) {
     case "docx": {
       try {
@@ -672,13 +751,22 @@ async function synthesizeDocumentBytes(spec: CreateDocumentSpec): Promise<Uint8A
     case "pptx": {
       try {
         const mod = await importOptionalPeer("@arcships/pptx-core/editor")
+        const exporter = typeof mod.exportPptxDeckBytes === "function" ? mod.exportPptxDeckBytes : undefined
         if (spec.outline && typeof mod.createPptxFromOutline === "function") {
           const out = await mod.createPptxFromOutline(spec.outline)
           if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+          if (out && exporter) {
+            const exported = exporter(out)
+            if (exported instanceof Uint8Array || exported instanceof ArrayBuffer) return toStandaloneBytes(exported)
+          }
         }
         if (typeof mod.createBlankPptxDeck === "function") {
           const out = await mod.createBlankPptxDeck()
           if (out instanceof Uint8Array || out instanceof ArrayBuffer) return toStandaloneBytes(out)
+          if (out && exporter) {
+            const exported = exporter(out)
+            if (exported instanceof Uint8Array || exported instanceof ArrayBuffer) return toStandaloneBytes(exported)
+          }
         }
       } catch {
         // Fallback to pure-TS minimal valid PPTX
@@ -1482,7 +1570,7 @@ export function createOfficeAgentRuntime(config: OfficeAgentRuntimeConfig = {}):
       if (policy.readOnly) {
         throw new OfficeAgentError("POLICY_DENIED", "runtime.create() is blocked because runtime policy is readOnly.")
       }
-      const bytes = await synthesizeDocumentBytes(spec)
+      const bytes = await synthesizeDocumentBytes(spec, config.creators)
       const fileName = options.fileName ?? spec.fileName ?? `untitled.${spec.format}`
       return runtime.open(bytes, {
         ...options,

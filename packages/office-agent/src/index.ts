@@ -15,6 +15,8 @@ export {
   type ManagedOfficeSession,
   type OfficeAgentRuntime,
   type OfficeAgentRuntimeConfig,
+  type OfficeFormatCreator,
+  type OfficeFormatCreators,
   type OfficeFormatLoader,
   type OfficeFormatLoaderContext,
   type OfficeFormatLoaders,
