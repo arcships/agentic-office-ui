@@ -587,3 +587,21 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
     - 自检与发现：`office/validate`、`office/capturePreview`、`office/describe`
   - **错误码**：`OFFICE_AGENT_RPC_ERROR_CODES` 与 `rpcCodeToOfficeErrorCode` 正式支持 `UNAUTHORIZED`（`-32008`）与 `VALIDATION_FAILED`（`-32010`），与 `@arcships/office-interaction` 的 `OfficeAgentErrorCode` 一一对应。
   - **`runtime.attach(session, { capturePreview })`**：支持可选实时预览截图钩子，缺失时由纯 TS 无头回退生成合法 PNG 线框图及结构化 `boxes`。
+
+## 12. v2 多模态对齐、音视频生命周期与四类脚本治理（Alignment, Multimodal AV & Scripts）
+
+本节登记 v2 架构扩展的公开导出、RPC 方法、原生多模态块契约与 `.xlsm` 宏透传能力（所有 12 个公开包维持 `0.10.0`，零新增第三方依赖、零 `eval` / `new Function`、零 `vue` / `@arcships/office-runtime` / Node 内置模块泄漏）：
+
+- **`@arcships/office-agent`**（root 导出指纹 `255` 项）：
+  - **6 个核心 v2 纯函数导出**：
+    - `parseCanonicalHandle` / `formatCanonicalHandle`：跨格式读-写同构句柄双射（`docx:n{k}`、`docx:t{t}:r{r}:c{c}:p{p}`、`xlsx:{sheet}!{range}`、`pptx:s{s}:el{id}`、`pptx:s{s}:media:{mId}`、`ofd:p{p}:obj{id}`、`pdf:p{p}:annot{i}`，并兼容 `xlsm:`）。
+    - `toOpenAIToolResult` / `toAnthropicToolResult` / `toGeminiToolResult`：原生多模态工具结果适配器（`image_url` / `input_audio`、`image` / `audio` base64 source、`inlineData`），自动剥离文本块中超长 base64（`> 4096` 字符）。
+    - `extractVbaSourcesFromProjectBin`：纯 TS 只读 CFBF / OLE2 + MS-OVBA（兼容 `ms-ovba` RLE 压缩与 `plaintext-stub`）源码提取器，`readOnly: true`。
+  - **14 个新增 RPC（`OFFICE_AGENT_RPC_METHODS` 共 42 项）**：
+    - 能力清单：`office/getCapabilities`（亦挂载于 `openSession` / `getState` 返回摘要）。
+    - 音视频生命周期：`office/listMedia`、`office/inspectMedia`、`office/extractMedia`、`office/replaceMedia`、`office/updateMediaPlayback`、`office/sampleMedia`、`office/readMedia`。
+    - 时间轴：`office/inspectTimeline`、`office/updateTimeline`。
+    - 四类脚本治理：`office/listScripts`、`office/readScript`、`office/stripScripts`（支持 `"vba"` / `"pdf_js"` / `"all_executable"`）、`office/runBatchScript`（Class D 零 `eval` 声明式批量 DSL，含步数/耗时预算与原子回滚）。
+  - **`office/capturePreview` 增强**：新增 `includeDualCoordinates`（`pxBox` + `normBox` + `nativeBox`）、`annotateMarks`（Set-of-Mark `[#k]` 绑定 `handle`）、`region` 裁剪放大与 `maxDimension`。
+  - **MCP 原生多模态块（`@arcships/office-agent/transports`）**：内置工具扩展至 27 项；`office_capturePreview` 与 `office_readMedia` 输出原生 `{ type: "image" | "audio", data, mimeType }` 内容块，避免文本 JSON base64 膨胀。
+- **`@arcships/xlsx-core`**：`sheet-merge.ts` 默认对 `.xlsm` 字节级无损透传 `xl/vbaProject.bin`（含签名/数据部件与 `vbaProject` `.rels`）、`customXml/**`、`macroEnabled.main+xml` 主 Content-Type 及 `codeName` 属性。

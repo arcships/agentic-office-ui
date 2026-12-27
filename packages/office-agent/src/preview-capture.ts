@@ -758,6 +758,45 @@ function renderWireframeRgba(
   return rgba
 }
 
+function deriveCanonicalHandleFromBox(
+  box: PreviewBox,
+  format: OfficeFormat,
+  pageIndex: number,
+  fallbackIndex: number,
+): string {
+  if (typeof box.handle === "string" && box.handle.trim()) return box.handle.trim()
+  const numericMatch = /(\d+)/u.exec(box.id || "")
+  switch (format) {
+    case "docx":
+      return formatCanonicalHandle({ format: "docx", nodeIndex: fallbackIndex })
+    case "pptx":
+      return formatCanonicalHandle({
+        format: "pptx",
+        slideIndex: pageIndex,
+        elementId: numericMatch ? numericMatch[1]! : String(fallbackIndex + 1),
+      })
+    case "ofd":
+      return formatCanonicalHandle({
+        format: "ofd",
+        pageIndex,
+        objectId: numericMatch ? numericMatch[1]! : String(fallbackIndex + 1),
+      })
+    case "pdf":
+      return formatCanonicalHandle({
+        format: "pdf",
+        pageIndex,
+        annotIndex: fallbackIndex,
+      })
+    case "xlsx":
+    default:
+      return formatCanonicalHandle({
+        format: "xlsx",
+        sheet: "Sheet1",
+        range: `A${fallbackIndex + 1}`,
+      })
+  }
+}
+
 function buildMarksFromBoxes(boxes: readonly PreviewBox[], format: OfficeFormat, canvasW: number, canvasH: number): MarkEntry[] {
   const marks: MarkEntry[] = []
   for (let i = 0; i < boxes.length; i += 1) {
@@ -835,9 +874,15 @@ export async function captureSessionPreview(
     outBytes.set(hooked.bytes)
     let outW = hooked.width
     let outH = hooked.height
-    let boxes = (hooked.boxes ?? []).map((b) =>
-      includeDualCoordinates ? ensureBoxDualCoords(b, session.format, outW, outH) : b,
-    )
+    let boxes = (hooked.boxes ?? []).map((b, idx) => {
+      const withHandle =
+        !b.handle && (includeDualCoordinates || annotateMarks)
+          ? { ...b, handle: deriveCanonicalHandleFromBox(b, session.format, pageIndex, idx) }
+          : b
+      return includeDualCoordinates
+        ? ensureBoxDualCoords(withHandle, session.format, outW, outH)
+        : withHandle
+    })
     let regionApplied = false
 
     if (requestedRegion) {

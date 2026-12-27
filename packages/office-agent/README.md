@@ -189,6 +189,20 @@ Strict security and integrity guards are always enforced on L3 calls:
 | `VALIDATION_FAILED` | `-32010` | Strict XML well-formedness or document validation check failed |
 | `INVALID_PARAMS` | `-32602` | Invalid RPC arguments, selector, or address |
 
+## v2 Architecture: Alignment, Native Multimodal Blocks, A/V & 4-Class Scripts
+
+`@arcships/office-agent` v2 adds read-write isomorphism, out-of-band native multimodal content blocks, non-destructive video/audio lifecycle operations, and 4-class embedded script governance (zero `eval`, zero new npm dependencies):
+
+- **Canonical handles (`parseCanonicalHandle` / `formatCanonicalHandle`)**: Deterministic 0-based bijective handles (`docx:n3`, `docx:t0:r1:c2:p0`, `xlsx:Model!B2:B5`, `pptx:s0:el5`, `pptx:s0:media:m1`, `ofd:p0:obj3`, `pdf:p0:annot2`).
+- **Dual coordinates, SoM & region zoom (`office/capturePreview`)**: `includeDualCoordinates` emits `pxBox` + `normBox` (`[0..1]`) + `nativeBox` (`emu`/`mm`/`pt`/`twips`), `annotateMarks` binds `[#k]` marks directly to canonical handles, and `region` crops/zooms PNG previews bounded by `maxDimension`.
+- **Native multimodal blocks & adapters**: Built-in MCP tools (`office_capturePreview`, `office_readMedia`) emit native `{ type: "image" | "audio", data, mimeType }` blocks without bloating text JSON (`<= 4096` chars). Use `toOpenAIToolResult`, `toAnthropicToolResult`, and `toGeminiToolResult` for provider-native multimodal tool results.
+- **Media & timeline RPCs**: `office/listMedia`, `office/inspectMedia`, `office/extractMedia`, `office/readMedia`, `office/replaceMedia`, `office/updateMediaPlayback`, `office/sampleMedia`, `office/inspectTimeline`, `office/updateTimeline`.
+- **4-class script & macro governance**:
+  - `office/getCapabilities` (also attached to `openSession` / `getState`) reports `mediaInventory`, `scriptClasses`, `passThroughParts`, and `preservationWarnings` (e.g. `MACRO_PRESERVED_READONLY`).
+  - `office/listScripts`, `office/readScript`, and `extractVbaSourcesFromProjectBin` (pure-TS CFBF / MS-OVBA read-only extraction supporting both `ms-ovba` and `plaintext-stub`).
+  - `office/stripScripts` (`kind: "vba" | "pdf_js" | "all_executable"`).
+  - `office/runBatchScript` (Class D zero-`eval` declarative batch DSL with `budget: { maxSteps, maxMs }`, `"review"` vs `"immediate"`, and atomic rollback).
+
 ## Exports
 
 - `@arcships/office-agent` — runtime, bridge, LLM adapters, protocol helpers, and all transports

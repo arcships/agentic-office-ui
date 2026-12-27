@@ -72,14 +72,24 @@ const FORMAT_LOADER_ALIAS = Object.freeze({
 const MEDIA_TOOL_OR_RPC_NAMES = new Set([
   "office/capturePreview",
   "office/readMedia",
-  "office/sampleMedia",
   "capturePreview",
   "readMedia",
-  "sampleMedia",
   "office_capturePreview",
   "office_readMedia",
-  "office_sampleMedia",
 ])
+
+// Valid 1x1 magenta PNG for V17 replaceMedia synthetic sentinel expansion.
+const SYNTHETIC_1X1_PNG_BYTES = Uint8Array.from(
+  Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+    "base64",
+  ),
+)
+
+function expandSyntheticReplacement(value) {
+  if (value === "SYNTHETIC_1X1_PNG") return new Uint8Array(SYNTHETIC_1X1_PNG_BYTES)
+  return value
+}
 
 const ZERO_EVAL_SCAN_TARGETS = Object.freeze([
   "packages/office-agent/dist",
@@ -1351,8 +1361,21 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
 
     // Per-task cross-step state
     let queryHandles = []
+    let queryMatches = []
     let readHandles = []
     let previewBoxes = []
+    let previewMarks = []
+    let lastPreviewResult = null
+    let lastListMedia = []
+    let lastInspectMedia = null
+    let lastSampleMedia = null
+    let lastTimelineUpdate = null
+    let lastListScripts = []
+    let lastListScriptsBeforeStrip = null
+    let lastReadScript = null
+    let lastStripResult = null
+    let lastAdapterChecks = null
+    let lastExportCheck = null
     let extractedMediaBytes = null
     let extractedMediaPart = null
     let replacedMediaPart = null
@@ -1430,7 +1453,88 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
           continue
         }
 
-        if (action === "mcpCallTool" || action === "mcp") {
+        if (action === "exportCheck") {
+          const fn = env.modules["office-agent"]?.parseCanonicalHandle
+          const fmtFn = env.modules["office-agent"]?.formatCanonicalHandle
+          if (typeof fn !== "function" || typeof fmtFn !== "function") {
+            mOk = false
+            allOraclesOk = false
+            evidenceParts.push("exportCheck:missingFn")
+          } else {
+            const handles = Array.isArray(args.handles) ? args.handles : []
+            const bad = []
+            for (const h of handles) {
+              const parsed = fn(h)
+              const formatted = parsed ? fmtFn(parsed) : null
+              if (!parsed || formatted !== h) bad.push(`${h}->${formatted}`)
+            }
+            lastExportCheck = { total: handles.length, bad }
+            if (bad.length > 0) {
+              mOk = false
+              allOraclesOk = false
+              evidenceParts.push(`exportCheck:FAIL(${bad.join(",")})`)
+            } else {
+              evidenceParts.push(`exportCheck:OK(${handles.length})`)
+            }
+          }
+          continue
+        }
+
+        if (action === "adapterCheck") {
+          const oa = env.modules["office-agent"]
+          const toOai = oa?.toOpenAIToolResult
+          const toAnt = oa?.toAnthropicToolResult
+          const toGem = oa?.toGeminiToolResult
+          if (typeof toOai !== "function" || typeof toAnt !== "function" || typeof toGem !== "function") {
+            mOk = false
+            allOraclesOk = false
+            evidenceParts.push("adapterCheck:missingAdapter")
+          } else {
+            const rm = await bridge.invoke("office/readMedia", {
+              sessionId,
+              part: args.part,
+            })
+            const oai = toOai(rm)
+            const ant = toAnt(rm)
+            const gem = toGem(rm)
+            const maxChars = oracle.multimodal?.maxTextBase64Chars ?? BASE64_TEXT_LIMIT
+            const hasNoTextBloat = (blocks) =>
+              (blocks || []).every((b) => {
+                const txt = typeof b?.text === "string" ? b.text : ""
+                return !/[A-Za-z0-9+/=_-]{4097,}/u.test(txt) && txt.length <= maxChars
+              })
+            const oaiOk =
+              Array.isArray(oai?.content) &&
+              oai.content.some((b) => b.type === "image_url" && typeof b.image_url?.url === "string" && b.image_url.url.startsWith("data:image/")) &&
+              hasNoTextBloat(oai.content)
+            const antOk =
+              Array.isArray(ant?.content) &&
+              ant.content.some((b) => b.type === "image" && b.source?.type === "base64" && typeof b.source?.data === "string" && b.source.data.length > 0) &&
+              hasNoTextBloat(ant.content)
+            const gemOk =
+              Array.isArray(gem?.parts) &&
+              gem.parts.some((p) => typeof p?.inlineData?.data === "string" && p.inlineData.data.length > 0 && String(p.inlineData.mimeType || "").startsWith("image/")) &&
+              hasNoTextBloat(gem.parts)
+            lastAdapterChecks = { oaiOk, antOk, gemOk }
+            const mmOk = oaiOk && antOk && gemOk
+            sawMediaMcpCall = true
+            multimodalCheck = {
+              ok: mmOk,
+              hasNativeBlock: mmOk,
+              hasOversizedBase64InText: false,
+              reason: `oai=${oaiOk} ant=${antOk} gem=${gemOk}`,
+            }
+            if (!mmOk) {
+              allOraclesOk = false
+              evidenceParts.push(`adapterCheck:FAIL(${multimodalCheck.reason})`)
+            } else {
+              evidenceParts.push(`adapterCheck:OK(${multimodalCheck.reason})`)
+            }
+          }
+          continue
+        }
+
+        if (action === "mcpCallTool" || action === "mcpCall" || action === "mcp") {
           if (!mcp) throw new Error("office-agent missing createMcpHandler")
           const toolName = step.target || step.tool || step.method
           const callArgs = { ...args, ...(sessionId && args.sessionId === undefined ? { sessionId } : {}) }
@@ -1452,10 +1556,27 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
           const result = rpcResp.result
           if (MEDIA_TOOL_OR_RPC_NAMES.has(toolName)) {
             sawMediaMcpCall = true
-            const expectedBlockTypes = toolName.toLowerCase().includes("audio")
-              ? ["audio"]
-              : normalizeExpectedArray(oracle.multimodal?.expectedBlockTypes || step.expectedBlockTypes || ["image", "audio"])
+            const reqType = oracle.multimodal?.expectNativeBlockType
+            const expectedBlockTypes = reqType
+              ? [reqType]
+              : toolName.toLowerCase().includes("audio")
+                ? ["audio"]
+                : normalizeExpectedArray(oracle.multimodal?.expectedBlockTypes || step.expectedBlockTypes || ["image", "audio"])
             const check = inspectMcpMultimodalContent(result, expectedBlockTypes)
+            if (check.ok && oracle.multimodal?.expectMimeType) {
+              const matched = (result.content || []).some((b) => b.type === reqType && b.mimeType === oracle.multimodal.expectMimeType)
+              if (!matched) {
+                check.ok = false
+                check.reason = `expected mimeType=${oracle.multimodal.expectMimeType}`
+              }
+            }
+            if (check.ok && oracle.multimodal?.expectMimeTypePrefix) {
+              const matched = (result.content || []).some((b) => b.type === reqType && String(b.mimeType || "").startsWith(oracle.multimodal.expectMimeTypePrefix))
+              if (!matched) {
+                check.ok = false
+                check.reason = `expected mimeTypePrefix=${oracle.multimodal.expectMimeTypePrefix}`
+              }
+            }
             multimodalCheck = check
             if (!check.ok) {
               allOraclesOk = false
@@ -1502,10 +1623,14 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
 
         if (action === "rpc") {
           const method = step.target || step.method
+          const expandedArgs = { ...args }
+          if (method === "office/replaceMedia" && expandedArgs.replacement !== undefined) {
+            expandedArgs.replacement = expandSyntheticReplacement(expandedArgs.replacement)
+          }
           const payload = {
-            ...args,
-            ...(sessionId && args.sessionId === undefined ? { sessionId } : {}),
-            ...(fmt === "pdf" && inputBytes && args.bytes === undefined && !sessionId ? { bytes: inputBytes, format: "pdf" } : {}),
+            ...expandedArgs,
+            ...(sessionId && expandedArgs.sessionId === undefined ? { sessionId } : {}),
+            ...(fmt === "pdf" && inputBytes && expandedArgs.bytes === undefined && !sessionId ? { bytes: inputBytes, format: "pdf" } : {}),
           }
 
           // For multimodal capturePreview / readMedia / sampleMedia, also verify native MCP block compliance
@@ -1551,14 +1676,17 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
               mOk = false
               evidenceParts.push(`query=0 (${args.selector ?? ""})`)
             } else {
+              queryMatches.push(...matches)
               queryHandles.push(...extractHandles(matches))
               evidenceParts.push(`query=${matches.length} handles=[${queryHandles.slice(0, 3).join(",")}]`)
             }
           } else if (method === "office/capturePreview") {
+            lastPreviewResult = res
             lastPreviewBytes = extractBytesFromPayload(res)
-            const boxes = Array.isArray(res.boxes) ? res.boxes : Array.isArray(res.marks) ? res.marks : []
+            const boxes = Array.isArray(res.boxes) ? res.boxes : []
             previewBoxes = boxes
-            evidenceParts.push(`preview:${res.width ?? "?"}x${res.height ?? "?"} boxes=${boxes.length}`)
+            previewMarks = Array.isArray(res.marks) ? res.marks : []
+            evidenceParts.push(`preview:${res.width ?? "?"}x${res.height ?? "?"} boxes=${boxes.length} marks=${previewMarks.length}`)
           } else if (method === "office/extractMedia") {
             extractedMediaBytes = extractBytesFromPayload(res)
             extractedMediaPart = args.part || res.part || res.zipPath || null
@@ -1583,25 +1711,48 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
             } else {
               evidenceParts.push("updateMediaPlayback:ok")
             }
-          } else if (method === "office/listMedia" || method === "office/inspectMedia") {
-            const mediaList = Array.isArray(res.media) ? res.media : Array.isArray(res.items) ? res.items : null
-            evidenceParts.push(`${method.split("/")[1]}:${mediaList ? mediaList.length : res.ok !== false ? "ok" : "fail"}`)
+          } else if (method === "office/sampleMedia") {
+            lastSampleMedia = res
+            evidenceParts.push(`sampleMedia:captions=${Array.isArray(res.captions) ? res.captions.length : 0}`)
+          } else if (method === "office/listMedia") {
+            const mediaList = Array.isArray(res.media) ? res.media : Array.isArray(res.items) ? res.items : []
+            lastListMedia = mediaList
+            evidenceParts.push(`listMedia:${mediaList.length}`)
+          } else if (method === "office/inspectMedia") {
+            lastInspectMedia = res
+            evidenceParts.push(`inspectMedia:${res.ok !== false ? "ok" : "fail"}`)
+          } else if (method === "office/updateTimeline") {
+            lastTimelineUpdate = res
+            evidenceParts.push(`updateTimeline:${res?.ok === false ? "fail" : `dur=${res?.effect?.durationMs ?? "?"}`}`)
           } else if (method === "office/listScripts") {
             const scripts = Array.isArray(res.scripts) ? res.scripts : Array.isArray(res.items) ? res.items : []
+            if (!strippedScripts) lastListScriptsBeforeStrip = scripts
+            lastListScripts = scripts
             evidenceParts.push(`listScripts:${scripts.length}`)
           } else if (method === "office/readScript") {
-            const src = typeof res.source === "string" ? res.source : typeof res.content === "string" ? res.content : Array.isArray(res.modules) ? res.modules.map((m) => m.source || m.code || "").join("\n") : JSON.stringify(res)
+            lastReadScript = res
+            const src = typeof res.source === "string"
+              ? res.source
+              : typeof res.content === "string"
+                ? res.content
+                : Array.isArray(res.sources)
+                  ? res.sources.map((m) => m.source || m.code || "").join("\n")
+                  : Array.isArray(res.modules)
+                    ? res.modules.map((m) => m.source || m.code || "").join("\n")
+                    : JSON.stringify(res)
             scriptSourceText += `\n${src}`
             evidenceParts.push(`readScript:${src.length}c`)
           } else if (method === "office/stripScripts") {
             strippedScripts = true
+            lastStripResult = res
             const strippedBytes = extractBytesFromPayload(res)
             if (strippedBytes) outputBytes = strippedBytes
             if (res.ok === false) { mOk = false; evidenceParts.push("stripScripts:FAIL") }
             else evidenceParts.push("stripScripts:ok")
           } else if (method === "office/runBatchScript") {
             lastBatchResult = res
-            if (step.expectRollback === true) {
+            const expectsRollback = step.expectRollback === true || oracle.scripts?.expectBatchRolledBack === true
+            if (expectsRollback) {
               if (res.ok === false && res.rolledBack === true) {
                 evidenceParts.push(`batchScript:rolledBack=true`)
               } else {
@@ -1637,7 +1788,7 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
 
       // V2.A: Alignment isomorphism & dualCoordinates
       if (category === "V2.A" || oracle.alignment || oracle.dualCoordinates) {
-        const expectedHandle = oracle.alignment?.expectedHandle || oracle.expectedHandle
+        const expectedHandle = oracle.alignment?.expectedHandle || oracle.alignment?.expectedMatchedHandle || oracle.expectedHandle
         if (expectedHandle) {
           const allHandles = [...new Set([...queryHandles, ...readHandles, ...extractHandles(previewBoxes)])]
           if (!allHandles.includes(expectedHandle)) {
@@ -1645,6 +1796,34 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
             evidenceParts.push(`handleMismatch:expected=${expectedHandle},got=[${allHandles.slice(0, 5).join(",")}]`)
           } else {
             evidenceParts.push(`handle=${expectedHandle}`)
+          }
+        }
+        if (oracle.alignment?.expectedMatchedTextContains) {
+          const hay = queryMatches.map((m) => `${m.text ?? ""} ${m.value ?? ""}`).join(" ")
+          if (!hay.includes(oracle.alignment.expectedMatchedTextContains)) {
+            allOraclesOk = false
+            evidenceParts.push(`matchedTextMissing:"${oracle.alignment.expectedMatchedTextContains}"`)
+          }
+        }
+        if (oracle.alignment?.requireHandleOnBoxes === true) {
+          if (previewBoxes.length === 0 || previewBoxes.some((b) => typeof b.handle !== "string" || !b.handle)) {
+            allOraclesOk = false
+            evidenceParts.push("boxesMissingHandle")
+          }
+        }
+        if (oracle.alignment?.expectedHandlePrefix) {
+          const okPrefix = previewBoxes.some((b) => typeof b.handle === "string" && b.handle.startsWith(oracle.alignment.expectedHandlePrefix))
+          if (!okPrefix) {
+            allOraclesOk = false
+            evidenceParts.push(`boxPrefixMissing:${oracle.alignment.expectedHandlePrefix}`)
+          }
+        }
+        if (Array.isArray(oracle.alignment?.allowedNativeUnits)) {
+          const allowed = oracle.alignment.allowedNativeUnits
+          const badUnit = previewBoxes.find((b) => !allowed.includes(b.dualCoordinates?.nativeBox?.unit))
+          if (badUnit) {
+            allOraclesOk = false
+            evidenceParts.push(`badNativeUnit:${badUnit.dualCoordinates?.nativeBox?.unit}`)
           }
         }
         if (oracle.alignment?.requireQueryReadMatch === true && queryHandles.length > 0 && readHandles.length > 0) {
@@ -1670,8 +1849,54 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
         }
       }
 
-      // V2.V: Native Multimodal Compliance
-      if (sawMediaMcpCall || category === "V2.V" && oracle.multimodal) {
+      // Capabilities oracle (V06)
+      if (oracle.capabilities) {
+        const warns = new Set(Array.isArray(lastCapabilities?.preservationWarnings) ? lastCapabilities.preservationWarnings.map((w) => (typeof w === "string" ? w : w?.code)) : [])
+        for (const w of oracle.capabilities.requirePreservationWarnings || []) {
+          if (!warns.has(w)) { allOraclesOk = false; evidenceParts.push(`capsMissingWarn:${w}`) }
+        }
+        const classes = new Set(Array.isArray(lastCapabilities?.scriptClasses) ? lastCapabilities.scriptClasses : [])
+        for (const c of oracle.capabilities.requireScriptClasses || []) {
+          if (!classes.has(c)) { allOraclesOk = false; evidenceParts.push(`capsMissingClass:${c}`) }
+        }
+        if (typeof oracle.capabilities.requireMediaCountMin === "number") {
+          const count = Array.isArray(lastCapabilities?.mediaInventory) ? lastCapabilities.mediaInventory.length : 0
+          if (count < oracle.capabilities.requireMediaCountMin) {
+            allOraclesOk = false; evidenceParts.push(`capsMediaCount:${count}<${oracle.capabilities.requireMediaCountMin}`)
+          }
+        }
+      }
+
+      // V2.V: Native Multimodal Compliance & SoM / Region
+      if (oracle.multimodal?.expectMarksArray === true) {
+        if (!Array.isArray(previewMarks) || previewMarks.length === 0) {
+          allOraclesOk = false
+          evidenceParts.push("marks:empty")
+        } else if (oracle.multimodal.requireMarkHandleBinding === true) {
+          const unbound = previewMarks.find((m) => typeof m.handle !== "string" || !m.handle)
+          if (unbound) { allOraclesOk = false; evidenceParts.push("marks:unboundHandle") }
+          else evidenceParts.push(`marks:OK(${previewMarks.length})`)
+        }
+      }
+      if (oracle.multimodal?.expectRegionApplied === true) {
+        if (lastPreviewResult?.regionApplied !== true) {
+          allOraclesOk = false
+          evidenceParts.push("region:notApplied")
+        } else {
+          evidenceParts.push("region:OK")
+        }
+      }
+      if (oracle.multimodal?.expectPngSignature === true && lastPreviewBytes) {
+        if (!isPngMagic(lastPreviewBytes)) {
+          allOraclesOk = false
+          evidenceParts.push("preview:badPngMagic")
+        }
+      }
+      const needsNativeMmStat =
+        sawMediaMcpCall ||
+        Boolean(oracle.multimodal?.expectNativeBlockType) ||
+        Boolean(oracle.multimodal?.expectOpenAiImageBlock)
+      if (needsNativeMmStat) {
         if (!multimodalCheck) {
           multimodalCheck = { ok: false, hasNativeBlock: false, hasOversizedBase64InText: false, reason: "no MCP media call executed" }
           allOraclesOk = false
@@ -1685,9 +1910,21 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
         }
       }
 
-      // V2.AV: Extract/Replace Media SHA-256 verification
-      if (extractedMediaBytes && inputBytes && (oracle.media?.originalPart || extractedMediaPart)) {
-        const part = oracle.media?.originalPart || extractedMediaPart
+      // V2.AV: Media inventory, Extract/Replace SHA-256, Playback, Caption & Timeline
+      if (Array.isArray(oracle.media?.expectedParts)) {
+        const byPart = new Map(lastListMedia.map((m) => [m.part, m]))
+        for (const p of oracle.media.expectedParts) {
+          if (!byPart.has(p)) { allOraclesOk = false; evidenceParts.push(`mediaMissing:${p}`) }
+        }
+        if (oracle.media.expectedMimeByPart) {
+          for (const [p, expectedMime] of Object.entries(oracle.media.expectedMimeByPart)) {
+            const actual = byPart.get(p)?.mimeType
+            if (actual !== expectedMime) { allOraclesOk = false; evidenceParts.push(`mimeMismatch:${p}(${actual}!=${expectedMime})`) }
+          }
+        }
+      }
+      if (extractedMediaBytes && inputBytes && (oracle.media?.matchManifestAssetSha256 || oracle.media?.originalPart || extractedMediaPart)) {
+        const part = oracle.media?.matchManifestAssetSha256 || oracle.media?.originalPart || extractedMediaPart
         const origEntry = getZipEntryBytes(inputBytes, part)
         if (!origEntry) {
           allOraclesOk = false
@@ -1703,7 +1940,17 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
           }
         }
       }
-      if (replacedMediaPart && inputBytes && outputBytes) {
+      if (oracle.media?.expectPartSha256Changed && inputBytes && outputBytes) {
+        const p = oracle.media.expectPartSha256Changed
+        const origEntry = getZipEntryBytes(inputBytes, p)
+        const newEntry = getZipEntryBytes(outputBytes, p)
+        if (!origEntry || !newEntry || sha256Hex(origEntry) === sha256Hex(newEntry)) {
+          allOraclesOk = false
+          evidenceParts.push(`replaceSha:UNCHANGED(${p})`)
+        } else {
+          evidenceParts.push(`replaceSha:MUTATED`)
+        }
+      } else if (replacedMediaPart && inputBytes && outputBytes) {
         const origEntry = getZipEntryBytes(inputBytes, replacedMediaPart)
         const newEntry = getZipEntryBytes(outputBytes, replacedMediaPart)
         if (!origEntry || !newEntry || sha256Hex(origEntry) === sha256Hex(newEntry)) {
@@ -1713,13 +1960,92 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
           evidenceParts.push(`replaceSha:MUTATED`)
         }
       }
+      if (oracle.media?.expectedTrimStartMs !== undefined || oracle.media?.expectedTrimEndMs !== undefined || oracle.media?.expectedVolume !== undefined) {
+        const inspectAfter = outputBytes
+          ? await bridge.invoke("office/inspectMedia", { bytes: outputBytes, format: fmt, handle: "pptx:s0:el5" })
+          : lastInspectMedia
+        const pb = inspectAfter?.playback || {}
+        if (oracle.media.expectedTrimStartMs !== undefined && pb.trimStartMs !== oracle.media.expectedTrimStartMs) {
+          allOraclesOk = false; evidenceParts.push(`trimStart:${pb.trimStartMs}!=${oracle.media.expectedTrimStartMs}`)
+        }
+        if (oracle.media.expectedTrimEndMs !== undefined && pb.trimEndMs !== oracle.media.expectedTrimEndMs) {
+          allOraclesOk = false; evidenceParts.push(`trimEnd:${pb.trimEndMs}!=${oracle.media.expectedTrimEndMs}`)
+        }
+        if (oracle.media.expectedVolume !== undefined && Math.abs((pb.volume ?? -1) - oracle.media.expectedVolume) > 1e-3) {
+          allOraclesOk = false; evidenceParts.push(`volume:${pb.volume}!=${oracle.media.expectedVolume}`)
+        }
+      }
+      if (oracle.media?.expectedCaptionContains) {
+        const capText = (Array.isArray(lastSampleMedia?.captions) ? lastSampleMedia.captions : []).map((c) => c.text || "").join(" ")
+        if (!capText.includes(oracle.media.expectedCaptionContains)) {
+          allOraclesOk = false
+          evidenceParts.push(`captionMissing:"${oracle.media.expectedCaptionContains}"`)
+        }
+      }
+      if (oracle.timeline?.expectedDurationMs !== undefined) {
+        const gotDur = lastTimelineUpdate?.effect?.durationMs
+        if (gotDur !== oracle.timeline.expectedDurationMs) {
+          allOraclesOk = false
+          evidenceParts.push(`timelineDur:${gotDur}!=${oracle.timeline.expectedDurationMs}`)
+        }
+      }
 
-      // V2.S: Script source & strip verification
-      const scriptSubstrings = normalizeExpectedArray(oracle.scriptSourceContains || oracle.script?.containsText)
+      // V2.S: Script inventory, source, strip & rollback verification
+      if (Array.isArray(oracle.scripts?.expectClasses)) {
+        const foundClasses = new Set(lastListScripts.map((s) => s.scriptClass))
+        for (const c of oracle.scripts.expectClasses) {
+          if (!foundClasses.has(c)) { allOraclesOk = false; evidenceParts.push(`scriptClassMissing:${c}`) }
+        }
+      }
+      if (Array.isArray(oracle.scripts?.expectContains)) {
+        const hay = lastListScripts.map((s) => `${s.id ?? ""} ${s.kind ?? ""} ${s.part ?? ""} ${s.summary ?? ""}`).join(" ")
+        for (const needle of oracle.scripts.expectContains) {
+          if (!hay.includes(needle)) { allOraclesOk = false; evidenceParts.push(`scriptListMissing:"${needle}"`) }
+        }
+      }
+      const scriptSubstrings = normalizeExpectedArray(oracle.scriptSourceContains || oracle.script?.containsText || oracle.scripts?.expectSourceSubstrings)
       for (const needle of scriptSubstrings) {
         if (!scriptSourceText.includes(needle)) {
           allOraclesOk = false
           evidenceParts.push(`scriptSource:missing("${needle}")`)
+        }
+      }
+      if (oracle.scripts?.expectReadOnly === true && lastReadScript?.readOnly !== true) {
+        allOraclesOk = false; evidenceParts.push("readScript:notReadOnly")
+      }
+      if (Array.isArray(oracle.scripts?.allowedEncodings) && Array.isArray(lastReadScript?.sources)) {
+        const badEnc = lastReadScript.sources.find((s) => !oracle.scripts.allowedEncodings.includes(s.encoding))
+        if (badEnc) { allOraclesOk = false; evidenceParts.push(`badVbaEnc:${badEnc.encoding}`) }
+      }
+      if (Array.isArray(oracle.scripts?.expectDetectedBeforeStrip)) {
+        const hay = (lastListScriptsBeforeStrip || lastListScripts).map((s) => `${s.id ?? ""} ${s.summary ?? ""} ${s.part ?? ""}`).join(" ")
+        for (const needle of oracle.scripts.expectDetectedBeforeStrip) {
+          if (!hay.includes(needle)) { allOraclesOk = false; evidenceParts.push(`beforeStripMissing:"${needle}"`) }
+        }
+      }
+      if (Array.isArray(oracle.scripts?.expectAbsentAfterStrip) && outputBytes && isPdfMagic(outputBytes)) {
+        const pdfText = Buffer.from(toUint8Array(outputBytes)).toString("latin1")
+        for (const banned of oracle.scripts.expectAbsentAfterStrip) {
+          if (pdfText.includes(banned)) { allOraclesOk = false; evidenceParts.push(`afterStripFound:"${banned}"`) }
+        }
+      }
+      if (oracle.scripts?.expectPartRemoved && outputBytes && isZipPk(outputBytes)) {
+        if (getZipEntryBytes(outputBytes, oracle.scripts.expectPartRemoved)) {
+          allOraclesOk = false; evidenceParts.push(`partNotRemoved:${oracle.scripts.expectPartRemoved}`)
+        }
+      }
+      if (oracle.expectedContentType && outputBytes && isZipPk(outputBytes)) {
+        const ctBytes = getZipEntryBytes(outputBytes, "[Content_Types].xml")
+        const ctXml = ctBytes ? new TextDecoder("utf-8").decode(ctBytes) : ""
+        if (!ctXml.includes(oracle.expectedContentType)) {
+          allOraclesOk = false; evidenceParts.push(`contentTypeMissing:${oracle.expectedContentType}`)
+        }
+      }
+      if (oracle.scripts?.expectedContentType && outputBytes && isZipPk(outputBytes)) {
+        const ctBytes = getZipEntryBytes(outputBytes, "[Content_Types].xml")
+        const ctXml = ctBytes ? new TextDecoder("utf-8").decode(ctBytes) : ""
+        if (!ctXml.includes(oracle.scripts.expectedContentType)) {
+          allOraclesOk = false; evidenceParts.push(`scriptContentTypeMissing:${oracle.scripts.expectedContentType}`)
         }
       }
       if (strippedScripts) {
@@ -1739,7 +2065,7 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
           }
         }
       }
-      if (oracle.expectZeroEval === true || category === "V2.S" && lastBatchResult) {
+      if (oracle.expectZeroEval === true || oracle.scripts?.zeroEval === true || (category === "V2.S" && lastBatchResult)) {
         if (!zeroEval.verified) {
           allOraclesOk = false
           evidenceParts.push(`zeroEval:FAIL(${zeroEval.status})`)
@@ -1782,7 +2108,7 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
       }
 
       // VBA Pass-Through SHA-256 guard (whenever input has vbaProject.bin and task did NOT strip scripts)
-      const shouldPreserveVba = !strippedScripts && (oracle.blastRadius?.preserveVbaProject === true || ["xlsm", "docm", "pptm"].includes(fmt))
+      const shouldPreserveVba = !strippedScripts && (oracle.preserveVbaProject === true || oracle.blastRadius?.preserveVbaProject === true || ["xlsm", "docm", "pptm"].includes(fmt))
       if (inputBytes && outputBytes && shouldPreserveVba) {
         vbaCheck = checkVbaProjectPreservation(inputBytes, outputBytes)
         if (vbaCheck.applicable) {
@@ -1821,14 +2147,17 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir, zeroEval, brows
         const outExt = strippedScripts && fmt === "xlsm" ? "xlsx" : strippedScripts && fmt === "docm" ? "docx" : strippedScripts && fmt === "pptm" ? "pptx" : fmt
         const outFile = resolve(roundtripDir, `${task.id}.${outExt}`)
         writeFileSync(outFile, outputBytes)
+        const comExcelCells = Array.isArray(oracle.excelComCells)
+          ? oracle.excelComCells.map((c) => ({ sheet: c.sheet, cell: c.cell }))
+          : oracle.scripts?.expectedFormulaValue
+            ? [{ sheet: oracle.scripts.expectedFormulaValue.sheet, cell: oracle.scripts.expectedFormulaValue.cell }]
+            : null
         roundtripComItems.push({
           id: `roundtrip:${task.id}`,
           format: mapComFormat(outExt) || baseComFmt,
           originalFormat: outExt,
           path: outFile,
-          ...(Array.isArray(oracle.excelComCells)
-            ? { excelCells: oracle.excelComCells.map((c) => ({ sheet: c.sheet, cell: c.cell })) }
-            : {}),
+          ...(comExcelCells ? { excelCells: comExcelCells } : {}),
         })
       }
 
@@ -2027,6 +2356,22 @@ async function main() {
         tRes.pStatus = "FAIL"
         tRes.pScore = 0
         tRes.evidence = `${tRes.evidence} | COM OPEN FAIL: ${comRes.error}`
+      } else if (comRes && task.oracles?.scripts?.expectedFormulaValue) {
+        const exp = task.oracles.scripts.expectedFormulaValue
+        const cellList = Array.isArray(comRes.details?.cells)
+          ? comRes.details.cells
+          : Array.isArray(comRes.excelCells)
+            ? comRes.excelCells
+            : []
+        const cellEntry = cellList.find((c) => c.sheet === exp.sheet && c.cell === exp.cell)
+        const gotNum = Number(cellEntry?.value)
+        if (!cellEntry || cellEntry.isError || !Number.isFinite(gotNum) || Math.abs(gotNum - exp.expected) > 1e-9) {
+          tRes.pStatus = "FAIL"
+          tRes.pScore = 0
+          tRes.evidence = `${tRes.evidence} | COM FORMULA FAIL: ${exp.sheet}!${exp.cell}=${cellEntry?.value} (expected ${exp.expected})`
+        } else {
+          tRes.evidence = `${tRes.evidence} | COM ${exp.sheet}!${exp.cell}=${gotNum}`
+        }
       }
     }
   }
