@@ -138,6 +138,168 @@ export function createBlankPptxDeck(options: CreateBlankPptxDeckOptions = {}): E
   return deck
 }
 
+export interface PptxOutlineSlideSpec {
+  title: string
+  subtitle?: string
+  bullets?: string[]
+  table?: string[][]
+  notes?: string
+  backgroundColor?: string
+}
+
+export interface CreatePptxFromOutlineOptions extends Omit<CreateBlankPptxDeckOptions, "slideCount"> {}
+
+/**
+ * Create a structured, multi-slide editable PPTX deck from an outline array.
+ * Emits non-overlapping OOXML layout boxes compatible with MS PowerPoint 16.0.
+ */
+export function createPptxFromOutline(
+  outline: readonly PptxOutlineSlideSpec[],
+  options: CreatePptxFromOutlineOptions = {},
+): EditablePptxDeck {
+  const firstTitle = outline[0]?.title?.trim()
+  const deck = createBlankPptxDeck({
+    ...options,
+    title: options.title ?? (firstTitle || "Untitled Presentation"),
+    slideCount: 0,
+  })
+
+  if (outline.length === 0) {
+    const blank = createBlankPptxSlide(deck, { backgroundColor: options.backgroundColor })
+    deck.slides.push(blank)
+    deck.dirtySlideIds.add(blank.id)
+    return deck
+  }
+
+  const marginX = Math.round(deck.widthEmu * 0.06)
+  const marginTop = Math.round(deck.heightEmu * 0.065)
+  const marginBottom = Math.round(deck.heightEmu * 0.065)
+  const gap = Math.round(deck.heightEmu * 0.025)
+  const contentW = Math.max(1, deck.widthEmu - marginX * 2)
+
+  for (const spec of outline) {
+    const slide = createBlankPptxSlide(deck, {
+      backgroundColor: spec.backgroundColor ?? options.backgroundColor,
+      ...(spec.notes !== undefined ? { speakerNotes: spec.notes } : {}),
+    })
+    if (spec.notes !== undefined) {
+      slide.dirtyNotes = true
+    }
+
+    const hasBullets = Boolean(spec.bullets && spec.bullets.length > 0)
+    const hasTable = Boolean(spec.table && spec.table.length > 0)
+    const isTitleOnly = !hasBullets && !hasTable
+
+    if (isTitleOnly) {
+      const titleH = Math.round(deck.heightEmu * 0.18)
+      const titleY = spec.subtitle
+        ? Math.round(deck.heightEmu * 0.30)
+        : Math.round((deck.heightEmu - titleH) / 2)
+      slide.elements.push(createTextboxElement(slide, {
+        role: "title",
+        name: "Title",
+        text: spec.title,
+        fontSize: 36,
+        bold: true,
+        color: deck.theme.colors.dark1,
+        align: spec.subtitle ? "center" : "center",
+        box: { x: marginX, y: titleY, width: contentW, height: titleH },
+      }))
+      if (spec.subtitle) {
+        slide.elements.push(createTextboxElement(slide, {
+          role: "subtitle",
+          name: "Subtitle",
+          text: spec.subtitle,
+          fontSize: 20,
+          color: deck.theme.colors.dark2,
+          align: "center",
+          box: { x: marginX, y: titleY + titleH + gap, width: contentW, height: Math.round(deck.heightEmu * 0.12) },
+        }))
+      }
+    } else {
+      const titleH = Math.round(deck.heightEmu * 0.13)
+      slide.elements.push(createTextboxElement(slide, {
+        role: "title",
+        name: "Title",
+        text: spec.title,
+        fontSize: 28,
+        bold: true,
+        color: deck.theme.colors.dark1,
+        box: { x: marginX, y: marginTop, width: contentW, height: titleH },
+      }))
+      let cursorY = marginTop + titleH + gap
+
+      if (spec.subtitle) {
+        const subH = Math.round(deck.heightEmu * 0.08)
+        slide.elements.push(createTextboxElement(slide, {
+          role: "subtitle",
+          name: "Subtitle",
+          text: spec.subtitle,
+          fontSize: 16,
+          color: deck.theme.colors.dark2,
+          box: { x: marginX, y: cursorY, width: contentW, height: subH },
+        }))
+        cursorY += subH + gap
+      }
+
+      const remainingH = Math.max(pxToEmu(120), deck.heightEmu - marginBottom - cursorY)
+
+      if (hasBullets && hasTable) {
+        const bulletsH = Math.max(pxToEmu(80), Math.round((remainingH - gap) * 0.45))
+        const tableY = cursorY + bulletsH + gap
+        const tableH = Math.max(pxToEmu(80), deck.heightEmu - marginBottom - tableY)
+        const bulletParas: PptxTextParagraph[] = spec.bullets!.map((line) => ({
+          bullet: true,
+          spaceAfter: 6,
+          lineSpacing: 1.2,
+          runs: [{ text: line, style: { fontSize: 16, fontFamily: deck.theme.minorFont, color: deck.theme.colors.dark1 } }],
+        }))
+        slide.elements.push(createTextboxElement(slide, {
+          role: "body",
+          name: "Content",
+          paragraphs: bulletParas,
+          fontSize: 16,
+          color: deck.theme.colors.dark1,
+          box: { x: marginX, y: cursorY, width: contentW, height: bulletsH },
+        }))
+        slide.elements.push(createTableElement(slide, {
+          name: "Table",
+          box: { x: marginX, y: tableY, width: contentW, height: tableH },
+          rows: spec.table!,
+          headerRow: true,
+        }))
+      } else if (hasBullets) {
+        const bulletParas: PptxTextParagraph[] = spec.bullets!.map((line) => ({
+          bullet: true,
+          spaceAfter: 8,
+          lineSpacing: 1.25,
+          runs: [{ text: line, style: { fontSize: 18, fontFamily: deck.theme.minorFont, color: deck.theme.colors.dark1 } }],
+        }))
+        slide.elements.push(createTextboxElement(slide, {
+          role: "body",
+          name: "Content",
+          paragraphs: bulletParas,
+          fontSize: 18,
+          color: deck.theme.colors.dark1,
+          box: { x: marginX, y: cursorY, width: contentW, height: remainingH },
+        }))
+      } else if (hasTable) {
+        slide.elements.push(createTableElement(slide, {
+          name: "Table",
+          box: { x: marginX, y: cursorY, width: contentW, height: remainingH },
+          rows: spec.table!,
+          headerRow: true,
+        }))
+      }
+    }
+
+    deck.slides.push(slide)
+    deck.dirtySlideIds.add(slide.id)
+  }
+
+  return deck
+}
+
 export interface CreateTextboxInput {
   id?: string
   name?: string

@@ -431,3 +431,22 @@ test("[peak-perf] shared ref-counted PDFium engine pool reuses across mounts, ev
     URL.revokeObjectURL = origRevoke;
   }
 });
+
+test("[UI-parity #182/#199] PdfViewer resolves initial fit-width after frame mount and reconciles load zoom races", () => {
+  const viewerSrc = readPdfFile("src/components/PdfViewer.vue");
+  assert.match(
+    viewerSrc,
+    /if\s*\(frame\.clientWidth\s*<=\s*0\s*\|\|\s*\(mode\s*===\s*"fit-page"\s*&&\s*frame\.clientHeight\s*<=\s*0\)\)\s*return\s+null/,
+    "computeFitZoom guards zero-sized scroll frames",
+  );
+  assert.match(
+    viewerSrc,
+    /isConvertedFromLegacy\.value\s*=\s*Boolean\(verified\.isConvertedFromLegacy\)[\s\S]*?await nextTick\(\)\s*task\.assertCurrent\(\)\s*applyInitialZoom\(\)\s*await renderCurrentPage\(requestId,\s*task\.signal,\s*true\)/,
+    "load() waits for frame mount before resolving initial fit zoom",
+  );
+  assert.match(
+    viewerSrc,
+    /isLoading\.value\s*=\s*false\s*if\s*\(\s*renderDocument\.value\s*&&\s*Math\.abs\(renderedDisplayZoom\.value\s*-\s*effectiveZoom\.value\)\s*>=\s*0\.0005\s*\)\s*\{\s*void renderCurrentPage\(requestId\)\s*\}/,
+    "load() finally block reconciles zoom changes that occurred while isLoading was true",
+  );
+});

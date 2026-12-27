@@ -465,7 +465,8 @@ function applySingleOp(
       beforePreviews.push(found.slide.speakerNotes ?? "")
       found.slide.speakerNotes = op.notes
       found.slide.dirtyNotes = true
-      markSlideDirty(deck, found.slide, dirtySlideIds, affectedPartPaths)
+      deck.dirtySlideIds.add(found.slide.id)
+      dirtySlideIds.add(found.slide.id)
       if (found.slide.notesPath) affectedPartPaths.add(found.slide.notesPath)
       affectedPartPaths.add(relationshipsPathFor(found.slide.partPath))
       afterPreviews.push(op.notes)

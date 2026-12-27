@@ -1298,14 +1298,6 @@ function onSidebarOpen(open: boolean): void {
   border-radius: var(--office-radius-md);
   background: #fff;
 }
-.docx-thumbnail-panel--dark :deep(.docx-thumbnail-preview) {
-  background: var(--office-surface);
-  outline: 1px solid var(--office-border);
-  outline-offset: -1px;
-}
-.docx-thumbnail-panel--dark .docx-thumbnail-canvas {
-  filter: invert(0.88) hue-rotate(180deg);
-}
 /* A blank page a section's parity inserted stays an empty sheet; the dashed
    edge keeps it from reading as a page that failed to render. */
 .docx-thumbnail-panel .docx-thumbnail-item--blank :deep(.docx-thumbnail-preview) {

@@ -44,8 +44,16 @@ import type {
 } from "./pdf-render-runtime"
 import {
   savePdfBytesToLocal,
+  hasPdfByteRangeSignature,
   type PdfSaveLocalOptions,
 } from "./pdf-save"
+import { readPdfPageLabels } from "./pdf-page-labels"
+import {
+  pdfPageBaseSignature,
+  pdfPageContentSignature,
+} from "./pdf-page-signature"
+import type { PdfOutlineItem } from "./pdf-outline"
+import { pdfNativeObjectType } from "./pdf-native-objects"
 
 export type {
   OfficeAgentErrorCode,
@@ -141,17 +149,19 @@ export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
   {
     name: "add_review_comment",
     format: "pdf",
-    description: "Place a sticky note / review comment annotation at a canonical point or rectangle on a page.",
+    description: "Place a sticky note / review comment annotation at a canonical point (x, y) or rectangle (rect) on a page. Accepts contents or content.",
     parameters: {
       type: "object",
       properties: {
         pageIndex: { type: "number", description: "0-based page index." },
         x: { type: "number", description: "Canonical X coordinate." },
         y: { type: "number", description: "Canonical Y coordinate." },
+        rect: { type: "object", description: "Optional canonical bounding box {x,y,width,height}." },
         contents: { type: "string", description: "Comment text." },
+        content: { type: "string", description: "Alias for contents." },
         color: { type: "string", description: "Hex color such as #FCC419." },
       },
-      required: ["pageIndex", "x", "y", "contents"],
+      required: ["pageIndex"],
       additionalProperties: false,
     },
   },
@@ -223,6 +233,8 @@ export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
         charIndex: { type: "number", description: "Optional starting character index." },
         charCount: { type: "number", description: "Optional character count." },
         overlayText: { type: "string", description: "Optional overlay text displayed after redaction." },
+        content: { type: "string", description: "Optional alias for overlayText." },
+        contents: { type: "string", description: "Optional alias for overlayText." },
         color: { type: "string", description: "Fill color after redaction (defaults to #000000)." },
       },
       required: ["pageIndex"],
@@ -238,6 +250,58 @@ export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
       properties: {
         pageIndex: { type: "number", description: "Optional 0-based page index. Omit to apply on all pages." },
       },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "read_page_labels",
+    format: "pdf",
+    description: "Read the PDF /PageLabels display labels for every page in the document.",
+    readOnly: true,
+    parameters: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "check_pdf_signatures",
+    format: "pdf",
+    description: "Inspect digital signature presence (/ByteRange), signature form fields, and page content signatures.",
+    readOnly: true,
+    parameters: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "list_links",
+    format: "pdf",
+    description: "Extract link annotations (URI and internal destination links) and outline/bookmark links across one page or the whole document.",
+    readOnly: true,
+    parameters: {
+      type: "object",
+      properties: {
+        pageIndex: { type: "number", description: "Optional 0-based page index." },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "extract_pages",
+    format: "pdf",
+    description: "Extract a subset of 0-based pageIndexes into a new standalone PDF byte array and base64 payload.",
+    readOnly: true,
+    parameters: {
+      type: "object",
+      properties: {
+        pageIndexes: {
+          type: "array",
+          description: "Ordered array of 0-based page indexes to extract.",
+        },
+      },
+      required: ["pageIndexes"],
       additionalProperties: false,
     },
   },
@@ -292,6 +356,485 @@ function isPointLike(value: unknown): value is { x: number; y: number } {
     typeof p.x === "number" && Number.isFinite(p.x) &&
     typeof p.y === "number" && Number.isFinite(p.y)
   )
+}
+
+const PDF_BASE64_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+function bytesToBase64Pure(bytes: Uint8Array): string {
+  let out = ""
+  const len = bytes.length
+  for (let i = 0; i < len; i += 3) {
+    const b0 = bytes[i]!
+    const hasB1 = i + 1 < len
+    const hasB2 = i + 2 < len
+    const b1 = hasB1 ? bytes[i + 1]! : 0
+    const b2 = hasB2 ? bytes[i + 2]! : 0
+    const triple = (b0 << 16) | (b1 << 8) | b2
+    out += PDF_BASE64_CHARS[(triple >> 18) & 0x3f]!
+    out += PDF_BASE64_CHARS[(triple >> 12) & 0x3f]!
+    out += hasB1 ? PDF_BASE64_CHARS[(triple >> 6) & 0x3f]! : "="
+    out += hasB2 ? PDF_BASE64_CHARS[triple & 0x3f]! : "="
+  }
+  return out
+}
+
+function bytesToLatin1(bytes: Uint8Array, start = 0, end = bytes.length): string {
+  const chunks: string[] = []
+  const chunkSize = 0x8000
+  for (let i = start; i < end; i += chunkSize) {
+    const sliceEnd = Math.min(end, i + chunkSize)
+    const codes = new Array<number>(sliceEnd - i)
+    for (let j = i; j < sliceEnd; j += 1) {
+      codes[j - i] = bytes[j]!
+    }
+    chunks.push(String.fromCharCode(...codes))
+  }
+  return chunks.join("")
+}
+
+function latin1ToBytes(str: string): Uint8Array {
+  const out = new Uint8Array(str.length)
+  for (let i = 0; i < str.length; i += 1) {
+    out[i] = str.charCodeAt(i) & 0xff
+  }
+  return out
+}
+
+function findAscii(bytes: Uint8Array, needle: string, from = 0): number {
+  const nLen = needle.length
+  if (nLen === 0) return Math.min(Math.max(0, from), bytes.length)
+  const first = needle.charCodeAt(0)
+  const limit = bytes.length - nLen
+  for (let i = Math.max(0, from); i <= limit; i += 1) {
+    if (bytes[i] !== first) continue
+    let ok = true
+    for (let j = 1; j < nLen; j += 1) {
+      if (bytes[i + j] !== needle.charCodeAt(j)) {
+        ok = false
+        break
+      }
+    }
+    if (ok) return i
+  }
+  return -1
+}
+
+interface ParsedClassicPdfObject {
+  objNum: number
+  gen: number
+  headerText: string
+  streamBytes?: Uint8Array
+}
+
+function isPdfWhitespace(byte: number | undefined): boolean {
+  return byte === 0x00 || byte === 0x09 || byte === 0x0a || byte === 0x0c || byte === 0x0d || byte === 0x20
+}
+
+function isPdfTokenBoundary(byte: number | undefined): boolean {
+  return byte === undefined || isPdfWhitespace(byte) || byte === 0x3c || byte === 0x3e || byte === 0x2f || byte === 0x5b || byte === 0x5d || byte === 0x28 || byte === 0x29
+}
+
+function parseClassicPdfObjects(bytes: Uint8Array): {
+  objects: Map<number, ParsedClassicPdfObject>
+  rootObjNum?: number
+} {
+  const objects = new Map<number, ParsedClassicPdfObject>()
+  let cursor = 0
+  const len = bytes.length
+
+  while (cursor < len) {
+    // Skip leading whitespace
+    while (cursor < len && isPdfWhitespace(bytes[cursor])) cursor += 1
+    // Skip comment lines
+    if (bytes[cursor] === 0x25) {
+      while (cursor < len && bytes[cursor] !== 0x0a && bytes[cursor] !== 0x0d) cursor += 1
+      continue
+    }
+    // Check if position starts with "<digits> <digits> obj"
+    const objStart = cursor
+    if (bytes[cursor]! >= 0x30 && bytes[cursor]! <= 0x39) {
+      let p = cursor
+      while (p < len && bytes[p]! >= 0x30 && bytes[p]! <= 0x39) p += 1
+      const objNumStr = bytesToLatin1(bytes, cursor, p)
+      const ws1 = p
+      while (p < len && isPdfWhitespace(bytes[p])) p += 1
+      if (p > ws1 && p < len && bytes[p]! >= 0x30 && bytes[p]! <= 0x39) {
+        const genStart = p
+        while (p < len && bytes[p]! >= 0x30 && bytes[p]! <= 0x39) p += 1
+        const genStr = bytesToLatin1(bytes, genStart, p)
+        const ws2 = p
+        while (p < len && isPdfWhitespace(bytes[p])) p += 1
+        if (
+          p > ws2
+          && bytes[p] === 0x6f
+          && bytes[p + 1] === 0x62
+          && bytes[p + 2] === 0x6a
+          && isPdfTokenBoundary(bytes[p + 3])
+        ) {
+          const objNum = Number.parseInt(objNumStr, 10)
+          const gen = Number.parseInt(genStr, 10)
+          const bodyStart = p + 3
+          // Scan to "stream" or "endobj"
+          let scan = bodyStart
+          let foundEnd = -1
+          let streamKeywordAt = -1
+          while (scan < len) {
+            const b = bytes[scan]
+            if (b === 0x73 && bytes[scan + 1] === 0x74 && bytes[scan + 2] === 0x72 && bytes[scan + 3] === 0x65 && bytes[scan + 4] === 0x61 && bytes[scan + 5] === 0x6d) {
+              if (isPdfTokenBoundary(bytes[scan - 1]) && (bytes[scan + 6] === 0x0a || bytes[scan + 6] === 0x0d)) {
+                streamKeywordAt = scan
+                break
+              }
+            }
+            if (b === 0x65 && bytes[scan + 1] === 0x6e && bytes[scan + 2] === 0x64 && bytes[scan + 3] === 0x6f && bytes[scan + 4] === 0x62 && bytes[scan + 5] === 0x6a) {
+              if (isPdfTokenBoundary(bytes[scan - 1]) && isPdfTokenBoundary(bytes[scan + 6])) {
+                foundEnd = scan
+                break
+              }
+            }
+            scan += 1
+          }
+
+          if (streamKeywordAt >= 0) {
+            const headerText = bytesToLatin1(bytes, bodyStart, streamKeywordAt).trim()
+            let dataStart = streamKeywordAt + 6
+            if (bytes[dataStart] === 0x0d && bytes[dataStart + 1] === 0x0a) dataStart += 2
+            else if (bytes[dataStart] === 0x0a || bytes[dataStart] === 0x0d) dataStart += 1
+
+            // Use literal /Length when available so binary data containing "endstream" is safe.
+            const lenMatch = /\/Length\s+(\d+)(?!\s+\d+\s+R)\b/u.exec(headerText)
+            let dataEnd = -1
+            if (lenMatch) {
+              const declared = Number.parseInt(lenMatch[1]!, 10)
+              if (Number.isFinite(declared) && declared >= 0 && dataStart + declared <= len) {
+                dataEnd = dataStart + declared
+              }
+            }
+            if (dataEnd < 0) {
+              const es = findAscii(bytes, "endstream", dataStart)
+              if (es >= 0) {
+                dataEnd = es
+                if (dataEnd > dataStart && bytes[dataEnd - 1] === 0x0a) dataEnd -= 1
+                if (dataEnd > dataStart && bytes[dataEnd - 1] === 0x0d) dataEnd -= 1
+              }
+            }
+            if (dataEnd >= dataStart) {
+              const endobjAt = findAscii(bytes, "endobj", dataEnd)
+              objects.set(objNum, {
+                objNum,
+                gen,
+                headerText,
+                streamBytes: bytes.subarray(dataStart, dataEnd),
+              })
+              cursor = endobjAt >= 0 ? endobjAt + 6 : dataEnd + 9
+              continue
+            }
+          } else if (foundEnd >= 0) {
+            objects.set(objNum, {
+              objNum,
+              gen,
+              headerText: bytesToLatin1(bytes, bodyStart, foundEnd).trim(),
+            })
+            cursor = foundEnd + 6
+            continue
+          }
+        }
+      }
+    }
+    // Advance to next line if not an object definition
+    const nextNl = (() => {
+      let q = objStart
+      while (q < len && bytes[q] !== 0x0a && bytes[q] !== 0x0d) q += 1
+      while (q < len && (bytes[q] === 0x0a || bytes[q] === 0x0d)) q += 1
+      return q === objStart ? objStart + 1 : q
+    })()
+    cursor = nextNl
+  }
+
+  // Locate /Root from the last trailer dictionary or xref stream
+  const fullTail = bytesToLatin1(bytes, Math.max(0, bytes.length - 65536), bytes.length)
+  let rootObjNum: number | undefined
+  const trailerMatches = [...fullTail.matchAll(/trailer\s*<<([\s\S]*?)>>/gu)]
+  for (let i = trailerMatches.length - 1; i >= 0; i -= 1) {
+    const m = /\/Root\s+(\d+)\s+\d+\s+R\b/u.exec(trailerMatches[i]![1]!)
+    if (m) {
+      rootObjNum = Number.parseInt(m[1]!, 10)
+      break
+    }
+  }
+  if (rootObjNum === undefined) {
+    for (const [objNum, obj] of objects) {
+      if (/\/Type\s*\/Catalog\b/u.test(obj.headerText)) {
+        rootObjNum = objNum
+        break
+      }
+    }
+  }
+
+  return { objects, rootObjNum }
+}
+
+function extractBalancedBracketValue(dictText: string, key: string): string | undefined {
+  const keyIdx = dictText.indexOf(key)
+  if (keyIdx < 0) return undefined
+  let i = keyIdx + key.length
+  while (i < dictText.length && /\s/u.test(dictText[i]!)) i += 1
+  if (i >= dictText.length) return undefined
+  const ch = dictText[i]!
+  if (ch === "[") {
+    let depth = 1
+    let j = i + 1
+    while (j < dictText.length && depth > 0) {
+      if (dictText[j] === "[") depth += 1
+      else if (dictText[j] === "]") depth -= 1
+      j += 1
+    }
+    return depth === 0 ? dictText.slice(i, j) : undefined
+  }
+  if (ch === "<" && dictText[i + 1] === "<") {
+    let depth = 1
+    let j = i + 2
+    while (j + 1 < dictText.length && depth > 0) {
+      if (dictText[j] === "<" && dictText[j + 1] === "<") {
+        depth += 1
+        j += 2
+      } else if (dictText[j] === ">" && dictText[j + 1] === ">") {
+        depth -= 1
+        j += 2
+      } else {
+        j += 1
+      }
+    }
+    return depth === 0 ? dictText.slice(i, j) : undefined
+  }
+  const refMatch = /^(\d+\s+\d+\s+R)\b/u.exec(dictText.slice(i))
+  if (refMatch) return refMatch[1]
+  const numMatch = /^(-?\d+(?:\.\d+)?)\b/u.exec(dictText.slice(i))
+  if (numMatch) return numMatch[1]
+  return undefined
+}
+
+function stripParentEntry(dictText: string): string {
+  return dictText.replace(/\/Parent\s+\d+\s+\d+\s+R\b/gu, "")
+}
+
+function collectIndirectRefs(text: string): number[] {
+  const out: number[] = []
+  for (const m of text.matchAll(/\b(\d+)\s+\d+\s+R\b/gu)) {
+    out.push(Number.parseInt(m[1]!, 10))
+  }
+  return out
+}
+
+/**
+ * Pure-TypeScript classic PDF page subset extractor (zero Vue, zero Node builtins, zero deps).
+ * Extracts the ordered 0-based `pageIndexes` from `sourceBytes` into a valid `%PDF-1.4` byte array.
+ */
+export function extractPdfSubsetPages(
+  sourceBytes: Uint8Array,
+  pageIndexes: readonly number[],
+): { ok: true; bytes: Uint8Array; pageIndexes: number[] } | { ok: false; error: string } {
+  if (!Array.isArray(pageIndexes) || pageIndexes.length === 0) {
+    return { ok: false, error: "pageIndexes must be a non-empty array of 0-based integers." }
+  }
+  if (sourceBytes.length < 5 || bytesToLatin1(sourceBytes, 0, 5) !== "%PDF-") {
+    return { ok: false, error: "Source bytes do not start with a valid %PDF- header." }
+  }
+
+  const { objects, rootObjNum } = parseClassicPdfObjects(sourceBytes)
+  if (rootObjNum === undefined || !objects.has(rootObjNum)) {
+    return { ok: false, error: "Unable to locate PDF Catalog object (compressed object streams require runtime.extractPages)." }
+  }
+  const catalog = objects.get(rootObjNum)!
+  const pagesRefMatch = /\/Pages\s+(\d+)\s+\d+\s+R\b/u.exec(catalog.headerText)
+  if (!pagesRefMatch) {
+    return { ok: false, error: "PDF Catalog is missing /Pages reference." }
+  }
+  const rootPagesObjNum = Number.parseInt(pagesRefMatch[1]!, 10)
+
+  interface PageEntry {
+    objNum: number
+    inherited: Map<string, string>
+  }
+  const orderedPages: PageEntry[] = []
+  const visitedNodes = new Set<number>()
+
+  const walkPages = (nodeNum: number, inherited: Map<string, string>): void => {
+    if (visitedNodes.has(nodeNum)) return
+    visitedNodes.add(nodeNum)
+    const node = objects.get(nodeNum)
+    if (!node) return
+    const nextInherited = new Map(inherited)
+    for (const key of ["/MediaBox", "/CropBox", "/Resources", "/Rotate"]) {
+      const val = extractBalancedBracketValue(node.headerText, key)
+      if (val !== undefined) nextInherited.set(key, val)
+    }
+    const isPagesNode = /\/Type\s*\/Pages\b/u.test(node.headerText)
+    const kidsVal = extractBalancedBracketValue(node.headerText, "/Kids")
+    if (isPagesNode && kidsVal) {
+      for (const kidNum of collectIndirectRefs(kidsVal)) {
+        walkPages(kidNum, nextInherited)
+      }
+      return
+    }
+    if (/\/Type\s*\/Page\b/u.test(node.headerText)) {
+      orderedPages.push({ objNum: nodeNum, inherited })
+    }
+  }
+  walkPages(rootPagesObjNum, new Map())
+
+  if (orderedPages.length === 0) {
+    return { ok: false, error: "No extractable /Page objects found in PDF." }
+  }
+
+  const normalizedIndexes: number[] = []
+  for (const raw of pageIndexes) {
+    if (typeof raw !== "number" || !Number.isInteger(raw) || raw < 0 || raw >= orderedPages.length) {
+      return { ok: false, error: `Page index ${String(raw)} is out of bounds (0..${orderedPages.length - 1}).` }
+    }
+    normalizedIndexes.push(raw)
+  }
+
+  const selectedEntries = normalizedIndexes.map((idx) => orderedPages[idx]!)
+  const includedOrigNums: number[] = []
+  const includedSet = new Set<number>()
+  const queue: number[] = []
+
+  const enqueueRef = (num: number): void => {
+    if (includedSet.has(num) || !objects.has(num)) return
+    includedSet.add(num)
+    includedOrigNums.push(num)
+    queue.push(num)
+  }
+
+  for (const entry of selectedEntries) {
+    enqueueRef(entry.objNum)
+    for (const val of entry.inherited.values()) {
+      for (const ref of collectIndirectRefs(val)) enqueueRef(ref)
+    }
+  }
+
+  while (queue.length > 0) {
+    const currNum = queue.shift()!
+    const curr = objects.get(currNum)
+    if (!curr) continue
+    const scanText = stripParentEntry(curr.headerText)
+    for (const ref of collectIndirectRefs(scanText)) {
+      enqueueRef(ref)
+    }
+  }
+
+  // Reserve 1 = new Catalog, 2 = new Pages
+  const remap = new Map<number, number>()
+  let nextNewNum = 3
+  for (const orig of includedOrigNums) {
+    remap.set(orig, nextNewNum++)
+  }
+
+  const rewriteRefs = (text: string): string =>
+    text.replace(/\b(\d+)\s+(\d+)\s+R\b/gu, (full, numStr: string) => {
+      const mapped = remap.get(Number.parseInt(numStr, 10))
+      return mapped !== undefined ? `${mapped} 0 R` : full
+    })
+
+  const parts: Uint8Array[] = []
+  const offsets: number[] = [0] // index 0 unused (free head)
+  let totalBytes = 0
+
+  const pushBytes = (chunk: Uint8Array): void => {
+    parts.push(chunk)
+    totalBytes += chunk.byteLength
+  }
+  const pushAscii = (text: string): void => {
+    pushBytes(latin1ToBytes(text))
+  }
+
+  pushAscii("%PDF-1.4\n")
+  pushBytes(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]))
+
+  // 1 0 obj: Catalog
+  offsets[1] = totalBytes
+  pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n")
+
+  // 2 0 obj: Pages
+  const kidsRefs = selectedEntries.map((entry) => `${remap.get(entry.objNum)!} 0 R`).join(" ")
+  offsets[2] = totalBytes
+  pushAscii(`2 0 obj\n<< /Type /Pages /Count ${selectedEntries.length} /Kids [ ${kidsRefs} ] >>\nendobj\n`)
+
+  const selectedInherited = new Map<number, Map<string, string>>()
+  for (const entry of selectedEntries) {
+    selectedInherited.set(entry.objNum, entry.inherited)
+  }
+
+  for (const origNum of includedOrigNums) {
+    const newNum = remap.get(origNum)!
+    const obj = objects.get(origNum)!
+    let header = obj.headerText
+
+    const inh = selectedInherited.get(origNum)
+    if (inh) {
+      if (/\/Parent\s+\d+\s+\d+\s+R\b/u.test(header)) {
+        header = header.replace(/\/Parent\s+\d+\s+\d+\s+R\b/u, "/Parent 2 0 R")
+      } else {
+        const closeIdx = header.lastIndexOf(">>")
+        if (closeIdx >= 0) header = `${header.slice(0, closeIdx)} /Parent 2 0 R >>${header.slice(closeIdx + 2)}`
+      }
+      for (const [key, val] of inh) {
+        if (!header.includes(key)) {
+          const closeIdx = header.lastIndexOf(">>")
+          if (closeIdx >= 0) header = `${header.slice(0, closeIdx)} ${key} ${val} >>${header.slice(closeIdx + 2)}`
+        }
+      }
+      header = rewriteRefs(header)
+    } else {
+      header = rewriteRefs(header)
+    }
+
+    offsets[newNum] = totalBytes
+    if (obj.streamBytes !== undefined) {
+      pushAscii(`${newNum} 0 obj\n${header}\nstream\n`)
+      pushBytes(obj.streamBytes)
+      pushAscii("\nendstream\nendobj\n")
+    } else {
+      pushAscii(`${newNum} 0 obj\n${header}\nendobj\n`)
+    }
+  }
+
+  const xrefOffset = totalBytes
+  const size = nextNewNum
+  pushAscii(`xref\n0 ${size}\n`)
+  pushAscii("0000000000 65535 f \n")
+  for (let i = 1; i < size; i += 1) {
+    const off = offsets[i] ?? 0
+    pushAscii(`${String(off).padStart(10, "0")} 00000 n \n`)
+  }
+  pushAscii(`trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`)
+
+  const out = new Uint8Array(totalBytes)
+  let pos = 0
+  for (const chunk of parts) {
+    out.set(chunk, pos)
+    pos += chunk.byteLength
+  }
+  return { ok: true, bytes: out, pageIndexes: normalizedIndexes }
+}
+
+function collectOutlineLinks(
+  items: readonly PdfOutlineItem[],
+  out: Array<{ title: string; pageIndex?: number; url?: string }>,
+): void {
+  for (const item of items) {
+    if (item.url || item.pageIndex !== undefined) {
+      out.push({
+        title: item.title,
+        ...(item.pageIndex !== undefined ? { pageIndex: item.pageIndex } : {}),
+        ...(item.url !== undefined ? { url: item.url } : {}),
+      })
+    }
+    if (item.children.length > 0) {
+      collectOutlineLinks(item.children, out)
+    }
+  }
 }
 
 export interface PdfHistoryEntry {
@@ -673,12 +1216,25 @@ export function createPdfAgentSession(
       }
       case "add_review_comment": {
         const pageIndex = Math.trunc(args.pageIndex as number)
-        const x = args.x as number
-        const y = args.y as number
-        const contents = args.contents as string
+        const contents = typeof args.contents === "string" && args.contents.length > 0
+          ? args.contents
+          : typeof args.content === "string" && args.content.length > 0
+            ? args.content
+            : ""
+        if (!contents) {
+          return { result: { tool: call.tool, ok: false, error: "add_review_comment requires contents or content.", errorCode: "INVALID_PARAMS" } }
+        }
+        let rect: PdfRenderRect
+        if (isRectLike(args.rect)) {
+          rect = args.rect
+        } else if (typeof args.x === "number" && Number.isFinite(args.x) && typeof args.y === "number" && Number.isFinite(args.y)) {
+          rect = { x: args.x, y: args.y, width: 24, height: 24 }
+        } else {
+          return { result: { tool: call.tool, ok: false, error: "add_review_comment requires rect {x,y,width,height} or x and y coordinates.", errorCode: "INVALID_PARAMS" } }
+        }
         const input: PdfAnnotationCreateInput = {
           kind: "text",
-          rect: { x, y, width: 24, height: 24 },
+          rect,
           contents,
           color: typeof args.color === "string" ? args.color : "#FCC419",
           ...(mode === "review" ? { subject: `[proposal:${batchId}]` } : {}),
@@ -881,12 +1437,19 @@ export function createPdfAgentSession(
       case "mark_redaction": {
         const pageIndex = Math.trunc(args.pageIndex as number)
         const rects = await resolveMarkupRects(runtime, document, pageIndex, args)
+        const overlayText = typeof args.overlayText === "string"
+          ? args.overlayText
+          : typeof args.contents === "string"
+            ? args.contents
+            : typeof args.content === "string"
+              ? args.content
+              : undefined
         const input: PdfAnnotationCreateInput = {
           kind: "redact",
           rect: rects[0],
           segmentRects: rects,
           color: typeof args.color === "string" ? args.color : "#000000",
-          ...(typeof args.overlayText === "string" ? { overlayText: args.overlayText } : {}),
+          ...(overlayText !== undefined ? { overlayText } : {}),
           ...(mode === "review" ? { subject: `[proposal:${batchId}]` } : {}),
         }
         const { annotation, proposal } = await applyCreatedAnnotation(
@@ -938,6 +1501,212 @@ export function createPdfAgentSession(
         if (applied.appliedPages.length > 0) dirty = true
         emit()
         return { result: { tool: call.tool, ok: true, data: applied } }
+      }
+      case "read_page_labels": {
+        let labels: string[]
+        if (typeof runtime.getPageLabels === "function") {
+          labels = [...await runtime.getPageLabels(document)]
+        } else {
+          let bytes: Uint8Array | undefined
+          if (typeof runtime.saveDocument === "function") {
+            const saved = await runtime.saveDocument(document)
+            bytes = saved.bytes
+          } else if (typeof runtime.saveAsCopy === "function") {
+            bytes = await runtime.saveAsCopy(document)
+          }
+          labels = bytes
+            ? readPdfPageLabels(bytes, document.pageCount)
+            : Array.from({ length: document.pageCount }, (_, i) => String(i + 1))
+        }
+        return {
+          result: {
+            tool: call.tool,
+            ok: true,
+            data: { pageCount: document.pageCount, labels },
+          },
+        }
+      }
+      case "check_pdf_signatures": {
+        let hasByteRangeSignature = Boolean(lastSaveResult?.signed)
+        try {
+          let bytes: Uint8Array | undefined
+          if (typeof runtime.saveDocument === "function") {
+            const saved = await runtime.saveDocument(document)
+            bytes = saved.bytes
+            hasByteRangeSignature = hasByteRangeSignature || saved.signed
+          } else if (typeof runtime.saveAsCopy === "function") {
+            bytes = await runtime.saveAsCopy(document)
+          }
+          if (bytes) {
+            hasByteRangeSignature = hasByteRangeSignature || hasPdfByteRangeSignature(bytes)
+          }
+        } catch {
+          // Best-effort byte inspection; fall back to annotation/widget scan.
+        }
+
+        const signatureFields: Array<{
+          id: string
+          pageIndex: number
+          fieldName?: string
+          fieldValue?: string
+          readOnly?: boolean
+        }> = []
+        if (typeof runtime.getPageAnnotations === "function") {
+          for (let p = 0; p < document.pageCount; p += 1) {
+            const annots = await runtime.getPageAnnotations(document, p)
+            for (const a of annots) {
+              if (a.kind === "widget" && a.fieldType === "signature") {
+                signatureFields.push({
+                  id: a.id,
+                  pageIndex: a.pageIndex,
+                  ...(a.fieldName !== undefined ? { fieldName: a.fieldName } : {}),
+                  ...(a.fieldValue !== undefined ? { fieldValue: a.fieldValue } : {}),
+                  ...(a.readOnly !== undefined ? { readOnly: a.readOnly } : {}),
+                })
+              }
+            }
+          }
+        }
+
+        const pageSignatures = document.pages.map((page) => ({
+          pageIndex: page.index,
+          baseSignature: pdfPageBaseSignature(page),
+          contentSignature: pdfPageContentSignature(page),
+        }))
+
+        return {
+          result: {
+            tool: call.tool,
+            ok: true,
+            data: {
+              signed: hasByteRangeSignature || signatureFields.some((f) => Boolean(f.fieldValue)),
+              hasByteRangeSignature,
+              signatureFieldCount: signatureFields.length,
+              signatureFields,
+              pageSignatures,
+            },
+          },
+        }
+      }
+      case "list_links": {
+        const links: Array<{
+          id: string
+          pageIndex: number
+          rect: PdfRenderRect
+          url?: string
+          targetPageIndex?: number
+          blocked?: boolean
+        }> = []
+        if (typeof runtime.getPageAnnotations === "function") {
+          const pages = typeof args.pageIndex === "number"
+            ? [Math.trunc(args.pageIndex)]
+            : Array.from({ length: document.pageCount }, (_, i) => i)
+          for (const p of pages) {
+            if (p < 0 || p >= document.pageCount) continue
+            const annots = await runtime.getPageAnnotations(document, p)
+            for (const a of annots) {
+              if (pdfNativeObjectType(a) === "link") {
+                links.push({
+                  id: a.id,
+                  pageIndex: a.pageIndex,
+                  rect: a.rect,
+                  ...(a.url !== undefined ? { url: a.url } : {}),
+                  ...(a.targetPageIndex !== undefined ? { targetPageIndex: a.targetPageIndex } : {}),
+                  ...(a.blocked !== undefined ? { blocked: a.blocked } : {}),
+                })
+              }
+            }
+          }
+        }
+        const outlineLinks: Array<{ title: string; pageIndex?: number; url?: string }> = []
+        if (typeof runtime.getOutline === "function") {
+          const outline = await runtime.getOutline(document)
+          collectOutlineLinks(outline, outlineLinks)
+        }
+        return {
+          result: {
+            tool: call.tool,
+            ok: true,
+            data: { linkCount: links.length, links, outlineLinks },
+          },
+        }
+      }
+      case "extract_pages": {
+        const rawIndexes = args.pageIndexes
+        if (!Array.isArray(rawIndexes) || rawIndexes.length === 0) {
+          return {
+            result: {
+              tool: call.tool,
+              ok: false,
+              error: "pageIndexes must be a non-empty array of 0-based page indexes.",
+              errorCode: "INVALID_PARAMS",
+            },
+          }
+        }
+        const runtimeAny = runtime as unknown as {
+          extractPages?: (doc: PdfRenderDocument, pageIndexes: readonly number[]) => Promise<Uint8Array> | Uint8Array
+        }
+        if (typeof runtimeAny.extractPages === "function") {
+          const subset = await runtimeAny.extractPages(document, rawIndexes as number[])
+          const bytes = subset instanceof Uint8Array ? subset : new Uint8Array(subset)
+          return {
+            result: {
+              tool: call.tool,
+              ok: true,
+              data: {
+                pageIndexes: [...rawIndexes],
+                pageCount: rawIndexes.length,
+                bytes,
+                base64: bytesToBase64Pure(bytes),
+                byteLength: bytes.byteLength,
+              },
+            },
+          }
+        }
+
+        let sourceBytes: Uint8Array | undefined
+        if (typeof runtime.saveDocument === "function") {
+          const saved = await runtime.saveDocument(document)
+          sourceBytes = saved.bytes
+        } else if (typeof runtime.saveAsCopy === "function") {
+          sourceBytes = await runtime.saveAsCopy(document)
+        }
+        if (!sourceBytes) {
+          return {
+            result: {
+              tool: call.tool,
+              ok: false,
+              error: "Current PDF runtime does not support exporting document bytes for extract_pages.",
+              errorCode: "TOOL_FAILED",
+            },
+          }
+        }
+
+        const extracted = extractPdfSubsetPages(sourceBytes, rawIndexes as number[])
+        if (!extracted.ok) {
+          return {
+            result: {
+              tool: call.tool,
+              ok: false,
+              error: extracted.error,
+              errorCode: "TOOL_FAILED",
+            },
+          }
+        }
+
+        return {
+          result: {
+            tool: call.tool,
+            ok: true,
+            data: {
+              pageIndexes: extracted.pageIndexes,
+              pageCount: extracted.pageIndexes.length,
+              bytes: extracted.bytes,
+              base64: bytesToBase64Pure(extracted.bytes),
+              byteLength: extracted.bytes.byteLength,
+            },
+          },
+        }
       }
       default:
         return { result: { tool: call.tool, ok: false, error: `Unhandled tool "${call.tool}".` } }
@@ -1002,6 +1771,10 @@ export function createPdfAgentSession(
       bumpRevision()
     }
     emit()
+    const firstErrorCode =
+      !applied && createdProposals.length === 0
+        ? results.find((r) => !r.ok && r.errorCode)?.errorCode
+        : undefined
     return {
       batchId,
       applied,
@@ -1009,6 +1782,7 @@ export function createPdfAgentSession(
       results,
       proposals: createdProposals,
       documentRevision: getDocumentRevision(),
+      ...(firstErrorCode ? { errorCode: firstErrorCode } : {}),
     }
   }
 

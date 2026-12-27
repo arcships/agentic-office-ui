@@ -33,6 +33,7 @@ import type { DocxRuntimeLimits } from "../resource-limits";
 import { importDocxBuffer } from "../viewer/docx-import";
 import type { WorkerWasmSource } from "../viewer/wasm-source";
 import { exportDocxBytePreserving } from "./byte-preserving-export";
+import { mergeDocxTemplate } from "./template-merge";
 import { DOCX_AGENT_TOOLS, executeDocxAgentToolCall } from "./tools";
 import type { DocxAgentToolMutationMeta } from "./types";
 
@@ -141,6 +142,10 @@ interface SessionUndoEntry {
   afterProposals: readonly OfficeEditProposal[];
   beforeRollbackTargets: ReadonlyArray<readonly [string, number | undefined]>;
   afterRollbackTargets: ReadonlyArray<readonly [string, number | undefined]>;
+  beforeSourceBytes?: Uint8Array;
+  afterSourceBytes?: Uint8Array;
+  beforeBasePackage?: OoxmlPackage;
+  afterBasePackage?: OoxmlPackage;
 }
 
 function createDisposedError(): Error & { code: OfficeAgentErrorCode; errorCode: OfficeAgentErrorCode } {
@@ -686,6 +691,8 @@ export async function createDocxAgentSession(
     const createdAt = nowIso();
 
     const beforeModel = currentModel;
+    const beforeSourceBytes = sourceBytes;
+    const beforeBasePackage = basePackage;
     const beforeDirty = [...dirtySet];
     const beforeStructural = hasStructuralChange;
     const beforePackageFallback = requiresPackageFallback;
@@ -693,6 +700,9 @@ export async function createDocxAgentSession(
     const beforeRollbackTargets = snapshotRollbackTargets();
 
     let workingModel = beforeModel;
+    let workingSourceBytes = beforeSourceBytes;
+    let workingBasePackage = beforeBasePackage;
+    let resetDirtyOnMerge = false;
     const results: OfficeAgentToolCallResult[] = [];
     const createdProposals: OfficeEditProposal[] = [];
     const newDirtyIndexes: number[] = [];
@@ -740,6 +750,75 @@ export async function createDocxAgentSession(
       }
 
       const preCallModel = workingModel;
+
+      // Byte-preserving template merge on real ZIP bytes keeps untouched parts
+      // (docProps/custom.xml, word/styles.xml, word/fontTable.xml, word/footer1.xml)
+      // 100% SHA-256 identical.
+      if (
+        call.tool === "merge_template" &&
+        workingSourceBytes &&
+        isZipBytes(workingSourceBytes) &&
+        detectedIsConvertedFromLegacy !== true
+      ) {
+        const inputBytes =
+          dirtySet.size > 0 || txnStructural || hasStructuralChange || txnPackageFallback || requiresPackageFallback
+            ? await exportDocxBytePreserving(workingModel, {
+                baseBytes: workingSourceBytes,
+                basePackage: workingBasePackage,
+                dirtyNodeIndexes: dirtySet,
+                forceFullSerialize:
+                  txnStructural || hasStructuralChange || txnPackageFallback || requiresPackageFallback,
+              })
+            : workingSourceBytes;
+        const mergeResult = mergeDocxTemplate(
+          inputBytes,
+          call.args.data as Record<string, unknown>,
+          {
+            includeHeadersFooters: call.args.includeHeadersFooters !== false,
+            removeEmptyRows: call.args.removeEmptyRows !== false,
+            missingPolicy: call.args.missingPolicy === "empty" ? "empty" : "preserve",
+          },
+        );
+        const reimportBuffer = copyToOwnedArrayBuffer(mergeResult.bytes);
+        const shouldPreInitWasm =
+          options.wasmSource === undefined &&
+          (options.useWorker === false || typeof Worker === "undefined");
+        if (shouldPreInitWasm) {
+          await initWasm();
+        }
+        const reimported = await importDocxBuffer(reimportBuffer, {
+          fileName: resolvedFileName,
+          allowMainThreadFallback: true,
+          mainThreadFallbackMaxBytes:
+            options.mainThreadFallbackMaxBytes ?? Math.max(reimportBuffer.byteLength, 1),
+          ...(options.wasmSource !== undefined ? { wasmSource: options.wasmSource } : {}),
+          ...(options.workerUrl !== undefined ? { workerUrl: options.workerUrl } : {}),
+          ...(options.workerFactory !== undefined ? { workerFactory: options.workerFactory } : {}),
+          ...(options.useWorker !== undefined ? { useWorker: options.useWorker } : {}),
+          ...(options.limits !== undefined ? { limits: options.limits } : {}),
+        });
+        workingModel = reimported.model;
+        workingSourceBytes = mergeResult.bytes;
+        workingBasePackage = reimported.package;
+        resetDirtyOnMerge = true;
+        appliedAny = true;
+        newDirtyIndexes.length = 0;
+        txnStructural = false;
+        txnPackageFallback = false;
+
+        results.push({
+          tool: call.tool,
+          ok: true,
+          data: {
+            replacedCount: mergeResult.replacedCount,
+            expandedRows: mergeResult.expandedRows,
+            touchedParts: mergeResult.touchedParts,
+            preservedParts: mergeResult.preservedParts,
+          },
+        });
+        continue;
+      }
+
       const exec = executeDocxAgentToolCall(workingModel, call, {
         mode,
         author,
@@ -859,6 +938,13 @@ export async function createDocxAgentSession(
     }
 
     if (appliedAny) {
+      if (resetDirtyOnMerge) {
+        dirtySet.clear();
+        hasStructuralChange = false;
+        requiresPackageFallback = false;
+        sourceBytes = workingSourceBytes;
+        basePackage = workingBasePackage;
+      }
       applyModelState(workingModel, {
         dirtyNodeIndexes: newDirtyIndexes,
         structuralChange: txnStructural,
@@ -877,6 +963,10 @@ export async function createDocxAgentSession(
         afterProposals: proposalStore.getAll(),
         beforeRollbackTargets,
         afterRollbackTargets: snapshotRollbackTargets(),
+        beforeSourceBytes,
+        afterSourceBytes: sourceBytes,
+        beforeBasePackage,
+        afterBasePackage: basePackage,
       });
     }
 
@@ -982,6 +1072,8 @@ export async function createDocxAgentSession(
     if (targets.length === 0) return 0;
 
     const beforeModel = currentModel;
+    const beforeSourceBytes = sourceBytes;
+    const beforeBasePackage = basePackage;
     const beforeDirty = [...dirtySet];
     const beforeStructural = hasStructuralChange;
     const beforePackageFallback = requiresPackageFallback;
@@ -989,6 +1081,9 @@ export async function createDocxAgentSession(
     const beforeRollbackTargets = snapshotRollbackTargets();
 
     let workingModel = beforeModel;
+    let workingSourceBytes = beforeSourceBytes;
+    let workingBasePackage = beforeBasePackage;
+    let resetDirtyOnMerge = false;
     let anyChanged = false;
     for (const target of targets) {
       const outcome = applySingleAccept(workingModel, target.id);
@@ -1028,6 +1123,8 @@ export async function createDocxAgentSession(
     if (targets.length === 0) return 0;
 
     const beforeModel = currentModel;
+    const beforeSourceBytes = sourceBytes;
+    const beforeBasePackage = basePackage;
     const beforeDirty = [...dirtySet];
     const beforeStructural = hasStructuralChange;
     const beforePackageFallback = requiresPackageFallback;
@@ -1035,6 +1132,9 @@ export async function createDocxAgentSession(
     const beforeRollbackTargets = snapshotRollbackTargets();
 
     let workingModel = beforeModel;
+    let workingSourceBytes = beforeSourceBytes;
+    let workingBasePackage = beforeBasePackage;
+    let resetDirtyOnMerge = false;
     let anyChanged = false;
     for (let i = targets.length - 1; i >= 0; i -= 1) {
       const target = targets[i]!;
@@ -1076,6 +1176,8 @@ export async function createDocxAgentSession(
     for (const idx of entry.beforeDirty) dirtySet.add(idx);
     hasStructuralChange = entry.beforeStructural;
     requiresPackageFallback = entry.beforePackageFallback;
+    if (entry.beforeSourceBytes !== undefined) sourceBytes = entry.beforeSourceBytes;
+    if (entry.beforeBasePackage !== undefined) basePackage = entry.beforeBasePackage;
     currentModel = entry.beforeModel;
     revisionCounter += 1;
     replaceProposalStoreSnapshot(entry.beforeProposals);
@@ -1097,6 +1199,8 @@ export async function createDocxAgentSession(
     for (const idx of entry.afterDirty) dirtySet.add(idx);
     hasStructuralChange = entry.afterStructural;
     requiresPackageFallback = entry.afterPackageFallback;
+    if (entry.afterSourceBytes !== undefined) sourceBytes = entry.afterSourceBytes;
+    if (entry.afterBasePackage !== undefined) basePackage = entry.afterBasePackage;
     currentModel = entry.afterModel;
     revisionCounter += 1;
     replaceProposalStoreSnapshot(entry.afterProposals);

@@ -382,6 +382,302 @@ const RAW_XLSX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: "manage_sheets",
+    format: "xlsx",
+    readOnly: false,
+    description:
+      "Add, remove, rename, reorder, or change visibility of worksheets in the workbook.",
+    parameters: {
+      type: "object",
+      properties: {
+        op: {
+          type: "string",
+          enum: ["add", "remove", "rename", "reorder", "set_visibility"],
+          description: "Sheet management operation to perform.",
+        },
+        name: {
+          type: "string",
+          description: "Target worksheet name (or new sheet name when op='add').",
+        },
+        newName: {
+          type: "string",
+          description: "New worksheet name when op='rename'.",
+        },
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        toIndex: {
+          type: "integer",
+          description: "Zero-based destination slot index when op='reorder'.",
+        },
+        visibility: {
+          type: "string",
+          enum: ["visible", "hidden", "veryHidden"],
+          description: "Target visibility state when op='set_visibility'.",
+        },
+      },
+      required: ["op"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "insert_delete_rows_cols",
+    format: "xlsx",
+    readOnly: false,
+    description:
+      "Insert or delete rows or columns on a worksheet, shifting cells, authored objects, and cross-sheet formula references (expanding adjacent range ends like SUM(B2:B4) -> SUM(B2:B5) on insert).",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        axis: {
+          type: "string",
+          enum: ["row", "col"],
+          description: "Axis to modify ('row' or 'col').",
+        },
+        op: {
+          type: "string",
+          enum: ["insert", "delete"],
+          description: "Whether to insert or delete.",
+        },
+        index: {
+          type: "integer",
+          description: "Zero-based first affected row or column index.",
+        },
+        count: {
+          type: "integer",
+          description: "Number of rows or columns to insert or delete (defaults to 1).",
+        },
+      },
+      required: ["axis", "op", "index"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "merge_cells",
+    format: "xlsx",
+    readOnly: false,
+    description: "Merge or unmerge a rectangular cell range on a worksheet.",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        range: RANGE_ARG_SCHEMA,
+        unmerge: {
+          type: "boolean",
+          description: "Set true to unmerge the range instead of merging (defaults to false).",
+        },
+      },
+      required: ["range"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_named_range",
+    format: "xlsx",
+    readOnly: false,
+    description: "Create, update, or remove a workbook or sheet-scoped defined name (named range).",
+    parameters: {
+      type: "object",
+      properties: {
+        name: {
+          type: "string",
+          description: "Defined name identifier (e.g. 'BaseTotal').",
+        },
+        ref: {
+          type: "string",
+          description: "Formula reference string (e.g. 'Summary!$B$2'). Required unless remove=true.",
+        },
+        remove: {
+          type: "boolean",
+          description: "Set true to delete the defined name (defaults to false).",
+        },
+        localSheetId: {
+          type: "integer",
+          description: "Optional zero-based worksheet index for a sheet-scoped defined name.",
+        },
+      },
+      required: ["name"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "manage_pivot_table",
+    format: "xlsx",
+    readOnly: false,
+    description: "List, refresh all, create, or delete pivot tables in the workbook.",
+    parameters: {
+      type: "object",
+      properties: {
+        op: {
+          type: "string",
+          enum: ["list", "refresh_all", "create", "delete"],
+          description: "Pivot table operation to perform.",
+        },
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        sourceRange: {
+          type: "string",
+          description: "Source data range (e.g. 'Data!A1:D20') when op='create'.",
+        },
+        destCell: {
+          type: "string",
+          description: "Destination top-left cell (e.g. 'F1') when op='create'.",
+        },
+        name: {
+          type: "string",
+          description: "Pivot table name or id (for 'create' or 'delete').",
+        },
+      },
+      required: ["op"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_hyperlink",
+    format: "xlsx",
+    readOnly: false,
+    description: "Create, update, or remove an external or internal ('#Sheet!A1') hyperlink on a cell.",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        cell: {
+          type: "string",
+          description: "A1 cell reference (e.g. 'A1').",
+        },
+        target: {
+          type: "string",
+          description: "URL or '#Sheet!A1' internal target. Pass an empty string to remove.",
+        },
+        tooltip: {
+          type: "string",
+          description: "Optional screen-tip text shown on hover.",
+        },
+      },
+      required: ["cell", "target"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_auto_filter",
+    format: "xlsx",
+    readOnly: false,
+    description: "Apply or clear a worksheet AutoFilter range.",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        range: {
+          type: "string",
+          description: "A1 range to filter (e.g. 'A1:D20'). Omit when clear=true.",
+        },
+        clear: {
+          type: "boolean",
+          description: "Set true to clear the worksheet AutoFilter.",
+        },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_column_row_size",
+    format: "xlsx",
+    readOnly: false,
+    description: "Set row height (points) or column width (characters) and/or hidden flag on a worksheet row or column.",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        axis: {
+          type: "string",
+          enum: ["row", "col"],
+          description: "Axis to resize or hide ('row' or 'col').",
+        },
+        index: {
+          type: "integer",
+          description: "Zero-based row or column index.",
+        },
+        size: {
+          type: "number",
+          description: "Row height in points or column width in Excel character units.",
+        },
+        hidden: {
+          type: "boolean",
+          description: "Whether to hide (true) or unhide (false) the row or column.",
+        },
+      },
+      required: ["axis", "index"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_sheet_protection",
+    format: "xlsx",
+    readOnly: false,
+    description: "Enable or disable worksheet protection with optional password and selection flags.",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        protected: {
+          type: "boolean",
+          description: "True to protect the worksheet, false to unprotect it.",
+        },
+        password: {
+          type: "string",
+          description: "Optional protection password.",
+        },
+        allowSelectLockedCells: {
+          type: "boolean",
+        },
+        allowSelectUnlockedCells: {
+          type: "boolean",
+        },
+      },
+      required: ["protected"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_page_setup",
+    format: "xlsx",
+    readOnly: false,
+    description: "Configure worksheet page orientation, paper size, scaling/fit-to-page, margins, and print areas.",
+    parameters: {
+      type: "object",
+      properties: {
+        sheet: SHEET_ARG_SCHEMA,
+        sheetIndex: SHEET_INDEX_ARG_SCHEMA,
+        orientation: {
+          type: "string",
+          enum: ["portrait", "landscape"],
+        },
+        paperSize: {
+          type: "integer",
+          description: "OOXML paper size code (e.g. 1=Letter, 9=A4).",
+        },
+        fitToPage: { type: "boolean" },
+        fitToWidth: { type: "integer" },
+        fitToHeight: { type: "integer" },
+        scale: { type: "integer" },
+        pageMargins: {
+          type: "object",
+          description: "Margins in inches: { left?, right?, top?, bottom?, header?, footer? }.",
+        },
+        printAreas: {
+          type: "array",
+          description: "List of A1 ranges (e.g. ['A1:D20']) or cell range objects. Empty array clears print areas.",
+        },
+      },
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const XLSX_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = Object.freeze(

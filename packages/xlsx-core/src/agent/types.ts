@@ -46,7 +46,17 @@ export type XlsxAgentToolName =
   | "set_data_validation"
   | "set_freeze_panes"
   | "add_comment"
-  | "set_cell_image";
+  | "set_cell_image"
+  | "manage_sheets"
+  | "insert_delete_rows_cols"
+  | "merge_cells"
+  | "set_named_range"
+  | "manage_pivot_table"
+  | "set_hyperlink"
+  | "set_auto_filter"
+  | "set_column_row_size"
+  | "set_sheet_protection"
+  | "set_page_setup";
 
 export interface XlsxAgentCellSnapshot {
   row: number;

@@ -421,8 +421,9 @@ test("[P1-2, P1-16, P1-17, P1-19, P1-20, P2] vue-docx SFC guards", () => {
     resolve(rootDir, "packages/vue-docx/src/components/DocxThumbnailPanel.vue"),
     "utf8",
   );
-  assert.match(thumbs, /\.docx-thumbnail-panel--dark\s+:deep\(\.docx-thumbnail-preview\)/, "dark mode thumbnail preview background");
-  assert.match(thumbs, /\.docx-thumbnail-panel--dark\s+\.docx-thumbnail-canvas/, "dark mode thumbnail canvas filter");
+  assert.match(thumbs, /\.docx-thumbnail-panel\s+:deep\(\.docx-thumbnail-preview\)\s*\{[^}]*background:\s*#fff;/, "paper thumbnail preview stays white");
+  assert.doesNotMatch(thumbs, /\.docx-thumbnail-panel--dark\s+:deep\(\.docx-thumbnail-preview\)/, "dark mode keeps white paper thumbnail preview (Extend & pdf-sidebar #199 parity)");
+  assert.doesNotMatch(thumbs, /\.docx-thumbnail-panel--dark\s+\.docx-thumbnail-canvas/, "dark mode does not invert thumbnail canvas (Extend & pdf-sidebar #199 parity)");
 
   const tableHost = readFileSync(
     resolve(rootDir, "packages/vue-docx/src/components/DocxTableHost.vue"),

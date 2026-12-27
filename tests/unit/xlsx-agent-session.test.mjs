@@ -141,7 +141,7 @@ function readCell(controller, row, col, sheetIndex = controller.activeSheet?.wor
   }
 }
 
-test("XLSX_AGENT_TOOLS exposes all 11 required tools with valid JSON schemas", () => {
+test("XLSX_AGENT_TOOLS exposes all 21 required tools (11 core + 10 deep) with valid JSON schemas", () => {
   const expected = [
     "read_workbook_summary",
     "read_range",
@@ -156,7 +156,22 @@ test("XLSX_AGENT_TOOLS exposes all 11 required tools with valid JSON schemas", (
     "set_cell_image",
   ];
   const names = XLSX_AGENT_TOOLS.map((t) => t.name);
-  assert.deepEqual(names, expected);
+  assert.equal(names.length, 21);
+  assert.deepEqual(names.slice(0, 11), expected);
+  for (const extra of [
+    "manage_sheets",
+    "insert_delete_rows_cols",
+    "merge_cells",
+    "set_named_range",
+    "manage_pivot_table",
+    "set_hyperlink",
+    "set_auto_filter",
+    "set_column_row_size",
+    "set_sheet_protection",
+    "set_page_setup",
+  ]) {
+    assert.ok(names.includes(extra), `missing XLSX tool: ${extra}`);
+  }
   for (const tool of XLSX_AGENT_TOOLS) {
     assert.equal(tool.format, "xlsx");
     assert.equal(tool.parameters.type, "object");
@@ -354,7 +369,7 @@ test("useXlsxAgentSession reads summary & range, edits cells + formulas in memor
     const session = useXlsxAgentSession(controller, { fileName: "model-edited.xlsx" });
     assert.equal(session.format, "xlsx");
     assert.equal(session.getState().isDirty, false);
-    assert.equal(session.getAgentTools().length, 11);
+    assert.equal(session.getAgentTools().length, 21);
 
     const events = [];
     const unsub = session.subscribe((state) => events.push(state));

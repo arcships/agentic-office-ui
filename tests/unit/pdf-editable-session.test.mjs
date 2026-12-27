@@ -58,7 +58,7 @@ async function createNodePdfiumEngine() {
   return { wasmModule, engine: null };
 }
 
-test("PDF_AGENT_TOOLS exposes all 11 required tools and validates schemas", () => {
+test("PDF_AGENT_TOOLS exposes all 15 required tools and validates schemas", () => {
   const names = pdf.PDF_AGENT_TOOLS.map((t) => t.name);
   assert.deepEqual(names, [
     "read_pdf_outline",
@@ -72,6 +72,10 @@ test("PDF_AGENT_TOOLS exposes all 11 required tools and validates schemas", () =
     "fill_form_fields",
     "mark_redaction",
     "apply_redactions",
+    "read_page_labels",
+    "check_pdf_signatures",
+    "list_links",
+    "extract_pages",
   ]);
   for (const tool of pdf.PDF_AGENT_TOOLS) {
     assert.equal(tool.format, "pdf");
@@ -79,14 +83,26 @@ test("PDF_AGENT_TOOLS exposes all 11 required tools and validates schemas", () =
   }
 
   const commentDef = pdf.PDF_AGENT_TOOLS.find((t) => t.name === "add_review_comment");
+  const freeTextDef = pdf.PDF_AGENT_TOOLS.find((t) => t.name === "insert_free_text");
   assert.equal(
-    pdf.validatePdfAgentToolCall(commentDef, { tool: "add_review_comment", args: { pageIndex: 0 } }).ok,
+    pdf.validatePdfAgentToolCall(commentDef, { tool: "add_review_comment", args: {} }).ok,
+    false,
+  );
+  assert.equal(
+    pdf.validatePdfAgentToolCall(freeTextDef, { tool: "insert_free_text", args: { pageIndex: 0 } }).ok,
     false,
   );
   assert.equal(
     pdf.validatePdfAgentToolCall(commentDef, {
       tool: "add_review_comment",
       args: { pageIndex: 0, x: 100, y: 120, contents: "Check this clause" },
+    }).ok,
+    true,
+  );
+  assert.equal(
+    pdf.validatePdfAgentToolCall(commentDef, {
+      tool: "add_review_comment",
+      args: { pageIndex: 0, rect: { x: 10, y: 20, width: 100, height: 24 }, content: "Alias check" },
     }).ok,
     true,
   );

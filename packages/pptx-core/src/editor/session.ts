@@ -406,6 +406,11 @@ export async function createPptxAgentSession(
     }
     emitState()
 
+    const firstErrorCode =
+      !applied && createdProposals.length === 0
+        ? results.find((r) => !r.ok && r.errorCode)?.errorCode
+        : undefined
+
     return {
       batchId,
       applied,
@@ -413,6 +418,7 @@ export async function createPptxAgentSession(
       results,
       proposals: createdProposals,
       documentRevision: getDocumentRevision(),
+      ...(firstErrorCode ? { errorCode: firstErrorCode } : {}),
     }
   }
 

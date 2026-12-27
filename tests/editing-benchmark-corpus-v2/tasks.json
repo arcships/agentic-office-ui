@@ -1,0 +1,737 @@
+{
+  "schemaVersion": "2.0.0",
+  "tasks": [
+    {
+      "id": "V01",
+      "title": "CanonicalHandle parse/format round-trip across docx/xlsx/pptx/ofd/pdf",
+      "format": "all",
+      "pillar": "V2.A",
+      "fixtureId": null,
+      "mode": "immediate",
+      "requiredExports": ["parseCanonicalHandle", "formatCanonicalHandle"],
+      "requiredCapabilities": ["V2.A.01"],
+      "steps": [
+        {
+          "action": "exportCheck",
+          "target": "parseCanonicalHandle",
+          "args": {
+            "handles": [
+              "docx:n3",
+              "docx:t0:r1:c2:p0",
+              "xlsx:Model!B2:B5",
+              "pptx:s0:el5",
+              "pptx:s0:media:m1",
+              "ofd:p0:obj3",
+              "pdf:p0:annot2"
+            ]
+          }
+        }
+      ],
+      "oracles": {
+        "alignment": {
+          "roundTripExact": true,
+          "expectedHandles": [
+            "docx:n3",
+            "docx:t0:r1:c2:p0",
+            "xlsx:Model!B2:B5",
+            "pptx:s0:el5",
+            "pptx:s0:media:m1",
+            "ofd:p0:obj3",
+            "pdf:p0:annot2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "V02",
+      "title": "DOCX post-table query-mutate isomorphism using docx:n3 (no table-cell drift)",
+      "format": "docx",
+      "pillar": "V2.A",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/query", "office/mutate"],
+      "requiredExports": ["parseCanonicalHandle"],
+      "requiredCapabilities": ["V2.A.01", "V2.A.03", "V2.A.04"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/query",
+          "args": { "selector": "docx:n3" }
+        },
+        {
+          "action": "rpc",
+          "target": "office/mutate",
+          "args": {
+            "verb": "set",
+            "target": "docx:n3",
+            "value": "POST_TABLE_ANCHOR_UPDATED_V2"
+          }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "alignment": {
+          "expectedMatchedHandle": "docx:n3",
+          "expectedMatchedTextContains": "POST_TABLE_ANCHOR_ALPHA"
+        },
+        "targetAccuracy": {
+          "containsText": ["POST_TABLE_ANCHOR_UPDATED_V2", "TARGET_CELL_V2_GUARD"],
+          "absentText": ["POST_TABLE_ANCHOR_ALPHA"]
+        },
+        "blastRadius": {
+          "untouchedParts": ["docProps/custom.xml", "word/styles.xml"]
+        }
+      }
+    },
+    {
+      "id": "V03",
+      "title": "DOCX multi-paragraph table-cell targeting via docx:t0:r1:c2:p0",
+      "format": "docx",
+      "pillar": "V2.A",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/query", "office/mutate"],
+      "requiredExports": ["parseCanonicalHandle"],
+      "requiredCapabilities": ["V2.A.01", "V2.A.03", "V2.A.04"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/query",
+          "args": { "selector": "docx:t0:r1:c2:p0" }
+        },
+        {
+          "action": "rpc",
+          "target": "office/mutate",
+          "args": {
+            "verb": "set",
+            "target": "docx:t0:r1:c2:p0",
+            "value": "TARGET_CELL_MUTATED_OK"
+          }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "alignment": {
+          "expectedMatchedHandle": "docx:t0:r1:c2:p0",
+          "expectedMatchedTextContains": "TARGET_CELL_V2_GUARD"
+        },
+        "targetAccuracy": {
+          "containsText": ["TARGET_CELL_MUTATED_OK", "Secondary note in cell r1c2", "POST_TABLE_ANCHOR_ALPHA"],
+          "absentText": ["TARGET_CELL_V2_GUARD"]
+        },
+        "blastRadius": {
+          "untouchedParts": ["docProps/custom.xml", "word/styles.xml"]
+        }
+      }
+    },
+    {
+      "id": "V04",
+      "title": "DOCX capturePreview dualCoordinates contract (pxBox + normBox + nativeBox)",
+      "format": "docx",
+      "pillar": "V2.A",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/capturePreview"],
+      "requiredExports": ["parseCanonicalHandle"],
+      "requiredCapabilities": ["V2.A.01", "V2.A.03"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/capturePreview",
+          "args": { "pageIndex": 0, "annotateMarks": true, "includeDualCoordinates": true }
+        }
+      ],
+      "oracles": {
+        "alignment": {
+          "requireDualCoordinates": true,
+          "allowedNativeUnits": ["twips", "pt"],
+          "requireHandleOnBoxes": true
+        }
+      }
+    },
+    {
+      "id": "V05",
+      "title": "PPTX capturePreview dualCoordinates contract with EMU nativeBox and media handle",
+      "format": "pptx",
+      "pillar": "V2.A",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/capturePreview"],
+      "requiredExports": ["parseCanonicalHandle"],
+      "requiredCapabilities": ["V2.A.01", "V2.A.03"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/capturePreview",
+          "args": { "pageIndex": 0, "annotateMarks": true, "includeDualCoordinates": true }
+        }
+      ],
+      "oracles": {
+        "alignment": {
+          "requireDualCoordinates": true,
+          "allowedNativeUnits": ["emu"],
+          "expectedHandlePrefix": "pptx:s0:"
+        }
+      }
+    },
+    {
+      "id": "V06",
+      "title": "Capabilities & preservation manifest reports macro inventory and warnings",
+      "format": "xlsm",
+      "pillar": "V2.A",
+      "fixtureId": "syn-v2-xlsx-macro-pq",
+      "mode": "immediate",
+      "requiredRpcs": ["office/getCapabilities"],
+      "requiredCapabilities": ["V2.A.02"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/getCapabilities",
+          "args": {}
+        }
+      ],
+      "oracles": {
+        "capabilities": {
+          "requirePreservationWarnings": ["MACRO_PRESERVED_READONLY"],
+          "requireScriptClasses": ["A", "C"],
+          "requireMediaCountMin": 1
+        }
+      }
+    },
+    {
+      "id": "V07",
+      "title": "MCP tools/call capturePreview emits native image block with zero text base64 bloat",
+      "format": "pptx",
+      "pillar": "V2.V",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/capturePreview"],
+      "requiredExports": ["toOpenAIToolResult", "toAnthropicToolResult", "toGeminiToolResult"],
+      "requiredCapabilities": ["V2.V.01", "V2.V.02", "V2.V.03", "V2.V.04"],
+      "steps": [
+        {
+          "action": "mcpCall",
+          "target": "office_capturePreview",
+          "args": { "pageIndex": 0 }
+        }
+      ],
+      "oracles": {
+        "multimodal": {
+          "expectNativeBlockType": "image",
+          "expectMimeTypePrefix": "image/",
+          "maxTextBase64Chars": 4096
+        }
+      }
+    },
+    {
+      "id": "V08",
+      "title": "Set-of-Mark annotateMarks binds [#k] indices directly to canonical handles",
+      "format": "docx",
+      "pillar": "V2.V",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/capturePreview"],
+      "requiredExports": ["parseCanonicalHandle"],
+      "requiredCapabilities": ["V2.A.01", "V2.V.01"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/capturePreview",
+          "args": { "pageIndex": 0, "annotateMarks": true }
+        }
+      ],
+      "oracles": {
+        "multimodal": {
+          "expectMarksArray": true,
+          "requireMarkHandleBinding": true
+        }
+      }
+    },
+    {
+      "id": "V09",
+      "title": "Region cropped zoom returns PNG preview bounded to requested sub-region",
+      "format": "pptx",
+      "pillar": "V2.V",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/capturePreview"],
+      "requiredCapabilities": ["V2.V.01"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/capturePreview",
+          "args": {
+            "pageIndex": 0,
+            "region": { "x": 0.05, "y": 0.1, "width": 0.55, "height": 0.6 },
+            "maxDimension": 640
+          }
+        }
+      ],
+      "oracles": {
+        "multimodal": {
+          "expectRegionApplied": true,
+          "expectPngSignature": true
+        }
+      }
+    },
+    {
+      "id": "V10",
+      "title": "office/readMedia returns native image block for DOCX embedded image1.png",
+      "format": "docx",
+      "pillar": "V2.V",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/listMedia", "office/readMedia"],
+      "requiredCapabilities": ["V2.V.01", "V2.AV.01"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/listMedia",
+          "args": {}
+        },
+        {
+          "action": "mcpCall",
+          "target": "office_readMedia",
+          "args": { "part": "word/media/image1.png" }
+        }
+      ],
+      "oracles": {
+        "multimodal": {
+          "expectNativeBlockType": "image",
+          "expectMimeType": "image/png",
+          "maxTextBase64Chars": 4096
+        }
+      }
+    },
+    {
+      "id": "V11",
+      "title": "office/readMedia returns native audio block for PPTX media2.wav",
+      "format": "pptx",
+      "pillar": "V2.V",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/readMedia"],
+      "requiredCapabilities": ["V2.V.01"],
+      "steps": [
+        {
+          "action": "mcpCall",
+          "target": "office_readMedia",
+          "args": { "part": "ppt/media/media2.wav" }
+        }
+      ],
+      "oracles": {
+        "multimodal": {
+          "expectNativeBlockType": "audio",
+          "expectMimeTypePrefix": "audio/",
+          "maxTextBase64Chars": 4096
+        }
+      }
+    },
+    {
+      "id": "V12",
+      "title": "OpenAI / Anthropic / Gemini multimodal tool result adapters preserve native blocks",
+      "format": "docx",
+      "pillar": "V2.V",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/readMedia"],
+      "requiredExports": ["toOpenAIToolResult", "toAnthropicToolResult", "toGeminiToolResult"],
+      "requiredCapabilities": ["V2.V.02", "V2.V.03", "V2.V.04"],
+      "steps": [
+        {
+          "action": "adapterCheck",
+          "target": "multimodalAdapters",
+          "args": { "part": "word/media/image1.png", "mimeType": "image/png" }
+        }
+      ],
+      "oracles": {
+        "multimodal": {
+          "expectOpenAiImageBlock": true,
+          "expectAnthropicImageBlock": true,
+          "expectGeminiInlineData": true,
+          "maxTextBase64Chars": 4096
+        }
+      }
+    },
+    {
+      "id": "V13",
+      "title": "office/listMedia & office/inspectMedia inventory WebM, WAV, PNG, and WebVTT parts",
+      "format": "pptx",
+      "pillar": "V2.AV",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/listMedia", "office/inspectMedia"],
+      "requiredCapabilities": ["V2.AV.01"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/listMedia",
+          "args": {}
+        },
+        {
+          "action": "rpc",
+          "target": "office/inspectMedia",
+          "args": { "part": "ppt/media/media1.webm" }
+        }
+      ],
+      "oracles": {
+        "media": {
+          "expectedParts": [
+            "ppt/media/media1.webm",
+            "ppt/media/media2.wav",
+            "ppt/media/image1.png",
+            "ppt/media/captions1.vtt"
+          ],
+          "expectedMimeByPart": {
+            "ppt/media/media1.webm": "video/webm",
+            "ppt/media/media2.wav": "audio/x-wav",
+            "ppt/media/image1.png": "image/png",
+            "ppt/media/captions1.vtt": "text/vtt"
+          }
+        }
+      }
+    },
+    {
+      "id": "V14",
+      "title": "Lossless office/extractMedia on ppt/media/media1.webm matches original SHA-256",
+      "format": "pptx",
+      "pillar": "V2.AV",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/extractMedia"],
+      "requiredCapabilities": ["V2.AV.02"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/extractMedia",
+          "args": { "part": "ppt/media/media1.webm", "encoding": "bytes" }
+        }
+      ],
+      "oracles": {
+        "media": {
+          "matchManifestAssetSha256": "ppt/media/media1.webm"
+        }
+      }
+    },
+    {
+      "id": "V15",
+      "title": "Lossless office/extractMedia on ppt/media/media2.wav matches original SHA-256",
+      "format": "pptx",
+      "pillar": "V2.AV",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/extractMedia"],
+      "requiredCapabilities": ["V2.AV.02"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/extractMedia",
+          "args": { "part": "ppt/media/media2.wav", "encoding": "bytes" }
+        }
+      ],
+      "oracles": {
+        "media": {
+          "matchManifestAssetSha256": "ppt/media/media2.wav"
+        }
+      }
+    },
+    {
+      "id": "V16",
+      "title": "Non-destructive office/updateMediaPlayback sets trim, autoplay, loop, volume without mutating media bytes",
+      "format": "pptx",
+      "pillar": "V2.AV",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/updateMediaPlayback", "office/inspectMedia"],
+      "requiredCapabilities": ["V2.AV.01", "V2.AV.03"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/updateMediaPlayback",
+          "args": {
+            "handle": "pptx:s0:el5",
+            "trimStartMs": 250,
+            "trimEndMs": 900,
+            "autoplay": true,
+            "loop": false,
+            "volume": 0.5,
+            "muted": false
+          }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "media": {
+          "expectedTrimStartMs": 250,
+          "expectedTrimEndMs": 900,
+          "expectedVolume": 0.5
+        },
+        "blastRadius": {
+          "untouchedParts": [
+            "ppt/media/media1.webm",
+            "ppt/media/media2.wav",
+            "ppt/slides/slide3.xml",
+            "ppt/theme/theme1.xml"
+          ]
+        }
+      }
+    },
+    {
+      "id": "V17",
+      "title": "Lossless in-place office/replaceMedia swaps poster PNG while preserving untouched slides and video",
+      "format": "pptx",
+      "pillar": "V2.AV",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/replaceMedia"],
+      "requiredCapabilities": ["V2.AV.02"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/replaceMedia",
+          "args": {
+            "part": "ppt/media/image1.png",
+            "mimeType": "image/png",
+            "replacement": "SYNTHETIC_1X1_PNG"
+          }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "media": {
+          "expectPartSha256Changed": "ppt/media/image1.png"
+        },
+        "blastRadius": {
+          "untouchedParts": [
+            "ppt/media/media1.webm",
+            "ppt/media/media2.wav",
+            "ppt/slides/slide3.xml",
+            "ppt/theme/theme1.xml"
+          ]
+        }
+      }
+    },
+    {
+      "id": "V18",
+      "title": "office/sampleMedia reads WebVTT caption; office/inspectTimeline & updateTimeline mutate Slide 2 fade duration",
+      "format": "pptx",
+      "pillar": "V2.AV",
+      "fixtureId": "syn-v2-pptx-media-av",
+      "mode": "immediate",
+      "requiredRpcs": ["office/sampleMedia", "office/inspectTimeline", "office/updateTimeline"],
+      "requiredCapabilities": ["V2.AV.03", "V2.AV.04"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/sampleMedia",
+          "args": { "part": "ppt/media/media1.webm", "includeCaptions": true, "timestampsMs": [0, 500] }
+        },
+        {
+          "action": "rpc",
+          "target": "office/inspectTimeline",
+          "args": { "slideIndex": 1 }
+        },
+        {
+          "action": "rpc",
+          "target": "office/updateTimeline",
+          "args": { "slideIndex": 1, "targetShapeId": "3", "durationMs": 750 }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "media": {
+          "expectedCaptionContains": "Sample V2 caption line"
+        },
+        "timeline": {
+          "expectedDurationMs": 750
+        },
+        "blastRadius": {
+          "untouchedParts": [
+            "ppt/slides/slide1.xml",
+            "ppt/slides/slide3.xml",
+            "ppt/media/media1.webm"
+          ]
+        }
+      }
+    },
+    {
+      "id": "V19",
+      "title": "office/listScripts detects Class A DOCX field codes (MERGEFIELD, DATE, IF) without executing",
+      "format": "docx",
+      "pillar": "V2.S",
+      "fixtureId": "syn-v2-docx-align-mixed",
+      "mode": "immediate",
+      "requiredRpcs": ["office/listScripts"],
+      "requiredCapabilities": ["V2.S.01"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/listScripts",
+          "args": {}
+        }
+      ],
+      "oracles": {
+        "scripts": {
+          "expectClasses": ["A"],
+          "expectContains": ["MERGEFIELD", "CustomerName", "DATE", "IF"],
+          "zeroEval": true
+        }
+      }
+    },
+    {
+      "id": "V20",
+      "title": "office/listScripts detects Class A Power Query M and Class C vbaProject.bin in .xlsm",
+      "format": "xlsm",
+      "pillar": "V2.S",
+      "fixtureId": "syn-v2-xlsx-macro-pq",
+      "mode": "immediate",
+      "requiredRpcs": ["office/listScripts"],
+      "requiredCapabilities": ["V2.S.01"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/listScripts",
+          "args": {}
+        }
+      ],
+      "oracles": {
+        "scripts": {
+          "expectClasses": ["A", "C"],
+          "expectContains": ["ModelQuery", "xl/vbaProject.bin"],
+          "zeroEval": true
+        }
+      }
+    },
+    {
+      "id": "V21",
+      "title": "Default byte-preserving pass-through keeps xl/vbaProject.bin SHA-256 100% intact after cell edit",
+      "format": "xlsm",
+      "pillar": "V2.S",
+      "fixtureId": "syn-v2-xlsx-macro-pq",
+      "mode": "immediate",
+      "requiredRpcs": ["office/mutate", "office/getCapabilities"],
+      "requiredCapabilities": ["V2.A.02", "V2.A.04"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/mutate",
+          "args": { "verb": "set", "target": "xlsx:Model!B2", "value": 150 }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "preserveVbaProject": true,
+        "expectedContentType": "application/vnd.ms-excel.sheet.macroEnabled.main+xml",
+        "blastRadius": {
+          "untouchedParts": [
+            "xl/vbaProject.bin",
+            "xl/worksheets/sheet2.xml",
+            "xl/styles.xml"
+          ]
+        }
+      }
+    },
+    {
+      "id": "V22",
+      "title": "Pure-TS read-only VBA extraction reads CFBF streams from xl/vbaProject.bin with zero eval",
+      "format": "xlsm",
+      "pillar": "V2.S",
+      "fixtureId": "syn-v2-xlsx-macro-pq",
+      "mode": "immediate",
+      "requiredRpcs": ["office/readScript"],
+      "requiredExports": ["extractVbaSourcesFromProjectBin"],
+      "requiredCapabilities": ["V2.S.01", "V2.S.02"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/readScript",
+          "args": { "part": "xl/vbaProject.bin" }
+        }
+      ],
+      "oracles": {
+        "scripts": {
+          "expectSourceSubstrings": [
+            "Attribute VB_Name = \"Module1\"",
+            "Attribute VB_Name = \"ThisWorkbook\""
+          ],
+          "expectReadOnly": true,
+          "allowedEncodings": ["ms-ovba", "plaintext-stub"],
+          "zeroEval": true
+        }
+      }
+    },
+    {
+      "id": "V23",
+      "title": "Explicit safe strip removes xl/vbaProject.bin -> macro-free .xlsx with 0 Excel COM repair errors",
+      "format": "xlsm",
+      "pillar": "V2.S",
+      "fixtureId": "syn-v2-xlsx-macro-pq",
+      "mode": "immediate",
+      "requiredRpcs": ["office/stripScripts"],
+      "requiredCapabilities": ["V2.S.03"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/stripScripts",
+          "args": { "kind": "vba" }
+        }
+      ],
+      "oracles": {
+        "expectZeroRepairOpen": true,
+        "scripts": {
+          "expectPartRemoved": "xl/vbaProject.bin",
+          "expectedContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+          "expectedFormulaValue": { "sheet": "Model", "cell": "B5", "expected": 600 }
+        },
+        "blastRadius": {
+          "untouchedParts": ["xl/worksheets/sheet2.xml", "xl/styles.xml"]
+        }
+      }
+    },
+    {
+      "id": "V24",
+      "title": "PDF AcroForm JS audit/strip (Class B) & zero-eval declarative runBatchScript rollback (Class D)",
+      "format": "pdf",
+      "pillar": "V2.S",
+      "fixtureId": "syn-v2-pdf-acroform-js",
+      "mode": "immediate",
+      "requiredRpcs": ["office/listScripts", "office/stripScripts", "office/runBatchScript"],
+      "requiredCapabilities": ["V2.S.01", "V2.S.03", "V2.S.04"],
+      "steps": [
+        {
+          "action": "rpc",
+          "target": "office/listScripts",
+          "args": {}
+        },
+        {
+          "action": "rpc",
+          "target": "office/stripScripts",
+          "args": { "kind": "pdf_js" }
+        },
+        {
+          "action": "rpc",
+          "target": "office/runBatchScript",
+          "args": {
+            "script": {
+              "version": "2.0",
+              "budget": { "maxSteps": 4, "maxMs": 5000 },
+              "mode": "immediate",
+              "steps": [
+                { "id": "s1", "op": "listScripts" },
+                { "id": "s2", "op": "mutate", "target": "nonexistent:handle:999", "verb": "set", "value": "fail" }
+              ]
+            }
+          }
+        }
+      ],
+      "oracles": {
+        "scripts": {
+          "expectDetectedBeforeStrip": ["audit-target-doc-js", "AFNumber_Keystroke"],
+          "expectAbsentAfterStrip": ["audit-target-doc-js", "AFNumber_Keystroke", "/JavaScript"],
+          "expectBatchRolledBack": true,
+          "zeroEval": true
+        }
+      }
+    }
+  ]
+}

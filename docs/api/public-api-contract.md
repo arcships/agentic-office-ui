@@ -557,3 +557,51 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
   - 根入口 `.`：`createOfficeAgentRuntime`、`openOfficeSession`、`createOfficeAgentBridge`、`toOpenAITools`、`toAnthropicTools`、`toGeminiTools`、`dispatchLlmToolCall`，以及协议与传输层常用函数重导出。支持按 50+ 格式 magic-first 路由懒加载无头会话、通过 `attach()` / `detach()` 接管活跃 UI 会话、策略守卫（`readOnly`、`allowedTools`、`deniedTools`、`forceMode`、`onBeforeMutate`）、按会话串行队列、`expectedRevision` 冲突检测和生命周期事件。
   - `./protocol`：JSON-RPC 2.0 请求/响应/错误与 MCP 类型（`McpJsonRpcRequest`、`McpJsonRpcResponse`、`McpToolDefinition`、`McpResource`）、`OfficeAgentRpcMethod`、`OfficeAgentPolicy`、`OfficeAgentEvent`、`OfficeSessionSummary`，以及跨平台纯 TS `bytesToBase64` / `base64ToBytes`。
   - `./transports`：六种浏览器/同源传输层——`createMcpHandler`、`registerWebMcpTools`（特征探测 `navigator.modelContext`）、`connectWebSocketBridge`、`attachWindowMessageBridge`（严格 `allowedOrigins` 校验）、`attachMessagePortBridge` / `createMessagePortClient`（`Transferable` 零拷贝二进制传输）、`attachBroadcastChannelBridge` / `createBroadcastChannelClient`、`mountGlobalBridge`（默认关闭、显式 opt-in 挂载 `window.__AGENTIC_OFFICE__`，卸载时自动清理）。
+
+## 11. 系统化编辑与跨格式自检扩展（Systematic Editing API）
+
+本节登记系统化六支柱编辑能力新增的公开子入口导出、RPC 方法与错误码（保持 `0.x` 向后兼容、零新增第三方依赖、零 `vue` / `@arcships/office-runtime` / Node 内置模块泄漏）：
+
+- **`@arcships/docx-core/agent`**：
+  - `createDocxDocument`：从空文档或结构化规格生成最小合法 OOXML `.docx` 字节。
+  - `createDocxFromMarkdown`：将 Markdown（标题、段落、粗体/斜体/行内代码、列表、GFM 表格）直接生成为 `.docx` 字节。
+  - `mergeDocxTemplate`：模板占位符合并（支持跨 `<w:r>` 拆分 run 的 `{{key}}` 与表格重复块 `{{#items}}...{{/items}}`，未改部件保持逐字节一致）。
+  - `extractDocxContent`：提取文档内容为 `"markdown"` / `"json"` / `"text"`。
+  - `validateDocxBytes`：校验 DOCX 字节并报告断链关系、损坏 XML、缺失 `[Content_Types]`、损坏表格或空标题等结构问题。
+- **`@arcships/xlsx-core/agent`**：
+  - `createBlankXlsxWorkbook`：生成最小合法 OOXML `.xlsx` 字节。
+  - `createXlsxFromJson`：从 JSON 表格数据与公式生成合法 `.xlsx` 字节。
+  - `extractXlsxContent`：提取工作簿内容为 `"markdown"` / `"json"` / `"text"`。
+- **`@arcships/pptx-core/editor`**：
+  - `createPptxFromOutline`：从大纲数组（标题、副标题、要点、表格、备注）生成合法 OOXML `.pptx` 字节。
+  - `extractPptxContent`：提取演示文稿内容为 `"markdown"` / `"json"` / `"text"`。
+- **`@arcships/ofd-core/agent`**：
+  - `OFD_AGENT_TOOLS`：OFD Agent 工具定义常量列表（含 `verify_ofd_seals`、`merge_ofd_template` 等）。
+  - `createOfdDocument`：生成最小合法 GB/T 33190-2016 OFD 文档字节。
+- **`@arcships/office-agent`**（及 `@arcships/office-agent/protocol`）：
+  - **`OFFICE_AGENT_RPC_METHODS`**：新增 13 个系统化编辑 RPC 方法——
+    - Lifecycle：`office/createDocument`、`office/mergeTemplate`、`office/extractContent`
+    - L1 查询：`office/query`、`office/get`
+    - L2 结构编辑与原子批处理：`office/mutate`、`office/batch`
+    - L3 原始 XML 逃生舱：`office/rawListParts`、`office/rawGet`、`office/rawSet`
+    - 自检与发现：`office/validate`、`office/capturePreview`、`office/describe`
+  - **错误码**：`OFFICE_AGENT_RPC_ERROR_CODES` 与 `rpcCodeToOfficeErrorCode` 正式支持 `UNAUTHORIZED`（`-32008`）与 `VALIDATION_FAILED`（`-32010`），与 `@arcships/office-interaction` 的 `OfficeAgentErrorCode` 一一对应。
+  - **`runtime.attach(session, { capturePreview })`**：支持可选实时预览截图钩子，缺失时由纯 TS 无头回退生成合法 PNG 线框图及结构化 `boxes`。
+
+## 12. v2 多模态对齐、音视频生命周期与四类脚本治理（Alignment, Multimodal AV & Scripts）
+
+本节登记 v2 架构扩展的公开导出、RPC 方法、原生多模态块契约与 `.xlsm` 宏透传能力（所有 12 个公开包维持 `0.10.0`，零新增第三方依赖、零 `eval` / `new Function`、零 `vue` / `@arcships/office-runtime` / Node 内置模块泄漏）：
+
+- **`@arcships/office-agent`**（root 导出指纹 `255` 项）：
+  - **6 个核心 v2 纯函数导出**：
+    - `parseCanonicalHandle` / `formatCanonicalHandle`：跨格式读-写同构句柄双射（`docx:n{k}`、`docx:t{t}:r{r}:c{c}:p{p}`、`xlsx:{sheet}!{range}`、`pptx:s{s}:el{id}`、`pptx:s{s}:media:{mId}`、`ofd:p{p}:obj{id}`、`pdf:p{p}:annot{i}`，并兼容 `xlsm:`）。
+    - `toOpenAIToolResult` / `toAnthropicToolResult` / `toGeminiToolResult`：原生多模态工具结果适配器（`image_url` / `input_audio`、`image` / `audio` base64 source、`inlineData`），自动剥离文本块中超长 base64（`> 4096` 字符）。
+    - `extractVbaSourcesFromProjectBin`：纯 TS 只读 CFBF / OLE2 + MS-OVBA（兼容 `ms-ovba` RLE 压缩与 `plaintext-stub`）源码提取器，`readOnly: true`。
+  - **14 个新增 RPC（`OFFICE_AGENT_RPC_METHODS` 共 42 项）**：
+    - 能力清单：`office/getCapabilities`（亦挂载于 `openSession` / `getState` 返回摘要）。
+    - 音视频生命周期：`office/listMedia`、`office/inspectMedia`、`office/extractMedia`、`office/replaceMedia`、`office/updateMediaPlayback`、`office/sampleMedia`、`office/readMedia`。
+    - 时间轴：`office/inspectTimeline`、`office/updateTimeline`。
+    - 四类脚本治理：`office/listScripts`、`office/readScript`、`office/stripScripts`（支持 `"vba"` / `"pdf_js"` / `"all_executable"`）、`office/runBatchScript`（Class D 零 `eval` 声明式批量 DSL，含步数/耗时预算与原子回滚）。
+  - **`office/capturePreview` 增强**：新增 `includeDualCoordinates`（`pxBox` + `normBox` + `nativeBox`）、`annotateMarks`（Set-of-Mark `[#k]` 绑定 `handle`）、`region` 裁剪放大与 `maxDimension`。
+  - **MCP 原生多模态块（`@arcships/office-agent/transports`）**：内置工具扩展至 27 项；`office_capturePreview` 与 `office_readMedia` 输出原生 `{ type: "image" | "audio", data, mimeType }` 内容块，避免文本 JSON base64 膨胀。
+- **`@arcships/xlsx-core`**：`sheet-merge.ts` 默认对 `.xlsm` 字节级无损透传 `xl/vbaProject.bin`（含签名/数据部件与 `vbaProject` `.rels`）、`customXml/**`、`macroEnabled.main+xml` 主 Content-Type 及 `codeName` 属性。

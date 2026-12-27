@@ -123,6 +123,13 @@
 .office-tooltip__content {
   box-sizing: border-box;
   font-family: var(--office-font-sans);
+}
+
+.office-sheet__content,
+.office-popover__content,
+.office-menu__content,
+.office-select__content,
+.office-tooltip__content {
   font-size: var(--office-text-sm);
   line-height: var(--office-leading-sm);
 }
