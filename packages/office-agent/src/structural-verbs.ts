@@ -1,6 +1,13 @@
 import type { OfficeEditApplyMode, OfficeFormat } from "@arcships/office-interaction"
+import { formatSheetTokenForHandle, parseCanonicalHandle } from "./canonical-handle"
 import { OfficeAgentError } from "./protocol"
-import { parseXlsxCellRef, parseXlsxSheets } from "./query-engine"
+import {
+  findDocxBodyNodeSpans,
+  findDocxParagraphSpans,
+  findDocxTableCellParagraphs,
+  parseXlsxCellRef,
+  parseXlsxSheets,
+} from "./query-engine"
 import type { ManagedOfficeSession } from "./runtime"
 import {
   decodeUtf8,
@@ -73,98 +80,66 @@ function assertValidVerb(verb: unknown): StructuralVerb {
   return verb as StructuralVerb
 }
 
-function paragraphText(pXml: string): string {
-  const parts: string[] = []
-  const tRegex = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/gu
-  let m: RegExpExecArray | null
-  while ((m = tRegex.exec(pXml)) !== null) {
-    parts.push(decodeXmlEntities(m[1] ?? ""))
-  }
-  return parts.join("")
-}
-
-interface XmlParagraphSpan {
-  index: number // 1-based
+interface ResolvedDocxSpan {
+  index: number // 1-based legacy index for top-level paragraphs, or 0-based for canonical targets
   start: number // offset in full document.xml
   end: number // offset in full document.xml
   xml: string
   text: string
+  handle?: string
+  nodeIndex?: number
+  type?: "p" | "tbl" | "cell-p"
 }
 
-function findDocxParagraphSpans(docXml: string): XmlParagraphSpan[] {
-  const bodyMatch = /<w:body(?:\s[^>]*)?>/u.exec(docXml)
-  const bodyStart = bodyMatch ? bodyMatch.index + bodyMatch[0].length : 0
-  const bodyEndIdx = docXml.lastIndexOf("</w:body>")
-  const bodyEnd = bodyEndIdx >= 0 ? bodyEndIdx : docXml.length
-
-  const spans: XmlParagraphSpan[] = []
-  // Match top-level <w:p> inside <w:body> (skipping nested <w:p> inside <w:tbl>)
-  let cursor = bodyStart
-  let tblDepth = 0
-  let pIndex = 0
-  const tokenRegex = /<(\/?)w:(tbl|p)(?:\s[^>]*)?(\/?)>/gu
-  tokenRegex.lastIndex = bodyStart
-
-  let openPStart = -1
-  let m: RegExpExecArray | null
-  while ((m = tokenRegex.exec(docXml)) !== null && m.index < bodyEnd) {
-    const isClose = m[1] === "/"
-    const tag = m[2]!
-    const isSelfClose = m[3] === "/"
-    if (tag === "tbl") {
-      if (!isSelfClose) {
-        tblDepth += isClose ? -1 : 1
-        if (tblDepth < 0) tblDepth = 0
-      }
-      continue
-    }
-    if (tblDepth > 0) continue
-    if (isSelfClose) {
-      pIndex += 1
-      spans.push({
-        index: pIndex,
-        start: m.index,
-        end: m.index + m[0].length,
-        xml: m[0],
-        text: "",
-      })
-    } else if (!isClose) {
-      openPStart = m.index
-    } else if (openPStart >= 0) {
-      pIndex += 1
-      const end = m.index + m[0].length
-      const xml = docXml.slice(openPStart, end)
-      spans.push({
-        index: pIndex,
-        start: openPStart,
-        end,
-        xml,
-        text: paragraphText(xml),
-      })
-      openPStart = -1
-    }
-    cursor = m.index + m[0].length
-    void cursor
-  }
-  return spans
-}
-
-function buildDocxParagraphXml(node: NonNullable<MutateOp["node"]>): string {
-  const text = typeof node.text === "string" ? node.text : ""
-  const escaped = encodeXmlEntities(text)
-  const needsPreserve = /^\s|\s$|\s{2}/u.test(text)
-  const tTag = needsPreserve ? `<w:t xml:space="preserve">${escaped}</w:t>` : `<w:t>${escaped}</w:t>`
-  let styleVal = typeof node.style === "string" ? node.style : undefined
-  if (!styleVal && node.type === "heading") {
-    const lvl = typeof node.level === "number" && node.level >= 1 && node.level <= 6 ? Math.floor(node.level) : 1
-    styleVal = `Heading${lvl}`
-  }
-  const pPr = styleVal ? `<w:pPr><w:pStyle w:val="${encodeXmlEntities(styleVal)}"/></w:pPr>` : ""
-  return `<w:p>${pPr}<w:r>${tTag}</w:r></w:p>`
-}
-
-function resolveDocxAnchor(spans: readonly XmlParagraphSpan[], anchor: string): XmlParagraphSpan | undefined {
+function resolveDocxAnchor(
+  docXml: string,
+  spans: readonly ResolvedDocxSpan[],
+  anchor: string,
+): ResolvedDocxSpan | undefined {
   const trimmed = anchor.trim()
+
+  // CanonicalHandle: docx:n{k} or docx:t{t}:r{r}:c{c}:p{p} (uses EXACT same parser as query-engine.ts)
+  const canonical = parseCanonicalHandle(trimmed)
+  if (canonical && canonical.format === "docx") {
+    if (canonical.nodeIndex !== undefined) {
+      const node = findDocxBodyNodeSpans(docXml).find((n) => n.nodeIndex === canonical.nodeIndex)
+      if (!node) return undefined
+      return {
+        index: node.nodeIndex,
+        start: node.start,
+        end: node.end,
+        xml: node.xml,
+        text: node.text,
+        handle: canonical.raw,
+        nodeIndex: node.nodeIndex,
+        type: node.type,
+      }
+    }
+    if (
+      canonical.tableIndex !== undefined &&
+      canonical.rowIndex !== undefined &&
+      canonical.colIndex !== undefined &&
+      canonical.paragraphIndex !== undefined
+    ) {
+      const cellPara = findDocxTableCellParagraphs(docXml, canonical.tableIndex).find(
+        (cp) =>
+          cp.rowIndex === canonical.rowIndex &&
+          cp.colIndex === canonical.colIndex &&
+          cp.paragraphIndex === canonical.paragraphIndex,
+      )
+      if (!cellPara) return undefined
+      return {
+        index: cellPara.paragraphIndex,
+        start: cellPara.start,
+        end: cellPara.end,
+        xml: cellPara.xml,
+        text: cellPara.text,
+        handle: canonical.raw,
+        type: "cell-p",
+      }
+    }
+  }
+
   if (trimmed.startsWith("find:")) {
     const needle = trimmed.slice(5).toLowerCase()
     return spans.find((s) => s.text.toLowerCase().includes(needle))
@@ -182,6 +157,20 @@ function resolveDocxAnchor(spans: readonly XmlParagraphSpan[], anchor: string): 
   return undefined
 }
 
+function buildDocxParagraphXml(node: NonNullable<MutateOp["node"]>): string {
+  const text = typeof node.text === "string" ? node.text : ""
+  const escaped = encodeXmlEntities(text)
+  const needsPreserve = /^\s|\s$|\s{2}/u.test(text)
+  const tTag = needsPreserve ? `<w:t xml:space="preserve">${escaped}</w:t>` : `<w:t>${escaped}</w:t>`
+  let styleVal = typeof node.style === "string" ? node.style : undefined
+  if (!styleVal && node.type === "heading") {
+    const lvl = typeof node.level === "number" && node.level >= 1 && node.level <= 6 ? Math.floor(node.level) : 1
+    styleVal = `Heading${lvl}`
+  }
+  const pPr = styleVal ? `<w:pPr><w:pStyle w:val="${encodeXmlEntities(styleVal)}"/></w:pPr>` : ""
+  return `<w:p>${pPr}<w:r>${tTag}</w:r></w:p>`
+}
+
 async function mutateDocx(
   session: ManagedOfficeSession,
   op: MutateOp,
@@ -194,7 +183,15 @@ async function mutateDocx(
     throw new OfficeAgentError("VALIDATION_FAILED", "DOCX archive is missing word/document.xml.")
   }
   const docXml = decodeUtf8(docBytes)
-  const spans = findDocxParagraphSpans(docXml)
+  const spans: ResolvedDocxSpan[] = findDocxParagraphSpans(docXml).map((s) => ({
+    index: s.index,
+    start: s.start,
+    end: s.end,
+    xml: s.xml,
+    text: s.text,
+    nodeIndex: s.nodeIndex,
+    type: "p",
+  }))
   let nextXml = docXml
   let detail: unknown
 
@@ -205,19 +202,19 @@ async function mutateDocx(
       }
       const newParaXml = buildDocxParagraphXml(op.node)
       if (op.after) {
-        const anchor = resolveDocxAnchor(spans, op.after)
+        const anchor = resolveDocxAnchor(docXml, spans, op.after)
         if (!anchor) {
           throw new OfficeAgentError("INVALID_PARAMS", `Anchor "${op.after}" not found in DOCX document.`)
         }
         nextXml = docXml.slice(0, anchor.end) + newParaXml + docXml.slice(anchor.end)
-        detail = { insertedAfterParagraph: anchor.index, text: op.node.text ?? "" }
+        detail = { insertedAfterParagraph: anchor.index, ...(anchor.handle ? { handle: anchor.handle } : {}), text: op.node.text ?? "" }
       } else if (op.before) {
-        const anchor = resolveDocxAnchor(spans, op.before)
+        const anchor = resolveDocxAnchor(docXml, spans, op.before)
         if (!anchor) {
           throw new OfficeAgentError("INVALID_PARAMS", `Anchor "${op.before}" not found in DOCX document.`)
         }
         nextXml = docXml.slice(0, anchor.start) + newParaXml + docXml.slice(anchor.start)
-        detail = { insertedBeforeParagraph: anchor.index, text: op.node.text ?? "" }
+        detail = { insertedBeforeParagraph: anchor.index, ...(anchor.handle ? { handle: anchor.handle } : {}), text: op.node.text ?? "" }
       } else {
         const sectIdx = docXml.lastIndexOf("<w:sectPr")
         const bodyCloseIdx = docXml.lastIndexOf("</w:body>")
@@ -233,9 +230,12 @@ async function mutateDocx(
 
     case "set": {
       if (!op.target) throw new OfficeAgentError("INVALID_PARAMS", 'DOCX "set" requires "target".')
-      const span = resolveDocxAnchor(spans, op.target)
+      const span = resolveDocxAnchor(docXml, spans, op.target)
       if (!span) {
         throw new OfficeAgentError("INVALID_PARAMS", `Target "${op.target}" not found in DOCX document.`)
+      }
+      if (span.type === "tbl") {
+        throw new OfficeAgentError("INVALID_PARAMS", `Cannot "set" plain text directly on table handle "${op.target}". Target a cell paragraph like "docx:t0:r0:c0:p0".`)
       }
       const nextText = op.value !== undefined ? String(op.value) : String(op.node?.text ?? "")
       const pPrMatch = /<w:pPr[\s\S]*?<\/w:pPr>/u.exec(span.xml)
@@ -244,33 +244,38 @@ async function mutateDocx(
       const needsPreserve = /^\s|\s$|\s{2}/u.test(nextText)
       const replacement = `<w:p>${pPr}<w:r><w:t${needsPreserve ? ' xml:space="preserve"' : ""}>${escaped}</w:t></w:r></w:p>`
       nextXml = docXml.slice(0, span.start) + replacement + docXml.slice(span.end)
-      detail = { paragraphIndex: span.index, text: nextText }
+      detail = {
+        paragraphIndex: span.index,
+        ...(span.nodeIndex !== undefined ? { nodeIndex: span.nodeIndex } : {}),
+        ...(span.handle ? { handle: span.handle } : {}),
+        text: nextText,
+      }
       break
     }
 
     case "remove": {
       if (!op.target) throw new OfficeAgentError("INVALID_PARAMS", 'DOCX "remove" requires "target".')
-      const span = resolveDocxAnchor(spans, op.target)
+      const span = resolveDocxAnchor(docXml, spans, op.target)
       if (!span) {
         throw new OfficeAgentError("INVALID_PARAMS", `Target "${op.target}" not found in DOCX document.`)
       }
       nextXml = docXml.slice(0, span.start) + docXml.slice(span.end)
-      detail = { removedParagraph: span.index }
+      detail = { removedParagraph: span.index, ...(span.handle ? { handle: span.handle } : {}) }
       break
     }
 
     case "move": {
       if (!op.target) throw new OfficeAgentError("INVALID_PARAMS", 'DOCX "move" requires "target".')
-      const src = resolveDocxAnchor(spans, op.target)
+      const src = resolveDocxAnchor(docXml, spans, op.target)
       const destExpr = op.after ?? op.before ?? op.to
       if (!src || !destExpr) {
         throw new OfficeAgentError("INVALID_PARAMS", 'DOCX "move" requires valid "target" and "after"/"before"/"to".')
       }
-      const dest = resolveDocxAnchor(spans, destExpr)
+      const dest = resolveDocxAnchor(docXml, spans, destExpr)
       if (!dest) {
         throw new OfficeAgentError("INVALID_PARAMS", `Move destination "${destExpr}" not found.`)
       }
-      if (src.index === dest.index) {
+      if (src.start === dest.start && src.end === dest.end) {
         return { ok: true, verb: "move", format: "docx", detail: { noop: true } }
       }
       const insertBefore = Boolean(op.before)
@@ -296,12 +301,12 @@ async function mutateDocx(
       if (!op.target || !op.with) {
         throw new OfficeAgentError("INVALID_PARAMS", 'DOCX "swap" requires "target" and "with".')
       }
-      const a = resolveDocxAnchor(spans, op.target)
-      const b = resolveDocxAnchor(spans, op.with)
+      const a = resolveDocxAnchor(docXml, spans, op.target)
+      const b = resolveDocxAnchor(docXml, spans, op.with)
       if (!a || !b) {
         throw new OfficeAgentError("INVALID_PARAMS", "Swap targets not found in DOCX document.")
       }
-      if (a.index === b.index) {
+      if (a.start === b.start && a.end === b.end) {
         return { ok: true, verb: "swap", format: "docx", detail: { noop: true } }
       }
       const [first, second] = a.start < b.start ? [a, b] : [b, a]
@@ -381,11 +386,16 @@ async function mutateXlsx(
     if (!op.target) {
       throw new OfficeAgentError("INVALID_PARAMS", 'XLSX "set" requires a "target" cell reference like "Summary!B2".')
     }
-    const parsed = parseXlsxCellRef(op.target)
+    let normalizedTarget = op.target
+    const canonical = parseCanonicalHandle(op.target)
+    if (canonical && (canonical.format === "xlsx" || canonical.format === "xlsm") && canonical.sheet && canonical.range) {
+      normalizedTarget = `${formatSheetTokenForHandle(canonical.sheet)}!${canonical.range}`
+    }
+    const parsed = parseXlsxCellRef(normalizedTarget)
     if (!parsed) {
       throw new OfficeAgentError(
         "INVALID_PARAMS",
-        `Invalid XLSX cell reference "${op.target}". Expected format "Sheet!A1".`,
+        `Invalid XLSX cell reference "${op.target}". Expected format "Sheet!A1" or "xlsx:Sheet!A1".`,
       )
     }
 

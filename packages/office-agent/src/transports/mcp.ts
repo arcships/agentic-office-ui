@@ -1,6 +1,11 @@
 import type { OfficeAgentTransactionResult } from "@arcships/office-interaction"
 import type { OfficeAgentBridge, OfficeAgentToolWithSession } from "../bridge"
-import { formatNamespacedToolName, parseNamespacedToolName } from "../llm-adapters"
+import {
+  extractMediaBlockFromResult,
+  formatNamespacedToolName,
+  parseNamespacedToolName,
+  stripLargeBase64FromValue,
+} from "../llm-adapters"
 import {
   createJsonRpcError,
   createJsonRpcSuccess,
@@ -8,6 +13,7 @@ import {
   JSON_RPC_ERROR_CODES,
   OFFICE_AGENT_RPC_METHODS,
   OfficeAgentError,
+  type McpContentBlock,
   type McpJsonRpcRequest,
   type McpJsonRpcResponse,
   type McpResource,
@@ -38,38 +44,87 @@ const DEFAULT_SERVER_VERSION = "0.10.0"
 const DEFAULT_SEPARATOR = "__"
 const DEFAULT_SCHEME = "office"
 
+function serializeMultimodalResult(raw: unknown, isError = false): McpToolCallResult {
+  const media = extractMediaBlockFromResult(raw)
+  if (media) {
+    const compactMeta = stripLargeBase64FromValue(raw, { stripNativeMedia: true })
+    const content: McpContentBlock[] = [
+      { type: "text", text: JSON.stringify(compactMeta ?? {}) },
+      { type: media.type, data: media.data, mimeType: media.mimeType },
+    ]
+    return {
+      content,
+      isError,
+      structuredContent: compactMeta,
+    }
+  }
+  const sanitized = stripLargeBase64FromValue(raw, { stripNativeMedia: false })
+  return {
+    content: [{ type: "text", text: JSON.stringify(sanitized ?? null) }],
+    isError,
+    structuredContent: sanitized,
+  }
+}
+
 function serializeToolResult(result: OfficeAgentTransactionResult): McpToolCallResult {
   const isError =
-    !result.applied &&
-    result.results.some((entry) => !entry.ok) ||
+    (!result.applied && result.results.some((entry) => !entry.ok)) ||
     result.errorCode !== undefined
-  return {
-    content: [{ type: "text", text: JSON.stringify(result) }],
-    isError,
-    structuredContent: result,
+  // Check if a single-call tool result returned native image/audio media
+  if (result.results.length === 1 && result.results[0]?.ok) {
+    const inner = result.results[0].data
+    const innerMedia = extractMediaBlockFromResult(inner)
+    if (innerMedia) {
+      const compactOuter = stripLargeBase64FromValue(result, { stripNativeMedia: true })
+      return {
+        content: [
+          { type: "text", text: JSON.stringify(compactOuter) },
+          { type: innerMedia.type, data: innerMedia.data, mimeType: innerMedia.mimeType },
+        ],
+        isError,
+        structuredContent: compactOuter,
+      }
+    }
   }
+  return serializeMultimodalResult(result, isError)
 }
 
 const BUILTIN_RPC_METHOD_SET = new Set<string>(OFFICE_AGENT_RPC_METHODS)
 
+const BUILTIN_MCP_RPC_METHODS = new Set<string>([
+  "office/createDocument",
+  "office/mergeTemplate",
+  "office/extractContent",
+  "office/query",
+  "office/get",
+  "office/mutate",
+  "office/batch",
+  "office/rawGet",
+  "office/rawSet",
+  "office/rawListParts",
+  "office/validate",
+  "office/capturePreview",
+  "office/describe",
+  // v2 RPCs
+  "office/getCapabilities",
+  "office/listMedia",
+  "office/inspectMedia",
+  "office/extractMedia",
+  "office/replaceMedia",
+  "office/updateMediaPlayback",
+  "office/sampleMedia",
+  "office/readMedia",
+  "office/listScripts",
+  "office/readScript",
+  "office/stripScripts",
+  "office/inspectTimeline",
+  "office/updateTimeline",
+  "office/runBatchScript",
+])
+
 function builtInMcpToolDefinitions(): McpToolDefinition[] {
-  const newMethods = OFFICE_AGENT_RPC_METHODS.filter(
-    (m) =>
-      m === "office/createDocument" ||
-      m === "office/mergeTemplate" ||
-      m === "office/extractContent" ||
-      m === "office/query" ||
-      m === "office/get" ||
-      m === "office/mutate" ||
-      m === "office/batch" ||
-      m === "office/rawGet" ||
-      m === "office/rawSet" ||
-      m === "office/rawListParts" ||
-      m === "office/validate" ||
-      m === "office/capturePreview" ||
-      m === "office/describe",
-  )
-  return newMethods.map((method) => ({
+  const methods = OFFICE_AGENT_RPC_METHODS.filter((m) => BUILTIN_MCP_RPC_METHODS.has(m))
+  return methods.map((method) => ({
     name: method.replace("/", "_"),
     description: `Built-in Office Agent RPC: ${method}`,
     inputSchema: {
@@ -250,11 +305,7 @@ export function createMcpHandler(
           const builtInMethod = resolveBuiltInRpcMethod(rawName)
           if (builtInMethod) {
             const rpcResult = await bridge.invoke(builtInMethod, rawArgs)
-            return createJsonRpcSuccess(id, {
-              content: [{ type: "text", text: JSON.stringify(rpcResult) }],
-              isError: false,
-              structuredContent: rpcResult,
-            } satisfies McpToolCallResult)
+            return createJsonRpcSuccess(id, serializeMultimodalResult(rpcResult, false))
           }
 
           const parsed = parseNamespacedToolName(rawName, separator)

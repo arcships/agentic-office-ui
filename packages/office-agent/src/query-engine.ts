@@ -1,4 +1,9 @@
 import type { OfficeFormat } from "@arcships/office-interaction"
+import {
+  formatCanonicalHandle,
+  formatSheetTokenForHandle,
+  parseCanonicalHandle,
+} from "./canonical-handle"
 import { OfficeAgentError } from "./protocol"
 import type { ManagedOfficeSession } from "./runtime"
 import {
@@ -14,6 +19,7 @@ import {
 
 export interface QueryMatch {
   path: string
+  handle?: string
   type: string
   index?: number
   text?: string
@@ -153,46 +159,356 @@ function extractXmlTagText(xml: string, localTagPattern: string): string {
   return parts.join("")
 }
 
-function parseDocxParagraphs(xml: string): Array<{ index: number; text: string; style?: string; isHeading: boolean; raw: string }> {
-  const out: Array<{ index: number; text: string; style?: string; isHeading: boolean; raw: string }> = []
-  const bodyMatch = /<w:body(?:\s[^>]*)?>([\s\S]*)<\/w:body>/u.exec(xml)
-  const body = bodyMatch ? bodyMatch[1]! : xml
-  const regex = /<w:p(?:\s[^>]*)?>([\s\S]*?)<\/w:p>/gu
-  let m: RegExpExecArray | null
-  let idx = 0
-  while ((m = regex.exec(body)) !== null) {
-    idx += 1
-    const inner = m[1] ?? ""
-    const styleMatch = /<w:pStyle\b[^>]*\bw:val="([^"]+)"/u.exec(inner)
-    const style = styleMatch?.[1]
-    const isHeading = Boolean(style && /^Heading\d*$/iu.test(style))
-    const text = extractXmlTagText(inner, "t")
-    out.push({ index: idx, text, ...(style ? { style } : {}), isHeading, raw: m[0] })
-  }
-  return out
+export interface DocxBodyNodeSpan {
+  /** 0-based direct child index in `<w:body>` (includes `<w:p>` and `<w:tbl>`, never nested `<w:p>`) */
+  nodeIndex: number
+  type: "p" | "tbl"
+  /** 0-based index among direct `<w:tbl>` children when `type === "tbl"` */
+  tableIndex?: number
+  /** Character offset of opening tag in full `document.xml` */
+  start: number
+  /** Character offset immediately after closing tag in full `document.xml` */
+  end: number
+  xml: string
+  text: string
+  style?: string
+  isHeading: boolean
 }
 
-function parseDocxTables(xml: string): Array<{ index: number; rows: string[][]; text: string }> {
-  const out: Array<{ index: number; rows: string[][]; text: string }> = []
-  const regex = /<w:tbl(?:\s[^>]*)?>([\s\S]*?)<\/w:tbl>/gu
+export interface DocxParagraphSpan {
+  /** 0-based direct child index in `<w:body>` */
+  nodeIndex: number
+  /** 1-based legacy paragraph index (top-level `<w:p>` only) */
+  index: number
+  start: number
+  end: number
+  xml: string
+  text: string
+  style?: string
+  isHeading: boolean
+}
+
+export interface DocxCellParagraphSpan {
+  /** 0-based table index among direct `<w:tbl>` children */
+  tableIndex: number
+  /** 0-based direct `<w:tr>` row index */
+  rowIndex: number
+  /** 0-based direct `<w:tc>` cell index */
+  colIndex: number
+  /** 0-based direct `<w:p>` paragraph index inside the cell */
+  paragraphIndex: number
+  /** Character offset of opening `<w:p>` in full `document.xml` */
+  start: number
+  /** Character offset immediately after closing `</w:p>` in full `document.xml` */
+  end: number
+  xml: string
+  text: string
+  style?: string
+  isHeading: boolean
+}
+
+export function extractDocxParagraphText(pXml: string): string {
+  return extractXmlTagText(pXml, "t")
+}
+
+function getDocxBodyBounds(docXml: string): { bodyStart: number; bodyEnd: number } {
+  const bodyMatch = /<w:body(?:\s[^>]*)?>/u.exec(docXml)
+  const bodyStart = bodyMatch ? bodyMatch.index + bodyMatch[0].length : 0
+  const bodyEndIdx = docXml.lastIndexOf("</w:body>")
+  const bodyEnd = bodyEndIdx >= 0 ? bodyEndIdx : docXml.length
+  return { bodyStart, bodyEnd }
+}
+
+function parseDocxParagraphStyle(innerXml: string): { style?: string; isHeading: boolean } {
+  const styleMatch = /<w:pStyle\b[^>]*\bw:val="([^"]+)"/u.exec(innerXml)
+  const style = styleMatch?.[1]
+  const isHeading = Boolean(style && /^Heading\d*$/iu.test(style))
+  return { ...(style ? { style } : {}), isHeading }
+}
+
+/**
+ * Single source-of-truth depth-tracking scanner for direct `<w:p>` and `<w:tbl>`
+ * children of `<w:body>`. Nested `<w:p>` inside tables are NEVER counted as
+ * top-level body nodes.
+ *
+ * Used identically by `query-engine.ts`, `structural-verbs.ts`, and `preview-capture.ts`.
+ */
+export function findDocxBodyNodeSpans(docXml: string): DocxBodyNodeSpan[] {
+  const { bodyStart, bodyEnd } = getDocxBodyBounds(docXml)
+  const nodes: DocxBodyNodeSpan[] = []
+  const tokenRegex = /<(\/?)w:(tbl|p)(?=\s|\/?>)(?:[^>]*)>/gu
+  tokenRegex.lastIndex = bodyStart
+
+  let tblDepth = 0
+  let pDepth = 0
+  let openStart = -1
+  let openTag: "p" | "tbl" | null = null
+  let nodeIdx = 0
+  let tblIdx = 0
+
   let m: RegExpExecArray | null
-  let idx = 0
-  while ((m = regex.exec(xml)) !== null) {
-    idx += 1
-    const rows: string[][] = []
-    const trRegex = /<w:tr(?:\s[^>]*)?>([\s\S]*?)<\/w:tr>/gu
-    let tr: RegExpExecArray | null
-    while ((tr = trRegex.exec(m[1] ?? "")) !== null) {
-      const cells: string[] = []
-      const tcRegex = /<w:tc(?:\s[^>]*)?>([\s\S]*?)<\/w:tc>/gu
-      let tc: RegExpExecArray | null
-      while ((tc = tcRegex.exec(tr[1] ?? "")) !== null) {
-        cells.push(extractXmlTagText(tc[1] ?? "", "t").trim())
+  while ((m = tokenRegex.exec(docXml)) !== null && m.index < bodyEnd) {
+    const isClose = m[1] === "/"
+    const tag = m[2] as "p" | "tbl"
+    const isSelfClose = !isClose && m[0].endsWith("/>")
+
+    if (tblDepth === 0 && pDepth === 0) {
+      if (isClose) continue
+      if (isSelfClose) {
+        const end = m.index + m[0].length
+        if (tag === "tbl") {
+          nodes.push({
+            nodeIndex: nodeIdx++,
+            type: "tbl",
+            tableIndex: tblIdx++,
+            start: m.index,
+            end,
+            xml: m[0],
+            text: "",
+            isHeading: false,
+          })
+        } else {
+          nodes.push({
+            nodeIndex: nodeIdx++,
+            type: "p",
+            start: m.index,
+            end,
+            xml: m[0],
+            text: "",
+            isHeading: false,
+          })
+        }
+      } else {
+        openStart = m.index
+        openTag = tag
+        if (tag === "tbl") tblDepth = 1
+        else pDepth = 1
       }
-      rows.push(cells)
+      continue
+    }
+
+    if (tblDepth > 0) {
+      if (tag === "tbl" && !isSelfClose) {
+        tblDepth += isClose ? -1 : 1
+        if (tblDepth === 0 && openTag === "tbl" && openStart >= 0) {
+          const end = m.index + m[0].length
+          const xml = docXml.slice(openStart, end)
+          nodes.push({
+            nodeIndex: nodeIdx++,
+            type: "tbl",
+            tableIndex: tblIdx++,
+            start: openStart,
+            end,
+            xml,
+            text: extractXmlTagText(xml, "t"),
+            isHeading: false,
+          })
+          openStart = -1
+          openTag = null
+        }
+      }
+      continue
+    }
+
+    if (pDepth > 0 && tag === "p" && !isSelfClose) {
+      pDepth += isClose ? -1 : 1
+      if (pDepth === 0 && openTag === "p" && openStart >= 0) {
+        const end = m.index + m[0].length
+        const xml = docXml.slice(openStart, end)
+        const { style, isHeading } = parseDocxParagraphStyle(xml)
+        nodes.push({
+          nodeIndex: nodeIdx++,
+          type: "p",
+          start: openStart,
+          end,
+          xml,
+          text: extractDocxParagraphText(xml),
+          ...(style ? { style } : {}),
+          isHeading,
+        })
+        openStart = -1
+        openTag = null
+      }
+    }
+  }
+
+  return nodes
+}
+
+/**
+ * Returns top-level `<w:p>` paragraph spans (never including table-cell `<w:p>`),
+ * carrying both 0-based `nodeIndex` (canonical `docx:n{k}`) and 1-based legacy `index`.
+ */
+export function findDocxParagraphSpans(docXml: string): DocxParagraphSpan[] {
+  const nodes = findDocxBodyNodeSpans(docXml)
+  const spans: DocxParagraphSpan[] = []
+  let legacyIndex = 0
+  for (const node of nodes) {
+    if (node.type !== "p") continue
+    legacyIndex += 1
+    spans.push({
+      nodeIndex: node.nodeIndex,
+      index: legacyIndex,
+      start: node.start,
+      end: node.end,
+      xml: node.xml,
+      text: node.text,
+      ...(node.style ? { style: node.style } : {}),
+      isHeading: node.isHeading,
+    })
+  }
+  return spans
+}
+
+/**
+ * Depth-tracking scanner for direct `<w:p>` paragraphs inside cells of top-level
+ * `<w:tbl>` `tableIndex` (0-based). Nested sub-tables are skipped cleanly so
+ * `docx:t{t}:r{r}:c{c}:p{p}` always targets the exact cell paragraph.
+ */
+export function findDocxTableCellParagraphs(docXml: string, tableIndex: number): DocxCellParagraphSpan[] {
+  const tableNode = findDocxBodyNodeSpans(docXml).find(
+    (n) => n.type === "tbl" && n.tableIndex === tableIndex,
+  )
+  if (!tableNode) return []
+
+  const results: DocxCellParagraphSpan[] = []
+  const tokenRegex = /<(\/?)w:(tbl|tr|tc|p)(?=\s|\/?>)(?:[^>]*)>/gu
+  tokenRegex.lastIndex = tableNode.start
+
+  let tblDepth = 0
+  let rowIndex = -1
+  let colIndex = -1
+  let paraIndex = -1
+  let inRow = false
+  let inCell = false
+  let pDepth = 0
+  let openPStart = -1
+
+  let m: RegExpExecArray | null
+  while ((m = tokenRegex.exec(docXml)) !== null && m.index < tableNode.end) {
+    const isClose = m[1] === "/"
+    const tag = m[2] as "tbl" | "tr" | "tc" | "p"
+    const isSelfClose = !isClose && m[0].endsWith("/>")
+
+    if (tag === "tbl") {
+      if (!isSelfClose) tblDepth += isClose ? -1 : 1
+      continue
+    }
+
+    // Only inspect direct rows/cells/paragraphs of the target table (tblDepth === 1)
+    if (tblDepth !== 1) continue
+
+    if (tag === "tr") {
+      if (isSelfClose) {
+        rowIndex += 1
+      } else if (!isClose) {
+        rowIndex += 1
+        colIndex = -1
+        inRow = true
+      } else {
+        inRow = false
+        inCell = false
+      }
+      continue
+    }
+
+    if (!inRow) continue
+
+    if (tag === "tc") {
+      if (isSelfClose) {
+        colIndex += 1
+      } else if (!isClose) {
+        colIndex += 1
+        paraIndex = -1
+        inCell = true
+      } else {
+        inCell = false
+      }
+      continue
+    }
+
+    if (!inCell) continue
+
+    if (tag === "p") {
+      if (isSelfClose && pDepth === 0) {
+        paraIndex += 1
+        results.push({
+          tableIndex,
+          rowIndex,
+          colIndex,
+          paragraphIndex: paraIndex,
+          start: m.index,
+          end: m.index + m[0].length,
+          xml: m[0],
+          text: "",
+          isHeading: false,
+        })
+      } else if (!isClose) {
+        if (pDepth === 0) openPStart = m.index
+        pDepth += 1
+      } else if (pDepth > 0) {
+        pDepth -= 1
+        if (pDepth === 0 && openPStart >= 0) {
+          paraIndex += 1
+          const end = m.index + m[0].length
+          const xml = docXml.slice(openPStart, end)
+          const { style, isHeading } = parseDocxParagraphStyle(xml)
+          results.push({
+            tableIndex,
+            rowIndex,
+            colIndex,
+            paragraphIndex: paraIndex,
+            start: openPStart,
+            end,
+            xml,
+            text: extractDocxParagraphText(xml),
+            ...(style ? { style } : {}),
+            isHeading,
+          })
+          openPStart = -1
+        }
+      }
+    }
+  }
+
+  return results
+}
+
+function parseDocxParagraphs(xml: string): DocxParagraphSpan[] {
+  return findDocxParagraphSpans(xml)
+}
+
+function parseDocxTables(xml: string): Array<{ index: number; nodeIndex: number; rows: string[][]; text: string }> {
+  const out: Array<{ index: number; nodeIndex: number; rows: string[][]; text: string }> = []
+  const nodes = findDocxBodyNodeSpans(xml)
+  for (const node of nodes) {
+    if (node.type !== "tbl") continue
+    const tableIndex = node.tableIndex ?? out.length
+    const cellParas = findDocxTableCellParagraphs(xml, tableIndex)
+    const rowMap = new Map<number, Map<number, string[]>>()
+    for (const cp of cellParas) {
+      let cols = rowMap.get(cp.rowIndex)
+      if (!cols) {
+        cols = new Map<number, string[]>()
+        rowMap.set(cp.rowIndex, cols)
+      }
+      let paras = cols.get(cp.colIndex)
+      if (!paras) {
+        paras = []
+        cols.set(cp.colIndex, paras)
+      }
+      paras.push(cp.text)
+    }
+    const rows: string[][] = []
+    const rowKeys = Array.from(rowMap.keys()).sort((a, b) => a - b)
+    for (const rk of rowKeys) {
+      const cols = rowMap.get(rk)!
+      const colKeys = Array.from(cols.keys()).sort((a, b) => a - b)
+      rows.push(colKeys.map((ck) => cols.get(ck)!.join("\n").trim()))
     }
     out.push({
-      index: idx,
+      index: tableIndex + 1,
+      nodeIndex: node.nodeIndex,
       rows,
       text: rows.map((r) => r.join(" | ")).join("\n"),
     })
@@ -366,9 +682,10 @@ function parsePptxSlideParts(entries: Map<string, Uint8Array>): Array<{ index: n
 
 function parsePptxShapes(slideXml: string, slideIndex: number): QueryMatch[] {
   const matches: QueryMatch[] = []
-  const spRegex = /<p:(sp|graphicFrame)\b[^>]*>([\s\S]*?)<\/p:\1>/gu
+  const spRegex = /<p:(sp|graphicFrame|pic)\b[^>]*>([\s\S]*?)<\/p:\1>/gu
   let m: RegExpExecArray | null
   let idx = 0
+  const zeroBasedSlide = Math.max(0, slideIndex - 1)
   while ((m = spRegex.exec(slideXml)) !== null) {
     idx += 1
     const tag = m[1]!
@@ -392,9 +709,14 @@ function parsePptxShapes(slideXml: string, slideIndex: number): QueryMatch[] {
       }
     }
     const isTable = tag === "graphicFrame" && body.includes("<a:tbl")
+    const isVideo = tag === "pic" && body.includes("<a:videoFile")
+    const isAudio = tag === "pic" && body.includes("<a:audioFile")
+    const type = isTable ? "table" : isVideo ? "video" : isAudio ? "audio" : tag === "pic" ? "image" : "shape"
+    const handle = formatCanonicalHandle({ format: "pptx", slideIndex: zeroBasedSlide, elementId: id })
     matches.push({
-      path: `slide[${slideIndex}]/${isTable ? "table" : "shape"}[${idx}]`,
-      type: isTable ? "table" : "shape",
+      path: `slide[${slideIndex}]/${isTable ? "table" : tag === "pic" ? "media" : "shape"}[${idx}]`,
+      handle,
+      type,
       index: idx,
       text,
       data: {
@@ -408,19 +730,141 @@ function parsePptxShapes(slideXml: string, slideIndex: number): QueryMatch[] {
   return matches
 }
 
+function parsePptxSlideMedia(
+  entries: Map<string, Uint8Array>,
+  slide: { index: number; part: string; relsPart: string },
+): QueryMatch[] {
+  const slideBytes = entries.get(slide.part)
+  if (!slideBytes) return []
+  const xml = decodeUtf8(slideBytes)
+  const relsBytes = entries.get(slide.relsPart)
+  const rels = relsBytes ? parseRelationshipsMap(decodeUtf8(relsBytes)) : new Map<string, string>()
+  const zeroBasedSlide = Math.max(0, slide.index - 1)
+  const mediaMatches: QueryMatch[] = []
+  const picRegex = /<p:pic\b[^>]*>([\s\S]*?)<\/p:pic>/gu
+  let m: RegExpExecArray | null
+  let mediaSeq = 0
+  while ((m = picRegex.exec(xml)) !== null) {
+    const body = m[1] ?? ""
+    const hasVideo = /<a:videoFile\b([^>]*?)\/?\s*>/u.exec(body)
+    const hasAudio = /<a:audioFile\b([^>]*?)\/?\s*>/u.exec(body)
+    const hasP14Media = /<p14:media\b([^>]*?)\/?\s*>/u.exec(body)
+    if (!hasVideo && !hasAudio && !hasP14Media) continue
+    mediaSeq += 1
+    const mediaId = `m${mediaSeq}`
+    const cNvPr = /<p:cNvPr\b([^>]*?)\/?\s*>/u.exec(body)
+    const elementId = cNvPr ? (getXmlAttr(cNvPr[1] ?? "", "id") ?? String(mediaSeq)) : String(mediaSeq)
+    const name = cNvPr ? (getXmlAttr(cNvPr[1] ?? "", "name") ?? mediaId) : mediaId
+    const relId =
+      (hasP14Media && getXmlAttr(hasP14Media[1] ?? "", "r:embed")) ||
+      (hasVideo && (getXmlAttr(hasVideo[1] ?? "", "r:link") || getXmlAttr(hasVideo[1] ?? "", "r:embed"))) ||
+      (hasAudio && (getXmlAttr(hasAudio[1] ?? "", "r:link") || getXmlAttr(hasAudio[1] ?? "", "r:embed"))) ||
+      undefined
+    const target = relId ? rels.get(relId) : undefined
+    const targetPart = target ? normalizeZipPath(resolvePackageRelativePath(dirnameZip(slide.part), target)) : undefined
+    const kind = hasVideo ? "video" : hasAudio ? "audio" : "media"
+    const handle = formatCanonicalHandle({ format: "pptx", slideIndex: zeroBasedSlide, mediaId })
+    mediaMatches.push({
+      path: `slide[${slide.index}]/media[${mediaSeq}]`,
+      handle,
+      type: "media",
+      index: mediaSeq,
+      text: name,
+      data: {
+        slideIndex: zeroBasedSlide,
+        mediaId,
+        elementId,
+        kind,
+        ...(relId ? { relId } : {}),
+        ...(targetPart ? { part: targetPart } : {}),
+      },
+    })
+  }
+  return mediaMatches
+}
+
 function queryDocx(entries: Map<string, Uint8Array>, selector: string): QueryMatch[] {
   const docBytes = entries.get("word/document.xml")
   if (!docBytes) return []
   const xml = decodeUtf8(docBytes)
   const s = selector.trim()
 
-  // /body/p[N]
+  // CanonicalHandle: docx:n{k} or docx:t{t}:r{r}:c{c}:p{p}
+  const canonical = parseCanonicalHandle(s)
+  if (canonical && canonical.format === "docx") {
+    if (canonical.nodeIndex !== undefined) {
+      const node = findDocxBodyNodeSpans(xml).find((n) => n.nodeIndex === canonical.nodeIndex)
+      if (!node) return []
+      const handle = formatCanonicalHandle({ format: "docx", nodeIndex: node.nodeIndex })
+      return [
+        {
+          path: node.type === "tbl" ? `/body/tbl[${(node.tableIndex ?? 0) + 1}]` : `/body/n[${node.nodeIndex}]`,
+          handle,
+          type: node.type === "tbl" ? "table" : node.isHeading ? "heading" : "paragraph",
+          index: node.nodeIndex,
+          text: node.text,
+          data: {
+            nodeIndex: node.nodeIndex,
+            ...(node.type === "tbl"
+              ? { tableIndex: node.tableIndex ?? 0 }
+              : { style: node.style ?? null }),
+          },
+        },
+      ]
+    }
+    if (
+      canonical.tableIndex !== undefined &&
+      canonical.rowIndex !== undefined &&
+      canonical.colIndex !== undefined &&
+      canonical.paragraphIndex !== undefined
+    ) {
+      const cellPara = findDocxTableCellParagraphs(xml, canonical.tableIndex).find(
+        (cp) =>
+          cp.rowIndex === canonical.rowIndex &&
+          cp.colIndex === canonical.colIndex &&
+          cp.paragraphIndex === canonical.paragraphIndex,
+      )
+      if (!cellPara) return []
+      const handle = formatCanonicalHandle({
+        format: "docx",
+        tableIndex: cellPara.tableIndex,
+        rowIndex: cellPara.rowIndex,
+        colIndex: cellPara.colIndex,
+        paragraphIndex: cellPara.paragraphIndex,
+      })
+      return [
+        {
+          path: `table[${cellPara.tableIndex}]/row[${cellPara.rowIndex}]/cell[${cellPara.colIndex}]/p[${cellPara.paragraphIndex}]`,
+          handle,
+          type: cellPara.isHeading ? "heading" : "paragraph",
+          index: cellPara.paragraphIndex,
+          text: cellPara.text,
+          data: {
+            tableIndex: cellPara.tableIndex,
+            rowIndex: cellPara.rowIndex,
+            colIndex: cellPara.colIndex,
+            paragraphIndex: cellPara.paragraphIndex,
+            style: cellPara.style ?? null,
+          },
+        },
+      ]
+    }
+  }
+
+  // /body/p[N] (v1 1-based top-level paragraph, now drift-free via findDocxBodyNodeSpans)
   const pIndexMatch = /^\/?body\/p\[(\d+)\]$/iu.exec(s)
   if (pIndexMatch) {
     const target = Number(pIndexMatch[1])
     const p = parseDocxParagraphs(xml).find((item) => item.index === target)
     if (!p) return []
-    return [{ path: `/body/p[${p.index}]`, type: p.isHeading ? "heading" : "paragraph", index: p.index, text: p.text, data: { style: p.style ?? null } }]
+    return [{
+      path: `/body/p[${p.index}]`,
+      handle: formatCanonicalHandle({ format: "docx", nodeIndex: p.nodeIndex }),
+      type: p.isHeading ? "heading" : "paragraph",
+      index: p.index,
+      text: p.text,
+      data: { nodeIndex: p.nodeIndex, style: p.style ?? null },
+    }]
   }
 
   // /body/tbl[N]
@@ -429,7 +873,14 @@ function queryDocx(entries: Map<string, Uint8Array>, selector: string): QueryMat
     const target = Number(tblIndexMatch[1])
     const t = parseDocxTables(xml).find((item) => item.index === target)
     if (!t) return []
-    return [{ path: `/body/tbl[${t.index}]`, type: "table", index: t.index, text: t.text, data: { rows: t.rows } }]
+    return [{
+      path: `/body/tbl[${t.index}]`,
+      handle: formatCanonicalHandle({ format: "docx", nodeIndex: t.nodeIndex }),
+      type: "table",
+      index: t.index,
+      text: t.text,
+      data: { nodeIndex: t.nodeIndex, rows: t.rows },
+    }]
   }
 
   // p:contains(text) or heading:contains(text)
@@ -441,10 +892,11 @@ function queryDocx(entries: Map<string, Uint8Array>, selector: string): QueryMat
       .filter((p) => (kind !== "heading" || p.isHeading) && p.text.toLowerCase().includes(needle))
       .map((p) => ({
         path: `/body/p[${p.index}]`,
+        handle: formatCanonicalHandle({ format: "docx", nodeIndex: p.nodeIndex }),
         type: p.isHeading ? "heading" : "paragraph",
         index: p.index,
         text: p.text,
-        data: { style: p.style ?? null },
+        data: { nodeIndex: p.nodeIndex, style: p.style ?? null },
       }))
   }
 
@@ -453,20 +905,22 @@ function queryDocx(entries: Map<string, Uint8Array>, selector: string): QueryMat
       .filter((p) => p.isHeading)
       .map((p) => ({
         path: `/body/p[${p.index}]`,
+        handle: formatCanonicalHandle({ format: "docx", nodeIndex: p.nodeIndex }),
         type: "heading",
         index: p.index,
         text: p.text,
-        data: { style: p.style ?? null },
+        data: { nodeIndex: p.nodeIndex, style: p.style ?? null },
       }))
   }
 
   if (/^tables?$/iu.test(s)) {
     return parseDocxTables(xml).map((t) => ({
       path: `/body/tbl[${t.index}]`,
+      handle: formatCanonicalHandle({ format: "docx", nodeIndex: t.nodeIndex }),
       type: "table",
       index: t.index,
       text: t.text,
-      data: { rows: t.rows },
+      data: { nodeIndex: t.nodeIndex, rows: t.rows },
     }))
   }
 
@@ -483,10 +937,11 @@ function queryDocx(entries: Map<string, Uint8Array>, selector: string): QueryMat
   if (/^(p|paragraphs?)$/iu.test(s)) {
     return parseDocxParagraphs(xml).map((p) => ({
       path: `/body/p[${p.index}]`,
+      handle: formatCanonicalHandle({ format: "docx", nodeIndex: p.nodeIndex }),
       type: p.isHeading ? "heading" : "paragraph",
       index: p.index,
       text: p.text,
-      data: { style: p.style ?? null },
+      data: { nodeIndex: p.nodeIndex, style: p.style ?? null },
     }))
   }
 
@@ -494,7 +949,13 @@ function queryDocx(entries: Map<string, Uint8Array>, selector: string): QueryMat
 }
 
 function queryXlsx(entries: Map<string, Uint8Array>, selector: string): QueryMatch[] {
-  const s = selector.trim()
+  let s = selector.trim()
+  let handleFormat: "xlsx" | "xlsm" = "xlsx"
+  const canonical = parseCanonicalHandle(s)
+  if (canonical && (canonical.format === "xlsx" || canonical.format === "xlsm") && canonical.sheet && canonical.range) {
+    handleFormat = canonical.format
+    s = `${formatSheetTokenForHandle(canonical.sheet)}!${canonical.range}`
+  }
   const sheets = parseXlsxSheets(entries)
   const sharedStrings = parseXlsxSharedStrings(entries)
 
@@ -553,6 +1014,7 @@ function queryXlsx(entries: Map<string, Uint8Array>, selector: string): QueryMat
         const cell = cellMap.get(ref)
         matches.push({
           path: `${sheet.name}!${ref}`,
+          handle: formatCanonicalHandle({ format: handleFormat, sheet: sheet.name, range: ref }),
           type: "cell",
           text: cell && cell.value !== null ? String(cell.value) : "",
           data: {
@@ -576,6 +1038,25 @@ function queryXlsx(entries: Map<string, Uint8Array>, selector: string): QueryMat
 function queryPptx(entries: Map<string, Uint8Array>, selector: string): QueryMatch[] {
   const s = selector.trim()
   const slides = parsePptxSlideParts(entries)
+
+  // CanonicalHandle: pptx:s{idx}:el{id} or pptx:s{idx}:media:{mediaId}
+  const canonical = parseCanonicalHandle(s)
+  if (canonical && canonical.format === "pptx" && canonical.slideIndex !== undefined) {
+    const slide = slides.find((item) => item.index === canonical.slideIndex! + 1)
+    if (!slide) return []
+    if (canonical.mediaId !== undefined) {
+      const mediaItems = parsePptxSlideMedia(entries, slide)
+      const hit = mediaItems.find((item) => item.data?.mediaId === canonical.mediaId)
+      return hit ? [hit] : []
+    }
+    if (canonical.elementId !== undefined) {
+      const bytes = entries.get(slide.part)
+      if (!bytes) return []
+      const shapes = parsePptxShapes(decodeUtf8(bytes), slide.index)
+      const hit = shapes.find((item) => String(item.data?.id) === canonical.elementId)
+      return hit ? [hit] : []
+    }
+  }
 
   // shape:contains(text)
   const containsMatch = /^shape:contains\(([\s\S]*)\)$/iu.exec(s)
@@ -671,6 +1152,42 @@ function queryOfd(entries: Map<string, Uint8Array>, selector: string): QueryMatc
     }
   }
 
+  // CanonicalHandle: ofd:p{pageIndex}:obj{objectId}
+  const canonical = parseCanonicalHandle(s)
+  if (canonical && canonical.format === "ofd" && canonical.pageIndex !== undefined && canonical.objectId !== undefined) {
+    const page = pages.find((p) => p.index === canonical.pageIndex! + 1)
+    if (!page) return []
+    const pageBytes = entries.get(page.part)
+    if (!pageBytes) return []
+    const pageXml = decodeUtf8(pageBytes)
+    const objRegex = /<(?:\w+:)?(TextObject|ImageObject|PathObject)\b([^>]*?)(?:\/>|>([\s\S]*?)<\/(?:\w+:)?\1>)/giu
+    let om: RegExpExecArray | null
+    while ((om = objRegex.exec(pageXml)) !== null) {
+      const objType = om[1]!
+      const attrs = om[2] ?? ""
+      const inner = om[3] ?? ""
+      const id = getXmlAttr(attrs, "ID")
+      if (id !== canonical.objectId) continue
+      const text = objType.toLowerCase() === "textobject" ? extractXmlTagText(inner, "TextCode").trim() : ""
+      const boundary = getXmlAttr(attrs, "Boundary")
+      return [
+        {
+          path: `page[${page.index}]/obj[${id}]`,
+          handle: formatCanonicalHandle({ format: "ofd", pageIndex: canonical.pageIndex, objectId: id }),
+          type: objType.toLowerCase(),
+          text,
+          data: {
+            pageIndex: canonical.pageIndex,
+            objectId: id,
+            part: page.part,
+            ...(boundary ? { boundary } : {}),
+          },
+        },
+      ]
+    }
+    return []
+  }
+
   if (/^seals?$/iu.test(s)) {
     const matches: QueryMatch[] = []
     for (const [k, bytes] of entries) {
@@ -726,6 +1243,35 @@ function queryOfd(entries: Map<string, Uint8Array>, selector: string): QueryMatc
 async function queryPdfViaSession(session: ManagedOfficeSession, selector: string): Promise<QueryMatch[]> {
   const s = selector.trim()
   const toolNames = new Set(session.getAgentTools().map((t) => t.name))
+
+  // CanonicalHandle: pdf:p{pageIndex}:annot{annotIndex}
+  const canonical = parseCanonicalHandle(s)
+  if (canonical && canonical.format === "pdf" && canonical.pageIndex !== undefined && canonical.annotIndex !== undefined) {
+    if (toolNames.has("list_annotations")) {
+      const res = await session.callTool("list_annotations", { pageIndex: canonical.pageIndex }, { mode: "immediate" })
+      const data = res.results[0]?.data
+      if (Array.isArray(data)) {
+        const filtered = data.filter((item) => {
+          if (item && typeof item === "object" && "pageIndex" in item) {
+            return Number((item as { pageIndex: unknown }).pageIndex) === canonical.pageIndex
+          }
+          return true
+        })
+        const hit = filtered[canonical.annotIndex]
+        if (hit !== undefined) {
+          return [{
+            path: `page[${canonical.pageIndex + 1}]/annot[${canonical.annotIndex}]`,
+            handle: formatCanonicalHandle({ format: "pdf", pageIndex: canonical.pageIndex, annotIndex: canonical.annotIndex }),
+            type: "annotation",
+            index: canonical.annotIndex,
+            text: typeof hit === "object" && hit && "content" in hit ? String((hit as { content: unknown }).content ?? "") : "",
+            data: typeof hit === "object" && hit ? (hit as Record<string, unknown>) : { value: hit },
+          }]
+        }
+      }
+    }
+    return []
+  }
 
   if (/^seals?$/iu.test(s) && toolNames.has("check_pdf_signatures")) {
     const res = await session.callTool("check_pdf_signatures", {}, { mode: "immediate" })
