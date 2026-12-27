@@ -37,3 +37,34 @@ export {
 } from "./session";
 
 export { shiftDocumentSectionStartNodeIndexes } from "../engine/section-break";
+
+export {
+  createDocxDocument,
+  createDocxFromMarkdown,
+  type DocxCreateBlockSpec,
+  type DocxCreatePageSetupSpec,
+  type DocxCreateParagraphSpec,
+  type DocxCreateRunSpec,
+  type DocxCreateSectionSpec,
+  type DocxCreateSpec,
+  type DocxCreateTableCellInput,
+  type DocxCreateTableSpec,
+  type DocxFromMarkdownOptions,
+} from "./create-docx";
+
+export {
+  mergeDocxTemplate,
+  mergeDocxModelTemplate,
+  type MergeDocxTemplateOptions,
+  type MergeDocxTemplateResult,
+} from "./template-merge";
+
+export {
+  validateDocxBytes,
+  extractDocxContent,
+  type DocxExtractFormat,
+  type DocxExtractedContent,
+  type DocxValidationIssue,
+  type DocxValidationIssueCode,
+  type DocxValidationResult,
+} from "./validate-docx";
