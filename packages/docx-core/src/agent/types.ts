@@ -20,6 +20,18 @@ export const DOCX_AGENT_TOOL_NAMES = Object.freeze([
   "insert_table_row",
   "add_comment",
   "set_form_field",
+  "merge_template",
+  "set_page_setup",
+  "set_header_footer",
+  "insert_section_break",
+  "reply_comment",
+  "resolve_comment",
+  "delete_comment",
+  "search_replace",
+  "set_paragraph_style",
+  "insert_table",
+  "delete_table_row",
+  "move_node",
 ] as const);
 
 export type DocxAgentToolName = (typeof DOCX_AGENT_TOOL_NAMES)[number];
