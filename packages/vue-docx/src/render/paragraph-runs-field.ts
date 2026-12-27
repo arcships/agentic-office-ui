@@ -148,6 +148,7 @@ function renderPlainFormField(
             textDecoration: hasUnderline ? "none" : trackedStyle.textDecoration,
             borderBottom: hasUnderline ? "1px solid currentColor" : undefined,
             lineHeight: "1em",
+            textIndent: 0,
           },
         },
         "\u00a0"

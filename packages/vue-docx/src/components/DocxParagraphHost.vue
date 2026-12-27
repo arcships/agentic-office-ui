@@ -157,6 +157,10 @@ const props = withDefaults(
     suppressSpacingAfter?: boolean
     /** Zero the space before this paragraph (same-list neighbours collapse it). */
     suppressSpacingBefore?: boolean
+    /** Merge this paragraph's top border with the preceding matching paragraph. */
+    mergeBorderTop?: boolean
+    /** Merge this paragraph's bottom border with the following matching paragraph. */
+    mergeBorderBottom?: boolean
     /** Amount to subtract from margin-top: Word gaps merge as max(prev after, before). */
     spacingBeforeCollapsePx?: number
     /** Resolved `w:beforeAutospacing` gap in CSS pixels (0 when unused). */
@@ -402,6 +406,8 @@ const paragraphStyle = computed<Record<string, any>>(() => {
       autoSpacingAfterPx: props.autoSpacingAfterPx,
       suppressSpacingBefore: props.suppressSpacingBefore,
       suppressSpacingAfter: props.suppressSpacingAfter,
+      mergeBorderTop: props.mergeBorderTop,
+      mergeBorderBottom: props.mergeBorderBottom,
     }),
     // Keep the shared paragraph typography (alignment/direction) too.
     ...paragraphTypographyStyle(props.paragraph.style),
