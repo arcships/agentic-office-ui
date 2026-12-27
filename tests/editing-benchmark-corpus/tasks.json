@@ -350,7 +350,7 @@
       "title": "PPTX safe layout script + add table/textbox + audit_layout zero overflow/overlap",
       "format": "pptx",
       "pillar": "deep_edit",
-      "fixtureId": "ref-pptx-structure",
+      "fixtureId": "syn-pptx-qbr-deck",
       "mode": "immediate",
       "requiredTools": ["add_slide", "add_textbox", "add_shape", "audit_layout"],
       "requiredCapabilities": ["C2.PPTX.01"],
