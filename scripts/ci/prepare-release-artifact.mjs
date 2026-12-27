@@ -29,6 +29,7 @@ const expectedPackages = [
   "@arcships/vue-pptx",
   "@arcships/ofd-core",
   "@arcships/vue-ofd",
+  "@arcships/office-agent",
 ];
 const requiredSuites = [
   "unit",

@@ -29,4 +29,11 @@ export {
   serializeTextStyleToRPr,
 } from "./byte-preserving-export";
 
+export {
+  createDocxAgentSession,
+  type DocxHeadlessSessionOptions,
+  type DocxHeadlessSessionSource,
+  type HeadlessDocxAgentSession,
+} from "./session";
+
 export { shiftDocumentSectionStartNodeIndexes } from "../engine/section-break";

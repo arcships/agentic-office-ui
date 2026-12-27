@@ -160,6 +160,14 @@ import {
   type PdfSource,
 } from "@arcships/vue-pdf";
 import {
+  PDF_AGENT_TOOLS,
+  createHeadlessPdfAgentSession,
+  createPdfAgentSession,
+  type HeadlessPdfAgentSession,
+  type HeadlessPdfSessionOptions,
+  type HeadlessPdfSessionSource,
+} from "@arcships/vue-pdf/headless";
+import {
   PptxStage,
   PptxThumbnail,
   PptxViewer,
@@ -185,6 +193,41 @@ import {
   type OfdSaveMode,
   type OfdSealInfo,
 } from "@arcships/ofd-core/core";
+import {
+  createOfdAgentSession as createOfdCoreAgentSession,
+  openOfdAgentSession,
+  type OfdAgentSessionOptions as OfdCoreAgentSessionOptions,
+  type OfdEditableSession as OfdCoreEditableSession,
+} from "@arcships/ofd-core/agent";
+import {
+  createOfficeAgentBridge,
+  createOfficeAgentRuntime,
+  openOfficeSession,
+  toAnthropicTools,
+  toGeminiTools,
+  toOpenAITools,
+} from "@arcships/office-agent";
+import {
+  base64ToBytes,
+  bytesToBase64,
+  type McpJsonRpcRequest,
+  type McpJsonRpcResponse,
+  type OfficeAgentEvent,
+  type OfficeAgentPolicy,
+  type OfficeAgentRpcMethod,
+  type OfficeSessionSummary,
+} from "@arcships/office-agent/protocol";
+import {
+  attachBroadcastChannelBridge,
+  attachMessagePortBridge,
+  attachWindowMessageBridge,
+  connectWebSocketBridge,
+  createBroadcastChannelClient,
+  createMcpHandler,
+  createMessagePortClient,
+  mountGlobalBridge,
+  registerWebMcpTools,
+} from "@arcships/office-agent/transports";
 import {
   OfdEditor,
   OfdPageCanvas,
@@ -293,11 +336,33 @@ export const publicRuntimeExports = {
   parseOfdBytes,
   decodeSeSeal,
   sha256Hex,
+  createOfdCoreAgentSession,
+  openOfdAgentSession,
   OfdEditor,
   OfdPageCanvas,
   OfdViewer,
   createOfdAgentSession,
   useOfdAgentSession,
+  PDF_AGENT_TOOLS,
+  createHeadlessPdfAgentSession,
+  createPdfAgentSession,
+  createOfficeAgentBridge,
+  createOfficeAgentRuntime,
+  openOfficeSession,
+  toAnthropicTools,
+  toGeminiTools,
+  toOpenAITools,
+  base64ToBytes,
+  bytesToBase64,
+  attachBroadcastChannelBridge,
+  attachMessagePortBridge,
+  attachWindowMessageBridge,
+  connectWebSocketBridge,
+  createBroadcastChannelClient,
+  createMcpHandler,
+  createMessagePortClient,
+  mountGlobalBridge,
+  registerWebMcpTools,
   MemoChartSvgFromSubpath,
   buildRegionMapLegendItems,
   normalizeRegionMapKey,
@@ -385,6 +450,17 @@ export type PublicTypeExports = {
   ofdSealInfo: OfdSealInfo;
   ofdAgentSessionOptions: OfdAgentSessionOptions;
   ofdEditableSession: OfdEditableSession;
+  ofdCoreAgentSessionOptions: OfdCoreAgentSessionOptions;
+  ofdCoreEditableSession: OfdCoreEditableSession;
+  headlessPdfAgentSession: HeadlessPdfAgentSession;
+  headlessPdfSessionOptions: HeadlessPdfSessionOptions;
+  headlessPdfSessionSource: HeadlessPdfSessionSource;
+  mcpJsonRpcRequest: McpJsonRpcRequest;
+  mcpJsonRpcResponse: McpJsonRpcResponse;
+  officeAgentEvent: OfficeAgentEvent;
+  officeAgentPolicy: OfficeAgentPolicy;
+  officeAgentRpcMethod: OfficeAgentRpcMethod;
+  officeSessionSummary: OfficeSessionSummary;
   docxEditorOptions: UseDocxEditorOptions;
   xlsxDiagnostic: XlsxDiagnostic;
   pdfSource: PdfSource;

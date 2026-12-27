@@ -15,6 +15,12 @@ export * from "./layout-audit"
 export * from "./exporter"
 export * from "./agent-tools"
 export {
+  createPptxAgentSession,
+  type HeadlessPptxAgentSession,
+  type PptxHeadlessSessionOptions,
+  type PptxHeadlessSessionSource,
+} from "./session"
+export {
   loadPptxPresentation,
   type LoadPptxPresentationOptions,
   type LoadedPptxPresentation,

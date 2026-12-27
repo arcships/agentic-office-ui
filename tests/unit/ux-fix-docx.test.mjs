@@ -113,7 +113,7 @@ test("[P1-22] docx-core version aligns with vue-docx dependency and all public p
     })
     .filter((pkg) => pkg && pkg.private !== true);
 
-  assert.equal(publicPackages.length, 11, `expected 11 public packages, got ${publicPackages.length}`);
+  assert.equal(publicPackages.length, 12, `expected 12 public packages, got ${publicPackages.length}`);
   for (const pkg of publicPackages) {
     assert.equal(
       pkg.version,

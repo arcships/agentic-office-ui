@@ -19,6 +19,11 @@ export {
   normalizeXlsxHexColor,
 } from "./helpers";
 
+export {
+  createXlsxAgentSession,
+  createXlsxAgentSessionFromDriver,
+} from "./session";
+
 export type {
   OfficeAgentToolCall,
   OfficeAgentToolCallResult,
@@ -44,3 +49,13 @@ export type {
   XlsxAgentToolName,
   XlsxAgentToolValidationResult,
 } from "./types";
+
+export type {
+  XlsxAgentCellMutationSnapshot,
+  XlsxAgentDriver,
+  XlsxAgentRecalculateResult,
+  XlsxDriverSessionOptions,
+  XlsxHeadlessAgentSession,
+  XlsxHeadlessSessionOptions,
+  XlsxHeadlessSessionSource,
+} from "./session";

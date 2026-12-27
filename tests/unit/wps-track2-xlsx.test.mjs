@@ -531,11 +531,12 @@ test("G3: set_cell_image Agent tool, session metadata, and XlsxGrid DISPIMG rend
   assert.ok(tool.parameters.required.includes("dataUrl"));
 
   const sessionSrc = readRepoText("packages/vue-xlsx/src/composables/useXlsxAgentSession.ts");
-  assert.match(sessionSrc, /sourceFormat:\s*controller\.sourceFormat/);
-  assert.match(sessionSrc, /defaultExportFormat:\s*controller\.defaultExportFormat\s*\?\?\s*"xlsx"/);
-  assert.match(sessionSrc, /isConvertedFromLegacy:\s*controller\.isConvertedFromLegacy\s*\?\?\s*false/);
-  assert.match(sessionSrc, /case\s+"set_cell_image":/);
-  assert.match(sessionSrc, /cellImageId:\s*dispImg\.id/);
+  assert.match(sessionSrc, /getSourceFormat\(\)\s*\{\s*return controller\.sourceFormat;/);
+  assert.match(sessionSrc, /getDefaultExportFormat\(\)\s*\{\s*return controller\.defaultExportFormat\s*\?\?\s*"xlsx";/);
+  assert.match(sessionSrc, /isConvertedFromLegacy\(\)\s*\{\s*return controller\.isConvertedFromLegacy\s*\?\?\s*false;/);
+  const coreSessionSrc = readRepoText("packages/xlsx-core/src/agent/session.ts");
+  assert.match(coreSessionSrc, /case\s+"set_cell_image":/);
+  assert.match(coreSessionSrc, /cellImageId:\s*dispImg\.id/);
 
   const gridSrc = readRepoText("packages/vue-xlsx/src/components/XlsxGrid.vue");
   assert.match(gridSrc, /function drawWpsCellImage\(/);

@@ -10,12 +10,14 @@
 import {
   createOfficeTransactionId,
   validateOfficeAgentToolCall,
+  type OfficeAgentErrorCode,
   type OfficeAgentToolCall,
   type OfficeAgentToolCallResult,
   type OfficeAgentToolDefinition,
   type OfficeAgentToolParameterSchema,
   type OfficeAgentTransactionInput,
   type OfficeAgentTransactionResult,
+  type OfficeDocumentRevision,
   type OfficeEditApplyMode,
   type OfficeEditableSession,
   type OfficeEditableSessionState,
@@ -46,12 +48,14 @@ import {
 } from "./pdf-save"
 
 export type {
+  OfficeAgentErrorCode,
   OfficeAgentToolCall,
   OfficeAgentToolCallResult,
   OfficeAgentToolDefinition,
   OfficeAgentToolParameterSchema,
   OfficeAgentTransactionInput,
   OfficeAgentTransactionResult,
+  OfficeDocumentRevision,
   OfficeEditApplyMode,
   OfficeEditableSession,
   OfficeEditableSessionState,
@@ -241,6 +245,22 @@ export const PDF_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = [
 
 const DEFAULT_PDF_AGENT_AUTHOR = "Agent"
 
+const ASYNC_DISPOSE_SYMBOL: symbol = (() => {
+  if (typeof Symbol !== "undefined") {
+    const candidate: unknown = Reflect.get(Symbol, "asyncDispose")
+    if (typeof candidate === "symbol") return candidate
+  }
+  return Symbol.for("Symbol.asyncDispose")
+})()
+
+function createDisposedSessionError(): Error & { code: OfficeAgentErrorCode } {
+  const err = new Error("PDF agent session has been disposed.") as Error & {
+    code: OfficeAgentErrorCode
+  }
+  err.code = "SESSION_DISPOSED"
+  return err
+}
+
 function createId(prefix: string): string {
   return createOfficeTransactionId(prefix)
 }
@@ -305,6 +325,7 @@ export interface PdfEditableSession extends OfficeEditableSession<"pdf"> {
   getProposals(): readonly OfficeEditProposal[]
   getLastSaveResult(): PdfSaveResult | undefined
   saveDocument(options?: PdfSaveOptions): Promise<PdfSaveResult>
+  getDocumentRevision(): OfficeDocumentRevision
   dispose(): void
 }
 
@@ -329,9 +350,21 @@ export function createPdfAgentSession(
   const maxHistory = Math.max(10, options.maxHistory ?? 100)
   const pendingAsync = new Set<Promise<unknown>>()
   let activeMutation: Promise<void> | null = null
+  let transactionQueue: Promise<unknown> = Promise.resolve()
+  let revisionCounter = 1
   let dirty = false
   let lastSaveResult: PdfSaveResult | undefined
   let disposed = false
+
+  const getDocumentRevision = (): OfficeDocumentRevision => ({
+    format: "pdf",
+    documentId: host.getDocument()?.id ?? host.fileName?.() ?? options.fileName ?? "pdf-document",
+    revision: String(revisionCounter),
+  })
+
+  const bumpRevision = (): void => {
+    revisionCounter += 1
+  }
 
   const emit = (): void => {
     if (disposed) return
@@ -392,10 +425,12 @@ export function createPdfAgentSession(
   }
 
   const pushHistory = (entry: PdfHistoryEntry): void => {
+    if (disposed) return
     undoStack.push(entry)
     if (undoStack.length > maxHistory) undoStack.shift()
     redoStack.length = 0
     dirty = true
+    bumpRevision()
     emit()
   }
 
@@ -909,13 +944,39 @@ export function createPdfAgentSession(
     }
   }
 
-  const applyAgentTransaction = async (
+  const runAgentTransaction = async (
     txn: OfficeAgentTransactionInput,
     txOptions: { mode?: OfficeEditApplyMode; author?: string } = {},
   ): Promise<OfficeAgentTransactionResult> => {
     const batchId = txn.id?.trim() || createId("pdf-batch")
     const mode = txOptions.mode ?? options.defaultMode ?? "review"
     const author = txOptions.author ?? host.author?.() ?? options.defaultAuthor ?? DEFAULT_PDF_AGENT_AUTHOR
+
+    if (disposed) {
+      return {
+        batchId,
+        applied: false,
+        mode,
+        results: [],
+        proposals: [],
+        documentRevision: getDocumentRevision(),
+        errorCode: "SESSION_DISPOSED",
+      }
+    }
+
+    const currentRevision = getDocumentRevision()
+    if (txn.expectedRevision !== undefined && txn.expectedRevision !== currentRevision.revision) {
+      return {
+        batchId,
+        applied: false,
+        mode,
+        results: [],
+        proposals: [],
+        documentRevision: currentRevision,
+        errorCode: "REVISION_CONFLICT",
+      }
+    }
+
     const results: OfficeAgentToolCallResult[] = []
     const createdProposals: OfficeEditProposal[] = []
     let applied = false
@@ -932,10 +993,14 @@ export function createPdfAgentSession(
           tool: call.tool,
           ok: false,
           error: error instanceof Error ? error.message : String(error),
+          errorCode: "TOOL_FAILED",
         })
       }
     }
 
+    if (applied || createdProposals.length > 0) {
+      bumpRevision()
+    }
     emit()
     return {
       batchId,
@@ -943,10 +1008,27 @@ export function createPdfAgentSession(
       mode,
       results,
       proposals: createdProposals,
+      documentRevision: getDocumentRevision(),
     }
   }
 
+  const applyAgentTransaction = (
+    txn: OfficeAgentTransactionInput,
+    txOptions: { mode?: OfficeEditApplyMode; author?: string } = {},
+  ): Promise<OfficeAgentTransactionResult> => {
+    const task = transactionQueue.then(
+      () => runAgentTransaction(txn, txOptions),
+      () => runAgentTransaction(txn, txOptions),
+    )
+    transactionQueue = task.then(
+      () => undefined,
+      () => undefined,
+    )
+    return task
+  }
+
   const acceptProposal = (proposalId: string): boolean => {
+    if (disposed) return false
     const proposal = proposals.get(proposalId)
     if (!proposal || proposal.status !== "pending") return false
     proposals.set(proposalId, { ...proposal, status: "accepted" })
@@ -962,12 +1044,14 @@ export function createPdfAgentSession(
       pushHistory(historyEntry)
     } else {
       dirty = true
+      bumpRevision()
       emit()
     }
     return true
   }
 
   const rejectProposal = (proposalId: string): boolean => {
+    if (disposed) return false
     const proposal = proposals.get(proposalId)
     if (!proposal || proposal.status !== "pending") return false
     proposals.set(proposalId, { ...proposal, status: "rejected" })
@@ -978,11 +1062,13 @@ export function createPdfAgentSession(
     if (reverter) {
       void enqueueMutation(reverter)
     }
+    bumpRevision()
     emit()
     return true
   }
 
   const acceptAllProposals = (batchId?: string): number => {
+    if (disposed) return 0
     let count = 0
     for (const [id, proposal] of proposals.entries()) {
       if (proposal.status !== "pending") continue
@@ -993,6 +1079,7 @@ export function createPdfAgentSession(
   }
 
   const rejectAllProposals = (batchId?: string): number => {
+    if (disposed) return 0
     const matchingIds: string[] = []
     for (const [id, proposal] of proposals.entries()) {
       if (proposal.status !== "pending") continue
@@ -1007,27 +1094,33 @@ export function createPdfAgentSession(
   }
 
   const undo = (): boolean => {
+    if (disposed) return false
     const entry = undoStack.pop()
     if (!entry) return false
     redoStack.push(entry)
     void enqueueMutation(() => entry.undo())
     dirty = undoStack.length > 0 || dirty
+    bumpRevision()
     emit()
     return true
   }
 
   const redo = (): boolean => {
+    if (disposed) return false
     const entry = redoStack.pop()
     if (!entry) return false
     undoStack.push(entry)
     void enqueueMutation(() => entry.redo())
     dirty = true
+    bumpRevision()
     emit()
     return true
   }
 
   const saveDocument = async (saveOptions: PdfSaveOptions = {}): Promise<PdfSaveResult> => {
+    if (disposed) throw createDisposedSessionError()
     await waitForIdle()
+    if (disposed) throw createDisposedSessionError()
     const { runtime, document } = requireContext()
     if (typeof runtime.saveDocument === "function") {
       const result = await runtime.saveDocument(document, saveOptions)
@@ -1070,7 +1163,16 @@ export function createPdfAgentSession(
     }
   }
 
-  return {
+  const dispose = (): void => {
+    if (disposed) return
+    disposed = true
+    listeners.clear()
+    proposalCommitters.clear()
+    proposalReverters.clear()
+    proposalHistoryEntries.clear()
+  }
+
+  const session: PdfEditableSession = {
     format: "pdf",
     getState,
     subscribe,
@@ -1089,12 +1191,16 @@ export function createPdfAgentSession(
     getProposals: () => [...proposals.values()],
     getLastSaveResult: () => lastSaveResult,
     saveDocument,
-    dispose() {
-      disposed = true
-      listeners.clear()
-      proposalCommitters.clear()
-      proposalReverters.clear()
-      proposalHistoryEntries.clear()
-    },
+    getDocumentRevision,
+    dispose,
   }
+
+  Object.defineProperty(session, ASYNC_DISPOSE_SYMBOL, {
+    value: () => Promise.resolve(dispose()),
+    configurable: true,
+    enumerable: false,
+    writable: true,
+  })
+
+  return session
 }
