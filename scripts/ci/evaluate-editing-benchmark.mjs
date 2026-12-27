@@ -833,7 +833,12 @@ function verifyCorpusFiles(manifest, opts, outDir) {
     const sizeOk = expectedBytes === null || bytes.byteLength === expectedBytes
 
     let magicOk = true
-    if (entry.group !== "faultInjected") {
+    const isNegativeFixture =
+      entry.group === "faultInjected" ||
+      /corrupt|encrypted|negative|bad-magic/i.test(String(entry.id || "")) ||
+      /corrupt|encrypted|negative/i.test(String(entry.role || "")) ||
+      (Array.isArray(entry.tags) && entry.tags.some((t) => /corrupt|negative|invalid|encrypted/i.test(String(t))))
+    if (!isNegativeFixture) {
       if (entry.format === "pdf") magicOk = isPdfMagic(bytes)
       else if (["docx", "xlsx", "pptx", "ofd"].includes(entry.format)) magicOk = isZipPk(bytes)
     }
@@ -1186,16 +1191,24 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir) {
     const steps = Array.isArray(task.steps) ? task.steps : []
     const fixture = task.fixtureId ? manifest.allById.get(task.fixtureId) : null
 
-    // Check missing tools up front
+    // Check missing tools / RPC methods up front
     const missingTools = []
     if (FORMATS.includes(fmt)) {
       for (const tool of requiredTools) {
-        if (!env.toolSets[fmt].has(tool)) missingTools.push(tool)
+        if (tool.startsWith("office/")) {
+          if (!env.rpcMethods.has(tool)) missingTools.push(tool)
+        } else if (!env.toolSets[fmt].has(tool)) {
+          missingTools.push(tool)
+        }
       }
     } else {
       const allToolSet = new Set(FORMATS.flatMap((f) => env.toolLists[f]))
       for (const tool of requiredTools) {
-        if (!allToolSet.has(tool)) missingTools.push(tool)
+        if (tool.startsWith("office/")) {
+          if (!env.rpcMethods.has(tool)) missingTools.push(tool)
+        } else if (!allToolSet.has(tool)) {
+          missingTools.push(tool)
+        }
       }
     }
 
@@ -1319,8 +1332,25 @@ async function evaluateTasks(manifest, tasks, env, opts, outDir) {
       const calls = []
       let negativeBlocked = true
       let stepErrors = []
+      const CONTROL_ACTIONS = new Set([
+        "open",
+        "create",
+        "exportBytes",
+        "acceptAll",
+        "rejectAll",
+        "undo",
+        "redo",
+        "validateFaultCorpus",
+        "rpc",
+        "rawXmlMalformed",
+        "rawXmlTraversal",
+        "readOnlyMutate",
+        "staleRevision",
+        "unauthorizedOrigin",
+      ])
       for (const step of steps) {
-        const toolName = step.action || step.tool
+        if (CONTROL_ACTIONS.has(step.action)) continue
+        const toolName = step.action === "callTool" ? (step.target || step.tool) : (step.tool || step.action)
         if (!toolName) continue
         if (step.expectedErrorCode) {
           const res = await session.applyAgentTransaction(
