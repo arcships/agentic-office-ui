@@ -353,7 +353,7 @@
                 @click="bridgePanelOpen = !bridgePanelOpen"
               >
                 <span>Agent Bridge / 内存交互</span>
-                <span aria-hidden="true">{{ bridgePanelOpen ? "−" : "+" }}</span>
+                <span class="workspace__bridge-toggle-icon" aria-hidden="true">{{ bridgePanelOpen ? "−" : "+" }}</span>
               </button>
             </h2>
             <span
@@ -441,22 +441,18 @@
             <div class="workspace__bridge-section">
               <div class="workspace__bridge-row">
                 <label class="workspace__bridge-label" for="bridge-rpc-input">JSON-RPC / MCP 请求</label>
-                <div class="workspace__bridge-actions">
-                  <button
-                    type="button"
-                    class="workspace__bridge-btn workspace__bridge-btn--xs"
-                    @click="setBridgeRpcPreset('sessions')"
-                  >
-                    listSessions
-                  </button>
-                  <button
-                    type="button"
-                    class="workspace__bridge-btn workspace__bridge-btn--xs"
-                    @click="setBridgeRpcPreset('mcp')"
-                  >
-                    MCP tools/list
-                  </button>
-                </div>
+              </div>
+              <div class="workspace__bridge-actions" role="group" aria-label="RPC 快捷预设">
+                <button
+                  v-for="preset in bridgeRpcPresets"
+                  :key="preset.id"
+                  type="button"
+                  class="workspace__bridge-btn workspace__bridge-btn--xs"
+                  :data-testid="`bridge-preset-${preset.id}`"
+                  @click="setBridgeRpcPreset(preset.id)"
+                >
+                  {{ preset.label }}
+                </button>
               </div>
               <textarea
                 id="bridge-rpc-input"
@@ -475,6 +471,25 @@
               >
                 {{ isRunningBridgeRpc ? "执行中…" : "执行 RPC" }}
               </button>
+              <div v-if="previewDataUrl" class="workspace__bridge-preview" data-testid="bridge-preview-container">
+                <div class="workspace__bridge-row">
+                  <span class="workspace__bridge-hint">{{ previewMetaLabel }}</span>
+                  <button
+                    type="button"
+                    class="workspace__bridge-btn workspace__bridge-btn--xs"
+                    data-testid="bridge-preview-clear"
+                    @click="clearPreviewCapture"
+                  >
+                    清除预览
+                  </button>
+                </div>
+                <img
+                  :src="previewDataUrl"
+                  alt="文档预览截图"
+                  class="workspace__bridge-preview-img"
+                  data-testid="bridge-preview-image"
+                />
+              </div>
               <pre
                 tabindex="0"
                 role="region"
@@ -801,7 +816,165 @@ const bridgeRpcInput = ref(
 )
 const bridgeRpcOutput = ref("")
 const isRunningBridgeRpc = ref(false)
+const previewDataUrl = ref("")
+const previewMetaLabel = ref("预览截图")
 const globalHandleEnabled = ref(false)
+
+type BridgeRpcPresetId =
+  | "sessions"
+  | "mcp"
+  | "createDocument"
+  | "query"
+  | "mutate"
+  | "mergeTemplate"
+  | "extractContent"
+  | "validate"
+  | "capturePreview"
+  | "describe"
+  | "rawListParts"
+  | "rawGet"
+
+const bridgeRpcPresets: Array<{ id: BridgeRpcPresetId; label: string }> = [
+  { id: "sessions", label: "listSessions" },
+  { id: "mcp", label: "MCP tools/list" },
+  { id: "createDocument", label: "createDocument" },
+  { id: "query", label: "query" },
+  { id: "mutate", label: "mutate" },
+  { id: "mergeTemplate", label: "mergeTemplate" },
+  { id: "extractContent", label: "extractContent" },
+  { id: "validate", label: "validate" },
+  { id: "capturePreview", label: "capturePreview" },
+  { id: "describe", label: "describe" },
+  { id: "rawListParts", label: "rawListParts" },
+  { id: "rawGet", label: "rawGet" },
+]
+
+interface PreviewBoxItem {
+  id: string
+  role: string
+  label?: string
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+interface PreviewCapturePayload {
+  width: number
+  height: number
+  mimeType: "image/png"
+  base64: string
+  boxes: PreviewBoxItem[]
+}
+
+// 1x1 transparent PNG fallback when canvas 2D context is unavailable (e.g. headless DOM tests).
+const FALLBACK_PNG_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+
+function clearPreviewCapture(): void {
+  previewDataUrl.value = ""
+  previewMetaLabel.value = "预览截图"
+}
+
+function captureViewerPreview(): PreviewCapturePayload {
+  const emptyFallback: PreviewCapturePayload = {
+    width: 1,
+    height: 1,
+    mimeType: "image/png",
+    base64: FALLBACK_PNG_BASE64,
+    boxes: [],
+  }
+  if (typeof document === "undefined") return emptyFallback
+  try {
+    const container = document.querySelector<HTMLElement>('[data-testid="workspace-canvas"]')
+    if (!container) return emptyFallback
+    const containerRect = container.getBoundingClientRect()
+    const srcWidth = Math.max(1, Math.round(containerRect.width || container.clientWidth || 640))
+    const srcHeight = Math.max(1, Math.round(containerRect.height || container.clientHeight || 360))
+    const maxWidth = 960
+    const scale = srcWidth > maxWidth ? maxWidth / srcWidth : 1
+    const width = Math.max(1, Math.round(srcWidth * scale))
+    const height = Math.max(1, Math.round(srcHeight * scale))
+
+    const boxes: PreviewBoxItem[] = []
+    const candidates = container.querySelectorAll<HTMLElement>(
+      "canvas, svg, [role='gridcell'], [data-slide-id], h1, h2, h3, p, table",
+    )
+    let boxIdx = 0
+    for (const el of candidates) {
+      if (boxes.length >= 40) break
+      const rect = el.getBoundingClientRect()
+      if (rect.width < 2 || rect.height < 2) continue
+      const x = Math.round((rect.left - containerRect.left) * scale)
+      const y = Math.round((rect.top - containerRect.top) * scale)
+      const w = Math.round(rect.width * scale)
+      const h = Math.round(rect.height * scale)
+      if (x + w < 0 || y + h < 0 || x > width || y > height) continue
+      const text = el.textContent?.trim().slice(0, 48)
+      boxes.push({
+        id: el.getAttribute("data-testid") ?? `box-${boxIdx++}`,
+        role: el.getAttribute("role") ?? el.tagName.toLowerCase(),
+        ...(text ? { label: text } : {}),
+        x: Math.max(0, x),
+        y: Math.max(0, y),
+        width: Math.max(1, Math.min(w, width - Math.max(0, x))),
+        height: Math.max(1, Math.min(h, height - Math.max(0, y))),
+      })
+    }
+
+    const outCanvas = document.createElement("canvas")
+    outCanvas.width = width
+    outCanvas.height = height
+    const ctx = outCanvas.getContext?.("2d")
+    if (!ctx) {
+      return { ...emptyFallback, boxes }
+    }
+
+    ctx.fillStyle = isDark.value ? "#0d0d0d" : "#ffffff"
+    ctx.fillRect(0, 0, width, height)
+
+    let drewCanvas = false
+    const innerCanvases = container.querySelectorAll<HTMLCanvasElement>("canvas")
+    for (const cvs of innerCanvases) {
+      if (cvs.width <= 0 || cvs.height <= 0) continue
+      const rect = cvs.getBoundingClientRect()
+      if (rect.width < 2 || rect.height < 2) continue
+      try {
+        ctx.drawImage(
+          cvs,
+          (rect.left - containerRect.left) * scale,
+          (rect.top - containerRect.top) * scale,
+          rect.width * scale,
+          rect.height * scale,
+        )
+        drewCanvas = true
+      } catch {
+        // Ignore tainted or unrenderable canvas elements and fall back to box wireframe.
+      }
+    }
+
+    if (!drewCanvas) {
+      ctx.strokeStyle = isDark.value ? "#52525b" : "#a1a1aa"
+      ctx.lineWidth = 1
+      for (const box of boxes) {
+        ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.width, box.height)
+      }
+    }
+
+    const dataUrl = outCanvas.toDataURL("image/png")
+    const prefix = "data:image/png;base64,"
+    const base64 = dataUrl.startsWith(prefix) ? dataUrl.slice(prefix.length) : FALLBACK_PNG_BASE64
+    return {
+      width,
+      height,
+      mimeType: "image/png",
+      base64,
+      boxes,
+    }
+  } catch {
+    return emptyFallback
+  }
+}
 const webMcpAvailable = ref(
   typeof navigator !== "undefined" &&
     Boolean((navigator as { modelContext?: unknown }).modelContext),
@@ -993,9 +1166,13 @@ function syncBridgeAttachedSession(): void {
   }
   if (session) {
     try {
-      const managed = bridgeRuntime.attach(session, {
+      // Structural cast keeps attach() compatible with both pre-merge and post-merge
+      // office-agent AttachOfficeSessionOptions (capturePreview hook landed separately).
+      const attachOptions = {
         fileName: activeFileName.value,
-      })
+        capturePreview: captureViewerPreview,
+      } as Parameters<typeof bridgeRuntime.attach>[1]
+      const managed = bridgeRuntime.attach(session, attachOptions)
       attachedSessionId = typeof managed === "string"
         ? managed
         : (managed as unknown as { id: string }).id
@@ -1102,30 +1279,151 @@ async function dispatchMcpRequest(request: Record<string, unknown>): Promise<unk
   return bridge.handleRpc(request as never)
 }
 
-function setBridgeRpcPreset(preset: "sessions" | "mcp"): void {
-  if (preset === "mcp") {
-    bridgeRpcInput.value = JSON.stringify(
-      {
+function buildBridgeRpcPreset(preset: BridgeRpcPresetId): Record<string, unknown> {
+  const sessionId = attachedSessionId ?? bridgeSessions.value[0]?.id ?? "active-session"
+  const format = activeFormat.value
+  switch (preset) {
+    case "mcp":
+      return { jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }
+    case "createDocument":
+      return {
         jsonrpc: "2.0",
-        id: 2,
-        method: "tools/list",
-        params: {},
-      },
-      null,
-      2,
-    )
+        id: 3,
+        method: "office/createDocument",
+        params: {
+          format: "docx",
+          markdown: "# Agent Draft\n\nCreated via **office/createDocument**.",
+        },
+      }
+    case "query":
+      return {
+        jsonrpc: "2.0",
+        id: 4,
+        method: "office/query",
+        params: {
+          sessionId,
+          selector:
+            format === "xlsx"
+              ? "A1:D5"
+              : format === "pptx"
+                ? "slide[1] shape"
+                : format === "docx"
+                  ? "/body/p[0]"
+                  : "/page[1]",
+        },
+      }
+    case "mutate":
+      return {
+        jsonrpc: "2.0",
+        id: 5,
+        method: "office/mutate",
+        params: {
+          sessionId,
+          verb: "findReplace",
+          find: "Summary",
+          replace: "Updated Summary",
+        },
+      }
+    case "mergeTemplate":
+      return {
+        jsonrpc: "2.0",
+        id: 6,
+        method: "office/mergeTemplate",
+        params: {
+          sessionId,
+          data: {
+            company_name: "ArcShips",
+            quarter: "Q4",
+          },
+        },
+      }
+    case "extractContent":
+      return {
+        jsonrpc: "2.0",
+        id: 7,
+        method: "office/extractContent",
+        params: {
+          sessionId,
+          format: "markdown",
+        },
+      }
+    case "validate":
+      return {
+        jsonrpc: "2.0",
+        id: 8,
+        method: "office/validate",
+        params: { sessionId },
+      }
+    case "capturePreview":
+      return {
+        jsonrpc: "2.0",
+        id: 9,
+        method: "office/capturePreview",
+        params: { sessionId },
+      }
+    case "describe":
+      return {
+        jsonrpc: "2.0",
+        id: 10,
+        method: "office/describe",
+        params: { sessionId, compact: true },
+      }
+    case "rawListParts":
+      return {
+        jsonrpc: "2.0",
+        id: 11,
+        method: "office/rawListParts",
+        params: { sessionId },
+      }
+    case "rawGet":
+      return {
+        jsonrpc: "2.0",
+        id: 12,
+        method: "office/rawGet",
+        params: {
+          sessionId,
+          part:
+            format === "docx"
+              ? "word/document.xml"
+              : format === "xlsx"
+                ? "xl/workbook.xml"
+                : format === "pptx"
+                  ? "ppt/presentation.xml"
+                  : format === "ofd"
+                    ? "OFD.xml"
+                    : "document.xml",
+        },
+      }
+    case "sessions":
+    default:
+      return { jsonrpc: "2.0", id: 1, method: "office/listSessions", params: {} }
+  }
+}
+
+function setBridgeRpcPreset(preset: BridgeRpcPresetId): void {
+  bridgeRpcInput.value = JSON.stringify(buildBridgeRpcPreset(preset), null, 2)
+}
+
+function maybeUpdatePreviewFromRpc(method: string, response: unknown): void {
+  if (method !== "office/capturePreview") return
+  const result = (response as { result?: Record<string, unknown> } | null)?.result
+  if (!result || typeof result !== "object") return
+  const dataUrl = typeof result.dataUrl === "string" ? result.dataUrl : ""
+  const base64 = typeof result.base64 === "string" ? result.base64 : ""
+  const mimeType = typeof result.mimeType === "string" ? result.mimeType : "image/png"
+  if (dataUrl.startsWith("data:")) {
+    previewDataUrl.value = dataUrl
+  } else if (base64.length > 0) {
+    previewDataUrl.value = `data:${mimeType};base64,${base64}`
+  } else {
     return
   }
-  bridgeRpcInput.value = JSON.stringify(
-    {
-      jsonrpc: "2.0",
-      id: 1,
-      method: "office/listSessions",
-      params: {},
-    },
-    null,
-    2,
-  )
+  const w = typeof result.width === "number" ? result.width : 0
+  const h = typeof result.height === "number" ? result.height : 0
+  const boxCount = Array.isArray(result.boxes) ? result.boxes.length : 0
+  previewMetaLabel.value = w > 0 && h > 0
+    ? `预览 ${w}×${h} · ${boxCount} boxes`
+    : "预览截图"
 }
 
 async function runBridgeRpc(): Promise<void> {
@@ -1136,6 +1434,7 @@ async function runBridgeRpc(): Promise<void> {
     const response = MCP_METHODS.has(method)
       ? await dispatchMcpRequest(parsed)
       : await bridge.handleRpc(parsed as never)
+    maybeUpdatePreviewFromRpc(method, response)
     bridgeRpcOutput.value = JSON.stringify(response, null, 2)
     refreshBridgeSessions()
   } catch (error) {
@@ -1359,6 +1658,7 @@ function resetTransientWorkspaceState(): void {
   lastErrorFileName.value = ""
   uploadedSourceFormat.value = null
   uploadedIsLegacy.value = false
+  clearPreviewCapture()
 }
 
 function switchFormat(format: OfficeFormat): void {
@@ -2166,9 +2466,19 @@ onBeforeUnmount(() => {
   gap: var(--office-control-gap);
   justify-content: space-between;
   line-height: var(--office-leading-xs);
-  padding: 0.25rem 0.375rem;
+  padding: 0.25rem 0.5rem;
   text-align: left;
   width: 100%;
+}
+
+.workspace__bridge-toggle-icon {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 1.25rem;
+  justify-content: center;
+  line-height: 1;
+  width: 1.25rem;
 }
 
 .workspace__bridge-toggle:hover {
@@ -2406,6 +2716,27 @@ onBeforeUnmount(() => {
   padding: 0.5rem;
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.workspace__bridge-preview {
+  background: var(--office-surface);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--office-control-gap);
+  padding: 0.5rem;
+}
+
+.workspace__bridge-preview-img {
+  background: var(--office-background);
+  border: var(--office-border-width) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  display: block;
+  height: auto;
+  max-height: 12rem;
+  object-fit: contain;
+  width: 100%;
 }
 
 .workspace__bridge-switch {

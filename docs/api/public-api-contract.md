@@ -557,3 +557,33 @@ XLSX 表格样式与透视/切片合同：`BUILTIN_TABLE_STYLES`、`resolveBuilt
   - 根入口 `.`：`createOfficeAgentRuntime`、`openOfficeSession`、`createOfficeAgentBridge`、`toOpenAITools`、`toAnthropicTools`、`toGeminiTools`、`dispatchLlmToolCall`，以及协议与传输层常用函数重导出。支持按 50+ 格式 magic-first 路由懒加载无头会话、通过 `attach()` / `detach()` 接管活跃 UI 会话、策略守卫（`readOnly`、`allowedTools`、`deniedTools`、`forceMode`、`onBeforeMutate`）、按会话串行队列、`expectedRevision` 冲突检测和生命周期事件。
   - `./protocol`：JSON-RPC 2.0 请求/响应/错误与 MCP 类型（`McpJsonRpcRequest`、`McpJsonRpcResponse`、`McpToolDefinition`、`McpResource`）、`OfficeAgentRpcMethod`、`OfficeAgentPolicy`、`OfficeAgentEvent`、`OfficeSessionSummary`，以及跨平台纯 TS `bytesToBase64` / `base64ToBytes`。
   - `./transports`：六种浏览器/同源传输层——`createMcpHandler`、`registerWebMcpTools`（特征探测 `navigator.modelContext`）、`connectWebSocketBridge`、`attachWindowMessageBridge`（严格 `allowedOrigins` 校验）、`attachMessagePortBridge` / `createMessagePortClient`（`Transferable` 零拷贝二进制传输）、`attachBroadcastChannelBridge` / `createBroadcastChannelClient`、`mountGlobalBridge`（默认关闭、显式 opt-in 挂载 `window.__AGENTIC_OFFICE__`，卸载时自动清理）。
+
+## 11. 系统化编辑与跨格式自检扩展（Systematic Editing API）
+
+本节登记系统化六支柱编辑能力新增的公开子入口导出、RPC 方法与错误码（保持 `0.x` 向后兼容、零新增第三方依赖、零 `vue` / `@arcships/office-runtime` / Node 内置模块泄漏）：
+
+- **`@arcships/docx-core/agent`**：
+  - `createDocxDocument`：从空文档或结构化规格生成最小合法 OOXML `.docx` 字节。
+  - `createDocxFromMarkdown`：将 Markdown（标题、段落、粗体/斜体/行内代码、列表、GFM 表格）直接生成为 `.docx` 字节。
+  - `mergeDocxTemplate`：模板占位符合并（支持跨 `<w:r>` 拆分 run 的 `{{key}}` 与表格重复块 `{{#items}}...{{/items}}`，未改部件保持逐字节一致）。
+  - `extractDocxContent`：提取文档内容为 `"markdown"` / `"json"` / `"text"`。
+  - `validateDocxBytes`：校验 DOCX 字节并报告断链关系、损坏 XML、缺失 `[Content_Types]`、损坏表格或空标题等结构问题。
+- **`@arcships/xlsx-core/agent`**：
+  - `createBlankXlsxWorkbook`：生成最小合法 OOXML `.xlsx` 字节。
+  - `createXlsxFromJson`：从 JSON 表格数据与公式生成合法 `.xlsx` 字节。
+  - `extractXlsxContent`：提取工作簿内容为 `"markdown"` / `"json"` / `"text"`。
+- **`@arcships/pptx-core/editor`**：
+  - `createPptxFromOutline`：从大纲数组（标题、副标题、要点、表格、备注）生成合法 OOXML `.pptx` 字节。
+  - `extractPptxContent`：提取演示文稿内容为 `"markdown"` / `"json"` / `"text"`。
+- **`@arcships/ofd-core/agent`**：
+  - `OFD_AGENT_TOOLS`：OFD Agent 工具定义常量列表（含 `verify_ofd_seals`、`merge_ofd_template` 等）。
+  - `createOfdDocument`：生成最小合法 GB/T 33190-2016 OFD 文档字节。
+- **`@arcships/office-agent`**（及 `@arcships/office-agent/protocol`）：
+  - **`OFFICE_AGENT_RPC_METHODS`**：新增 13 个系统化编辑 RPC 方法——
+    - Lifecycle：`office/createDocument`、`office/mergeTemplate`、`office/extractContent`
+    - L1 查询：`office/query`、`office/get`
+    - L2 结构编辑与原子批处理：`office/mutate`、`office/batch`
+    - L3 原始 XML 逃生舱：`office/rawListParts`、`office/rawGet`、`office/rawSet`
+    - 自检与发现：`office/validate`、`office/capturePreview`、`office/describe`
+  - **错误码**：`OFFICE_AGENT_RPC_ERROR_CODES` 与 `rpcCodeToOfficeErrorCode` 正式支持 `UNAUTHORIZED`（`-32008`）与 `VALIDATION_FAILED`（`-32010`），与 `@arcships/office-interaction` 的 `OfficeAgentErrorCode` 一一对应。
+  - **`runtime.attach(session, { capturePreview })`**：支持可选实时预览截图钩子，缺失时由纯 TS 无头回退生成合法 PNG 线框图及结构化 `boxes`。

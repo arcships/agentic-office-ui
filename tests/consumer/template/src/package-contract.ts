@@ -12,6 +12,13 @@ import {
   type DocxReferenceContext,
 } from "@arcships/docx-core";
 import {
+  createDocxDocument,
+  createDocxFromMarkdown,
+  extractDocxContent,
+  mergeDocxTemplate,
+  validateDocxBytes,
+} from "@arcships/docx-core/agent";
+import {
   cloneDocModel,
   layoutDocument,
   type DocModel as PureDocModel,
@@ -55,6 +62,11 @@ import {
 } from "@arcships/xlsx-core";
 import { columnLabel, rangeToA1, type XlsxChart } from "@arcships/xlsx-core/core";
 import {
+  createBlankXlsxWorkbook,
+  createXlsxFromJson,
+  extractXlsxContent,
+} from "@arcships/xlsx-core/agent";
+import {
   XlsxRuntimeError,
   createXlsxRuntime,
   type XlsxRuntime,
@@ -84,6 +96,10 @@ import {
   type PptxPreviewSessionOptions,
   type PptxPreviewSource,
 } from "@arcships/pptx-core/browser";
+import {
+  createPptxFromOutline,
+  extractPptxContent,
+} from "@arcships/pptx-core/editor";
 import {
   DocxContextMenu,
   DocxDragOverlay,
@@ -194,12 +210,16 @@ import {
   type OfdSealInfo,
 } from "@arcships/ofd-core/core";
 import {
+  OFD_AGENT_TOOLS,
   createOfdAgentSession as createOfdCoreAgentSession,
+  createOfdDocument,
   openOfdAgentSession,
   type OfdAgentSessionOptions as OfdCoreAgentSessionOptions,
   type OfdEditableSession as OfdCoreEditableSession,
 } from "@arcships/ofd-core/agent";
 import {
+  OFFICE_AGENT_RPC_ERROR_CODES,
+  OFFICE_AGENT_RPC_METHODS,
   createOfficeAgentBridge,
   createOfficeAgentRuntime,
   openOfficeSession,
@@ -336,7 +356,19 @@ export const publicRuntimeExports = {
   parseOfdBytes,
   decodeSeSeal,
   sha256Hex,
+  createDocxDocument,
+  createDocxFromMarkdown,
+  extractDocxContent,
+  mergeDocxTemplate,
+  validateDocxBytes,
+  createBlankXlsxWorkbook,
+  createXlsxFromJson,
+  extractXlsxContent,
+  createPptxFromOutline,
+  extractPptxContent,
+  OFD_AGENT_TOOLS,
   createOfdCoreAgentSession,
+  createOfdDocument,
   openOfdAgentSession,
   OfdEditor,
   OfdPageCanvas,
@@ -346,6 +378,8 @@ export const publicRuntimeExports = {
   PDF_AGENT_TOOLS,
   createHeadlessPdfAgentSession,
   createPdfAgentSession,
+  OFFICE_AGENT_RPC_ERROR_CODES,
+  OFFICE_AGENT_RPC_METHODS,
   createOfficeAgentBridge,
   createOfficeAgentRuntime,
   openOfficeSession,
@@ -500,4 +534,6 @@ export type PublicTypeExports = {
   legacyLegendItem: LegendItem;
   fileUploadRejection: FileUploadRejection;
   fileUploadRejectionCode: FileUploadRejectionCode;
+  validationFailedRpcCode: typeof OFFICE_AGENT_RPC_ERROR_CODES.VALIDATION_FAILED;
+  unauthorizedRpcCode: typeof OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED;
 };
