@@ -1429,6 +1429,7 @@ function computeFitZoom(mode: "fit-width" | "fit-page"): number | null {
   const pages = renderDocument.value?.pages
   const page = pages?.[Math.max(0, activePage.value - 1)] ?? pages?.[0]
   if (!frame || !page || !page.width || !page.height) return null
+  if (frame.clientWidth <= 0 || (mode === "fit-page" && frame.clientHeight <= 0)) return null
   const quarterTurns = ((page.rotation + rotation.value) / 90) % 4
   const displayWidth = quarterTurns % 2 ? page.height : page.width
   const displayHeight = quarterTurns % 2 ? page.width : page.height
@@ -1763,8 +1764,11 @@ async function load(): Promise<void> {
     loadedFileName.value = verified.fileName
     sourceFormat.value = verified.sourceFormat ?? "pdf"
     isConvertedFromLegacy.value = Boolean(verified.isConvertedFromLegacy)
-    // Fit-width/fit-page need the measured scroll frame and the page size, so
-    // the default zoom resolves here instead of before the document opens.
+    // Wait for Vue to mount the scroll frame (`v-else-if="renderDocument"`) so
+    // fit-width/fit-page resolves against the real viewport width before the
+    // first page render.
+    await nextTick()
+    task.assertCurrent()
     applyInitialZoom()
     await renderCurrentPage(requestId, task.signal, true)
     task.assertCurrent()
@@ -1803,7 +1807,15 @@ async function load(): Promise<void> {
     emit("document-load-error", localizedError)
     emitDiagnostic({ type: "load-error", sourceKind: source.kind, error: localizedError })
   } finally {
-    if (task.isCurrent() && requestId === latestRequestId) isLoading.value = false
+    if (task.isCurrent() && requestId === latestRequestId) {
+      isLoading.value = false
+      if (
+        renderDocument.value &&
+        Math.abs(renderedDisplayZoom.value - effectiveZoom.value) >= 0.0005
+      ) {
+        void renderCurrentPage(requestId)
+      }
+    }
     task.finish()
   }
 }

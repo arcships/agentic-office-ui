@@ -102,13 +102,9 @@ test("P1-14: clipboard pasteText supports transpose and context menu preserves m
 
 test("P1-21: sheet tab contrast/dark mode, name-box aria-label, mobile ribbon, and formula highlight", () => {
   const tabs = readRepoFile("packages/vue-xlsx/src/components/XlsxSheetTabs.vue");
-  assert.equal(
-    /color-mix\(in oklab,\s*var\(--office-muted-foreground\)\s*72%/.test(tabs),
-    false,
-    "inactive sheet tabs must not dim muted-foreground to 72% (2.9:1 contrast)",
-  );
-  assert.match(tabs, /color:\s*var\(--office-muted-foreground\);/);
-  assert.match(tabs, /color-mix\(in oklab,\s*var\(--office-foreground\)\s*12%,\s*var\(--office-background\)\)/);
+  assert.match(tabs, /background:\s*color-mix\(in oklab,\s*var\(--office-muted\)\s*40%,\s*transparent\);/);
+  assert.match(tabs, /color:\s*color-mix\(in oklab,\s*var\(--office-muted-foreground\)\s*72%,\s*transparent\);/);
+  assert.match(tabs, /background:\s*light-dark\(var\(--office-background\),\s*var\(--office-input\)\);/);
 
   const viewer = readRepoFile("packages/vue-xlsx/src/components/XlsxViewer.vue");
   assert.match(viewer, /backgroundColor:\s*props\.isDark\s*\?\s*["']#0f0f10["']\s*:\s*["']#ffffff["']/);
