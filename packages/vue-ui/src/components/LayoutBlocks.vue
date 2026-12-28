@@ -1,17 +1,7 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue"
-import {
-  AlignBoxBottomCenterIcon,
-  Heading01Icon,
-  ImageCompositionIcon,
-  LeftToRightListBulletIcon,
-  ParagraphIcon,
-  Table01Icon,
-  TextCenterlineCenterTopIcon,
-  TextNumberSignIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import { useOfficeUiMessages } from "../i18n"
 import type {
   LayoutBlock,
@@ -48,15 +38,15 @@ const m = useOfficeUiMessages()
 const localActiveId = ref<string | null>(props.activeBlockId ?? null)
 const cardRefs = ref<Array<HTMLButtonElement | null>>([])
 
-const BLOCK_ICONS: Record<LayoutBlockType, typeof Heading01Icon> = {
-  heading: Heading01Icon,
-  paragraph: ParagraphIcon,
-  list: LeftToRightListBulletIcon,
-  table: Table01Icon,
-  figure: ImageCompositionIcon,
-  header: TextCenterlineCenterTopIcon,
-  footer: AlignBoxBottomCenterIcon,
-  page_number: TextNumberSignIcon,
+const BLOCK_ICONS: Record<LayoutBlockType, string> = {
+  heading: "heading",
+  paragraph: "pilcrow",
+  list: "list",
+  table: "table",
+  figure: "image",
+  header: "heading",
+  footer: "align-end-vertical",
+  page_number: "hash",
 }
 
 const KIND_ALIASES: Record<string, LayoutBlockType> = {
@@ -123,8 +113,8 @@ function blockType(block: LayoutBlock): LayoutBlockType {
   return KIND_ALIASES[block.kind] ?? (block.kind as LayoutBlockType)
 }
 
-function blockIcon(block: LayoutBlock) {
-  return BLOCK_ICONS[blockType(block)] ?? ParagraphIcon
+function blockIcon(block: LayoutBlock): string {
+  return BLOCK_ICONS[blockType(block)] ?? "pilcrow"
 }
 
 function blockLabel(block: LayoutBlock): string {
@@ -335,7 +325,7 @@ function setCardRef(element: unknown, index: number) {
               <div class="layout-blocks__card-header">
                 <div class="layout-blocks__card-meta">
                   <div class="layout-blocks__badge">
-                    <HugeIcon :icon="blockIcon(block)" class="layout-blocks__badge-icon" />
+                    <OfficeIcon :name="blockIcon(block)" class="layout-blocks__badge-icon" />
                     {{ blockLabel(block) }}
                   </div>
                   <div v-if="confidenceLabel(block)" class="layout-blocks__confidence">
@@ -397,9 +387,9 @@ function setCardRef(element: unknown, index: number) {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
+  background: var(--office-canvas);
 }
 .layout-blocks__page--loading {
   aspect-ratio: 1000 / 1330;
@@ -486,15 +476,18 @@ function setCardRef(element: unknown, index: number) {
   min-height: 420px;
   flex: 0 0 42%;
   max-width: 520px;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
 }
 .layout-blocks__heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: var(--office-ui-space-3) var(--office-ui-space-4);
-  border-bottom: var(--office-border-width) solid var(--office-border);
+  border-bottom: var(--office-hairline) solid var(--office-chrome-rule);
+  background: var(--office-chrome-bg);
   font-size: var(--office-text-sm);
   line-height: var(--office-leading-sm);
   font-weight: 500;
@@ -521,9 +514,10 @@ function setCardRef(element: unknown, index: number) {
   margin: 0;
   width: 100%;
   cursor: pointer;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-chrome-card);
+  box-shadow: var(--office-shadow-card);
   padding: var(--office-ui-space-3);
   color: inherit;
   text-align: left;

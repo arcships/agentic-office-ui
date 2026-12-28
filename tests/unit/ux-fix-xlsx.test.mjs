@@ -86,8 +86,11 @@ test("P1-13: charts clip strictly inside bounds and editor ribbon sheet selector
   assert.match(chartsheet, /\.xlsx-chartsheet__chart\s*\{[^}]*max-height:\s*100%/);
 
   const editorRibbon = readRepoFile("packages/vue-xlsx/src/components/XlsxEditorRibbon.vue");
-  assert.match(editorRibbon, /:model-value="activeTabSelectValue"/);
-  assert.match(editorRibbon, /props\.controller\.tabs\.map/);
+  assert.match(editorRibbon, /<XlsxRibbon\b/);
+  const ribbon = readRepoFile("packages/vue-xlsx/src/components/XlsxRibbon.vue");
+  assert.match(ribbon, /const sheetTabs = computed\(\(\) => props\.controller\.tabs \?\? \[\]\);/);
+  assert.match(ribbon, /:value="String\(controller\.activeTabIndex \?\? 0\)"/);
+  assert.match(ribbon, /`\$\{tab\.kind\}:\$\{tab\.name\}:\$\{index\}`/);
 });
 
 test("P1-14: clipboard pasteText supports transpose and context menu preserves multi-cell selection", () => {
@@ -102,9 +105,9 @@ test("P1-14: clipboard pasteText supports transpose and context menu preserves m
 
 test("P1-21: sheet tab contrast/dark mode, name-box aria-label, mobile ribbon, and formula highlight", () => {
   const tabs = readRepoFile("packages/vue-xlsx/src/components/XlsxSheetTabs.vue");
-  assert.match(tabs, /background:\s*color-mix\(in oklab,\s*var\(--office-muted\)\s*40%,\s*transparent\);/);
-  assert.match(tabs, /color:\s*color-mix\(in oklab,\s*var\(--office-muted-foreground\)\s*72%,\s*transparent\);/);
-  assert.match(tabs, /background:\s*light-dark\(var\(--office-background\),\s*var\(--office-input\)\);/);
+  assert.match(tabs, /background:\s*var\(--office-chrome-bg\);/);
+  assert.match(tabs, /color:\s*var\(--office-muted-foreground\);/);
+  assert.match(tabs, /background:\s*var\(--office-chrome-card\);/);
 
   const viewer = readRepoFile("packages/vue-xlsx/src/components/XlsxViewer.vue");
   assert.match(viewer, /backgroundColor:\s*props\.isDark\s*\?\s*["']#0f0f10["']\s*:\s*["']#ffffff["']/);
@@ -162,8 +165,11 @@ test("P2: linear fill-handle helpers, custom format preview, editor pressed stat
   assert.match(formatSection, /v-if="pattern !== preview"/);
 
   const editorRibbon = readRepoFile("packages/vue-xlsx/src/components/XlsxEditorRibbon.vue");
-  assert.match(editorRibbon, /data-state="on"/);
-  assert.match(editorRibbon, /aria-pressed="true"/);
+  assert.match(editorRibbon, /<XlsxRibbon\b/);
+  const inspector = readRepoFile("packages/vue-xlsx/src/components/XlsxInspectorPane.vue");
+  assert.match(inspector, /:aria-pressed="fontState\.bold"/);
+  assert.match(inspector, /:aria-pressed="alignmentState\.wrapText"/);
+  assert.match(inspector, /'xlsx-inspector__icon-btn--active':\s*fontState\.bold/);
 
   const controller = readRepoFile("packages/vue-xlsx/src/composables/useXlsxViewerController.ts");
   assert.match(

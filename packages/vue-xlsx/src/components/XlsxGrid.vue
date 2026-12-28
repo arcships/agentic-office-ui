@@ -458,7 +458,7 @@ import {
   type XlsxGridRenderMode,
 } from "./grid-dom";
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   controller: XlsxViewerController;
   getCellStyle?: ((cell: XlsxCellAddress, context?: XlsxCellStyleContext) => Partial<CSSProperties> | undefined) | null;
   isDark?: boolean;
@@ -473,7 +473,16 @@ const props = defineProps<{
    * resolution and pane geometry.
    */
   renderMode?: XlsxGridRenderMode;
-}>();
+  /** Optional view-level gridline override (does not mutate the workbook XML). */
+  showGridLinesOverride?: boolean | null;
+}>(), {
+  showGridLinesOverride: null,
+});
+
+function isSheetGridLinesVisible(sheet: { showGridLines?: boolean } | null | undefined): boolean {
+  if (typeof props.showGridLinesOverride === "boolean") return props.showGridLinesOverride;
+  return sheet?.showGridLines !== false;
+}
 
 const m = useXlsxMessages();
 
@@ -3749,7 +3758,7 @@ function paintDomGrid(worksheet: ActiveWorksheet | null): void {
     fillTarget?.end.col ?? -1,
     activeFormula?.rangeAddress ?? "",
     referenceRanges.map((reference) => reference.rangeAddress).join(","),
-    sheet.showGridLines !== false ? "grid" : "plain",
+    isSheetGridLinesVisible(sheet) ? "grid" : "plain",
   ].join("|");
   if (signature === domGridSignature) return;
   domGridSignature = signature;
@@ -3761,7 +3770,7 @@ function paintDomGrid(worksheet: ActiveWorksheet | null): void {
   const gridColor = props.isDark ? "#3f3f46" : "#e4e4e7";
   const selectionFill = props.selectionFillColor || (props.isDark ? "rgba(37, 99, 235, 0.15)" : "rgba(37, 99, 235, 0.08)");
   const selectionColor = props.selectionColor || "#2563eb";
-  const gridLines = sheet.showGridLines !== false;
+  const gridLines = isSheetGridLinesVisible(sheet);
   const context: GridDomBuildContext = {
     gridColor,
     gridLines,
@@ -4314,7 +4323,7 @@ function paintBody(worksheet: ActiveWorksheet | null) {
     state.value = dispImg ? "" : value;
     state.runs = dispImg ? undefined : getGridCellRuns(cell);
     state.cellImage = dispImg;
-    state.gridLines = Boolean(merge) && sheet.showGridLines !== false;
+    state.gridLines = Boolean(merge) && isSheetGridLinesVisible(sheet);
     state.selected = isCellInRange(cell, sel) || Boolean(merge && sel && rangesIntersect(merge, sel));
     state.selectionFill = selFill;
     state.gridColor = gridColor;
@@ -4378,7 +4387,7 @@ function paintBody(worksheet: ActiveWorksheet | null) {
     // full token colour instead of being half-covered by the cell background.
     // The pinned engine paints the rule on the pixel above the cell boundary,
     // hence floor(boundary) - 1 rather than a half-pixel stroke.
-    if (hasVisibleRange && sheet.showGridLines !== false) {
+    if (hasVisibleRange && isSheetGridLinesVisible(sheet)) {
       const gridTop = getRowOffsetSum(rowRange.start);
       const gridBottom = getRowOffsetSum(rowRange.end + 1);
       const gridLeft = getColLayoutBoundary(colRange.start);
@@ -4486,7 +4495,7 @@ function paintFrozenPanes(
     state.value = dispImgFrozen ? "" : value;
     state.runs = dispImgFrozen ? undefined : getGridCellRuns(cell);
     state.cellImage = dispImgFrozen;
-    state.gridLines = sheet.showGridLines !== false;
+    state.gridLines = isSheetGridLinesVisible(sheet);
     state.selected = isCellInRange(cell, selection.value)
       || Boolean(merge && selection.value && rangesIntersect(merge, selection.value));
     state.selectionFill = selectionFill;
@@ -5601,12 +5610,20 @@ function moveSelectionTo(target: XlsxCellAddress, anchor: XlsxCellAddress | null
   scrollToCell(target);
 }
 
-function startEdit(cell: XlsxCellAddress) {
+function startEdit(cell: XlsxCellAddress, initialValue?: string) {
   editingCell.value = cell;
-  editingValue.value = getCellInputValue(cell);
+  editingValue.value = initialValue !== undefined ? initialValue : getCellInputValue(cell);
   editorCaret.value = editingValue.value.length;
   scrollToCell(cell);
-  nextTick(() => editInputRef.value?.focus());
+  nextTick(() => {
+    const input = editInputRef.value;
+    if (!input) return;
+    input.focus();
+    if (typeof input.setSelectionRange === "function") {
+      const pos = editingValue.value.length;
+      input.setSelectionRange(pos, pos);
+    }
+  });
 }
 
 // The context menu, ribbon and hosts can request an inline edit without
@@ -5902,6 +5919,7 @@ defineExpose({
   captureZoomAnchor,
   restoreZoomAnchor,
   scrollToCell,
+  startEdit,
   hitTestCell,
   hitTestAxis,
   hitTestSheetPoint,

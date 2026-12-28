@@ -1,15 +1,10 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, inject, reactive } from "vue"
-import {
-  Add01Icon,
-  ChevronDownIcon,
-  DragDropVerticalIcon,
-} from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { SCHEMA_BUILDER_CONTEXT } from "./schema-builder-context"
 import { useOfficeUiMessages } from "../i18n"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import SchemaBuilderEnumEditor from "./SchemaBuilderEnumEditor.vue"
 import SchemaBuilderTypeMenu from "./SchemaBuilderTypeMenu.vue"
 import type { SchemaBuilderField } from "../types"
@@ -122,7 +117,7 @@ function dragLabel(field: SchemaBuilderField): string {
               @pointerdown="context.beginPointerDrag(field.id, $event)"
               @keydown="context.onDragKeydown(field.id, $event)"
             >
-              <HugeIcon :icon="DragDropVerticalIcon" :size="14" />
+              <OfficeIcon name="grip-vertical" :size="14" />
             </button>
             <input
               class="sb-inline-input sb-inline-input--key"
@@ -162,10 +157,10 @@ function dragLabel(field: SchemaBuilderField): string {
             <div class="sb-collapsible">
               <div class="sb-collapsible__header">
                 <button type="button" class="sb-collapsible__trigger" @click="toggle(field)">
-                  <HugeIcon
-                    :icon="ChevronDownIcon"
+                  <OfficeIcon
+                    name="chevron-down"
                     :size="14"
-                    :class="{ 'is-collapsed': !isOpen(field) }"
+                    :class="!isOpen(field) ? 'is-collapsed' : undefined"
                   />
                   <span>{{ nestedLabel(field) }}</span>
                 </button>
@@ -212,7 +207,7 @@ function dragLabel(field: SchemaBuilderField): string {
               class="sb-add-row"
               @click="context.addProperty(props.parentId ?? null)"
             >
-              <HugeIcon :icon="Add01Icon" :size="16" />
+              <OfficeIcon name="plus" :size="16" />
               {{ copy.addProperty }}
             </button>
           </td>

@@ -853,7 +853,7 @@ test("DocxEditor toolbar locks formatting while tracked changes are enabled", as
   const mounted = await mount(Harness);
 
   const fieldsetOf = () => walk(mounted.root).find((node) => node.type === "fieldset");
-  assert.equal(fieldsetOf()?.props.disabled, false);
+  assert.equal(Boolean(fieldsetOf()?.props.disabled), false);
 
   controller.setShowTrackedChanges(true);
   await vue.nextTick();
@@ -863,7 +863,7 @@ test("DocxEditor toolbar locks formatting while tracked changes are enabled", as
 
   controller.setShowTrackedChanges(false);
   await vue.nextTick();
-  assert.equal(fieldsetOf()?.props.disabled, false);
+  assert.equal(Boolean(fieldsetOf()?.props.disabled), false);
   mounted.app.unmount();
   assert.deepEqual(mounted.warnings, []);
 });

@@ -64,7 +64,7 @@ function setCheckbox(testId, checked) {
   element.dispatchEvent(new window.Event("change", { bubbles: true }));
 }
 
-function mountDialog(kind, overrides = {}) {
+function mountDialog(kind, overrides = {}, extraProps = {}) {
   const calls = [];
   const base = {
     activeCell: { row: 2, col: 1 },
@@ -137,6 +137,7 @@ function mountDialog(kind, overrides = {}) {
       controller: base,
       kind,
       onClose: () => closes.push("close"),
+      ...extraProps,
     }),
   });
   app.mount(host);
@@ -232,6 +233,7 @@ test("the comment dialog saves and deletes the note on the active cell", async (
       { author: "Dana", text: "New note" },
     ]);
     assert.match(byTestId("xlsx-authoring-status").textContent, /comment/i);
+    assert.equal(mounted.closes.length, 1, "saving a comment auto-closes the dialog");
     click("xlsx-comment-delete");
     assert.deepEqual(mounted.calls[1], ["setCellComment", { row: 2, col: 1 }, null]);
   } finally {
@@ -355,8 +357,106 @@ test("the chart dialog inserts from the selection and selects the new chart", as
       },
     ]);
     assert.deepEqual(mounted.calls[1], ["selectChart", "chart-9-0"]);
+    assert.equal(mounted.closes.length, 1, "inserting a chart auto-closes the dialog");
   } finally {
     mounted.cleanup();
+  }
+});
+
+test("the chart dialog honors initialChartFamily and initialChartMode even when a chart is selected", async () => {
+  const chart = {
+    anchor: {
+      from: { col: 0, colOffsetEmu: 0, row: 0, rowOffsetEmu: 0 },
+      kind: "one-cell",
+      sizeEmu: { cx: 1, cy: 1 },
+    },
+    chartType: "Bar",
+    id: "chart-existing",
+    title: "Existing",
+  };
+  const mounted = mountDialog(
+    "chart",
+    {
+      getChartById: (id) => (id === chart.id ? chart : null),
+      selectedChartId: chart.id,
+    },
+    { initialChartFamily: "line", initialChartMode: "insert" },
+  );
+  try {
+    await flush(120);
+    assert.equal(byTestId("xlsx-chart-family").value, "line", "line family is pre-selected");
+    assert.ok(byTestId("xlsx-chart-insert"), "insert mode is active even with a selected chart");
+    assert.equal(
+      byTestId("xlsx-authoring-dialog").getAttribute("data-office-app"),
+      "xlsx",
+      "teleported dialog carries data-office-app=xlsx for Excel green buttons",
+    );
+  } finally {
+    mounted.cleanup();
+  }
+});
+
+test("the chart dialog turns off header row/col flags for 1-row and 1-col selections", async () => {
+  const oneRow = mountDialog("chart", {
+    selectedRangeAddress: "B2:E2",
+    selection: { start: { row: 1, col: 1 }, end: { row: 1, col: 4 } },
+  });
+  try {
+    await flush(120);
+    assert.equal(byTestId("xlsx-chart-header-row").checked, false, "1-row selection disables header row");
+    assert.equal(byTestId("xlsx-chart-header-column").checked, true, "multi-col selection keeps header col");
+  } finally {
+    oneRow.cleanup();
+  }
+
+  const oneCol = mountDialog("chart", {
+    selectedRangeAddress: "B2:B6",
+    selection: { start: { row: 1, col: 1 }, end: { row: 5, col: 1 } },
+  });
+  try {
+    await flush(120);
+    assert.equal(byTestId("xlsx-chart-header-row").checked, true, "multi-row selection keeps header row");
+    assert.equal(byTestId("xlsx-chart-header-column").checked, false, "1-col selection disables header col");
+  } finally {
+    oneCol.cleanup();
+  }
+});
+
+test("the comment dialog falls back to selection.start when activeCell is null and keeps open on failure", async () => {
+  const mounted = mountDialog("comment", {
+    activeCell: null,
+    selection: { start: { row: 4, col: 2 }, end: { row: 5, col: 3 } },
+  });
+  try {
+    await flush(120);
+    setInput("xlsx-comment-text", "Range note");
+    await flush();
+    click("xlsx-comment-save");
+    await flush();
+    assert.deepEqual(mounted.calls[0], [
+      "setCellComment",
+      { row: 4, col: 2 },
+      { author: undefined, text: "Range note" },
+    ]);
+    assert.equal(mounted.closes.length, 1);
+  } finally {
+    mounted.cleanup();
+  }
+
+  const failing = mountDialog("comment", {
+    activeCell: null,
+    selection: null,
+  });
+  try {
+    await flush(120);
+    setInput("xlsx-comment-text", "Missing cell");
+    await flush();
+    click("xlsx-comment-save");
+    await flush();
+    assert.equal(failing.closes.length, 0, "keeps dialog open on failure");
+    assert.match(byTestId("xlsx-authoring-status").textContent, /Nothing to change/);
+  } finally {
+    failing.cleanup();
   }
 });
 

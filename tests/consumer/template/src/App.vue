@@ -38,7 +38,7 @@
       <button data-testid="consumer-xlsx-select-a1" type="button" @click="selectXlsxA1">选择 A1</button>
       <p data-testid="consumer-xlsx-selection">{{ xlsxSelectedAddress }}</p>
       <p data-testid="consumer-xlsx-value">{{ xlsxSelectedValue }}</p>
-      <XlsxViewer v-model:read-only="xlsxReadOnly" :controller="xlsxController" height="480px" />
+      <XlsxViewer v-model:read-only="xlsxReadOnly" :controller="xlsxController" :show-single-sheet-tabs="true" height="480px" />
     </section>
     <section data-testid="consumer-pptx">
       <h2>PPTX</h2>

@@ -95,6 +95,9 @@ importers:
       '@vitejs/plugin-vue':
         specifier: ^5.0.0
         version: 5.2.4(vite@6.4.3(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.32.0))(vue@3.5.39(typescript@5.9.3))
+      '@vitejs/plugin-vue-jsx':
+        specifier: ^5.1.6
+        version: 5.1.6(vite@6.4.3(@types/node@22.20.1)(jiti@2.7.0)(lightningcss@1.32.0))(vue@3.5.39(typescript@5.9.3))
       typescript:
         specifier: ^5.0.0
         version: 5.9.3
@@ -121,7 +124,7 @@ importers:
   packages/docx-core:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@chenglou/pretext':
         specifier: ^0.0.8
@@ -157,7 +160,7 @@ importers:
   packages/ofd-core:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@xmldom/xmldom':
         specifier: 0.9.10
@@ -185,22 +188,22 @@ importers:
   packages/office-agent:
     dependencies:
       '@arcships/docx-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../docx-core
       '@arcships/ofd-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../ofd-core
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@arcships/pptx-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../pptx-core
       '@arcships/vue-pdf':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../vue-pdf
       '@arcships/xlsx-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../xlsx-core
     devDependencies:
       tsup:
@@ -235,7 +238,7 @@ importers:
   packages/pptx-core:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       echarts:
         specifier: ^6.0.0
@@ -260,17 +263,14 @@ importers:
   packages/vue-docx:
     dependencies:
       '@arcships/docx-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../docx-core
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@arcships/vue-ui':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../vue-ui
-      '@hugeicons/core-free-icons':
-        specifier: 4.4.0
-        version: 4.4.0
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^5.0.0
@@ -294,13 +294,13 @@ importers:
   packages/vue-ofd:
     dependencies:
       '@arcships/ofd-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../ofd-core
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@arcships/vue-ui':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../vue-ui
     devDependencies:
       '@vitejs/plugin-vue':
@@ -322,10 +322,10 @@ importers:
   packages/vue-pdf:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@arcships/vue-ui':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../vue-ui
       '@embedpdf/core':
         specifier: 2.14.4
@@ -333,9 +333,6 @@ importers:
       '@embedpdf/models':
         specifier: 2.14.4
         version: 2.14.4
-      '@hugeicons/core-free-icons':
-        specifier: 4.4.0
-        version: 4.4.0
       fflate:
         specifier: ^0.8.2
         version: 0.8.3
@@ -401,17 +398,14 @@ importers:
   packages/vue-pptx:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@arcships/pptx-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../pptx-core
       '@arcships/vue-ui':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../vue-ui
-      '@hugeicons/core-free-icons':
-        specifier: 4.4.0
-        version: 4.4.0
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^5.0.0
@@ -432,14 +426,11 @@ importers:
   packages/vue-ui:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
-      '@hugeicons/core-free-icons':
-        specifier: 4.4.0
-        version: 4.4.0
-      '@lucide/vue':
-        specifier: ^1.76.0
-        version: 1.76.0(vue@3.5.39(typescript@5.9.3))
+      kubai-icons-vue:
+        specifier: 0.35.2
+        version: 0.35.2(vue@3.5.39(typescript@5.9.3))
       papaparse:
         specifier: 5.5.3
         version: 5.5.3
@@ -472,17 +463,14 @@ importers:
   packages/vue-xlsx:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@arcships/vue-ui':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../vue-ui
       '@arcships/xlsx-core':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../xlsx-core
-      '@hugeicons/core-free-icons':
-        specifier: 4.4.0
-        version: 4.4.0
       d3-geo:
         specifier: ^3.1.1
         version: 3.1.1
@@ -557,7 +545,7 @@ importers:
   packages/xlsx-core:
     dependencies:
       '@arcships/office-interaction':
-        specifier: ^0.10.0
+        specifier: ^0.11.0
         version: link:../office-interaction
       '@xmldom/xmldom':
         specifier: 0.9.10
@@ -2026,11 +2014,6 @@ packages:
     peerDependencies:
       react: '>=16'
 
-  '@lucide/vue@1.76.0':
-    resolution: {integrity: sha512-jipcmtcHPhYgKwXLFjRu8ZBfq1cTb1uD5j7y5s69FMBLcCO9bg/WDwvkAlum/sqqB8xUfkM4Bd/n0bW4rzCBDw==}
-    peerDependencies:
-      vue: '>=3.0.1'
-
   '@napi-rs/canvas-android-arm64@1.2.1':
     resolution: {integrity: sha512-CtM+0Xieqc8jMyIm6sPLbnvDut4/BmSAP+HQnbbwPcw3ZG+bY1NhwndtpOzAPcNbIPyWuiShSF99/Ja7vYeXbw==}
     engines: {node: '>= 10'}
@@ -3385,6 +3368,14 @@ packages:
 
   known-css-properties@0.37.0:
     resolution: {integrity: sha512-JCDrsP4Z1Sb9JwG0aJ8Eo2r7k4Ou5MwmThS/6lcIe1ICyb7UBJKGRIUUdqc2ASdE/42lgz6zFUnzAIhtXnBVrQ==}
+
+  kubai-icons-vue@0.35.2:
+    resolution: {integrity: sha512-GNURRgeFX8pXWvLuNOpM5tSOBRD3n5KpLdaH6/UiI/iR/GG/WpW8Mj8yRY/Re8OdU/UTsBLjzzwVByDx7FX5uA==}
+    peerDependencies:
+      vue: '>=3.3'
+
+  kubai-icons@0.35.2:
+    resolution: {integrity: sha512-6SY32qTrjiL23cJmdC+SXVR1Cq/c8C8OCcQ0H+TrWFeNsfz4eQJvjCIc3yMslaZrrcw+13erqymg9znnvyn01w==}
 
   lie@3.3.0:
     resolution: {integrity: sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==}
@@ -5301,10 +5292,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@lucide/vue@1.76.0(vue@3.5.39(typescript@5.9.3))':
-    dependencies:
-      vue: 3.5.39(typescript@5.9.3)
-
   '@napi-rs/canvas-android-arm64@1.2.1':
     optional: true
 
@@ -6581,6 +6568,13 @@ snapshots:
   kind-of@6.0.3: {}
 
   known-css-properties@0.37.0: {}
+
+  kubai-icons-vue@0.35.2(vue@3.5.39(typescript@5.9.3)):
+    dependencies:
+      kubai-icons: 0.35.2
+      vue: 3.5.39(typescript@5.9.3)
+
+  kubai-icons@0.35.2: {}
 
   lie@3.3.0:
     dependencies:

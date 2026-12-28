@@ -30,6 +30,7 @@ commit and the MIT copyright. See the index for the exact format and for the sta
 | Lucide (@lucide/vue) | ISC | Copyright (c) 2026 Lucide Icons and Contributors | Icon set for the planned OfficeIcon adapter (#156, @lucide/vue 1.76.x). Icons are consumed as a dependency, not vendored. |
 | Geist and Geist Mono fonts | SIL Open Font License 1.1 | Copyright (c) 2023 Vercel, in collaboration with basement.studio | Default sans and mono font tokens for the Office theme (#156); consumed through @fontsource-variable/geist (OFL-1.1) or a host-provided Geist installation. |
 | Hugeicons (@hugeicons/core-free-icons) | MIT | Copyright (c) 2025 Hugeicons | Icon data for the pixel-parity exceptions listed in docs/design/icon-policy.md (#159–#164, #170, #180; @hugeicons/core-free-icons 4.4.0); consumed as a runtime dependency, not vendored. |
+| Kubai Icons (kubai-icons-vue) | MIT | Copyright (c) 2026 Kubai087 and the Kubai Icons contributors | Unified Design System v2 icon library (Line, Duotone, Layered; kubai-icons-vue 0.35.2). Consumed as a runtime dependency, not vendored. |
 
 ## Full notices
 
@@ -452,15 +453,55 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### Kubai Icons (kubai-icons-vue)
+
+| Field | Value |
+|---|---|
+| License | MIT |
+| Copyright | Copyright (c) 2026 Kubai087 and the Kubai Icons contributors |
+| Usage scope | Unified Design System v2 icon library (Line, Duotone, Layered; kubai-icons-vue 0.35.2). Consumed as a runtime dependency, not vendored. |
+| Source | https://github.com/kubai087/kubai-icons |
+| Pinned reference | https://github.com/kubai087/kubai-icons |
+| License URL | https://github.com/kubai087/kubai-icons/blob/master/LICENSE |
+| License copy | [docs/upstream/licenses/kubai-icons-MIT.txt](docs/upstream/licenses/kubai-icons-MIT.txt) |
+
+> Note: Kubai Line icons that contain or derive from Lucide or Feather remain under the Lucide ISC /
+> Feather MIT notices shipped in `kubai-icons-vue/THIRD-PARTY-NOTICES.txt`.
+
+```text
+MIT License
+
+Copyright (c) 2026 Kubai087 and the Kubai Icons contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Dependency-only notices
 
 The following projects are installed as dependencies rather than vendored into this repository.
 Their license texts are reproduced above and stored in [docs/upstream/licenses/](docs/upstream/licenses/):
 
 - **reka-ui** 2.11.x (MIT) for the Vue primitive layer planned in #157.
-- **@lucide/vue** 1.76.x (Lucide, ISC) for the Office icon adapter planned in #156.
-- **@hugeicons/core-free-icons** 4.4.0 (Hugeicons, MIT) for the pixel-parity viewer chrome and Extend
-  components listed in [docs/design/icon-policy.md](docs/design/icon-policy.md) (#159–#164, #170, #180).
+- **@lucide/vue** 1.76.x (Lucide, ISC) — legacy dependency removed from `packages/*` and `apps/demo` in Stage 3C (#366); notice retained for historical reference.
+- **@hugeicons/core-free-icons** 4.4.0 (Hugeicons, MIT) — legacy dependency removed from `packages/*` and `apps/demo` in Stage 3C (#366); retained only for `tools/extend-reference` historical parity reference.
+- **kubai-icons-vue** 0.35.2 (Kubai Icons, MIT) for the unified Design System v2 icon library
+  (Line, Duotone, Layered; transitive core data package `kubai-icons` 0.35.2).
 - **@fontsource-variable/geist** 5.3.x (SIL OFL 1.1) or a host-provided Geist installation for the
   default sans and mono tokens planned in #156.
 

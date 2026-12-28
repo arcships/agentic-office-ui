@@ -49,25 +49,21 @@
   --office-ui-popover-min-width: 12rem;
   --office-ui-popover-max-width: 22rem;
   --office-ui-tooltip-max-width: 20rem;
-  --office-ui-overlay: color-mix(in oklab, black 32%, transparent);
+  --office-ui-overlay: color-mix(in oklab, black 28%, transparent);
   --office-ui-thumb: color-mix(in oklab, var(--office-foreground) 20%, transparent);
   --office-ui-z: 50;
   --office-ui-duration-fast: 120ms;
   --office-ui-duration: 160ms;
-  --office-ui-shadow-md:
-    0 4px 6px -1px color-mix(in oklab, black 5%, transparent),
-    0 2px 4px -2px color-mix(in oklab, black 5%, transparent);
-  --office-ui-shadow-lg:
-    0 10px 15px -3px color-mix(in oklab, black 5%, transparent),
-    0 4px 6px -4px color-mix(in oklab, black 5%, transparent);
+  --office-ui-shadow-md: var(--office-shadow-float);
+  --office-ui-shadow-lg: var(--office-shadow-pop);
   --office-ui-edge-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
   --office-ui-empty-shadow:
     0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent,
     0 0 0 0 transparent, 0 0 0 0 transparent;
   --office-ui-ring-shadow:
     0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent,
-    0 0 0 calc(var(--office-ring-width) + var(--office-border-width))
-      color-mix(in oklab, var(--office-ring) 24%, transparent),
+    0 0 0 calc(var(--office-ring-width) + var(--office-hairline))
+      var(--office-app-accent-ring),
     0 0 0 0 transparent;
 }
 
@@ -217,7 +213,7 @@
   margin: 0;
   padding-block: 0;
   padding-inline: calc(var(--office-control-padding-inline) - var(--office-border-width));
-  border: var(--office-border-width) solid transparent;
+  border: var(--office-hairline) solid transparent;
   border-radius: var(--office-radius-lg);
   appearance: none;
   font-family: inherit;
@@ -231,11 +227,11 @@
   outline: none;
   box-shadow: var(--office-ui-button-shadow);
   transition:
-    background-color var(--office-ui-duration-fast) ease,
-    border-color var(--office-ui-duration-fast) ease,
-    color var(--office-ui-duration-fast) ease,
-    box-shadow var(--office-ui-duration-fast) ease,
-    opacity var(--office-ui-duration-fast) ease;
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast),
+    opacity var(--office-transition-fast);
 }
 
 @media (min-width: 640px) {
@@ -249,7 +245,7 @@
   box-shadow:
     0 0 0 var(--office-ring-offset-width) var(--office-background),
     0 0 0 calc(var(--office-ring-offset-width) + var(--office-ring-width))
-      var(--office-ring),
+      var(--office-app-accent-ring),
     var(--office-ui-button-shadow);
 }
 
@@ -261,7 +257,7 @@
   box-shadow:
     0 0 0 var(--office-ring-offset-width) var(--office-background),
     0 0 0 calc(var(--office-ring-offset-width) + var(--office-ring-width))
-      var(--office-ring);
+      var(--office-app-accent-ring);
 }
 
 .office-button:disabled,
@@ -334,27 +330,27 @@
 
 .office-button--default {
   --office-ui-button-fg: var(--office-primary-foreground);
-  border-color: var(--office-primary);
-  background: var(--office-primary);
+  border-color: color-mix(in oklab, var(--office-primary) 86%, var(--office-app-accent));
+  background: color-mix(in oklab, var(--office-primary) 86%, var(--office-app-accent));
   color: var(--office-primary-foreground);
-  --office-ui-button-shadow:
-    0 1px 2px 0 color-mix(in oklab, var(--office-primary) 24%, transparent),
-    inset 0 1px 0 color-mix(in oklab, white 16%, transparent);
+  --office-ui-button-shadow: var(--office-shadow-card);
   --office-ui-button-active-shadow: inset 0 1px 0
-    color-mix(in oklab, black 8%, transparent);
+    color-mix(in oklab, black 10%, transparent);
 }
 .office-button--default:hover:not(:disabled),
 .office-button--default:active:not(:disabled) {
-  background: color-mix(in oklab, var(--office-primary) 90%, transparent);
+  background: color-mix(in oklab, var(--office-primary) 78%, var(--office-app-accent));
 }
 
 .office-button--secondary {
   --office-ui-button-fg: var(--office-secondary-foreground);
-  background: var(--office-secondary);
+  border-color: var(--office-border);
+  background: var(--office-field-bg);
   color: var(--office-secondary-foreground);
 }
 .office-button--secondary:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--office-secondary) 90%, transparent);
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
 }
 
 .office-button--ghost {
@@ -363,21 +359,21 @@
   color: var(--office-foreground);
 }
 .office-button--ghost:hover:not(:disabled) {
-  background: var(--office-accent);
+  background: var(--office-chrome-card-hover);
   color: var(--office-accent-foreground);
 }
 
 .office-button--outline {
   --office-ui-button-fg: var(--office-foreground);
-  border-color: var(--office-input);
-  background: var(--office-popover);
+  border-color: var(--office-border);
+  background: var(--office-panel-surface);
   background: light-dark(
     white,
     color-mix(in oklab, var(--office-input) 32%, transparent)
   );
   background-clip: padding-box;
   color: var(--office-foreground);
-  --office-ui-button-shadow: var(--office-shadow-xs);
+  --office-ui-button-shadow: var(--office-shadow-card);
   --office-ui-button-active-shadow: 0 0 0 0 transparent;
 }
 
@@ -392,11 +388,8 @@
 
 .office-button--outline:hover:not(:disabled),
 .office-button--outline:active:not(:disabled) {
-  background: color-mix(in oklab, var(--office-accent) 50%, transparent);
-  background: light-dark(
-    color-mix(in oklab, var(--office-accent) 50%, transparent),
-    color-mix(in oklab, var(--office-input) 64%, transparent)
-  );
+  border-color: var(--office-border-strong);
+  background: var(--office-chrome-card-hover);
   color: var(--office-accent-foreground);
 }
 
@@ -514,7 +507,7 @@
   min-inline-size: var(--office-ui-height-xs);
   height: calc(var(--office-ui-height-xs) - var(--office-ui-space-1-5));
   padding-inline: var(--office-ui-space-1);
-  border: var(--office-border-width) solid transparent;
+  border: var(--office-hairline) solid transparent;
   border-radius: var(--office-radius-sm);
   font-family: inherit;
   font-size: var(--office-text-xs);
@@ -523,8 +516,8 @@
   white-space: nowrap;
   outline: none;
   transition:
-    background-color var(--office-ui-duration-fast) ease,
-    color var(--office-ui-duration-fast) ease;
+    background-color var(--office-transition-fast),
+    color var(--office-transition-fast);
 }
 
 .office-badge svg {
@@ -584,7 +577,7 @@
   display: inline-flex;
   inline-size: 100%;
   min-inline-size: 0;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
   /* The reference field sits on `bg-popover`, whose light value is
    * `var(--color-white)` (#fff). Keep the painted light colour identical to
@@ -602,7 +595,9 @@
   font-size: var(--office-text-base);
   line-height: var(--office-leading-base);
   box-shadow: var(--office-shadow-xs);
-  transition: box-shadow var(--office-ui-duration-fast) ease;
+  transition:
+    border-color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
 }
 
 @media (min-width: 640px) {
@@ -646,7 +641,7 @@
 }
 
 .office-input-control:hover:not(:has(.office-input:disabled)) {
-  border-color: color-mix(in oklab, var(--office-foreground) 20%, var(--office-input));
+  border-color: var(--office-border-strong);
 }
 
 .office-input-control:has(.office-input:focus-visible)::before {
@@ -654,7 +649,7 @@
 }
 
 .office-input-control:has(.office-input:focus-visible) {
-  border-color: var(--office-ring);
+  border-color: var(--office-app-accent);
   box-shadow: var(--office-ui-ring-shadow);
 }
 
@@ -713,9 +708,9 @@
   min-block-size: calc(var(--office-ui-input-height) * 2.5);
   margin: 0;
   padding: var(--office-ui-space-2) var(--office-ui-space-3);
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-popover);
+  background: var(--office-panel-surface);
   color: var(--office-foreground);
   cursor: text;
   font-family: inherit;
@@ -726,8 +721,8 @@
   outline: none;
   resize: vertical;
   transition:
-    border-color var(--office-ui-duration-fast) ease,
-    box-shadow var(--office-ui-duration-fast) ease;
+    border-color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
 }
 
 .office-textarea::placeholder {
@@ -735,13 +730,13 @@
 }
 
 .office-textarea:hover:not(:disabled) {
-  border-color: color-mix(in oklab, var(--office-foreground) 20%, var(--office-input));
+  border-color: var(--office-border-strong);
 }
 
 .office-textarea:focus-visible {
-  border-color: var(--office-ring);
-  box-shadow: 0 0 0 calc(var(--office-ring-width) + var(--office-border-width))
-    color-mix(in oklab, var(--office-ring) 24%, transparent);
+  border-color: var(--office-app-accent);
+  box-shadow: 0 0 0 calc(var(--office-ring-width) + var(--office-hairline))
+    var(--office-app-accent-ring);
 }
 
 .office-textarea:disabled {
@@ -784,12 +779,12 @@
   margin: 0;
   padding-block: 0;
   padding-inline: calc(var(--office-control-padding-inline) - var(--office-border-width));
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
   appearance: none;
-  background: var(--office-background);
+  background: var(--office-panel-surface);
   background: light-dark(
-    var(--office-background),
+    var(--office-panel-surface),
     color-mix(in oklab, var(--office-input) 32%, transparent)
   );
   background-clip: padding-box;
@@ -798,12 +793,12 @@
   font-size: var(--office-text-base);
   line-height: var(--office-leading-base);
   text-align: start;
-  box-shadow: var(--office-shadow-xs);
+  box-shadow: var(--office-shadow-card);
   outline: none;
   cursor: pointer;
   transition:
-    border-color var(--office-ui-duration-fast) ease,
-    box-shadow var(--office-ui-duration-fast) ease;
+    border-color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
 }
 
 @media (min-width: 640px) {
@@ -826,8 +821,12 @@
   box-shadow: none;
 }
 
+.office-select__trigger:hover:not(:disabled):not([data-disabled]) {
+  border-color: var(--office-border-strong);
+}
+
 .office-select__trigger:focus-visible {
-  border-color: var(--office-ring);
+  border-color: var(--office-app-accent);
   box-shadow: var(--office-ui-ring-shadow);
 }
 
@@ -918,11 +917,11 @@
   z-index: var(--office-ui-z);
   max-block-size: var(--office-ui-menu-max-height);
   overflow: hidden;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-popover);
+  background: var(--office-panel-surface);
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-shadow-sm);
+  box-shadow: var(--office-shadow-float);
   outline: none;
 }
 
@@ -1209,11 +1208,11 @@
   z-index: var(--office-ui-z);
   display: flex;
   flex-direction: column;
-  border: var(--office-border-width) solid var(--office-border);
-  background: var(--office-popover);
+  border: var(--office-hairline) solid var(--office-border);
+  background: var(--office-panel-surface);
   background-clip: padding-box;
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-ui-shadow-lg);
+  box-shadow: var(--office-shadow-pop);
   outline: none;
 }
 
@@ -1392,11 +1391,11 @@
 .office-popover__content,
 .office-tooltip__content {
   z-index: var(--office-ui-z);
-  border: var(--office-border-width) solid var(--office-border);
-  background: var(--office-popover);
+  border: var(--office-hairline) solid var(--office-border);
+  background: var(--office-panel-surface);
   background-clip: padding-box;
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-shadow-sm);
+  box-shadow: var(--office-shadow-float);
   outline: none;
 }
 
@@ -1483,7 +1482,7 @@
   gap: var(--office-ui-space-1);
   padding: var(--office-ui-space-1);
   border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
+  background: var(--office-field-bg);
   color: var(--office-muted-foreground);
 }
 
@@ -1608,7 +1607,7 @@
   gap: var(--office-control-gap);
   height: var(--office-ui-height-default);
   padding-inline: var(--office-control-padding-inline);
-  border: var(--office-border-width) solid transparent;
+  border: var(--office-hairline) solid transparent;
   border-radius: var(--office-radius-lg);
   background: transparent;
   color: var(--office-ui-toggle-fg);
@@ -1620,23 +1619,25 @@
   cursor: pointer;
   user-select: none;
   transition:
-    background-color var(--office-ui-duration-fast) ease,
-    color var(--office-ui-duration-fast) ease,
-    box-shadow var(--office-ui-duration-fast) ease;
+    background-color var(--office-transition-fast),
+    color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
 }
 
 .office-toggle:hover:not(:disabled) {
-  background: var(--office-accent);
+  background: var(--office-chrome-card-hover);
   color: var(--office-accent-foreground);
 }
 
 .office-toggle[data-state="on"] {
-  background: color-mix(in oklab, var(--office-input) 64%, transparent);
-  color: var(--office-accent-foreground);
+  border-color: var(--office-app-accent-ring);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
 }
 
 .office-toggle[data-state="on"]:hover:not(:disabled) {
-  background: color-mix(in oklab, var(--office-input) 80%, transparent);
+  background: color-mix(in oklab, var(--office-app-accent-soft) 80%, var(--office-app-accent) 12%);
 }
 
 .office-toggle:disabled,
@@ -1652,9 +1653,9 @@
 }
 
 .office-toggle--outline {
-  border-color: var(--office-input);
-  background: var(--office-popover);
-  box-shadow: var(--office-shadow-xs);
+  border-color: var(--office-border);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
 }
 
 .office-toggle--xs {
@@ -1691,11 +1692,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-2xl);
-  background: var(--office-card);
+  background: var(--office-chrome-card);
   color: var(--office-card-foreground);
-  box-shadow: var(--office-shadow-xs);
+  box-shadow: var(--office-shadow-card);
 }
 
 .office-card__header {
@@ -1868,11 +1869,11 @@
   align-items: flex-start;
   gap: var(--office-ui-space-3);
   padding: var(--office-ui-space-3) var(--office-ui-space-4);
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-popover);
+  background: var(--office-panel-surface);
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-shadow-sm);
+  box-shadow: var(--office-shadow-float);
   font-size: var(--office-text-sm);
   line-height: var(--office-leading-sm);
   pointer-events: auto;

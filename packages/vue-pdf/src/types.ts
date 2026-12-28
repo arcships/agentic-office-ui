@@ -7,7 +7,7 @@ export type PdfZoomLevel = number | "fit-width" | "fit-page"
 
 export type PdfEditorMode = "view" | "annotate" | "sign" | "forms" | "redact"
 
-export type PdfEditorLeftPanel = "thumbnails" | "outline" | "attachments" | "pages"
+export type PdfEditorLeftPanel = "thumbnails" | "outline" | "annotations" | "attachments" | "pages"
 
 export type PdfEditorRightPanel =
   | "properties"

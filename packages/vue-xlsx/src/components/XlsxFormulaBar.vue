@@ -1,7 +1,10 @@
 <template>
   <div
     class="xlsx-formula-bar"
-    :class="{ 'xlsx-formula-bar--editor': isEditorChrome }"
+    :class="{
+      'xlsx-formula-bar--editor': isEditorChrome,
+      'xlsx-formula-bar--expanded': formulaExpanded,
+    }"
     :style="barStyle"
     :data-formula-reference-count="formulaReferenceRanges.length || undefined"
     :data-formula-reference-ranges="formulaReferenceRangeList || undefined"
@@ -13,11 +16,10 @@
         class="xlsx-formula-bar__name-box"
         :class="{ 'office-ui': isEditorChrome }"
         data-testid="xlsx-name-box"
-        :value="isEditorChrome ? nameBoxValue : nameBoxFocused ? nameBoxDraft : nameBoxValue"
-        :readonly="isEditorChrome ? true : undefined"
-        :aria-expanded="isEditorChrome ? undefined : showNameBoxList ? 'true' : 'false'"
-        :aria-autocomplete="isEditorChrome ? undefined : 'list'"
-        :role="isEditorChrome ? undefined : 'combobox'"
+        :value="nameBoxFocused ? nameBoxDraft : nameBoxValue"
+        :aria-expanded="showNameBoxList ? 'true' : 'false'"
+        aria-autocomplete="list"
+        role="combobox"
         :aria-label="m.xlsx.formulaBar.goToName"
         :title="m.xlsx.formulaBar.goToName"
         @blur="onNameBoxBlur"
@@ -74,7 +76,30 @@
           :style="segment.color ? { color: segment.color, textDecoration: segment.active ? 'underline' : undefined } : undefined"
         >{{ segment.text }}</span></span>
       </div>
+      <textarea
+        v-if="formulaExpanded"
+        ref="formulaInputRef"
+        class="xlsx-formula-bar__formula-input xlsx-formula-bar__formula-textarea"
+        :class="{ 'office-ui': isEditorChrome }"
+        data-testid="xlsx-formula-input"
+        :disabled="!hasFormulaTarget || isReadOnly"
+        :value="formulaDraft"
+        :placeholder="m.xlsx.formulaBar.placeholder"
+        :style="formulaInputStyle"
+        rows="3"
+        @blur="onFormulaBlur"
+        @focus="onFormulaFocus"
+        @input="onFormulaInput"
+        @keydown="onFormulaKeydown"
+        @keyup="syncFormulaCaret"
+        @click="syncFormulaCaret"
+        @select="syncFormulaCaret"
+        @scroll="syncFormulaScroll"
+        @compositionstart="onFormulaCompositionStart"
+        @compositionend="onFormulaCompositionEnd"
+      />
       <input
+        v-else
         ref="formulaInputRef"
         class="xlsx-formula-bar__formula-input"
         :class="{ 'office-ui': isEditorChrome }"
@@ -95,6 +120,17 @@
         @compositionend="onFormulaCompositionEnd"
       />
     </div>
+    <button
+      type="button"
+      class="office-ui xlsx-formula-bar__expand-btn"
+      data-testid="xlsx-formula-expand"
+      :aria-expanded="formulaExpanded ? 'true' : 'false'"
+      :aria-label="formulaExpanded ? m.xlsx.formulaBar.collapse : m.xlsx.formulaBar.expand"
+      :title="formulaExpanded ? m.xlsx.formulaBar.collapse : m.xlsx.formulaBar.expand"
+      @click="formulaExpanded = !formulaExpanded"
+    >
+      <OfficeIcon :name="formulaExpanded ? 'chevron-up' : 'chevron-down'" :size="14" />
+    </button>
     </div>
   </div>
 </template>
@@ -102,6 +138,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch, type CSSProperties } from "vue";
 import type { XlsxDefinedName, XlsxViewerController } from "@arcships/xlsx-core";
+import { OfficeIcon } from "@arcships/vue-ui";
 import { useXlsxMessages } from "../i18n";
 import {
   collectFormulaReferences,
@@ -142,7 +179,8 @@ const props = withDefaults(defineProps<{
 
 const isEditorChrome = computed(() => props.variant === "editor");
 
-const formulaInputRef = ref<HTMLInputElement | null>(null);
+const formulaInputRef = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
+const formulaExpanded = ref(false);
 const m = useXlsxMessages();
 const formulaDraft = ref("");
 const formulaInitialValue = ref("");
@@ -209,7 +247,7 @@ const nameBoxMatches = computed(() => {
     entry.name.toLowerCase().includes(query)
   );
 });
-const showNameBoxList = computed(() => !isEditorChrome.value && nameBoxFocused.value && nameBoxMatches.value.length > 0);
+const showNameBoxList = computed(() => nameBoxFocused.value && nameBoxMatches.value.length > 0);
 
 watch(nameBoxValue, (value) => {
   if (!nameBoxFocused.value) {
@@ -252,7 +290,7 @@ async function onNameBoxKeydown(event: KeyboardEvent) {
     (event.target as HTMLInputElement).blur();
     return;
   }
-  if (event.key === "Enter") {
+  if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     const active = nameBoxMatches.value[nameBoxActiveIndex.value];
     if (active) {
@@ -319,24 +357,23 @@ async function commitNameBoxText(text: string) {
 
 const barStyle = computed<CSSProperties>(() => {
   if (isEditorChrome.value) {
-    // Upstream `EditorToolbar` formula row: `border-t bg-background px-2 py-1`
-    // around one 32px group. The row itself is 41px once the top rule is added.
     return {
-      backgroundColor: "var(--office-background)",
-      borderTop: "1px solid var(--office-border)",
-      display: "block",
+      backgroundColor: "var(--office-panel-surface, var(--office-background))",
+      borderBottom: "var(--office-hairline) solid var(--office-border)",
+      display: "flex",
+      alignItems: "center",
       flexShrink: "0",
-      padding: "4px 8px",
+      padding: "0 10px",
     };
   }
   return {
     alignItems: "center",
-    backgroundColor: props.isDark ? "#27272a" : "#f8f9fa",
-    borderBottom: `1px solid ${props.isDark ? "#3f3f46" : "#e4e4e7"}`,
+    backgroundColor: "var(--office-panel-surface, var(--office-background))",
+    borderBottom: "var(--office-hairline) solid var(--office-border)",
     display: "flex",
     flexShrink: "0",
-    gap: "1px",
-    padding: "4px 8px",
+    gap: "6px",
+    padding: "0 10px",
   };
 });
 
@@ -377,14 +414,13 @@ const referenceLayerStyle = computed<CSSProperties>(() => ({
   boxSizing: "border-box",
   color: props.isDark ? "#e4e4e7" : "#18181b",
   display: "flex",
-  fontFamily: isEditorChrome.value ? "inherit" : '"SF Mono", "Menlo", "Monaco", monospace',
-  fontSize: isEditorChrome.value ? "var(--office-text-sm)" : "12px",
-  height: isEditorChrome.value ? "var(--xlsx-formula-editor-field-block-size)" : "28px",
+  fontFamily: "var(--office-font-mono)",
+  fontSize: "var(--office-text-xs)",
+  height: isEditorChrome.value ? "var(--xlsx-formula-editor-field-block-size)" : "26px",
   inset: "0",
-  lineHeight: isEditorChrome.value ? "1.875rem" : undefined,
-  marginInlineStart: isEditorChrome.value ? "var(--office-border-width)" : undefined,
+  lineHeight: isEditorChrome.value ? "var(--xlsx-formula-editor-field-block-size)" : undefined,
   overflow: "hidden",
-  padding: isEditorChrome.value ? "0 11px" : "0 8px",
+  padding: isEditorChrome.value ? "0 6px" : "0 8px",
   pointerEvents: "none",
   position: "absolute",
   whiteSpace: "pre",
@@ -401,7 +437,7 @@ const formulaInputStyle = computed<CSSProperties>(() => ({
     ? { caretColor: props.isDark ? "#e4e4e7" : "#18181b", color: "transparent" }
     : {}),
 }));
-function readFormulaCaret(input: HTMLInputElement | null = formulaInputRef.value): number {
+function readFormulaCaret(input: HTMLInputElement | HTMLTextAreaElement | null = formulaInputRef.value): number {
   const value = input?.selectionStart;
   if (typeof value === "number" && Number.isFinite(value)) {
     return Math.max(0, Math.min(value, formulaDraft.value.length));
@@ -410,12 +446,12 @@ function readFormulaCaret(input: HTMLInputElement | null = formulaInputRef.value
 }
 
 function syncFormulaScroll(event?: Event) {
-  const input = (event?.target as HTMLInputElement | null) ?? formulaInputRef.value;
+  const input = (event?.target as HTMLInputElement | HTMLTextAreaElement | null) ?? formulaInputRef.value;
   formulaScrollLeft.value = input?.scrollLeft ?? 0;
 }
 
 function syncFormulaCaret(event?: Event) {
-  const input = (event?.target as HTMLInputElement | null) ?? formulaInputRef.value;
+  const input = (event?.target as HTMLInputElement | HTMLTextAreaElement | null) ?? formulaInputRef.value;
   formulaCaret.value = readFormulaCaret(input);
   syncFormulaScroll();
   if (focusedField.value === "formula") {
@@ -456,7 +492,7 @@ function onFormulaBlur() {
 }
 
 function onFormulaInput(event: Event) {
-  const target = event.target as HTMLInputElement;
+  const target = event.target as HTMLInputElement | HTMLTextAreaElement;
   formulaDraft.value = target.value;
   formulaCaret.value = readFormulaCaret(target);
   formulaScrollLeft.value = target.scrollLeft ?? 0;
@@ -493,15 +529,13 @@ function onFormulaKeydown(event: KeyboardEvent) {
     return;
   }
 
-  if (event.key === "Enter") {
+  if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
     formulaReferenceEditing.end(FORMULA_REFERENCE_OWNER_FORMULA_BAR);
     commitFormula();
     focusedField.value = null;
     formulaInputRef.value?.blur();
   } else if (event.key === "Escape") {
-    // The reference editor leaves the formula draft untouched on Escape.
-    if (isEditorChrome.value) return;
     event.preventDefault();
     cancelFormulaEdit();
   }
@@ -541,75 +575,96 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /*
- * Editor formula row (upstream `EditorToolbar`): a `border-t bg-background
- * px-2 py-1` row around one 32px bordered group. The name box, the `fx` glyph
- * and the input sit inside that group and are separated by 1px dividers
- * instead of carrying borders of their own, which is the difference from the
- * `/xlsx-viewer` composition below.
+ * Sleek 32px flush formula bar (GenOffice × Kubai v2).
+ * Name box pill + hairline divider + green italic `fx` + clean flex input +
+ * compact expand chevron.
  */
 .xlsx-formula-bar__group { display: contents; }
 
-.xlsx-formula-bar--editor {
-  --xlsx-formula-editor-field-block-size: calc(2rem - 2 * var(--office-border-width));
+.xlsx-formula-bar {
   box-sizing: border-box;
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-block-size: 32px;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: visible;
+}
+
+.xlsx-formula-bar--editor {
+  --xlsx-formula-editor-field-block-size: 30px;
+  box-sizing: border-box;
+  min-block-size: 32px;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__group {
   display: flex;
-  align-items: stretch;
+  align-items: center;
+  gap: 6px;
   box-sizing: border-box;
   inline-size: 100%;
-  block-size: 2rem;
-  border: var(--office-border-width) solid light-dark(var(--office-input), #2f2f2f);
-  border-block-end-color: light-dark(var(--office-input), #222222);
-  border-radius: var(--office-radius-lg);
-  background: light-dark(var(--office-background), #101010);
-  overflow: hidden;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 31px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box-wrap {
   flex: none;
-  align-self: stretch;
+  display: flex;
+  align-items: center;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
   border: 0;
-  border-radius: 0;
+  border-radius: var(--office-radius-sm);
   opacity: 1;
-  block-size: var(--xlsx-formula-editor-field-block-size);
+  block-size: 22px;
   box-sizing: border-box;
-  inline-size: calc(5.75rem - var(--office-border-width));
-  padding: 0 11px;
-  background: transparent;
-  font-family: inherit;
-  font-size: var(--office-text-sm);
-  line-height: 1.875rem;
+  inline-size: 64px;
+  min-inline-size: 64px;
+  padding: 0 6px;
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-2xs);
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__name-box:focus {
   outline: none;
-  box-shadow: inset 0 0 0 var(--office-ring-width)
-    color-mix(in oklab, var(--office-ring) 50%, transparent);
+  box-shadow: var(--office-shadow-xs);
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__fx {
-  align-self: stretch;
-  block-size: auto;
-  /* The group's border is 1px; the upstream `GroupText` spans the full 32px
-   * group height, so the box eats one pixel of border on each side. */
-  margin-block: calc(-1 * var(--office-border-width));
-  inline-size: 2.25rem;
-  border-inline: var(--office-border-width) solid var(--office-border);
-  background: light-dark(var(--office-muted), #171717);
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-sm);
-  font-weight: 600;
-  line-height: var(--office-leading-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  block-size: 18px;
+  inline-size: 28px;
+  border: 0;
+  border-inline-start: var(--office-hairline) solid var(--office-border);
+  padding-inline-start: 4px;
+  background: transparent;
+  color: var(--office-app-accent);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__field {
   align-self: stretch;
+  flex: 1 1 0%;
   overflow: hidden;
+  min-inline-size: 0;
   min-block-size: 0;
 }
 
@@ -617,51 +672,49 @@ onBeforeUnmount(() => {
   border: 0;
   border-radius: 0;
   block-size: var(--xlsx-formula-editor-field-block-size);
-  margin-inline-start: var(--office-border-width);
   box-sizing: border-box;
-  padding: 0 11px;
+  padding: 0 6px;
   background: transparent;
-  font-family: inherit;
-  font-size: var(--office-text-sm);
-  line-height: 1.875rem;
+  color: var(--office-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+  line-height: var(--xlsx-formula-editor-field-block-size);
 }
 
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:focus {
   border-color: transparent;
 }
 
-/* The reference disables the field but keeps it at full opacity; the viewer
- * rule below dims disabled inputs to 0.5, so override it for editor chrome. */
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input:disabled {
   opacity: 1;
 }
 
-/* Upstream Input `placeholder:text-muted-foreground`: 72% of the muted token. */
 .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input::placeholder {
   color: color-mix(in oklab, var(--office-muted-foreground) 72%, transparent);
   opacity: 1;
 }
 
 .xlsx-formula-bar__name-box {
-  background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.2);
-  border-right-color: rgba(128, 128, 128, 0.3);
-  border-radius: 4px;
-  color: inherit;
-  font-family: "SF Mono", "Menlo", "Monaco", monospace;
-  font-size: 12px;
-  height: 28px;
+  background: var(--office-field-bg);
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-2xs);
+  font-weight: 600;
+  height: 22px;
   outline: none;
-  padding: 0 8px;
-  width: 90px;
+  padding: 0 6px;
+  text-align: center;
+  width: 64px;
   flex-shrink: 0;
 }
 .xlsx-formula-bar__name-box-wrap { flex-shrink: 0; position: relative; }
 .xlsx-formula-bar__name-box-list {
-  background: #ffffff;
-  border: 1px solid #d4d4d8;
-  border-radius: 4px;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  background: var(--office-popover);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  box-shadow: var(--office-shadow-pop);
   display: flex;
   flex-direction: column;
   left: 0;
@@ -676,11 +729,11 @@ onBeforeUnmount(() => {
   align-items: baseline;
   background: transparent;
   border: 0;
-  color: #18181b;
+  color: var(--office-popover-foreground);
   cursor: pointer;
   display: flex;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   gap: 8px;
   justify-content: space-between;
   padding: 4px 8px;
@@ -688,43 +741,113 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .xlsx-formula-bar__name-box-option:hover,
-.xlsx-formula-bar__name-box-option--active { background: #dbeafe; }
-.xlsx-formula-bar__name-box-option-scope { color: var(--office-muted-foreground); font-size: 11px; }
+.xlsx-formula-bar__name-box-option--active { background: var(--office-app-accent-soft, var(--office-accent)); color: var(--office-app-accent, var(--office-foreground)); }
+.xlsx-formula-bar__name-box-option-scope { color: var(--office-muted-foreground); font-size: var(--office-text-micro, var(--office-text-xs)); }
 
 .xlsx-formula-bar__fx {
   align-items: center;
-  color: var(--office-muted-foreground);
+  color: var(--office-app-accent, var(--office-muted-foreground));
   display: flex;
   flex-shrink: 0;
-  font-family: "SF Mono", "Menlo", "Monaco", monospace;
-  font-size: 11px;
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-2xs, var(--office-text-xs));
   font-style: italic;
   font-weight: 600;
-  height: 28px;
+  height: 26px;
   justify-content: center;
-  width: 28px;
+  width: 26px;
 }
 
 .xlsx-formula-bar__formula-input {
   background: transparent;
-  border: 1px solid rgba(128, 128, 128, 0.15);
-  border-radius: 4px;
-  color: inherit;
+  border: 0;
+  border-radius: 0;
+  color: var(--office-foreground);
   flex: 1;
-  font-family: "SF Mono", "Menlo", "Monaco", monospace;
-  font-size: 12px;
-  height: 28px;
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
+  height: 26px;
   outline: none;
-  padding: 0 8px;
+  padding: 0 6px;
   min-width: 0;
   width: 100%;
 }
 
+.xlsx-formula-bar__expand-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 22px;
+  margin-inline-end: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  color: var(--office-icon-ink);
+  cursor: pointer;
+  align-self: center;
+}
+
+.xlsx-formula-bar__expand-btn:hover {
+  background: var(--office-chrome-card-hover, var(--office-accent));
+  color: var(--office-foreground);
+}
+
+.xlsx-formula-bar__expand-btn:focus-visible {
+  outline: var(--office-ring-width) solid var(--office-app-accent, var(--office-ring));
+  outline-offset: -1px;
+}
+
+.xlsx-formula-bar__formula-textarea {
+  resize: vertical;
+  min-block-size: 4.5rem;
+  block-size: auto;
+  padding-block: 6px;
+  line-height: var(--office-leading-sm);
+}
+
+.xlsx-formula-bar--expanded.xlsx-formula-bar--editor .xlsx-formula-bar__group {
+  block-size: auto;
+  min-block-size: 31px;
+  align-items: flex-start;
+  padding-block: 4px;
+}
+
+.xlsx-formula-bar--expanded.xlsx-formula-bar--editor .xlsx-formula-bar__formula-textarea {
+  block-size: auto;
+  min-block-size: 4.5rem;
+  line-height: var(--office-leading-sm);
+}
+
+.xlsx-formula-bar--expanded.xlsx-formula-bar--editor .xlsx-formula-bar__fx {
+  align-self: flex-start;
+  margin-block-start: 2px;
+}
+
 .xlsx-formula-bar__field {
   display: flex;
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
+  min-inline-size: 0;
   position: relative;
+}
+
+@container xlsx-viewer (max-width: 480px) {
+  .xlsx-formula-bar__name-box,
+  .xlsx-formula-bar--editor .xlsx-formula-bar__name-box {
+    inline-size: 62px;
+    padding: 0 6px;
+  }
+
+  .xlsx-formula-bar--editor .xlsx-formula-bar__fx {
+    inline-size: 28px;
+  }
+
+  .xlsx-formula-bar--editor .xlsx-formula-bar__formula-input {
+    padding: 0 6px;
+  }
 }
 
 .xlsx-formula-bar__reference-layer {
@@ -740,7 +863,7 @@ onBeforeUnmount(() => {
 }
 
 .xlsx-formula-bar__formula-input:focus {
-  border-color: rgba(59, 130, 246, 0.5);
+  border-color: var(--office-app-accent, var(--office-ring));
 }
 
 .xlsx-formula-bar__formula-input:disabled {

@@ -542,8 +542,10 @@ test("XlsxRibbon drives border presets, the border colour and merge & center", a
   const { calls, controller } = fakeRibbonController();
   const mounted = await mount(XlsxRibbon, { controller });
   try {
+    findByTestId(mounted.root, "xlsx-ribbon-border-popover-toggle").props.onClick();
+    await vue.nextTick();
     const presets = findByTestId(mounted.root, "xlsx-ribbon-border-preset");
-    assert.ok(presets, "the ribbon renders the border preset dropdown");
+    assert.ok(presets, "the ribbon border popover renders the border preset dropdown");
     presets.props.onChange({ target: { value: "outside" } });
     assert.deepEqual(calls.at(-1), [
       "setSelectionBorders",
@@ -551,7 +553,7 @@ test("XlsxRibbon drives border presets, the border colour and merge & center", a
     ]);
 
     const colour = findByTestId(mounted.root, "xlsx-ribbon-border-color");
-    assert.ok(colour, "the ribbon renders the border colour picker");
+    assert.ok(colour, "the ribbon border popover renders the border colour picker");
     setModel(colour, "#00ff00");
     await vue.nextTick();
     colour.props.onChange();
@@ -582,6 +584,8 @@ test("the all-borders shortcut still works on a controller without the border co
   });
   const mounted = await mount(XlsxRibbon, { controller });
   try {
+    findByTestId(mounted.root, "xlsx-ribbon-border-popover-toggle").props.onClick();
+    await vue.nextTick();
     findByTestId(mounted.root, "xlsx-ribbon-borders-all").props.onClick();
     const [name, range, style] = calls.at(-1);
     assert.equal(name, "setRangeStyle");
@@ -596,11 +600,137 @@ test("the all-borders shortcut still works on a controller without the border co
     });
 
     // Presets the old controller cannot express are skipped instead of falling
-    // back to a different border than the user picked.
+    // back to a different border than the user picked. Clicking all-borders
+    // closes the popover, so reopen it before picking another preset.
+    findByTestId(mounted.root, "xlsx-ribbon-border-popover-toggle").props.onClick();
+    await vue.nextTick();
     findByTestId(mounted.root, "xlsx-ribbon-border-preset").props.onChange({
       target: { value: "outside" },
     });
     assert.equal(calls.length, 1);
+  } finally {
+    mounted.app.unmount();
+  }
+});
+
+test("XlsxRibbon handles smart AutoSum, function editing, multi-row/col ops, Sort and Filter", async () => {
+  const values = {
+    "0,0": "Item",
+    "1,0": "Apples",
+    "2,0": "Oranges",
+    "0,1": "Q1",
+    "1,1": "10",
+    "2,1": "20",
+    "3,1": "30",
+    "0,2": "Q2",
+    "1,2": "15",
+    "2,2": "25",
+    "3,2": "35",
+  };
+  const { calls, controller } = fakeRibbonController({
+    activeCell: { row: 4, col: 1 },
+    selection: { start: { row: 4, col: 1 }, end: { row: 4, col: 1 } },
+    getCellDisplayValue: (cell) => values[`${cell.row},${cell.col}`] ?? "",
+    getCellFormula: () => "",
+    setCellFormula: (cell, formula) => calls.push(["setCellFormula", cell, formula]),
+    setSelectedFormula: (formula) => calls.push(["setSelectedFormula", formula]),
+    selectCell: (cell) => calls.push(["selectCell", cell]),
+    insertRows: (row, count) => calls.push(["insertRows", row, count]),
+    deleteRows: (row, count) => calls.push(["deleteRows", row, count]),
+    insertColumns: (col, count) => calls.push(["insertColumns", col, count]),
+    deleteColumns: (col, count) => calls.push(["deleteColumns", col, count]),
+    sortActiveColumn: (dir) => {
+      calls.push(["sortActiveColumn", dir]);
+      return true;
+    },
+    toggleSelectionAutoFilter: () => {
+      calls.push(["toggleSelectionAutoFilter"]);
+      return true;
+    },
+  });
+  const authoringEvents = [];
+  const startEdits = [];
+  const mounted = await mount(XlsxRibbon, {
+    controller,
+    onAuthoring: (kind, opts) => authoringEvents.push([kind, opts]),
+    onStartFormulaEdit: (cell, val) => startEdits.push([cell, val]),
+  });
+  try {
+    // 1. Single empty cell below numeric range B2:B4 -> =SUM(B2:B4)
+    findByTestId(mounted.root, "xlsx-ribbon-autosum").props.onClick();
+    assert.deepEqual(calls.at(-1), ["setCellFormula", { row: 4, col: 1 }, "=SUM(B2:B4)"]);
+
+    // 2. Empty cell below text column A -> starts live edit =SUM( instead of blind =SUM(A1:A5)
+    controller.activeCell = { row: 3, col: 0 };
+    controller.selection = { start: { row: 3, col: 0 }, end: { row: 3, col: 0 } };
+    await vue.nextTick();
+    findByTestId(mounted.root, "xlsx-ribbon-autosum").props.onClick();
+    assert.deepEqual(startEdits.at(-1), [{ row: 3, col: 0 }, "=SUM("]);
+
+    // 3. Multi-cell non-empty selection B2:C4 -> writes col sums to B5:C5 and moves active cell to B5
+    controller.activeCell = { row: 1, col: 1 };
+    controller.selection = { start: { row: 1, col: 1 }, end: { row: 3, col: 2 } };
+    await vue.nextTick();
+    findByTestId(mounted.root, "xlsx-ribbon-autosum").props.onClick();
+    assert.deepEqual(calls.slice(-3), [
+      ["setCellFormula", { row: 4, col: 1 }, "=SUM(B2:B4)"],
+      ["setCellFormula", { row: 4, col: 2 }, "=SUM(C2:C4)"],
+      ["selectCell", { row: 4, col: 1 }],
+    ]);
+
+    // 4. Multi-row/col insert & delete pass count and exact bounds
+    findByTestId(mounted.root, "xlsx-ribbon-insert-row-below").props.onClick();
+    assert.deepEqual(calls.at(-1), ["insertRows", 4, 3]);
+    findByTestId(mounted.root, "xlsx-ribbon-delete-row").props.onClick();
+    assert.deepEqual(calls.at(-1), ["deleteRows", 1, 3]);
+    findByTestId(mounted.root, "xlsx-ribbon-insert-column-right").props.onClick();
+    assert.deepEqual(calls.at(-1), ["insertColumns", 3, 2]);
+
+    // 5. Chart buttons pass family and insert mode
+    findByTestId(mounted.root, "xlsx-ribbon-chart-col").props.onClick();
+    assert.deepEqual(authoringEvents.at(-1), ["chart", { chartFamily: "bar", mode: "insert" }]);
+    findByTestId(mounted.root, "xlsx-ribbon-chart-pie").props.onClick();
+    assert.deepEqual(authoringEvents.at(-1), ["chart", { chartFamily: "pie", mode: "insert" }]);
+
+    // 6. Functions -> AVERAGE on empty cell above numeric? No, on text col starts live edit
+    controller.activeCell = { row: 3, col: 0 };
+    controller.selection = { start: { row: 3, col: 0 }, end: { row: 3, col: 0 } };
+    await vue.nextTick();
+    findByTestId(mounted.root, "xlsx-ribbon-functions").props.onClick();
+    await vue.nextTick();
+    findByTestId(mounted.root, "xlsx-fx-average").props.onClick();
+    assert.deepEqual(startEdits.at(-1), [{ row: 3, col: 0 }, "=AVERAGE("]);
+
+    // 7. Sort & Filter call real controller methods and NEVER emit authoring("table")
+    findByTestId(mounted.root, "xlsx-ribbon-filter-quick").props.onClick();
+    assert.deepEqual(calls.at(-1), ["toggleSelectionAutoFilter"]);
+    assert.equal(authoringEvents.some(([k]) => k === "table"), false);
+
+    // Switch to Data tab to test Sort toggling and explicit A->Z / Z->A
+    const dataTab = mounted.root.children ? null : null;
+    void dataTab;
+    const findDataTab = (node) => {
+      if (!node) return null;
+      if (node.props?.["data-ribbon-tab"] === "data") return node;
+      if (Array.isArray(node.children)) {
+        for (const child of node.children) {
+          const hit = findDataTab(child);
+          if (hit) return hit;
+        }
+      }
+      return null;
+    };
+    findDataTab(mounted.root)?.props?.onClick();
+    await vue.nextTick();
+    findByTestId(mounted.root, "xlsx-ribbon-sort").props.onClick();
+    assert.deepEqual(calls.at(-1), ["sortActiveColumn", "ascending"]);
+    findByTestId(mounted.root, "xlsx-ribbon-sort").props.onClick();
+    assert.deepEqual(calls.at(-1), ["sortActiveColumn", "descending"]);
+    findByTestId(mounted.root, "xlsx-ribbon-sort-asc").props.onClick();
+    assert.deepEqual(calls.at(-1), ["sortActiveColumn", "ascending"]);
+    findByTestId(mounted.root, "xlsx-ribbon-sort-desc").props.onClick();
+    assert.deepEqual(calls.at(-1), ["sortActiveColumn", "descending"]);
+    assert.equal(authoringEvents.some(([k]) => k === "table"), false);
   } finally {
     mounted.app.unmount();
   }

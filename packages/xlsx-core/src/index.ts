@@ -241,6 +241,7 @@ export {
   replaceWorkbookConditionalFormatRules,
   replaceWorkbookDataValidations,
   resolvePageSetupInput,
+  setWorkbookAutoFilter,
   setWorkbookCellComment,
   setWorkbookCellHyperlink,
   setWorkbookDataValidation,

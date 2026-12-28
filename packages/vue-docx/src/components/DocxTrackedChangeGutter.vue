@@ -815,14 +815,14 @@ watch(
   z-index: 8;
 }
 .docx-gutter-card {
-  background: var(--office-card, #ffffff);
-  border: 1px solid var(--office-border);
+  background: var(--office-panel-surface);
+  border: var(--office-hairline) solid var(--office-border);
   border-left: 3px solid var(--office-muted-foreground);
-  border-radius: 8px;
+  border-radius: var(--office-radius-md);
   box-sizing: border-box;
-  color: var(--office-card-foreground, var(--office-foreground));
+  color: var(--office-foreground);
   cursor: pointer;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   left: 12px;
   line-height: 1.25;
   margin-bottom: 4px;
@@ -830,7 +830,7 @@ watch(
   padding: 6px 8px;
   position: absolute;
   width: 276px;
-  box-shadow: var(--office-shadow-sm);
+  box-shadow: var(--office-shadow-card);
 }
 .docx-gutter-card--comment,
 .docx-gutter-card--annotation {
@@ -857,13 +857,11 @@ watch(
   padding: 0;
 }
 .docx-gutter-card:focus-visible {
-  outline: 2px solid var(--office-ring);
-  outline-offset: 1px;
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .docx-gutter-card--active {
-  /* The reference display cards have no active ring; activation only scrolls
-     the card into view. */
-  box-shadow: var(--office-shadow-sm);
+  box-shadow: var(--office-shadow-card);
 }
 .docx-gutter-card--insertion {
   border-left-color: var(--office-success);
@@ -896,7 +894,7 @@ watch(
   min-width: 0;
   flex-direction: column;
   color: var(--office-muted-foreground);
-  font-size: 11px;
+  font-size: var(--office-text-2xs);
   font-weight: 500;
   line-height: 1.15;
 }
@@ -908,7 +906,7 @@ watch(
 }
 .docx-gutter-card-date {
   margin-top: 1px;
-  font-size: 10px;
+  font-size: var(--office-text-micro);
   font-weight: 400;
 }
 
@@ -919,7 +917,7 @@ watch(
   flex-direction: row;
   align-items: baseline;
   gap: 4px;
-  font-size: 10px;
+  font-size: var(--office-text-micro);
 }
 
 .docx-gutter-card--insertion .docx-gutter-card-date,
@@ -927,7 +925,7 @@ watch(
 .docx-gutter-card--format .docx-gutter-card-date,
 .docx-gutter-card--move .docx-gutter-card-date {
   margin-top: 0;
-  font-size: 9px;
+  font-size: var(--office-text-micro);
 }
 
 .docx-gutter-card--insertion .docx-gutter-card-text,
@@ -940,10 +938,10 @@ watch(
   max-width: 92px;
   flex: none;
   overflow: hidden;
-  border: 1px solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-full);
   padding: 0 6px;
-  font-size: 10px;
+  font-size: var(--office-text-micro);
   font-weight: 500;
   line-height: 1.4;
   text-overflow: ellipsis;
@@ -976,11 +974,11 @@ watch(
 .docx-gutter-card-anchor {
   flex: none;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--office-radius-sm);
   background: color-mix(in oklab, var(--office-muted) 75%, transparent);
   padding: 1px 8px;
   color: var(--office-muted-foreground);
-  font-size: 11px;
+  font-size: var(--office-text-2xs);
   font-style: italic;
   line-height: 1.3;
   text-overflow: ellipsis;
@@ -990,8 +988,8 @@ watch(
   min-height: 0;
   flex: 1 1 auto;
   overflow: hidden;
-  color: var(--office-card-foreground, var(--office-foreground));
-  font-size: 12px;
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
   line-height: 1.35;
   white-space: pre-wrap;
   word-break: break-word;
@@ -1005,15 +1003,18 @@ watch(
 }
 .docx-gutter-card-action {
   height: 18px;
-  border: 1px solid var(--office-border);
-  border-radius: 4px;
-  background: var(--office-background);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xs);
+  background: var(--office-chrome-card);
   color: var(--office-foreground);
   cursor: pointer;
   font-family: inherit;
-  font-size: 10px;
+  font-size: var(--office-text-micro);
   line-height: 16px;
   padding: 0 5px;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
 }
 .docx-gutter-card-action--accept:hover {
   background: color-mix(in oklab, var(--office-success) 12%, transparent);
@@ -1021,12 +1022,12 @@ watch(
 }
 .docx-gutter-card-action--reject:hover,
 .docx-gutter-card-action--comment:hover {
-  background: var(--office-accent);
-  border-color: var(--office-muted-foreground);
+  background: var(--office-chrome-card-hover);
+  border-color: var(--office-border-strong);
 }
 .docx-gutter-card-action:focus-visible {
-  outline: 2px solid var(--office-ring);
-  outline-offset: 1px;
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .docx-gutter-card-resolved {
   display: none;
@@ -1040,7 +1041,7 @@ watch(
   z-index: 2;
 }
 .docx-gutter-card-composer {
-  border-top: 1px dashed var(--office-border);
+  border-top: var(--office-hairline) dashed var(--office-border);
   margin-top: 6px;
   padding-top: 6px;
 }
@@ -1051,12 +1052,21 @@ watch(
 }
 .docx-gutter-card-composer-input {
   box-sizing: border-box;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   min-height: 40px;
   padding: 4px 6px;
   resize: vertical;
   width: 100%;
+}
+.docx-gutter-card-composer-input:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 
@@ -1064,9 +1074,9 @@ watch(
    counter-scaled by `annotationGutterDrawerPaneStyle`, so these sizes are
    screen px at every zoom level. */
 .docx-tracked-change-gutter--drawer {
-  background: color-mix(in srgb, var(--office-background) 97%, transparent);
-  border-left: 1px solid var(--office-border);
-  box-shadow: -4px 0 16px color-mix(in srgb, black 12%, transparent);
+  background: color-mix(in oklab, var(--office-panel-bg) 97%, transparent);
+  border-left: var(--office-hairline) solid var(--office-border);
+  box-shadow: var(--office-shadow-pop);
   overflow-x: hidden;
   overflow-y: auto;
   padding: 28px 12px 8px;
@@ -1102,12 +1112,12 @@ watch(
   opacity: 0.88;
 }
 .docx-gutter-drawer-tab:focus-visible {
-  outline: 2px solid var(--office-ring);
-  outline-offset: 1px;
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .docx-gutter-drawer-tab-count {
-  background: rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
+  background: color-mix(in oklab, var(--office-background) 22%, transparent);
+  border-radius: var(--office-radius-full);
   font-weight: 600;
   min-width: 14px;
   padding: 0 4px;

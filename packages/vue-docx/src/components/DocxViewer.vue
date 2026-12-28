@@ -8,6 +8,7 @@
     :data-state="viewerState"
     :data-file-drop-active="isDragOver ? 'true' : undefined"
     :data-office-theme="darkTheme ? 'dark' : 'light'"
+    data-office-app="docx"
     data-office-density="comfortable"
     :data-show-tracked-changes="String(effectiveShowTrackedChanges)"
     :data-show-comments="String(effectiveShowComments)"
@@ -111,22 +112,55 @@
         <div class="docx-viewer__drop-badge">{{ m.docx.dragOverlay.drop }}</div>
       </div>
 
-      <DocxThumbnailPanel
-        v-if="sidebarOpen && renderableModel"
-        :model="renderableModel"
-        :layout-options="layoutOptions"
-        :is-dark="darkTheme"
-        :current-page="currentPage"
-        :total-pages="totalPages"
-        :show-toggle="false"
-        @select-page="selectPageIndex"
-      />
+      <OfficeNavPane
+        :open="Boolean(sidebarOpen && renderableModel)"
+        :presentation="viewerNavPresentation"
+        :tabs="viewerNavTabs"
+        :active-tab="viewerNavTab"
+        :title="m.common.chrome.navigation"
+        :close-label="m.common.chrome.closeNavigation"
+        @update:active-tab="viewerNavTab = $event as 'outline' | 'pages'"
+        @close="sidebarOpen = false"
+      >
+        <div v-if="viewerNavTab === 'outline'" class="docx-viewer-outline" data-testid="docx-viewer-outline">
+          <button
+            v-for="heading in viewerHeadings"
+            :key="heading.index"
+            type="button"
+            class="docx-viewer-outline__item"
+            :style="{ paddingInlineStart: `${8 + (heading.level - 1) * 12}px` }"
+            :title="heading.text"
+            @click="onSelectViewerHeading(heading.index)"
+          >
+            <span class="docx-viewer-outline__text">{{ heading.text }}</span>
+          </button>
+          <p v-if="viewerHeadings.length === 0" class="docx-viewer-outline__empty">
+            {{ m.common.chrome.noOutline }}
+          </p>
+        </div>
+        <DocxThumbnailPanel
+          v-else-if="renderableModel"
+          :model="renderableModel"
+          :layout-options="layoutOptions"
+          :is-dark="darkTheme"
+          :current-page="currentPage"
+          :total-pages="totalPages"
+          :show-toggle="false"
+          mode="inline"
+          @select-page="selectPageIndex"
+        />
+      </OfficeNavPane>
 
       <div
+        ref="contentRef"
         class="docx-viewer__content"
         role="region"
         :aria-label="displayFileName || m.docx.thumbnail.pages"
       >
+        <DocxHorizontalRuler
+          v-if="showRuler && renderableModel"
+          :surface-el="contentRef"
+        />
         <div v-if="isLoading" class="docx-viewer-state" data-testid="docx-loading-state">
           <OfficeLoadingState
             compact
@@ -210,11 +244,35 @@
         />
       </div>
     </div>
+
+    <OfficeStatusBar
+      v-if="renderableModel"
+      class="docx-viewer-statusbar"
+      :page="currentPage"
+      :total-pages="totalPages"
+      :left-items="viewerStatusItems"
+      :view-modes="viewerStatusViewModes"
+      :active-view-mode="effectiveViewMode"
+      :zoom="zoomPercent"
+      :zoom-label="fitMode === 'width' ? m.common.chrome.fitWidth : undefined"
+      :min-zoom="50"
+      :max-zoom="200"
+      :zoom-step="10"
+      :fit-label="m.common.chrome.fitWidth"
+      :file-name="displayFileName"
+      :is-mobile="isNarrowContainer"
+      :show-nav-toggle="true"
+      :show-inspector-toggle="false"
+      @update:active-view-mode="setViewMode($event as DocxViewMode)"
+      @update:zoom="applyToolbarZoom"
+      @fit="setFitMode(fitMode === 'width' ? 'none' : 'width')"
+      @toggle-nav="sidebarOpen = !sidebarOpen"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, shallowRef, watch } from "vue"
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import type { DocModel, DocxImportResult, DocxRevisionDisplay, DocxRuntime, DocxRuntimeLoader, LayoutOptions } from "@arcships/docx-core"
 import {
   collectCommentsFromModel,
@@ -238,12 +296,20 @@ import {
   OfficeErrorState,
   OfficeLiveStatus,
   OfficeLoadingState,
+  OfficeNavPane,
+  OfficeStatusBar,
   useFileDrop,
   useViewerKeys,
 } from "@arcships/vue-ui"
-import type { ViewerKeyCommand } from "@arcships/vue-ui"
+import type {
+  OfficeNavPresentation,
+  OfficeNavTab,
+  OfficeStatusViewMode,
+  ViewerKeyCommand,
+} from "@arcships/vue-ui"
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction"
 import DocxDocumentSurface from "./DocxDocumentSurface.vue"
+import DocxHorizontalRuler from "./DocxHorizontalRuler.vue"
 import {
   normalizeDocxFitMode,
   normalizeDocxViewMode,
@@ -266,6 +332,8 @@ const props = withDefaults(
     runtime?: DocxRuntime
     fileName?: string
     showToolbar?: boolean
+    /** Show the dynamic horizontal ruler above the paper canvas (desktop/tablet). */
+    showRuler?: boolean
     showUpload?: boolean
     showDownload?: boolean
     /**
@@ -322,6 +390,7 @@ const props = withDefaults(
     emptyState: undefined,
     fileName: "document.docx",
     showToolbar: true,
+    showRuler: true,
     showUpload: true,
     showDownload: true,
     defaultThumbnailsOpen: false,
@@ -377,11 +446,74 @@ const internalFile = ref<ArrayBuffer | undefined>()
 const internalFileName = ref("")
 const uploadInputRef = ref<HTMLInputElement>()
 const viewerRef = ref<HTMLElement>()
+const contentRef = ref<HTMLElement | null>(null)
 const toolbarRef = ref<InstanceType<typeof DocxViewerToolbar>>()
 const documentSurfaceRef = ref<InstanceType<typeof DocxDocumentSurface>>()
 const currentPage = ref(1)
 const totalPages = ref(0)
 const sidebarOpen = ref(props.defaultThumbnailsOpen)
+const viewerNavTab = ref<"outline" | "pages">("pages")
+const viewerContainerWidth = ref(0)
+const viewerNavPresentation = computed<OfficeNavPresentation>(() =>
+  viewerContainerWidth.value > 0 && viewerContainerWidth.value < 960 ? "overlay" : "docked",
+)
+const viewerNavTabs = computed<OfficeNavTab[]>(() => [
+  { id: "outline", label: m.value.common.chrome.navOutline, icon: "list-tree" },
+  { id: "pages", label: m.value.common.chrome.navPages, icon: "gallery-thumbnails" },
+])
+const viewerHeadings = computed(() => {
+  const model = renderableModel.value
+  if (!model) return []
+  const out: Array<{ index: number; level: number; text: string }> = []
+  model.nodes.forEach((node, index) => {
+    if (node.type !== "paragraph") return
+    const match = /^Heading([1-9])$/.exec(node.style?.styleId ?? "")
+    const level = node.style?.headingLevel ?? (match ? Number(match[1]) : undefined)
+    if (!level) return
+    const text = node.children
+      .map((child) => (child.type === "text" ? child.text : ""))
+      .join("")
+      .trim()
+    if (text) out.push({ index, level, text })
+  })
+  return out
+})
+function onSelectViewerHeading(nodeIndex: number): void {
+  const model = renderableModel.value
+  if (!model) return
+  const approxPage = Math.min(
+    Math.max(0, totalPages.value - 1),
+    Math.floor((nodeIndex / Math.max(1, model.nodes.length)) * Math.max(1, totalPages.value)),
+  )
+  selectPageIndex(approxPage)
+}
+const viewerWordCount = computed(() => {
+  const model = renderableModel.value
+  if (!model) return 0
+  let count = 0
+  for (const node of model.nodes) {
+    if (node.type !== "paragraph") continue
+    const text = node.children
+      .map((child) => (child.type === "text" ? child.text : ""))
+      .join("")
+      .trim()
+    if (text) count += text.replace(/\s+/g, "").length
+  }
+  return count
+})
+const viewerStatusItems = computed<string[]>(() => {
+  const model = renderableModel.value
+  if (!model) return []
+  return [
+    `${viewerWordCount.value} ${m.value.docx.refine.wordsUnit}`,
+    `${model.nodes.length} ${m.value.docx.refine.blocksUnit}`,
+  ]
+})
+const viewerStatusViewModes = computed<OfficeStatusViewMode[]>(() => [
+  { id: "continuous", label: m.value.docx.toolbar.viewModeContinuous, icon: "file-text" },
+  { id: "single", label: m.value.docx.toolbar.viewModeSingle, icon: "square" },
+  { id: "spread", label: m.value.docx.toolbar.viewModeSpread, icon: "columns-2" },
+])
 const zoomPercent = ref(normalizeZoom(props.defaultZoom))
 const darkTheme = ref(props.isDark)
 const dropError = ref("")
@@ -770,6 +902,7 @@ function setViewMode(mode: DocxViewMode): void {
 }
 
 function setFitMode(mode: DocxFitMode | "none"): void {
+  userOverrodeFitMode.value = true
   const next = mode === "width" || mode === "page" ? mode : "none"
   if (next === fitMode.value) return
   if (props.fitMode == null) internalFitMode.value = next
@@ -778,15 +911,17 @@ function setFitMode(mode: DocxFitMode | "none"): void {
 
 /** Toolbar zoom is the new truth: leaving fit mode applies the chosen factor. */
 function applyToolbarZoom(value: number): void {
+  userOverrodeFitMode.value = true
   if (fitMode.value !== "none") setFitMode("none")
   spreadAutoFit.value = false
-  zoomPercent.value = value
+  zoomPercent.value = Math.min(200, Math.max(50, Math.round(value)))
 }
 
 function onSurfaceZoom(zoom: number): void {
+  userOverrodeFitMode.value = true
   if (fitMode.value !== "none") setFitMode("none")
   spreadAutoFit.value = false
-  zoomPercent.value = Math.round(zoom * 100)
+  zoomPercent.value = Math.min(200, Math.max(50, Math.round(zoom * 100)))
 }
 
 function selectPage(page: number): void {
@@ -898,7 +1033,39 @@ function normalizeZoom(value: number): number {
   100)
 }
 
+const isNarrowContainer = ref(false)
+const userOverrodeFitMode = ref(false)
+let narrowObserver: ResizeObserver | undefined
+
+function updateNarrowContainer(width: number): void {
+  if (!Number.isFinite(width) || width <= 0) return
+  viewerContainerWidth.value = width
+  const narrow = width <= 640
+  const enteredNarrow = narrow && !isNarrowContainer.value
+  isNarrowContainer.value = narrow
+  if (enteredNarrow && !userOverrodeFitMode.value && props.fitMode == null) {
+    internalFitMode.value = "width"
+  }
+}
+
+onMounted(() => {
+  const el = viewerRef.value
+  if (!el) return
+  if (typeof el.clientWidth === "number" && el.clientWidth > 0) {
+    updateNarrowContainer(el.clientWidth)
+  }
+  if (typeof globalThis.ResizeObserver === "function") {
+    narrowObserver = new globalThis.ResizeObserver((entries) => {
+      const entry = entries[0]
+      if (entry) updateNarrowContainer(entry.contentRect.width)
+    })
+    narrowObserver.observe(el)
+  }
+})
+
 onBeforeUnmount(() => {
+  narrowObserver?.disconnect()
+  narrowObserver = undefined
   revokeTrackedObjectUrls()
   runtimeLoader.dispose()
   ownedRuntime.dispose()
@@ -939,14 +1106,14 @@ defineExpose({
 }
 
 .docx-viewer {
-  --docx-border: #e4e4e7;
-  --docx-foreground: #18181b;
-  --docx-toolbar-bg: #fff;
+  --docx-border: var(--office-chrome-rule, var(--office-border));
+  --docx-foreground: var(--office-foreground);
+  --docx-toolbar-bg: var(--office-chrome-bg, var(--office-background));
   container: docx-shell / inline-size;
-  background: #f4f4f5;
-  border: 1px solid var(--docx-border);
-  border-radius: 10px;
-  color: var(--docx-foreground);
+  background: var(--office-canvas, var(--office-muted));
+  border: var(--office-hairline) solid var(--office-chrome-rule, var(--office-border));
+  border-radius: var(--office-radius-lg);
+  color: var(--office-foreground);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -955,10 +1122,10 @@ defineExpose({
   width: 100%;
 }
 .docx-viewer--dark {
-  --docx-border: #3f3f46;
-  --docx-foreground: #f4f4f5;
-  --docx-toolbar-bg: #18181b;
-  background: #09090b;
+  --docx-border: var(--office-chrome-rule, var(--office-border));
+  --docx-foreground: var(--office-foreground);
+  --docx-toolbar-bg: var(--office-chrome-bg, var(--office-background));
+  background: var(--office-canvas, var(--office-background));
 }
 /* The viewer root is the keyboard focus target; make that focus visible. */
 .docx-viewer:focus-visible {
@@ -1021,7 +1188,48 @@ defineExpose({
   color: var(--office-info-foreground);
 }
 .docx-viewer__body { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
-.docx-viewer__content { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
+.docx-viewer__content { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; position: relative; }
+.docx-viewer-outline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.docx-viewer-outline__item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  block-size: auto;
+  inline-size: 100%;
+  min-block-size: 30px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  color: var(--office-foreground);
+  cursor: pointer;
+  font-size: var(--office-text-xs);
+  line-height: 1.45;
+  overflow: visible;
+  text-align: start;
+}
+.docx-viewer-outline__item:hover {
+  background: var(--office-chrome-card-hover);
+}
+.docx-viewer-outline__text {
+  display: block;
+  line-height: 1.45;
+  padding-block: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.docx-viewer-outline__empty {
+  margin: 4px 6px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
+  line-height: var(--office-leading-xs);
+}
 .docx-viewer-state {
   align-items: center;
   color: var(--office-muted-foreground);
@@ -1047,6 +1255,7 @@ defineExpose({
   .docx-viewer__file-input,
   .docx-viewer__view-only,
   .docx-viewer-toolbar,
+  .docx-viewer-statusbar,
   .docx-thumbnail-panel { display: none !important; }
   .docx-viewer__body,
   .docx-viewer__content { display: block !important; overflow: visible !important; }

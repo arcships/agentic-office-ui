@@ -45,7 +45,7 @@
   --office-secondary: color-mix(in oklab, white 4%, transparent);
   --office-secondary-foreground: oklch(97% 0 0);
   --office-muted: color-mix(in oklab, white 4%, transparent);
-  --office-muted-foreground: color-mix(in srgb, oklch(55.6% 0 0) 90%, white);
+  --office-muted-foreground: color-mix(in srgb, oklch(64% 0 0) 90%, white);
   --office-accent: color-mix(in oklab, white 4%, transparent);
   --office-accent-foreground: oklch(97% 0 0);
   --office-destructive: color-mix(in srgb, oklch(63.7% 0.237 25.331) 90%, white);
@@ -90,6 +90,34 @@
   --office-warning-foreground: oklch(82.8% 0.189 84.429);
   --office-info: oklch(62.3% 0.214 259.815);
   --office-info-foreground: oklch(70.7% 0.165 254.624);
+
+  /* Design System v2 neutral planes & chrome surfaces (dark) */
+  --office-chrome-bg: #18191b;
+  --office-chrome-card: #232528;
+  --office-chrome-card-hover: #2d3035;
+  --office-chrome-pressed: #363a40;
+  --office-chrome-rule: #30343a;
+  --office-chrome-divider: rgb(255 255 255 / 11%);
+  --office-canvas: #26282c;
+  --office-panel-bg: #1c1e21;
+  --office-panel-surface: #232528;
+  --office-paper: #ffffff;
+  --office-status-bg: #18191b;
+  --office-status-rule: #32363c;
+  --office-border-subtle: #2b2e33;
+  --office-border-strong: #454b54;
+  --office-field-bg: #2b2e33;
+  --office-field-bg-hover: #33373e;
+
+  --office-shadow-card: 0 1px 4px rgb(0 0 0 / 35%), 0 0 0 0.5px rgb(255 255 255 / 11%);
+  --office-shadow-paper: 0 8px 28px rgb(0 0 0 / 50%), 0 0 0 0.5px rgb(255 255 255 / 12%);
+  --office-shadow-pop: 0 16px 44px rgb(0 0 0 / 60%), 0 0 0 0.5px rgb(255 255 255 / 13%);
+  --office-shadow-float: 0 10px 28px rgb(0 0 0 / 50%), 0 0 0 0.5px rgb(255 255 255 / 12%);
+
+  --office-icon-ink: #c1c7cf;
+  --office-zoom-track: #585f6a;
+  --office-zoom-knob: #e6e8eb;
+  --office-zoom-knob-shadow: 0 1px 3px rgb(0 0 0 / 50%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -108,7 +136,7 @@
     --office-secondary: color-mix(in oklab, white 4%, transparent);
     --office-secondary-foreground: oklch(97% 0 0);
     --office-muted: color-mix(in oklab, white 4%, transparent);
-    --office-muted-foreground: color-mix(in srgb, oklch(55.6% 0 0) 90%, white);
+    --office-muted-foreground: color-mix(in srgb, oklch(64% 0 0) 90%, white);
     --office-accent: color-mix(in oklab, white 4%, transparent);
     --office-accent-foreground: oklch(97% 0 0);
     --office-destructive: color-mix(in srgb, oklch(63.7% 0.237 25.331) 90%, white);
@@ -153,7 +181,158 @@
     --office-warning-foreground: oklch(82.8% 0.189 84.429);
     --office-info: oklch(62.3% 0.214 259.815);
     --office-info-foreground: oklch(70.7% 0.165 254.624);
+
+    /* Design System v2 neutral planes & chrome surfaces (dark) */
+    --office-chrome-bg: #18191b;
+    --office-chrome-card: #232528;
+    --office-chrome-card-hover: #2d3035;
+    --office-chrome-pressed: #363a40;
+    --office-chrome-rule: #30343a;
+    --office-chrome-divider: rgb(255 255 255 / 11%);
+    --office-canvas: #26282c;
+    --office-panel-bg: #1c1e21;
+    --office-panel-surface: #232528;
+    --office-paper: #ffffff;
+    --office-status-bg: #18191b;
+    --office-status-rule: #32363c;
+    --office-border-subtle: #2b2e33;
+    --office-border-strong: #454b54;
+    --office-field-bg: #2b2e33;
+    --office-field-bg-hover: #33373e;
+
+    --office-shadow-card: 0 1px 4px rgb(0 0 0 / 35%), 0 0 0 0.5px rgb(255 255 255 / 11%);
+    --office-shadow-paper: 0 8px 28px rgb(0 0 0 / 50%), 0 0 0 0.5px rgb(255 255 255 / 12%);
+    --office-shadow-pop: 0 16px 44px rgb(0 0 0 / 60%), 0 0 0 0.5px rgb(255 255 255 / 13%);
+    --office-shadow-float: 0 10px 28px rgb(0 0 0 / 50%), 0 0 0 0.5px rgb(255 255 255 / 12%);
+
+    --office-icon-ink: #c1c7cf;
+    --office-zoom-track: #585f6a;
+    --office-zoom-knob: #e6e8eb;
+    --office-zoom-knob-shadow: 0 1px 3px rgb(0 0 0 / 50%);
   }
+}
+
+/* ── Format semantic accents (light) ─────────────────────────────────── */
+[data-office-theme][data-office-app="docx"] {
+  --office-app-accent: #2463b8;
+  --office-app-accent-soft: #e8f1fb;
+  --office-app-accent-ring: rgb(36 99 184 / 24%);
+}
+
+[data-office-theme][data-office-app="xlsx"],
+[data-office-theme][data-office-app="csv"] {
+  --office-app-accent: #2d7a47;
+  --office-app-accent-soft: #e9f3ed;
+  --office-app-accent-ring: rgb(45 122 71 / 24%);
+}
+
+[data-office-theme][data-office-app="pptx"] {
+  --office-app-accent: #b82e1a;
+  --office-app-accent-soft: #fbeae5;
+  --office-app-accent-ring: rgb(184 46 26 / 24%);
+}
+
+[data-office-theme][data-office-app="pdf"] {
+  --office-app-accent: #c82323;
+  --office-app-accent-soft: #fdecec;
+  --office-app-accent-ring: rgb(200 35 35 / 24%);
+}
+
+[data-office-theme][data-office-app="ofd"] {
+  --office-app-accent: #b91c1c;
+  --office-app-accent-soft: #fef2f2;
+  --office-app-accent-ring: rgb(185 28 28 / 24%);
+}
+
+[data-office-theme][data-office-app="system"] {
+  --office-app-accent: #2563eb;
+  --office-app-accent-soft: #eff6ff;
+  --office-app-accent-ring: rgb(37 99 235 / 24%);
+}
+
+/* ── Format semantic accents (dark, WCAG AA lifted) ──────────────────── */
+[data-office-theme="dark"][data-office-app="docx"] {
+  --office-app-accent: #5b9cf0;
+  --office-app-accent-soft: rgb(50 118 205 / 22%);
+  --office-app-accent-ring: rgb(91 156 240 / 28%);
+}
+
+[data-office-theme="dark"][data-office-app="xlsx"],
+[data-office-theme="dark"][data-office-app="csv"] {
+  --office-app-accent: #68bf86;
+  --office-app-accent-soft: rgb(79 161 107 / 22%);
+  --office-app-accent-ring: rgb(104 191 134 / 28%);
+}
+
+[data-office-theme="dark"][data-office-app="pptx"] {
+  --office-app-accent: #ee6a54;
+  --office-app-accent-soft: rgb(211 57 34 / 22%);
+  --office-app-accent-ring: rgb(238 106 84 / 28%);
+}
+
+[data-office-theme="dark"][data-office-app="pdf"] {
+  --office-app-accent: #f87171;
+  --office-app-accent-soft: rgb(239 68 68 / 22%);
+  --office-app-accent-ring: rgb(248 113 113 / 28%);
+}
+
+[data-office-theme="dark"][data-office-app="ofd"] {
+  --office-app-accent: #f87171;
+  --office-app-accent-soft: rgb(185 28 28 / 26%);
+  --office-app-accent-ring: rgb(248 113 113 / 28%);
+}
+
+[data-office-theme="dark"][data-office-app="system"] {
+  --office-app-accent: #60a5fa;
+  --office-app-accent-soft: rgb(37 99 235 / 22%);
+  --office-app-accent-ring: rgb(96 165 250 / 28%);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-office-theme="system"][data-office-app="docx"] {
+    --office-app-accent: #5b9cf0;
+    --office-app-accent-soft: rgb(50 118 205 / 22%);
+    --office-app-accent-ring: rgb(91 156 240 / 28%);
+  }
+
+  [data-office-theme="system"][data-office-app="xlsx"],
+  [data-office-theme="system"][data-office-app="csv"] {
+    --office-app-accent: #68bf86;
+    --office-app-accent-soft: rgb(79 161 107 / 22%);
+    --office-app-accent-ring: rgb(104 191 134 / 28%);
+  }
+
+  [data-office-theme="system"][data-office-app="pptx"] {
+    --office-app-accent: #ee6a54;
+    --office-app-accent-soft: rgb(211 57 34 / 22%);
+    --office-app-accent-ring: rgb(238 106 84 / 28%);
+  }
+
+  [data-office-theme="system"][data-office-app="pdf"] {
+    --office-app-accent: #f87171;
+    --office-app-accent-soft: rgb(239 68 68 / 22%);
+    --office-app-accent-ring: rgb(248 113 113 / 28%);
+  }
+
+  [data-office-theme="system"][data-office-app="ofd"] {
+    --office-app-accent: #f87171;
+    --office-app-accent-soft: rgb(185 28 28 / 26%);
+    --office-app-accent-ring: rgb(248 113 113 / 28%);
+  }
+
+  [data-office-theme="system"][data-office-app="system"] {
+    --office-app-accent: #60a5fa;
+    --office-app-accent-soft: rgb(37 99 235 / 22%);
+    --office-app-accent-ring: rgb(96 165 250 / 28%);
+  }
+}
+
+/* ── Reduced-motion kill switch ──────────────────────────────────────── */
+[data-office-theme][data-office-reduce-motion="true"],
+[data-office-theme][data-office-reduce-motion="true"] * {
+  --office-transition-fast: 0ms;
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
 }
 
 /* Scoped selection colours; harmless for hosts that opt out of the provider. */

@@ -1,21 +1,19 @@
 <template>
   <div class="page" data-testid="docx-editor-page">
-    <header class="product-header">
-      <div>
-        <h1>DOCX 编辑器</h1>
-        <p class="desc">直接选择文字并编辑格式；支持撤销、缩放、缩略图、导入和导出。OpenDocument 文本只能只读查看，不能编辑或导出。</p>
+    <header class="demo-bar" aria-label="DOCX editor controls">
+      <div class="demo-bar__title">
+        <h1>DOCX Editor</h1>
+        <span class="demo-pill" :title="editor.fileName">{{ editor.fileName }}</span>
       </div>
-      <div class="controls control-panel product-actions">
+      <div class="demo-bar__actions">
         <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample()">
           打开示例
         </button>
-        <!-- Host-side actions: the reference editor toolbar has no slot for
-             these, so they live on the page and drive the editor API. -->
         <button data-testid="editor-find-toggle" type="button" @click="editorRef?.toggleFind()">
           查找
         </button>
-        <label class="select-label">
-          修订显示
+        <label class="demo-field-inline">
+          <span>修订</span>
           <select
             data-testid="editor-revision-display"
             :value="editor.revisionDisplay"
@@ -29,7 +27,6 @@
         <button data-testid="editor-accept-all-changes" type="button" @click="editor.acceptAllTrackedChanges()">接受全部</button>
         <button data-testid="editor-reject-all-changes" type="button" @click="editor.rejectAllTrackedChanges()">拒绝全部</button>
         <button data-testid="editor-new" type="button" @click="editor.newDocument()">新建</button>
-        <span class="host-file-name">{{ editor.fileName }}</span>
         <label class="toggle-label">
           <input data-testid="editor-readonly" type="checkbox" :checked="isReadOnly" @change="isReadOnly = ($event.target as HTMLInputElement).checked" />
           只读
@@ -53,7 +50,7 @@
         :show-column-controls="true"
         @update:editable="isReadOnly = !$event"
         :is-dark="isDark"
-        style="height: 702px;"
+        style="height: 100%;"
       />
       <div v-else class="empty"><p>编辑器正在初始化……</p></div>
     </div>
@@ -341,41 +338,30 @@ async function exportAcceptanceBytes(): Promise<void> {
 </script>
 
 <style scoped>
-.page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h1 { margin-bottom: 4px; font-size: 1.5em; }
-.desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
-.product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-.product-header .desc { margin-bottom: 0; }
-.product-actions { margin-bottom: 0; }
-.product-surface { box-shadow: 0 10px 30px rgb(15 23 42 / 8%); }
-.verification-section { margin-top: 8px; }
-
-.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-.control-separator { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
-.btn-primary { padding: 8px 14px; border: none; background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 500; }
-.btn-primary:hover { opacity: 0.9; }
-.btn-secondary { padding: 8px 14px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: var(--radius-md); cursor: pointer; font-size: 13px; }
+.page { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 4px 12px 12px; width: 100%; min-width: 0; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 32px; padding: 2px 10px; border: 0; border-bottom: 0.5px solid var(--border); border-radius: 0; background: transparent; }
+.demo-bar__title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+h1 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted-foreground); white-space: nowrap; }
+.demo-pill { padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); border: 0.5px solid var(--border); color: var(--muted-foreground); font-size: 11px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.demo-bar__actions button { min-height: 24px; padding: 2px 8px; font-size: 11.5px; }
+.demo-field-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted-foreground); white-space: nowrap; }
+.demo-field-inline select { min-height: 24px; padding: 1px 6px; font-size: 11.5px; }
+.btn-secondary { padding: 4px 10px; border: 0.5px solid var(--border); background: var(--background); color: var(--foreground); border-radius: var(--radius-md); cursor: pointer; font-size: 12px; box-shadow: var(--shadow-sm); }
 .btn-secondary:hover { background: var(--accent); }
-.toggle-label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted-foreground); cursor: pointer; user-select: none; }
-.editor-runtime-state { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: -4px 0 16px; color: var(--muted-foreground); font-size: 13px; }
-.error { color: #b91c1c; margin: 0; }
-.acceptance-panel { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--muted); }
-.acceptance-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.toggle-label { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted-foreground); cursor: pointer; user-select: none; white-space: nowrap; }
+.editor-container { height: calc(100dvh - 88px); min-height: 640px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-subtle); box-shadow: var(--shadow-sm); }
+.verification-section { margin-top: 2px; }
+.editor-runtime-state { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; padding: 6px 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); color: var(--muted-foreground); font-size: 12px; }
+.error { color: color-mix(in oklch, var(--destructive) 78%, var(--foreground)); margin: 0; }
+.acceptance-panel { margin: 0; padding: 8px 12px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
+.acceptance-panel summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--foreground); }
+.acceptance-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .acceptance-note { margin: 6px 0 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
 .acceptance-snapshot { margin: 8px 0 0; max-height: 96px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; color: var(--muted-foreground); }
-
-.editor-container { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 24px; background: #f3f4f6; }
 .empty { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted-foreground); }
-
-.api-verify { margin-top: 24px; }
-.api-verify h3 { margin-bottom: 4px; }
-.api-verify table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.api-verify th, .api-verify td { padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-.api-note { color: var(--muted-foreground); border: 1px solid var(--border); background: var(--muted); border-radius: var(--radius); padding: 10px 12px; font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
-.pass { color: #16a34a; font-weight: 600; }
-.warn { color: #b45309; font-weight: 600; }
 @media (max-width: 760px) {
-  .page { padding: 10px; }
-  .product-header { align-items: stretch; }
+  .page { padding: 6px 8px 10px; }
+  .editor-container { height: 640px; min-height: 520px; }
 }
 </style>

@@ -12,6 +12,7 @@
 | 文档 | 用途 |
 |---|---|
 | [design/office-theme.md](design/office-theme.md) | Office 设计 token、light/dark/system 主题、Geist 字体与 Lucide 图标适配（0.8） |
+| [design/ui-refine-genoffice-kubai-plan.md](design/ui-refine-genoffice-kubai-plan.md) | Design System v2 定稿规范：纯控件库边界、0.5px 发丝线、4 类选区、PPTX 放映 HUD、三端缩放契约、Token 映射与 Stage 3 落地手册 |
 | [design/vue-package-framework-boundary.md](design/vue-package-framework-boundary.md) | `packages/vue-*` 的 React/ReactDOM 边界：导入、依赖、build external 与 `pnpm vue:purity` 门禁（#311） |
 | [design/icon-policy.md](design/icon-policy.md) | 图标策略：`OfficeIcon` 默认 Lucide、Hugeicons viewer-chrome 例外清单、新增图标规则与 `pnpm icons:check` 门禁（#180） |
 | [design/extend-parity-harness.md](design/extend-parity-harness.md) | Extend UI 对照 harness：矩阵、阈值、DOM 协议、产物与各 issue 的 delta（#155） |

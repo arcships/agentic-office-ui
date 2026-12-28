@@ -244,9 +244,14 @@ export default defineComponent({
 
     function onEditorPointerDown(event: Event): void {
       const target = event.target as Element | null
-      toolbarPointerDown = Boolean(
-        target?.closest?.(".docx-toolbar, .docx-toolbar-shell")
-      )
+      const pointer = event as PointerEvent
+      toolbarPointerDown =
+        pointer.button === 2 ||
+        Boolean(
+          target?.closest?.(
+            ".docx-toolbar, .docx-toolbar-shell, .docx-context-menu, .docx-context-menu-host, .docx-context-menu-backdrop, .docx-selection-anchor, .office-selection-overlay"
+          )
+        )
       if (toolbarPointerReset !== undefined) clearTimeout(toolbarPointerReset)
       toolbarPointerReset = setTimeout(resetToolbarPointerState, 0)
     }
@@ -304,7 +309,8 @@ export default defineComponent({
           sourceModel: controller.model,
           revisionDisplay: effectiveRevisionDisplay.value,
         })
-        if (restored) {
+        const activeElement = root.ownerDocument?.activeElement as HTMLElement | null | undefined
+        if (restored && !activeElement?.matches?.("textarea.docx-paragraph-mirror")) {
           // Focusing a contenteditable can synchronously collapse its native
           // selection and run the paragraph focus handler before the browser
           // emits selectionchange. Confirm the restored DOM range back into

@@ -119,14 +119,12 @@ onMounted(seedStories)
     <section class="file-story" data-testid="file-components-story">
       <header class="hero">
         <div>
-          <p class="eyebrow">Extend parity · issue #163</p>
           <h1>File components</h1>
           <p class="lead">
-            FileUpload and FileThumbnail aligned with the pinned Extend UI
-            reference: tokenized radius, borders, muted surfaces and
-            interaction states, plus the default file list, ready state and
-            preview reveal layers. `show-file-list` and `show-type-glyph`
-            remain available as opt-ins/opt-outs for host-managed layouts.
+            FileUpload and FileThumbnail with tokenized surfaces, hairline borders,
+            default file list, ready state, and preview reveal layers.
+            <code>show-file-list</code> and <code>show-type-glyph</code> remain
+            available for host-managed layouts.
           </p>
         </div>
         <div class="controls">
@@ -360,10 +358,10 @@ h1 {
   color: var(--office-muted-foreground);
 }
 .controls select {
-  min-height: 2.25rem;
-  border: 1px solid var(--office-border);
+  min-height: 2rem;
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-background);
+  background: var(--office-field-bg, var(--office-background));
   color: var(--office-foreground);
   font: inherit;
   padding: 0 8px;
@@ -390,9 +388,10 @@ h1 {
 .story-card {
   min-width: 0;
   padding: 16px;
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-xl);
   background: var(--office-card);
+  box-shadow: var(--office-shadow-card);
 }
 .story-card h3 {
   margin: 0 0 12px;
@@ -401,9 +400,9 @@ h1 {
 }
 .story-button {
   margin-top: 12px;
-  min-height: 2.25rem;
+  min-height: 2rem;
   padding: 0 12px;
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-md);
   background: var(--office-background);
   color: var(--office-foreground);

@@ -1,14 +1,10 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, nextTick, provide, ref, watch } from "vue"
-import {
-  SourceCodeSquareIcon,
-  TableIcon,
-} from "@hugeicons/core-free-icons"
 import { SCHEMA_BUILDER_CONTEXT, type SchemaBuilderRowContext } from "./schema-builder-context"
 import SchemaBuilderTable from "./SchemaBuilderTable.vue"
 import SchemaJsonView from "./SchemaJsonView.vue"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import { useOfficeTheme } from "../composables/office-theme"
 import { useOfficeUiMessages } from "../i18n"
 import {
@@ -353,7 +349,7 @@ defineExpose({
           data-testid="schema-tab-form"
           @click="activeTab = 'form'"
         >
-          <HugeIcon :icon="TableIcon" :size="16" />
+          <OfficeIcon name="table" :size="16" />
           {{ copy.formTab }}
         </button>
         <button
@@ -364,7 +360,7 @@ defineExpose({
           data-testid="schema-tab-json"
           @click="activeTab = 'json'"
         >
-          <HugeIcon :icon="SourceCodeSquareIcon" :size="16" />
+          <OfficeIcon name="square-code" :size="16" />
           {{ copy.jsonTab }}
         </button>
       </div>

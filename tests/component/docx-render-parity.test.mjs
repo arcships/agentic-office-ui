@@ -169,7 +169,9 @@ function interaction(root) {
   return {
     contentEditableTrue: nodes.filter((node) => node.props?.contenteditable === "true").length,
     inputs: nodes.filter((node) =>
-      node.type === "input" && !hasClass(node, "docx-viewer__file-input")).length,
+      node.type === "input" &&
+      !hasClass(node, "docx-viewer__file-input") &&
+      !hasClass(node, "office-status-bar__zoom-slider")).length,
     selects: nodes.filter((node) => node.type === "select").length,
     resizeHandles: nodes.filter((node) => classes(node).some((name) =>
       /resize-handle|column-handle|move-handle|add-row/.test(name))).length,

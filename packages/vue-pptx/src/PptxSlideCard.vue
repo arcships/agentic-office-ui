@@ -98,34 +98,37 @@ const frameStyle = computed(() => ({ aspectRatio: props.aspectRatio }))
   font-size: var(--office-text-xs);
   line-height: var(--office-leading-xs);
   cursor: default;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: background-color var(--office-transition-fast), color var(--office-transition-fast);
   user-select: none;
   outline: none;
 }
 
 .pptx-slide-card:hover {
-  background: var(--office-sidebar-accent);
+  background: var(--office-chrome-card-hover);
 }
 
 .pptx-slide-card--active {
-  background: var(--office-sidebar-accent);
-  color: var(--office-foreground);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  font-weight: 600;
 }
 
-/* Upstream FileThumbnail: rounded-sm, border-0, shadow-xs, white preview. */
+/* v2 slide card frame: hairline border, crisp card elevation. */
 .pptx-slide-card__frame {
   position: relative;
   display: block;
   inline-size: 100%;
   overflow: hidden;
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-sm);
-  background: var(--office-background);
-  box-shadow: var(--office-shadow-xs);
-  transition: box-shadow 150ms ease;
+  background: var(--office-paper);
+  box-shadow: var(--office-shadow-card);
+  transition: box-shadow var(--office-transition-fast), border-color var(--office-transition-fast);
 }
 
 .pptx-slide-card--active .pptx-slide-card__frame {
-  box-shadow: var(--office-shadow-sm);
+  border-color: var(--office-app-accent);
+  box-shadow: var(--office-shadow-float);
 }
 
 /* The thumbnail supplies the canvas only; the card owns the frame/label.

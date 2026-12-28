@@ -1410,19 +1410,72 @@ function nextPaint(): Promise<void> {
   })
 }
 
+let userZoomOverride = false
+let autoMobileFitApplied = false
+
 function applyZoom(next: number | undefined): void {
   if (next === undefined) return
   const clamped = clampZoom(next)
   if (pageLayoutMode.value === "spread") spreadZoomOverride.value = true
+  userZoomOverride = true
+  autoMobileFitApplied = false
   if (clamped === zoom.value) return
-  fitMode = null
+  fitMode.value = null
   const anchor = measureAnchor()
   pendingAnchor = anchor ? { ...anchor, zoom: clamped, rotation: rotation.value } : undefined
   zoom.value = clamped
 }
 
 /** Fit modes derive the zoom from the scroll frame every time it is measured. */
-let fitMode: "fit-width" | "fit-page" | null = isFitZoom(props.defaultZoom) ? props.defaultZoom : null
+const fitMode = ref<"fit-width" | "fit-page" | null>(isFitZoom(props.defaultZoom) ? props.defaultZoom : null)
+
+const isMobileContainer = computed(() =>
+  viewerViewportWidth.value > 0 && viewerViewportWidth.value <= 640,
+)
+
+const statusBarViewModes = computed(() => [
+  { id: "single", label: m.value.pdf.viewer.pageLayoutSingle, icon: "file-text" },
+  { id: "continuous", label: m.value.pdf.viewer.pageLayoutContinuous, icon: "layers" },
+  { id: "spread", label: m.value.pdf.viewer.pageLayoutSpread, icon: "columns-2" },
+])
+
+const statusBarMinZoomPct = computed(() =>
+  Math.round(Math.max(MIN_ZOOM_LIMIT, Number.isFinite(props.minZoom) ? props.minZoom : 0.5) * 100),
+)
+
+const statusBarMaxZoomPct = computed(() =>
+  Math.round(Math.min(MAX_ZOOM_LIMIT, Number.isFinite(props.maxZoom) ? props.maxZoom : 2) * 100),
+)
+
+const statusBarZoomLabel = computed(() =>
+  fitMode.value === "fit-width" && isMobileContainer.value
+    ? m.value.pdf.editor.toolbar.fitWidth
+    : undefined,
+)
+
+function onStatusBarZoom(percent: number): void {
+  applyZoom(percent / 100)
+}
+
+function onStatusBarResetZoom(): void {
+  if (isMobileContainer.value) {
+    if (fitMode.value === "fit-width") {
+      applyZoom(1)
+    } else if (Math.abs(zoom.value - 1) < 0.05) {
+      applyZoom(2)
+    } else {
+      setFitMode("fit-width")
+    }
+    return
+  }
+  if (Math.abs(zoom.value - 1) < 0.05) {
+    setFitMode("fit-width")
+  } else {
+    applyZoom(1)
+  }
+}
+
+const DESKTOP_FIT_WIDTH_MAX_ZOOM = 1.35
 
 function computeFitZoom(mode: "fit-width" | "fit-page"): number | null {
   const frame = frameRef.value
@@ -1433,17 +1486,42 @@ function computeFitZoom(mode: "fit-width" | "fit-page"): number | null {
   const quarterTurns = ((page.rotation + rotation.value) / 90) % 4
   const displayWidth = quarterTurns % 2 ? page.height : page.width
   const displayHeight = quarterTurns % 2 ? page.width : page.height
-  const availableWidth = Math.max(1, frame.clientWidth - 48)
-  const availableHeight = Math.max(1, frame.clientHeight - 48)
+  const padX = frame.clientWidth <= 640 ? 16 : 48
+  const padY = frame.clientWidth <= 640 ? 20 : 48
+  const availableWidth = Math.max(1, frame.clientWidth - padX)
+  const availableHeight = Math.max(1, frame.clientHeight - padY)
   const widthZoom = availableWidth / displayWidth
-  return mode === "fit-width"
-    ? widthZoom
-    : Math.min(widthZoom, availableHeight / displayHeight)
+  if (mode === "fit-width") {
+    return frame.clientWidth > 640 ? Math.min(widthZoom, DESKTOP_FIT_WIDTH_MAX_ZOOM) : widthZoom
+  }
+  return Math.min(widthZoom, availableHeight / displayHeight)
+}
+
+function syncMobileAutoFitZoom(): void {
+  const frame = frameRef.value
+  if (!frame || !renderDocument.value || frame.clientWidth <= 0) return
+  if (frame.clientWidth <= 640) {
+    if (!userZoomOverride && !fitMode.value) {
+      autoMobileFitApplied = true
+      fitMode.value = "fit-width"
+    }
+    applyFitZoom()
+  } else if (autoMobileFitApplied) {
+    autoMobileFitApplied = false
+    if (!isFitZoom(props.defaultZoom)) {
+      fitMode.value = null
+      zoom.value = clampZoom(props.defaultZoom)
+    } else {
+      applyFitZoom()
+    }
+  } else {
+    applyFitZoom()
+  }
 }
 
 function applyFitZoom(): void {
-  if (!fitMode) return
-  const next = computeFitZoom(fitMode)
+  if (!fitMode.value) return
+  const next = computeFitZoom(fitMode.value)
   if (next === null) return
   const clamped = clampZoom(next)
   if (Math.abs(clamped - zoom.value) < 0.0005) return
@@ -1451,7 +1529,14 @@ function applyFitZoom(): void {
 }
 
 function applyInitialZoom(): void {
-  if (fitMode) {
+  userZoomOverride = false
+  autoMobileFitApplied = false
+  const frame = frameRef.value
+  if (frame && frame.clientWidth > 0 && frame.clientWidth <= 640 && !fitMode.value) {
+    autoMobileFitApplied = true
+    fitMode.value = "fit-width"
+  }
+  if (fitMode.value) {
     applyFitZoom()
     return
   }
@@ -1460,7 +1545,8 @@ function applyInitialZoom(): void {
 }
 
 function setFitMode(mode: "fit-width" | "fit-page" | null): void {
-  fitMode = mode
+  autoMobileFitApplied = false
+  fitMode.value = mode
   if (mode) applyFitZoom()
 }
 
@@ -1882,7 +1968,7 @@ function attachFrameObserver(): void {
     frameResizeObserver?.disconnect()
     frameResizeObserver = new ResizeObserver(() => {
       measureFrameViewport()
-      applyFitZoom()
+      syncMobileAutoFitZoom()
     })
     frameResizeObserver.observe(element)
   }
@@ -1987,6 +2073,7 @@ defineExpose({
     :class="cn('pdf-viewer', props.isDark && 'pdf-viewer--dark', printMode && 'pdf-viewer--print', props.className)"
     :style="viewerMinHeightStyle"
     :data-office-theme="props.isDark ? 'dark' : 'light'"
+    data-office-app="pdf"
     :data-file-drop-active="isDragOver ? 'true' : undefined"
     :data-zoom="zoom"
     :data-fit-mode="fitMode ?? undefined"
@@ -2221,8 +2308,24 @@ defineExpose({
       :page="activePage"
       :total-pages="numPages"
       :status="statusBarStatus"
-      :file-name="getDownloadFileName()"
+      :file-name="isMobileContainer ? undefined : getDownloadFileName()"
       :busy="viewerState === 'loading'"
+      :view-modes="statusBarViewModes"
+      :active-view-mode="pageLayoutMode"
+      :zoom="Math.round(zoom * 100)"
+      :zoom-label="statusBarZoomLabel"
+      :min-zoom="statusBarMinZoomPct"
+      :max-zoom="statusBarMaxZoomPct"
+      :zoom-step="10"
+      :fit-label="m.pdf.editor.toolbar.fitWidth"
+      :is-mobile="isMobileContainer"
+      :show-nav-toggle="isMobileContainer"
+      :show-inspector-toggle="false"
+      :nav-label="m.pdf.viewer.thumbnails"
+      @update:active-view-mode="setPageLayout($event as PdfPageLayout)"
+      @update:zoom="onStatusBarZoom"
+      @fit="onStatusBarResetZoom"
+      @toggle-nav="showThumbnails = !showThumbnails"
     />
     <OfficePopover
       v-if="overlaysAvailable && selectionState.kind === 'text' && selectionAnchor"
@@ -2324,16 +2427,16 @@ defineExpose({
   box-sizing: border-box;
 }
 .download-error { padding: 8px 12px; font-size: 12px; color: #b91c1c; border-top: 1px solid var(--pdf-border); }
-.pdf-body { display: flex; position: relative; min-height: 0; flex: 1; min-width: 0; background: var(--pdf-canvas-bg); }
+.pdf-body { display: flex; position: relative; min-height: 0; flex: 1; min-width: 0; overflow: hidden; background: var(--pdf-canvas-bg); }
 .pdf-sidebar { --pdf-border: var(--office-border); }
 .pdf-frame-wrap { flex: 1; min-width: 0; min-height: 0; overflow: auto; position: relative; padding: 24px; touch-action: pan-x pan-y; }
 .pdf-frame-wrap:focus-visible { outline: 2px solid var(--pdf-link); outline-offset: -2px; }
 /* Single-page mode paints one stage exactly like before; the stack wrapper only
    exists so continuous and spread modes share the same template. */
 .pdf-page-stack { display: contents; }
-.pdf-page-stack--stacked { display: block; margin: 0 auto; }
-.pdf-page-stage { display: flex; min-width: min-content; min-height: 100%; align-items: flex-start; justify-content: center; position: relative; }
-.pdf-page-stage--stacked { min-height: 0; min-width: 0; overflow: hidden; }
+.pdf-page-stack--stacked { display: block; margin: auto; }
+.pdf-page-stage { display: flex; width: max-content; min-width: 100%; min-height: 100%; align-items: flex-start; justify-content: center; position: relative; }
+.pdf-page-stage--stacked { width: auto; min-height: 0; min-width: 0; overflow: hidden; }
 /* Sized page boxes: the active stage and the spread's facing page. */
 .pdf-page-box {
   align-items: center;
@@ -2349,7 +2452,7 @@ defineExpose({
 }
 .pdf-page-facing { position: absolute; }
 .pdf-page-box__label { padding: 4px 8px; }
-.pdf-page-render { position: relative; width: fit-content; margin: 0 auto; }
+.pdf-page-render { position: relative; width: fit-content; margin: auto; }
 .pdf-viewer__text-layer { left: 0; position: absolute; top: 0; transform-origin: 0 0; pointer-events: none; user-select: text; z-index: 1; }
 .pdf-viewer__text-glyph {
   color: transparent;
@@ -2405,6 +2508,9 @@ defineExpose({
 @container pdf-viewer (max-width: 760px) {
   .pdf-body { flex-direction: column; }
   /* Upstream keeps the 24px scroll content padding at every width (#199). */
+}
+@container pdf-viewer (max-width: 640px) {
+  .pdf-frame-wrap { padding: 10px 8px; }
 }
 
 @media print {

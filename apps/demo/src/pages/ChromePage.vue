@@ -356,7 +356,7 @@ function submitSearch() {
 .chrome-page h2 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
 .chrome-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .chrome-page__controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 12px; }
-.chrome-page__controls select { height: 30px; padding: 0 8px; border: 1px solid var(--office-input, var(--border)); border-radius: 7px; background: var(--office-background, var(--background)); color: inherit; }
+.chrome-page__controls select { height: 30px; padding: 0 8px; border: 0.5px solid var(--office-input, var(--border)); border-radius: 7px; background: var(--office-field-bg, var(--office-background, var(--background))); color: inherit; }
 .chrome-page__toggle { white-space: nowrap; }
 .chrome-page__section { min-width: 0; }
 .chrome-demo {
@@ -367,9 +367,10 @@ function submitSearch() {
   min-width: 0;
   min-height: 520px;
   overflow: hidden;
-  border: 1px solid var(--office-border, var(--border));
+  border: 0.5px solid var(--office-border, var(--border));
   border-radius: 12px;
   background: var(--office-background, var(--background));
+  box-shadow: var(--office-shadow-card, var(--shadow-sm));
 }
 .chrome-demo__body {
   position: relative;
@@ -454,9 +455,10 @@ function submitSearch() {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--office-border, var(--border));
+  border: 0.5px solid var(--office-border, var(--border));
   border-radius: 12px;
   background: var(--office-background, var(--background));
+  box-shadow: var(--office-shadow-card, var(--shadow-sm));
 }
 .xlsx-story__sheet {
   display: flex;
@@ -479,8 +481,8 @@ function submitSearch() {
   font-weight: 650;
 }
 .chrome-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.chrome-state-card { overflow: hidden; border: 1px solid var(--office-border, var(--border)); border-radius: 10px; background: var(--office-background, var(--background)); }
-.chrome-state-card h3 { margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--office-border, var(--border)); color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.chrome-state-card { overflow: hidden; border: 0.5px solid var(--office-border, var(--border)); border-radius: 10px; background: var(--office-background, var(--background)); box-shadow: var(--office-shadow-card, var(--shadow-sm)); }
+.chrome-state-card h3 { margin: 0; padding: 10px 12px; border-bottom: 0.5px solid var(--office-border, var(--border)); color: var(--office-muted-foreground, var(--muted-foreground)); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) {
   .chrome-demo__paper { transition: none; }
 }

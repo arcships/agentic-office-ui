@@ -249,8 +249,8 @@ export function insertWorkbookChart(
   }
   const family: XlsxChartFamily = spec.family === "line" || spec.family === "pie" ? spec.family : "bar";
   const range = normalizeRange(spec.range);
-  const hasHeaderRow = spec.hasHeaderRow !== false;
-  const hasHeaderColumn = spec.hasHeaderColumn !== false;
+  const hasHeaderRow = range.start.row === range.end.row ? false : spec.hasHeaderRow !== false;
+  const hasHeaderColumn = range.start.col === range.end.col ? false : spec.hasHeaderColumn !== false;
   const valueStartRow = range.start.row + (hasHeaderRow ? 1 : 0);
   const valueStartCol = range.start.col + (hasHeaderColumn ? 1 : 0);
   if (valueStartRow > range.end.row || valueStartCol > range.end.col) {

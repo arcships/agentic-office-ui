@@ -23,39 +23,44 @@
       --accent: oklch(0.97 0 0);
       --accent-foreground: oklch(0.205 0 0);
       --destructive: oklch(0.58 0.22 27);
-      --border: oklch(0.922 0 0);
-      --input: oklch(0.922 0 0);
-      --ring: oklch(0.708 0 0);
-      --radius: 0.625rem;
-      --radius-sm: calc(var(--radius) - 4px);
-      --radius-md: calc(var(--radius) - 2px);
+      --border: oklch(0.89 0 0);
+      --input: oklch(0.86 0 0);
+      --ring: oklch(0.62 0.02 250);
+      --radius: 0.5rem;
+      --radius-sm: calc(var(--radius) - 3px);
+      --radius-md: calc(var(--radius) - 1px);
       --radius-lg: var(--radius);
       --radius-xl: calc(var(--radius) + 4px);
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-      --shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+      --shadow-md: 0 4px 14px rgb(0 0 0 / 0.07), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+      --hairline: 0.5px;
+      --surface-subtle: oklch(0.975 0 0);
+      --surface-bar: oklch(0.968 0 0 / 0.88);
     }
     /* Verification-demo dark chrome; `?theme=dark` sets data-theme before mount. */
     :root[data-theme="dark"] {
-      --background: oklch(0.145 0 0);
-      --foreground: oklch(0.985 0 0);
+      --background: oklch(0.165 0 0);
+      --foreground: oklch(0.96 0 0);
       --card: oklch(0.205 0 0);
-      --card-foreground: oklch(0.985 0 0);
-      --popover: oklch(0.269 0 0);
-      --popover-foreground: oklch(0.985 0 0);
-      --primary: oklch(0.922 0 0);
-      --primary-foreground: oklch(0.205 0 0);
-      --secondary: oklch(0.269 0 0);
-      --secondary-foreground: oklch(0.985 0 0);
-      --muted: oklch(0.269 0 0);
-      --muted-foreground: oklch(0.708 0 0);
-      --accent: oklch(0.371 0 0);
-      --accent-foreground: oklch(0.985 0 0);
+      --card-foreground: oklch(0.96 0 0);
+      --popover: oklch(0.24 0 0);
+      --popover-foreground: oklch(0.96 0 0);
+      --primary: oklch(0.92 0 0);
+      --primary-foreground: oklch(0.18 0 0);
+      --secondary: oklch(0.25 0 0);
+      --secondary-foreground: oklch(0.96 0 0);
+      --muted: oklch(0.22 0 0);
+      --muted-foreground: oklch(0.76 0 0);
+      --accent: oklch(0.29 0 0);
+      --accent-foreground: oklch(0.96 0 0);
       --destructive: oklch(0.704 0.191 22.216);
-      --border: oklch(1 0 0 / 10%);
-      --input: oklch(1 0 0 / 15%);
-      --ring: oklch(0.556 0 0);
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-      --shadow-md: 0 4px 12px rgb(0 0 0 / 0.4);
+      --border: oklch(1 0 0 / 12%);
+      --input: oklch(1 0 0 / 16%);
+      --ring: oklch(0.68 0.02 250);
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 0 0 0.5px rgb(255 255 255 / 0.08);
+      --shadow-md: 0 4px 14px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.08);
+      --surface-subtle: oklch(0.195 0 0);
+      --surface-bar: oklch(0.185 0 0 / 0.88);
     }
     html, body, #app { width: 100%; min-width: 0; overflow-x: hidden; }
     html { font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -65,13 +70,20 @@
     button:disabled, select:disabled, input:disabled { cursor: not-allowed !important; opacity: 0.5; }
     .page :is(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea):not(.office-ui):not(.product-surface *),
     .page input[type="file"]::file-selector-button {
-      min-height: 2.25rem;
-      border: 1px solid var(--input);
+      min-height: 1.875rem;
+      border: var(--hairline) solid var(--input);
       border-radius: var(--radius-md);
       background: var(--background);
       color: var(--foreground);
       box-shadow: var(--shadow-sm);
-      padding: 0.45rem 0.75rem;
+      padding: 0.25rem 0.625rem;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+    .page .demo-bar :is(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"])):not(.office-ui):not(.product-surface *) {
+      min-height: 1.75rem;
+      padding: 0.1875rem 0.5625rem;
+      font-size: 12px;
     }
     @media (pointer: coarse) {
       .page :is(button, select, input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea):not(.office-ui):not(.product-surface *) {
@@ -86,26 +98,26 @@
     .page select:not(.office-ui):not(.product-surface *) {
       appearance: none;
       background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
-      background-size: 5px 5px, 5px 5px;
+      background-position: calc(100% - 12px) 50%, calc(100% - 7.5px) 50%;
+      background-size: 4.5px 4.5px, 4.5px 4.5px;
       background-repeat: no-repeat;
-      padding-right: 2rem !important;
+      padding-right: 1.65rem !important;
     }
     .page input[type="file"] {
-      border: 1px solid var(--input);
+      border: var(--hairline) solid var(--input);
       border-radius: var(--radius-md);
-      background: color-mix(in oklch, var(--background) 92%, var(--muted));
+      background: var(--surface-subtle);
       color: var(--muted-foreground);
-      padding: 0.25rem;
+      padding: 0.1875rem;
     }
     .page input[type="checkbox"] {
-      width: 1rem;
-      height: 1rem;
+      width: 0.9375rem;
+      height: 0.9375rem;
       accent-color: var(--primary);
     }
     /* Document tables own their border model and page-width budget. */
     .page table:not([data-docx-page-surface] *) {
-      border: 1px solid var(--border);
+      border: var(--hairline) solid var(--border);
       border-radius: var(--radius-lg);
       border-collapse: separate !important;
       border-spacing: 0;

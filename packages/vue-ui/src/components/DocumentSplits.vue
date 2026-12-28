@@ -1,12 +1,7 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, nextTick, ref } from "vue"
-import {
-  Add01Icon,
-  Delete02Icon,
-  DragDropVerticalIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import FileThumbnail from "./FileThumbnail.vue"
 import OfficeButton from "./ui/OfficeButton.vue"
 import { useOfficeUiMessages } from "../i18n"
@@ -329,7 +324,7 @@ function isDropTarget(key: string): boolean {
   >
     <div v-if="!props.hideAddSplit" class="doc-splits__toolbar" data-slot="document-splits-toolbar">
       <OfficeButton variant="outline" size="sm" @click="addSplit">
-        <HugeIcon :icon="Add01Icon" class="doc-splits__button-icon" />
+        <OfficeIcon name="plus" class="doc-splits__button-icon" />
         {{ m.vueUi.documentSplits.addSplit }}
       </OfficeButton>
     </div>
@@ -378,7 +373,7 @@ function isDropTarget(key: string): boolean {
                 @dragend="onDragEnd"
                 @keydown="onSplitHandleKeydown($event, group)"
               >
-                <HugeIcon :icon="DragDropVerticalIcon" class="doc-splits__handle-icon" />
+                <OfficeIcon name="grip-vertical" class="doc-splits__handle-icon" />
               </button>
               <div class="doc-splits__card-copy">
                 <div class="doc-splits__title">{{ group.title }}</div>
@@ -395,7 +390,7 @@ function isDropTarget(key: string): boolean {
                 data-slot="document-split-remove"
                 @click="removeSplit(group)"
               >
-                <HugeIcon :icon="Delete02Icon" class="doc-splits__action-icon" />
+                <OfficeIcon name="trash" class="doc-splits__action-icon" />
               </button>
             </div>
           </div>
@@ -467,22 +462,22 @@ function isDropTarget(key: string): boolean {
   box-sizing: border-box;
 }
 .doc-splits--framed {
-  border-top: var(--office-border-width) solid var(--office-border);
+  border-top: var(--office-hairline) solid var(--office-border);
 }
 @media (min-width: 768px) {
   .doc-splits--framed {
     border-top: 0;
-    border-left: var(--office-border-width) solid var(--office-border);
+    border-left: var(--office-hairline) solid var(--office-border);
   }
 }
 .doc-splits__toolbar {
   display: flex;
-  min-height: 48px;
+  min-height: 46px;
   align-items: center;
   justify-content: flex-end;
   gap: var(--office-ui-space-3);
-  border-bottom: var(--office-border-width) solid var(--office-border);
-  background: var(--office-background);
+  border-bottom: var(--office-hairline) solid var(--office-chrome-rule);
+  background: var(--office-chrome-bg);
   padding-inline: var(--office-ui-space-3);
 }
 .doc-splits__remove {
@@ -562,26 +557,27 @@ function isDropTarget(key: string): boolean {
 }
 .doc-splits__card {
   width: 100%;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
   transition:
-    border-color 120ms ease-out,
-    box-shadow 120ms ease-out;
+    border-color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
 }
 .doc-splits__card.is-dragging {
   opacity: 0.5;
 }
 .doc-splits__card.is-drop-target {
-  border-color: color-mix(in oklab, var(--office-ring) 40%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--office-ring) 35%, transparent);
+  border-color: var(--office-app-accent);
+  box-shadow: var(--office-ui-ring-shadow);
 }
 .doc-splits__card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--office-ui-space-3);
-  border-bottom: var(--office-border-width) solid var(--office-border);
+  border-bottom: var(--office-hairline) solid var(--office-border);
   padding: var(--office-ui-space-3);
 }
 .doc-splits__card-heading {

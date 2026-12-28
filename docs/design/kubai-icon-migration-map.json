@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": 1,
+  "kubaiPackage": "kubai-icons-vue",
+  "kubaiVersion": "0.35.2",
+  "customOfficeIcons": [
+    "border-all",
+    "border-top",
+    "border-bottom",
+    "border-left",
+    "border-right",
+    "border-none",
+    "cells",
+    "column-insert",
+    "column-delete",
+    "row-insert-above",
+    "row-insert-below",
+    "row-delete",
+    "merge-cells",
+    "split-cells",
+    "grid-off"
+  ],
+  "lucide": {
+    "AlignCenter": {
+      "officeName": "align-center",
+      "source": "kubai-line",
+      "kubaiExport": "AlignCenter"
+    },
+    "AlignLeft": {
+      "officeName": "align-left",
+      "source": "kubai-line",
+      "kubaiExport": "AlignLeft"
+    },
+    "AlignRight": {
+      "officeName": "align-right",
+      "source": "kubai-line",
+      "kubaiExport": "AlignRight"
+    },
+    "ArrowDown": {
+      "officeName": "arrow-down",
+      "source": "kubai-line",
+      "kubaiExport": "ArrowDown"
+    },
+    "ArrowLeft": {
+      "officeName": "arrow-left",
+      "source": "kubai-line",
+      "kubaiExport": "ArrowLeft"
+    },
+    "ArrowRight": {
+      "officeName": "arrow-right",
+      "source": "kubai-line",
+      "kubaiExport": "ArrowRight"
+    },
+    "ArrowUp": {
+      "officeName": "arrow-up",
+      "source": "kubai-line",
+      "kubaiExport": "ArrowUp"
+    },
+    "Bold": {
+      "officeName": "bold",
+      "source": "kubai-line",
+      "kubaiExport": "Bold"
+    },
+    "Calendar": {
+      "officeName": "calendar",
+      "source": "kubai-line",
+      "kubaiExport": "Calendar"
+    },
+    "Check": {
+      "officeName": "check",
+      "source": "kubai-line",
+      "kubaiExport": "Check"
+    },
+    "ChevronDown": {
+      "officeName": "chevron-down",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronDown"
+    },
+    "ChevronLeft": {
+      "officeName": "chevron-left",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronLeft"
+    },
+    "ChevronRight": {
+      "officeName": "chevron-right",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronRight"
+    },
+    "ChevronUp": {
+      "officeName": "chevron-up",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronUp"
+    },
+    "ChevronsUpDown": {
+      "officeName": "chevrons-up-down",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronsUpDown"
+    },
+    "CircleCheck": {
+      "officeName": "circle-check",
+      "source": "kubai-line",
+      "kubaiExport": "CircleCheck"
+    },
+    "CircleX": {
+      "officeName": "circle-x",
+      "source": "kubai-line",
+      "kubaiExport": "CircleX"
+    },
+    "Clock": {
+      "officeName": "clock",
+      "source": "kubai-line",
+      "kubaiExport": "Clock"
+    },
+    "Columns2": {
+      "officeName": "columns-2",
+      "source": "kubai-line",
+      "kubaiExport": "Columns2"
+    },
+    "Copy": {
+      "officeName": "copy",
+      "source": "kubai-line",
+      "kubaiExport": "Copy"
+    },
+    "Download": {
+      "officeName": "download",
+      "source": "kubai-line",
+      "kubaiExport": "Download"
+    },
+    "Eye": {
+      "officeName": "eye",
+      "source": "kubai-line",
+      "kubaiExport": "Eye"
+    },
+    "EyeOff": {
+      "officeName": "eye-off",
+      "source": "kubai-line",
+      "kubaiExport": "EyeOff"
+    },
+    "File": {
+      "officeName": "file",
+      "source": "kubai-line",
+      "kubaiExport": "File"
+    },
+    "FileArchive": {
+      "officeName": "file-archive",
+      "source": "kubai-line",
+      "kubaiExport": "FileArchive"
+    },
+    "FileAudio": {
+      "officeName": "file-audio",
+      "source": "kubai-line",
+      "kubaiExport": "FileAudio"
+    },
+    "FileImage": {
+      "officeName": "file-image",
+      "source": "kubai-line",
+      "kubaiExport": "FileImage"
+    },
+    "FileSpreadsheet": {
+      "officeName": "file-spreadsheet",
+      "source": "kubai-line",
+      "kubaiExport": "FileSpreadsheet"
+    },
+    "FileText": {
+      "officeName": "file-text",
+      "source": "kubai-line",
+      "kubaiExport": "FileText"
+    },
+    "FileVideo": {
+      "officeName": "file-video",
+      "source": "kubai-line",
+      "kubaiExport": "FileVideo"
+    },
+    "Folder": {
+      "officeName": "folder",
+      "source": "kubai-line",
+      "kubaiExport": "Folder"
+    },
+    "FolderOpen": {
+      "officeName": "folder-open",
+      "source": "kubai-line",
+      "kubaiExport": "FolderOpen"
+    },
+    "Hash": {
+      "officeName": "hash",
+      "source": "kubai-line",
+      "kubaiExport": "Hash"
+    },
+    "Image": {
+      "officeName": "image",
+      "source": "kubai-line",
+      "kubaiExport": "Image"
+    },
+    "Info": {
+      "officeName": "info",
+      "source": "kubai-line",
+      "kubaiExport": "Info"
+    },
+    "Italic": {
+      "officeName": "italic",
+      "source": "kubai-line",
+      "kubaiExport": "Italic"
+    },
+    "LayoutGrid": {
+      "officeName": "layout-grid",
+      "source": "kubai-line",
+      "kubaiExport": "LayoutGrid"
+    },
+    "Link": {
+      "officeName": "link",
+      "source": "kubai-line",
+      "kubaiExport": "Link"
+    },
+    "List": {
+      "officeName": "list",
+      "source": "kubai-line",
+      "kubaiExport": "List"
+    },
+    "ListOrdered": {
+      "officeName": "list-ordered",
+      "source": "kubai-line",
+      "kubaiExport": "ListOrdered"
+    },
+    "LoaderCircle": {
+      "officeName": "loader-circle",
+      "source": "kubai-line",
+      "kubaiExport": "LoaderCircle"
+    },
+    "Lock": {
+      "officeName": "lock",
+      "source": "kubai-line",
+      "kubaiExport": "Lock"
+    },
+    "Maximize": {
+      "officeName": "maximize",
+      "source": "kubai-line",
+      "kubaiExport": "Maximize"
+    },
+    "Minimize": {
+      "officeName": "minimize",
+      "source": "kubai-line",
+      "kubaiExport": "Minimize"
+    },
+    "Minus": {
+      "officeName": "minus",
+      "source": "kubai-line",
+      "kubaiExport": "Minus"
+    },
+    "Moon": {
+      "officeName": "moon",
+      "source": "kubai-line",
+      "kubaiExport": "Moon"
+    },
+    "MoreHorizontal": {
+      "officeName": "more-horizontal",
+      "source": "kubai-line",
+      "kubaiExport": "MoreHorizontal"
+    },
+    "Pause": {
+      "officeName": "pause",
+      "source": "kubai-line",
+      "kubaiExport": "Pause"
+    },
+    "Play": {
+      "officeName": "play",
+      "source": "kubai-line",
+      "kubaiExport": "Play"
+    },
+    "Plus": {
+      "officeName": "plus",
+      "source": "kubai-line",
+      "kubaiExport": "Plus"
+    },
+    "Printer": {
+      "officeName": "printer",
+      "source": "kubai-line",
+      "kubaiExport": "Printer"
+    },
+    "Redo2": {
+      "officeName": "redo-2",
+      "source": "kubai-line",
+      "kubaiExport": "Redo2"
+    },
+    "Save": {
+      "officeName": "save",
+      "source": "kubai-line",
+      "kubaiExport": "Save"
+    },
+    "Search": {
+      "officeName": "search",
+      "source": "kubai-line",
+      "kubaiExport": "Search"
+    },
+    "Settings": {
+      "officeName": "settings",
+      "source": "kubai-line",
+      "kubaiExport": "Settings"
+    },
+    "StickyNote": {
+      "officeName": "sticky-note",
+      "source": "kubai-line",
+      "kubaiExport": "StickyNote"
+    },
+    "Strikethrough": {
+      "officeName": "strikethrough",
+      "source": "kubai-line",
+      "kubaiExport": "Strikethrough"
+    },
+    "Sun": {
+      "officeName": "sun",
+      "source": "kubai-line",
+      "kubaiExport": "Sun"
+    },
+    "Table": {
+      "officeName": "table",
+      "source": "kubai-line",
+      "kubaiExport": "Table"
+    },
+    "Trash2": {
+      "officeName": "trash-2",
+      "source": "kubai-line",
+      "kubaiExport": "Trash"
+    },
+    "TriangleAlert": {
+      "officeName": "triangle-alert",
+      "source": "kubai-line",
+      "kubaiExport": "TriangleAlert"
+    },
+    "Underline": {
+      "officeName": "underline",
+      "source": "kubai-line",
+      "kubaiExport": "Underline"
+    },
+    "Undo2": {
+      "officeName": "undo-2",
+      "source": "kubai-line",
+      "kubaiExport": "Undo2"
+    },
+    "Upload": {
+      "officeName": "upload",
+      "source": "kubai-line",
+      "kubaiExport": "Upload"
+    },
+    "X": {
+      "officeName": "x",
+      "source": "kubai-line",
+      "kubaiExport": "X"
+    }
+  },
+  "hugeicons": {
+    "Add01Icon": {
+      "officeName": "plus",
+      "source": "kubai-line",
+      "kubaiExport": "Plus"
+    },
+    "AlignBoxBottomCenterIcon": {
+      "officeName": "align-end-vertical",
+      "source": "kubai-line",
+      "kubaiExport": "AlignEndVertical"
+    },
+    "AlignBoxMiddleCenterIcon": {
+      "officeName": "align-center-vertical",
+      "source": "kubai-line",
+      "kubaiExport": "AlignCenterVertical"
+    },
+    "AlignBoxTopCenterIcon": {
+      "officeName": "align-start-vertical",
+      "source": "kubai-line",
+      "kubaiExport": "AlignStartVertical"
+    },
+    "ArrowDown01Icon": {
+      "officeName": "chevron-down",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronDown"
+    },
+    "ArrowExpandDiagonal01Icon": {
+      "officeName": "move-diagonal-2",
+      "source": "kubai-line",
+      "kubaiExport": "MoveDiagonal2"
+    },
+    "ArrowExpandDiagonal02Icon": {
+      "officeName": "maximize",
+      "source": "kubai-line",
+      "kubaiExport": "Maximize"
+    },
+    "ArrowHorizontalIcon": {
+      "officeName": "move-horizontal",
+      "source": "kubai-line",
+      "kubaiExport": "MoveHorizontal"
+    },
+    "ArrowLeft01Icon": {
+      "officeName": "chevron-left",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronLeft"
+    },
+    "ArrowRight01Icon": {
+      "officeName": "chevron-right",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronRight"
+    },
+    "ArrowUpDownIcon": {
+      "officeName": "arrow-up-down",
+      "source": "kubai-line",
+      "kubaiExport": "ArrowUpDown"
+    },
+    "ArrowUpRight01Icon": {
+      "officeName": "arrow-up-right",
+      "source": "kubai-line",
+      "kubaiExport": "ArrowUpRight"
+    },
+    "ArrowVerticalIcon": {
+      "officeName": "move-vertical",
+      "source": "kubai-line",
+      "kubaiExport": "MoveVertical"
+    },
+    "Book01Icon": {
+      "officeName": "book-open",
+      "source": "kubai-line",
+      "kubaiExport": "BookOpen"
+    },
+    "BorderAll01Icon": {
+      "officeName": "border-all",
+      "source": "office-custom",
+      "customName": "border-all"
+    },
+    "BorderBottom01Icon": {
+      "officeName": "border-bottom",
+      "source": "office-custom",
+      "customName": "border-bottom"
+    },
+    "BorderLeft01Icon": {
+      "officeName": "border-left",
+      "source": "office-custom",
+      "customName": "border-left"
+    },
+    "BorderNone01Icon": {
+      "officeName": "border-none",
+      "source": "office-custom",
+      "customName": "border-none"
+    },
+    "BorderRight01Icon": {
+      "officeName": "border-right",
+      "source": "office-custom",
+      "customName": "border-right"
+    },
+    "BorderTop01Icon": {
+      "officeName": "border-top",
+      "source": "office-custom",
+      "customName": "border-top"
+    },
+    "BrushIcon": {
+      "officeName": "paintbrush",
+      "source": "kubai-line",
+      "kubaiExport": "Paintbrush"
+    },
+    "BubbleChatIcon": {
+      "officeName": "message-circle",
+      "source": "kubai-line",
+      "kubaiExport": "MessageCircle"
+    },
+    "Calendar03Icon": {
+      "officeName": "calendar",
+      "source": "kubai-line",
+      "kubaiExport": "Calendar"
+    },
+    "Camera01Icon": {
+      "officeName": "camera",
+      "source": "kubai-line",
+      "kubaiExport": "Camera"
+    },
+    "Cancel01Icon": {
+      "officeName": "x",
+      "source": "kubai-line",
+      "kubaiExport": "X"
+    },
+    "CancelCircleIcon": {
+      "officeName": "circle-x",
+      "source": "kubai-line",
+      "kubaiExport": "CircleX"
+    },
+    "CellsIcon": {
+      "officeName": "cells",
+      "source": "office-custom",
+      "customName": "cells"
+    },
+    "ChartColumnIcon": {
+      "officeName": "chart-column-increasing",
+      "source": "kubai-line",
+      "kubaiExport": "ChartColumnIncreasing"
+    },
+    "CheckmarkCircle01Icon": {
+      "officeName": "circle-check",
+      "source": "kubai-line",
+      "kubaiExport": "CircleCheck"
+    },
+    "CheckmarkCircle02Icon": {
+      "officeName": "circle-check",
+      "source": "kubai-line",
+      "kubaiExport": "CircleCheck"
+    },
+    "CheckmarkSquare01Icon": {
+      "officeName": "checkbox",
+      "source": "kubai-line",
+      "kubaiExport": "Checkbox"
+    },
+    "ChevronDownIcon": {
+      "officeName": "chevron-down",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronDown"
+    },
+    "ChevronLeftIcon": {
+      "officeName": "chevron-left",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronLeft"
+    },
+    "ChevronRightIcon": {
+      "officeName": "chevron-right",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronRight"
+    },
+    "CircleIcon": {
+      "officeName": "circle",
+      "source": "kubai-line",
+      "kubaiExport": "Circle"
+    },
+    "CircleMinusIcon": {
+      "officeName": "circle-minus",
+      "source": "kubai-line",
+      "kubaiExport": "CircleMinus"
+    },
+    "CirclePlusIcon": {
+      "officeName": "circle-plus",
+      "source": "kubai-line",
+      "kubaiExport": "CirclePlus"
+    },
+    "ClipboardIcon": {
+      "officeName": "clipboard",
+      "source": "kubai-line",
+      "kubaiExport": "Clipboard"
+    },
+    "ClipboardPasteIcon": {
+      "officeName": "clipboard-paste",
+      "source": "kubai-line",
+      "kubaiExport": "ClipboardPaste"
+    },
+    "ColumnDeleteIcon": {
+      "officeName": "column-delete",
+      "source": "office-custom",
+      "customName": "column-delete"
+    },
+    "ColumnInsertIcon": {
+      "officeName": "column-insert",
+      "source": "office-custom",
+      "customName": "column-insert"
+    },
+    "ColumnsThreeCogIcon": {
+      "officeName": "columns",
+      "source": "kubai-line",
+      "kubaiExport": "Columns"
+    },
+    "Comment01Icon": {
+      "officeName": "message-square",
+      "source": "kubai-line",
+      "kubaiExport": "MessageSquare"
+    },
+    "CommentAdd01Icon": {
+      "officeName": "message-square-plus",
+      "source": "kubai-line",
+      "kubaiExport": "MessageSquarePlus"
+    },
+    "Copy01Icon": {
+      "officeName": "copy",
+      "source": "kubai-line",
+      "kubaiExport": "Copy"
+    },
+    "Cursor01Icon": {
+      "officeName": "cursor-arrow",
+      "source": "kubai-line",
+      "kubaiExport": "CursorArrow"
+    },
+    "CursorTextIcon": {
+      "officeName": "text-cursor",
+      "source": "kubai-line",
+      "kubaiExport": "TextCursor"
+    },
+    "Delete02Icon": {
+      "officeName": "trash",
+      "source": "kubai-line",
+      "kubaiExport": "Trash"
+    },
+    "DeleteRowIcon": {
+      "officeName": "row-delete",
+      "source": "office-custom",
+      "customName": "row-delete"
+    },
+    "DollarCircleIcon": {
+      "officeName": "currency-dollar",
+      "source": "kubai-line",
+      "kubaiExport": "CurrencyDollar"
+    },
+    "Download01Icon": {
+      "officeName": "download",
+      "source": "kubai-line",
+      "kubaiExport": "Download"
+    },
+    "DragDropVerticalIcon": {
+      "officeName": "grip-vertical",
+      "source": "kubai-line",
+      "kubaiExport": "GripVertical"
+    },
+    "DropletOffIcon": {
+      "officeName": "droplet-off",
+      "source": "kubai-line",
+      "kubaiExport": "DropletOff"
+    },
+    "EditOffIcon": {
+      "officeName": "pen-off",
+      "source": "kubai-line",
+      "kubaiExport": "PenOff"
+    },
+    "File01Icon": {
+      "officeName": "file",
+      "source": "kubai-line",
+      "kubaiExport": "File"
+    },
+    "FileDiffIcon": {
+      "officeName": "file-diff",
+      "source": "kubai-line",
+      "kubaiExport": "FileDiff"
+    },
+    "FileImageIcon": {
+      "officeName": "file-image",
+      "source": "kubai-line",
+      "kubaiExport": "FileImage"
+    },
+    "FilePenIcon": {
+      "officeName": "square-pen",
+      "source": "kubai-line",
+      "kubaiExport": "SquarePen"
+    },
+    "FileSpreadsheetIcon": {
+      "officeName": "file-spreadsheet",
+      "source": "kubai-line",
+      "kubaiExport": "FileSpreadsheet"
+    },
+    "FileUploadIcon": {
+      "officeName": "file-up",
+      "source": "kubai-line",
+      "kubaiExport": "FileUp"
+    },
+    "FilterIcon": {
+      "officeName": "filter",
+      "source": "kubai-line",
+      "kubaiExport": "Filter"
+    },
+    "FullScreenIcon": {
+      "officeName": "fullscreen",
+      "source": "kubai-line",
+      "kubaiExport": "Fullscreen"
+    },
+    "GalleryThumbnailsIcon": {
+      "officeName": "gallery-thumbnails",
+      "source": "kubai-line",
+      "kubaiExport": "GalleryThumbnails"
+    },
+    "Grid2X2Icon": {
+      "officeName": "layout-grid",
+      "source": "kubai-line",
+      "kubaiExport": "LayoutGrid"
+    },
+    "Grid2X2XIcon": {
+      "officeName": "grid-off",
+      "source": "office-custom",
+      "customName": "grid-off"
+    },
+    "GridViewIcon": {
+      "officeName": "layout-grid",
+      "source": "kubai-line",
+      "kubaiExport": "LayoutGrid"
+    },
+    "HandIcon": {
+      "officeName": "hand",
+      "source": "kubai-line",
+      "kubaiExport": "Hand"
+    },
+    "HashIcon": {
+      "officeName": "hash",
+      "source": "kubai-line",
+      "kubaiExport": "Hash"
+    },
+    "Heading01Icon": {
+      "officeName": "heading",
+      "source": "kubai-line",
+      "kubaiExport": "Heading"
+    },
+    "HighlighterIcon": {
+      "officeName": "highlighter",
+      "source": "kubai-line",
+      "kubaiExport": "Highlighter"
+    },
+    "Image01Icon": {
+      "officeName": "image",
+      "source": "kubai-line",
+      "kubaiExport": "Image"
+    },
+    "ImageAdd01Icon": {
+      "officeName": "image-plus",
+      "source": "kubai-line",
+      "kubaiExport": "ImagePlus"
+    },
+    "ImageCompositionIcon": {
+      "officeName": "image",
+      "source": "kubai-line",
+      "kubaiExport": "Image"
+    },
+    "InformationCircleIcon": {
+      "officeName": "info",
+      "source": "kubai-line",
+      "kubaiExport": "Info"
+    },
+    "InputNumericIcon": {
+      "officeName": "hash",
+      "source": "kubai-line",
+      "kubaiExport": "Hash"
+    },
+    "InputTextIcon": {
+      "officeName": "text-cursor-input",
+      "source": "kubai-line",
+      "kubaiExport": "TextCursorInput"
+    },
+    "InsertRowDownIcon": {
+      "officeName": "row-insert-below",
+      "source": "office-custom",
+      "customName": "row-insert-below"
+    },
+    "InsertRowUpIcon": {
+      "officeName": "row-insert-above",
+      "source": "office-custom",
+      "customName": "row-insert-above"
+    },
+    "KeyboardIcon": {
+      "officeName": "keyboard",
+      "source": "kubai-line",
+      "kubaiExport": "Keyboard"
+    },
+    "Layers01Icon": {
+      "officeName": "layers",
+      "source": "kubai-line",
+      "kubaiExport": "Layers"
+    },
+    "LayoutThreeColumnIcon": {
+      "officeName": "columns",
+      "source": "kubai-line",
+      "kubaiExport": "Columns"
+    },
+    "LeftToRightListBulletIcon": {
+      "officeName": "list",
+      "source": "kubai-line",
+      "kubaiExport": "List"
+    },
+    "LeftToRightListNumberIcon": {
+      "officeName": "list-ordered",
+      "source": "kubai-line",
+      "kubaiExport": "ListOrdered"
+    },
+    "Link02Icon": {
+      "officeName": "link-2",
+      "source": "kubai-line",
+      "kubaiExport": "Link2"
+    },
+    "ListTreeIcon": {
+      "officeName": "list-tree",
+      "source": "kubai-line",
+      "kubaiExport": "ListTree"
+    },
+    "Loading03Icon": {
+      "officeName": "loader-circle",
+      "source": "kubai-line",
+      "kubaiExport": "LoaderCircle"
+    },
+    "MessageMultiple01Icon": {
+      "officeName": "messages-square",
+      "source": "kubai-line",
+      "kubaiExport": "MessagesSquare"
+    },
+    "MinusSignCircleIcon": {
+      "officeName": "circle-minus",
+      "source": "kubai-line",
+      "kubaiExport": "CircleMinus"
+    },
+    "MinusSignIcon": {
+      "officeName": "minus",
+      "source": "kubai-line",
+      "kubaiExport": "Minus"
+    },
+    "Moon02Icon": {
+      "officeName": "moon",
+      "source": "kubai-line",
+      "kubaiExport": "Moon"
+    },
+    "MoreHorizontalIcon": {
+      "officeName": "more-horizontal",
+      "source": "kubai-line",
+      "kubaiExport": "MoreHorizontal"
+    },
+    "PaintBucketIcon": {
+      "officeName": "paint-bucket",
+      "source": "kubai-line",
+      "kubaiExport": "PaintBucket"
+    },
+    "PaperclipIcon": {
+      "officeName": "paperclip",
+      "source": "kubai-line",
+      "kubaiExport": "Paperclip"
+    },
+    "ParagraphIcon": {
+      "officeName": "pilcrow",
+      "source": "kubai-line",
+      "kubaiExport": "Pilcrow"
+    },
+    "PathfinderMergeIcon": {
+      "officeName": "merge-cells",
+      "source": "office-custom",
+      "customName": "merge-cells"
+    },
+    "Pen01Icon": {
+      "officeName": "pen",
+      "source": "kubai-line",
+      "kubaiExport": "Pen"
+    },
+    "PercentIcon": {
+      "officeName": "percent",
+      "source": "kubai-line",
+      "kubaiExport": "Percent"
+    },
+    "PlusIcon": {
+      "officeName": "plus",
+      "source": "kubai-line",
+      "kubaiExport": "Plus"
+    },
+    "PlusSignCircleIcon": {
+      "officeName": "circle-plus",
+      "source": "kubai-line",
+      "kubaiExport": "CirclePlus"
+    },
+    "PlusSignIcon": {
+      "officeName": "plus",
+      "source": "kubai-line",
+      "kubaiExport": "Plus"
+    },
+    "PolygonIcon": {
+      "officeName": "pentagon",
+      "source": "kubai-line",
+      "kubaiExport": "Pentagon"
+    },
+    "PrinterIcon": {
+      "officeName": "printer",
+      "source": "kubai-line",
+      "kubaiExport": "Printer"
+    },
+    "RadioButtonIcon": {
+      "officeName": "circle-dot",
+      "source": "kubai-line",
+      "kubaiExport": "CircleDot"
+    },
+    "Redo02Icon": {
+      "officeName": "redo-2",
+      "source": "kubai-line",
+      "kubaiExport": "Redo2"
+    },
+    "ReplaceIcon": {
+      "officeName": "replace",
+      "source": "kubai-line",
+      "kubaiExport": "Replace"
+    },
+    "RotateClockwiseIcon": {
+      "officeName": "rotate-cw",
+      "source": "kubai-line",
+      "kubaiExport": "RotateCw"
+    },
+    "ScissorIcon": {
+      "officeName": "scissors",
+      "source": "kubai-line",
+      "kubaiExport": "Scissors"
+    },
+    "Search01Icon": {
+      "officeName": "search",
+      "source": "kubai-line",
+      "kubaiExport": "Search"
+    },
+    "SecondBracketIcon": {
+      "officeName": "braces",
+      "source": "kubai-line",
+      "kubaiExport": "Braces"
+    },
+    "Shield01Icon": {
+      "officeName": "shield",
+      "source": "kubai-line",
+      "kubaiExport": "Shield"
+    },
+    "SidebarLeftIcon": {
+      "officeName": "sidebar",
+      "source": "kubai-line",
+      "kubaiExport": "Sidebar"
+    },
+    "SidebarRightIcon": {
+      "officeName": "panel-right",
+      "source": "kubai-line",
+      "kubaiExport": "PanelRight"
+    },
+    "SignatureIcon": {
+      "officeName": "signature",
+      "source": "kubai-line",
+      "kubaiExport": "Signature"
+    },
+    "SlidersHorizontalIcon": {
+      "officeName": "sliders",
+      "source": "kubai-line",
+      "kubaiExport": "Sliders"
+    },
+    "SnowflakeIcon": {
+      "officeName": "snowflake",
+      "source": "kubai-line",
+      "kubaiExport": "Snowflake"
+    },
+    "SourceCodeSquareIcon": {
+      "officeName": "square-code",
+      "source": "kubai-line",
+      "kubaiExport": "SquareCode"
+    },
+    "SplinePointerIcon": {
+      "officeName": "spline",
+      "source": "kubai-line",
+      "kubaiExport": "Spline"
+    },
+    "SquareIcon": {
+      "officeName": "square",
+      "source": "kubai-line",
+      "kubaiExport": "Square"
+    },
+    "SquarePlusIcon": {
+      "officeName": "plus-square",
+      "source": "kubai-line",
+      "kubaiExport": "PlusSquare"
+    },
+    "Stamp01Icon": {
+      "officeName": "rubber-stamp",
+      "source": "kubai-line",
+      "kubaiExport": "RubberStamp"
+    },
+    "StampIcon": {
+      "officeName": "stamp",
+      "source": "kubai-line",
+      "kubaiExport": "Stamp"
+    },
+    "StickyNote01Icon": {
+      "officeName": "sticky-note",
+      "source": "kubai-line",
+      "kubaiExport": "StickyNote"
+    },
+    "Sun03Icon": {
+      "officeName": "sun",
+      "source": "kubai-line",
+      "kubaiExport": "Sun"
+    },
+    "Table01Icon": {
+      "officeName": "table",
+      "source": "kubai-line",
+      "kubaiExport": "Table"
+    },
+    "TableIcon": {
+      "officeName": "table",
+      "source": "kubai-line",
+      "kubaiExport": "Table"
+    },
+    "TableRowsSplitIcon": {
+      "officeName": "split-cells",
+      "source": "office-custom",
+      "customName": "split-cells"
+    },
+    "TextAlignCenterIcon": {
+      "officeName": "align-center",
+      "source": "kubai-line",
+      "kubaiExport": "AlignCenter"
+    },
+    "TextAlignJustifyLeftIcon": {
+      "officeName": "align-justify",
+      "source": "kubai-line",
+      "kubaiExport": "AlignJustify"
+    },
+    "TextAlignLeft01Icon": {
+      "officeName": "align-left",
+      "source": "kubai-line",
+      "kubaiExport": "AlignLeft"
+    },
+    "TextAlignRight01Icon": {
+      "officeName": "align-right",
+      "source": "kubai-line",
+      "kubaiExport": "AlignRight"
+    },
+    "TextBoldIcon": {
+      "officeName": "bold",
+      "source": "kubai-line",
+      "kubaiExport": "Bold"
+    },
+    "TextCenterlineCenterTopIcon": {
+      "officeName": "heading",
+      "source": "kubai-line",
+      "kubaiExport": "Heading"
+    },
+    "TextCheckIcon": {
+      "officeName": "spell-check",
+      "source": "kubai-line",
+      "kubaiExport": "SpellCheck"
+    },
+    "TextColorIcon": {
+      "officeName": "baseline",
+      "source": "kubai-line",
+      "kubaiExport": "Baseline"
+    },
+    "TextIcon": {
+      "officeName": "type",
+      "source": "kubai-line",
+      "kubaiExport": "Type"
+    },
+    "TextItalicIcon": {
+      "officeName": "italic",
+      "source": "kubai-line",
+      "kubaiExport": "Italic"
+    },
+    "TextNumberSignIcon": {
+      "officeName": "hash",
+      "source": "kubai-line",
+      "kubaiExport": "Hash"
+    },
+    "TextStrikethroughIcon": {
+      "officeName": "strikethrough",
+      "source": "kubai-line",
+      "kubaiExport": "Strikethrough"
+    },
+    "TextSubscriptIcon": {
+      "officeName": "subscript",
+      "source": "kubai-line",
+      "kubaiExport": "Subscript"
+    },
+    "TextSuperscriptIcon": {
+      "officeName": "superscript",
+      "source": "kubai-line",
+      "kubaiExport": "Superscript"
+    },
+    "TextUnderlineIcon": {
+      "officeName": "underline",
+      "source": "kubai-line",
+      "kubaiExport": "Underline"
+    },
+    "TextWrapIcon": {
+      "officeName": "wrap-text",
+      "source": "kubai-line",
+      "kubaiExport": "WrapText"
+    },
+    "Tick02Icon": {
+      "officeName": "check",
+      "source": "kubai-line",
+      "kubaiExport": "Check"
+    },
+    "Undo02Icon": {
+      "officeName": "undo-2",
+      "source": "kubai-line",
+      "kubaiExport": "Undo2"
+    },
+    "UnfoldMoreIcon": {
+      "officeName": "chevrons-up-down",
+      "source": "kubai-line",
+      "kubaiExport": "ChevronsUpDown"
+    },
+    "Upload01Icon": {
+      "officeName": "upload",
+      "source": "kubai-line",
+      "kubaiExport": "Upload"
+    },
+    "ViewIcon": {
+      "officeName": "eye",
+      "source": "kubai-line",
+      "kubaiExport": "Eye"
+    },
+    "ViewOffIcon": {
+      "officeName": "eye-off",
+      "source": "kubai-line",
+      "kubaiExport": "EyeOff"
+    },
+    "WaveIcon": {
+      "officeName": "waves",
+      "source": "kubai-line",
+      "kubaiExport": "Waves"
+    },
+    "ZoomInAreaIcon": {
+      "officeName": "zoom-in",
+      "source": "kubai-line",
+      "kubaiExport": "ZoomIn"
+    }
+  }
+}

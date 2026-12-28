@@ -206,21 +206,20 @@
   height: var(--office-ui-height-sm);
   padding-inline: var(--office-ui-space-2)
     calc(var(--office-ui-space-2) + var(--office-ui-space-3));
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-background);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   font: inherit;
   font-size: var(--office-text-sm);
   font-variant-numeric: tabular-nums;
-  box-shadow: var(--office-shadow-xs);
+  box-shadow: var(--office-shadow-card);
   cursor: pointer;
 }
 
 .office-zoom-control__native:focus-visible {
-  border-color: var(--office-ring);
-  outline: var(--office-ring-width) solid
-    color-mix(in oklab, var(--office-ring) 40%, transparent);
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
   outline-offset: var(--office-ring-offset-width);
 }
 
@@ -523,7 +522,8 @@
     var(--office-ui-state-padding-inline, var(--office-ui-space-4));
   border: var(--office-border-width) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
   font-size: var(--office-text-sm);
   line-height: var(--office-leading-sm);
   text-align: start;
@@ -689,11 +689,11 @@
 }
 
 .office-document-sidebar__header {
-  border-block-end: var(--office-border-width) solid var(--office-sidebar-border);
+  border-block-end: var(--office-hairline) solid var(--office-sidebar-border);
 }
 
 .office-document-sidebar__footer {
-  border-block-start: var(--office-border-width) solid var(--office-sidebar-border);
+  border-block-start: var(--office-hairline) solid var(--office-sidebar-border);
 }
 
 .office-document-sidebar__body {
@@ -757,8 +757,8 @@
   margin-inline: auto;
   overflow: hidden;
   border-radius: var(--office-radius-md);
-  background: var(--office-background);
-  box-shadow: var(--office-shadow-xs);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
 }
 
 .office-document-sidebar__thumbnail-skeleton-pulse {

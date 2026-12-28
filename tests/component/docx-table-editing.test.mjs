@@ -977,6 +977,11 @@ test("toolbar exposes row, column, merge and split commands for a table selectio
   const { controller } = mounted;
   const toolbar = await mount(DocxToolbar, { controller });
 
+  const insertTab = walk(toolbar.root).find((node) => node.props?.["data-ribbon-tab"] === "insert");
+  assert.ok(insertTab, "the ribbon renders the insert tab");
+  insertTab.props.onClick();
+  await vue.nextTick();
+
   controller.selectTableCell(0, 0, 0);
   await vue.nextTick();
   assert.ok(findByTestId(toolbar.root, "editor-table-actions"), "table actions appear for a table selection");

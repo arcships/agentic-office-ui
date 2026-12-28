@@ -141,7 +141,7 @@ def runtime_proof(events: dict[str, list[dict[str, object]]]) -> tuple[dict[str,
         resource_error = repr(error)
 
     built_by_path = {
-        str(item.get("path")): item.get("sha256")
+        str(item.get("path")).replace("\\", "/"): item.get("sha256")
         for item in built_runtime_files
         if isinstance(item, dict)
     }
@@ -307,21 +307,34 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
         )
         editor_paragraph = page.locator(editor_paragraph_selector).first
         editor_paragraph.wait_for(state="visible", timeout=30_000)
-        assert editor_paragraph.get_attribute("contenteditable") == "true"
+        is_mirror = "docx-paragraph-host--mirror" in (
+            editor_paragraph.get_attribute("class") or ""
+        )
+        assert is_mirror or editor_paragraph.get_attribute("contenteditable") == "true"
         editor_original = editor_paragraph.inner_text()
         editor_marker = "〔TGZ〕"
         editor_paragraph.click()
-        editor_paragraph.evaluate(
-            """element => {
-              element.focus();
-              const range = document.createRange();
-              range.selectNodeContents(element);
-              range.collapse(false);
-              const selection = window.getSelection();
-              selection.removeAllRanges();
-              selection.addRange(range);
-            }"""
-        )
+        if is_mirror:
+            editor_mirror = editor_paragraph.locator("textarea.docx-paragraph-mirror")
+            editor_mirror.wait_for(state="visible", timeout=15_000)
+            editor_mirror.evaluate(
+                """el => {
+                  el.focus();
+                  el.setSelectionRange(el.value.length, el.value.length);
+                }"""
+            )
+        else:
+            editor_paragraph.evaluate(
+                """element => {
+                  element.focus();
+                  const range = document.createRange();
+                  range.selectNodeContents(element);
+                  range.collapse(false);
+                  const selection = window.getSelection();
+                  selection.removeAllRanges();
+                  selection.addRange(range);
+                }"""
+            )
         page.keyboard.type(editor_marker)
         page.locator('[data-testid="consumer-docx-editor"] h2').click()
         page.wait_for_function(
@@ -344,14 +357,16 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
         page.wait_for_function(
             """selector => {
               const root = document.querySelector('[data-testid="consumer-docx-editor"]');
-              return document.querySelector(selector)?.getAttribute('contenteditable') !== 'true'
-                && root?.querySelector('[data-testid="editor-new"]')?.disabled === true
-                && root?.querySelector('[data-testid="editor-import"]')?.disabled === true;
+              const paragraph = document.querySelector(selector);
+              return paragraph?.getAttribute('contenteditable') !== 'true'
+                && paragraph?.querySelector('textarea.docx-paragraph-mirror') === null
+                && root?.querySelector('[data-testid="editor-bold"]')?.matches?.(':disabled') === true;
             }""",
             arg=editor_paragraph_selector,
             timeout=30_000,
         )
         editor_paragraph.click()
+        assert editor_paragraph.locator("textarea.docx-paragraph-mirror").count() == 0
         page.keyboard.type("〔BLOCKED〕")
         editor_readonly_blocked = editor_paragraph.inner_text() == editor_original
         assert editor_readonly_blocked
@@ -435,6 +450,13 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
         wait_for_pdf_page(page, 1)
         initial_pdf = pdf_image(page)
         assert page.locator('[data-testid="pdf-page-count"]').inner_text().strip() == "4"
+        pdf_sidebar_toggle = page.locator('[data-testid="pdf-sidebar-toggle"]')
+        if pdf_sidebar_toggle.get_attribute("aria-pressed") != "true":
+            pdf_sidebar_toggle.click()
+        page.wait_for_function(
+            """() => document.querySelector('[data-testid="pdf-thumbnails-sidebar"]')?.dataset.sidebarOpen === 'true'""",
+            timeout=10_000,
+        )
         assert page.locator('[data-testid="pdf-thumbnail"]').count() == 4
         page.locator('[data-testid="pdf-thumbnail-image"]').first.wait_for(
             state="visible", timeout=30_000
@@ -502,7 +524,7 @@ def run_attempt(playwright, attempt_number: int) -> dict[str, object]:
             "docxThumbnails": docx_thumbnail_proof["state"] == "ready" and docx_thumbnail_proof["contentBlocks"] > 0,
             "docxEditorChrome": editor_toolbar.is_visible(),
             "docxEditorInteraction": editor_edit_committed and editor_undo_restored,
-            "docxEditorReadOnly": editor_readonly_blocked and page.locator('[data-testid="consumer-docx-editor"] [data-testid="editor-new"]').is_disabled(),
+            "docxEditorReadOnly": editor_readonly_blocked and page.locator('[data-testid="consumer-docx-editor"] [data-testid="editor-bold"]').is_disabled(),
             "xlsxWorker": page.locator('[data-testid="consumer-xlsx-worker"]').inner_text().strip() == "worker",
             "xlsxCanvasRendered": int(xlsx_canvas["width"]) > 0 and int(xlsx_canvas["height"]) > 0 and int(xlsx_canvas["dataLength"]) > 200,
             "xlsxCellSelection": page.locator('[data-testid="consumer-xlsx-value"]').inner_text().strip() == "Region",

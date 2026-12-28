@@ -47,7 +47,7 @@ function onError(error: { code: string }) {
     <section :class="['csv-page', { 'csv-page--bare': bare }]" data-testid="csv-viewer-page">
       <header v-if="!bare" class="csv-page__header">
         <div>
-          <p class="csv-page__eyebrow">@arcships/vue-ui · issue #178</p>
+          <p class="csv-page__eyebrow">@arcships/vue-ui</p>
           <h1>CSV Viewer</h1>
           <p class="csv-page__lead">
             A read-only delimited-text surface on the shared Office chrome:
@@ -198,52 +198,56 @@ function onError(error: { code: string }) {
 }
 .csv-page__controls select {
   min-width: 110px;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
+  padding: 5px 8px;
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--background);
   color: var(--foreground);
+  font-size: 12px;
 }
 .csv-page__status {
   margin: 0;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--muted);
+  background: var(--surface-subtle);
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 12px;
 }
 .csv-page__section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 .csv-page__section-heading h2 {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 15px;
+  font-weight: 650;
 }
 .csv-page__section-heading p {
   margin: 0;
   color: var(--muted-foreground);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .csv-page__viewer {
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 .csv-page__states {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 .csv-page__state-card {
   padding: 12px;
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--card);
+  box-shadow: var(--shadow-sm);
 }
 .csv-page__state-card h3 {
   margin: 0 0 10px;

@@ -1,25 +1,8 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
-import {
-  ArrowDown01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  ArrowUpDownIcon,
-  Cancel01Icon,
-  Calendar03Icon,
-  ChevronRightIcon,
-  File01Icon,
-  FilterIcon,
-  GalleryThumbnailsIcon,
-  GridViewIcon,
-  LayoutThreeColumnIcon,
-  LeftToRightListBulletIcon,
-  Search01Icon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import FileSystemFileIcon from "./FileSystemFileIcon.vue"
 import FileSystemFolderIcon from "./FileSystemFolderIcon.vue"
 import { useOfficePortalTarget, useOfficePortalTheme } from "../composables/office-portal"
@@ -59,13 +42,11 @@ const emit = defineEmits<{
 }>()
 
 type SortKey = "name" | "kind" | "dateCreated" | "date" | "size"
-const fileTypeIcon = File01Icon
-const CalendarIcon = Calendar03Icon
 const VIEW_OPTIONS = [
-  { value: "icons" as const, icon: GridViewIcon },
-  { value: "list" as const, icon: LeftToRightListBulletIcon },
-  { value: "columns" as const, icon: LayoutThreeColumnIcon },
-  { value: "gallery" as const, icon: GalleryThumbnailsIcon },
+  { value: "icons" as const, icon: "layout-grid" },
+  { value: "list" as const, icon: "list" },
+  { value: "columns" as const, icon: "columns" },
+  { value: "gallery" as const, icon: "gallery-thumbnails" },
 ]
 
 const m = useOfficeUiMessages()
@@ -585,10 +566,10 @@ defineExpose({
     <div class="fs-toolbar" data-slot="file-system-toolbar">
       <div class="fs-toolbar__nav">
         <button type="button" class="fs-ghost" :aria-label="copy.back" :title="copy.back" :disabled="!canGoBack" @click="goBack">
-          <HugeIcon :icon="ArrowLeft01Icon" :size="18" />
+          <OfficeIcon name="chevron-left" :size="18" />
         </button>
         <button type="button" class="fs-ghost" :aria-label="copy.forward" :title="copy.forward" :disabled="!canGoForward" @click="goForward">
-          <HugeIcon :icon="ArrowRight01Icon" :size="18" />
+          <OfficeIcon name="chevron-right" :size="18" />
         </button>
         <span class="fs-toolbar__title">{{ folderName }}</span>
       </div>
@@ -605,72 +586,72 @@ defineExpose({
           :title="viewLabel(option.value)"
           @click="setView(option.value)"
         >
-          <HugeIcon :icon="option.icon" :size="16" />
+          <OfficeIcon :name="option.icon" :size="16" />
         </button>
       </div>
 
       <div class="fs-toolbar__actions">
         <div class="fs-menu-wrap fs-view-compact">
           <button type="button" class="fs-sort fs-view-compact__trigger" :aria-label="copy.view" @click="viewMenuOpen = !viewMenuOpen">
-            <HugeIcon :icon="VIEW_OPTIONS.find((option) => option.value === view)?.icon ?? GridViewIcon" :size="16" />
-            <HugeIcon :icon="ArrowDown01Icon" :size="14" />
+            <OfficeIcon :name="VIEW_OPTIONS.find((option) => option.value === view)?.icon ?? 'layout-grid'" :size="16" />
+            <OfficeIcon name="chevron-down" :size="14" />
           </button>
           <div v-if="viewMenuOpen" class="fs-popover fs-view-menu">
             <button v-for="option in VIEW_OPTIONS" :key="option.value" type="button" class="fs-menu-item" @click="setView(option.value); viewMenuOpen = false">
-              <HugeIcon :icon="option.icon" :size="16" />
+              <OfficeIcon :name="option.icon" :size="16" />
               {{ viewLabel(option.value) }}
             </button>
           </div>
         </div>
         <div class="fs-menu-wrap">
           <button type="button" class="fs-sort" :aria-label="copy.sort" @click="sortOpen = !sortOpen">
-            <HugeIcon :icon="ArrowUpDownIcon" :size="16" />
+            <OfficeIcon name="arrow-up-down" :size="16" />
             <span class="fs-sort__label">{{ sortLabel }}</span>
-            <HugeIcon :icon="ArrowDown01Icon" :size="14" />
+            <OfficeIcon name="chevron-down" :size="14" />
           </button>
           <div v-if="sortOpen" class="fs-popover fs-sort-menu">
             <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'name' }]" @click="setSort('name')">
-              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'name' }" />
+              <OfficeIcon name="check" :size="14" :class="sortKey !== 'name' ? 'is-hidden' : undefined" />
               {{ copy.sortName }}
             </button>
             <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'kind' }]" @click="setSort('kind')">
-              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'kind' }" />
+              <OfficeIcon name="check" :size="14" :class="sortKey !== 'kind' ? 'is-hidden' : undefined" />
               {{ copy.sortKind }}
             </button>
             <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'dateCreated' }]" @click="setSort('dateCreated')">
-              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'dateCreated' }" />
+              <OfficeIcon name="check" :size="14" :class="sortKey !== 'dateCreated' ? 'is-hidden' : undefined" />
               {{ copy.dateCreated }}
             </button>
             <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'date' }]" @click="setSort('date')">
-              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'date' }" />
+              <OfficeIcon name="check" :size="14" :class="sortKey !== 'date' ? 'is-hidden' : undefined" />
               {{ copy.sortDate }}
             </button>
             <button type="button" :class="['fs-menu-item', { 'is-active': sortKey === 'size' }]" @click="setSort('size')">
-              <HugeIcon :icon="Tick02Icon" :size="14" :class="{ 'is-hidden': sortKey !== 'size' }" />
+              <OfficeIcon name="check" :size="14" :class="sortKey !== 'size' ? 'is-hidden' : undefined" />
               {{ copy.sortSize }}
             </button>
           </div>
         </div>
         <div class="fs-menu-wrap fs-filter-wrap">
           <button type="button" class="fs-ghost" :aria-label="copy.filter" :title="copy.filter" @click="openFilter">
-            <HugeIcon :icon="FilterIcon" :size="16" />
+            <OfficeIcon name="filter" :size="16" />
           </button>
           <div v-if="filterOpen" class="fs-popover fs-filter-menu">
             <template v-if="filterView === 'root'">
               <button type="button" class="fs-menu-item fs-menu-item--sub" @click="filterView = 'type'">
-                <HugeIcon :icon="fileTypeIcon" :size="16" />
+                <OfficeIcon name="file" :size="16" />
                 <span>{{ copy.fileType }}</span>
-                <HugeIcon :icon="ChevronRightIcon" :size="14" class="fs-menu-item__chevron" />
+                <OfficeIcon name="chevron-right" :size="14" class="fs-menu-item__chevron" />
               </button>
               <button type="button" class="fs-menu-item fs-menu-item--sub">
-                <HugeIcon :icon="CalendarIcon" :size="16" />
+                <OfficeIcon name="calendar" :size="16" />
                 <span>{{ copy.dateModifiedLower }}</span>
-                <HugeIcon :icon="ChevronRightIcon" :size="14" class="fs-menu-item__chevron" />
+                <OfficeIcon name="chevron-right" :size="14" class="fs-menu-item__chevron" />
               </button>
               <button type="button" class="fs-menu-item fs-menu-item--sub">
-                <HugeIcon :icon="CalendarIcon" :size="16" />
+                <OfficeIcon name="calendar" :size="16" />
                 <span>{{ copy.dateCreated }}</span>
-                <HugeIcon :icon="ChevronRightIcon" :size="14" class="fs-menu-item__chevron" />
+                <OfficeIcon name="chevron-right" :size="14" class="fs-menu-item__chevron" />
               </button>
             </template>
             <template v-else>
@@ -683,10 +664,10 @@ defineExpose({
           </div>
         </div>
         <button type="button" class="fs-search-trigger fs-ghost" :aria-label="copy.search" @click="searchExpanded = true">
-          <HugeIcon :icon="Search01Icon" :size="16" />
+          <OfficeIcon name="search" :size="16" />
         </button>
         <label :class="['fs-search', { 'is-open': searchExpanded }]">
-          <HugeIcon :icon="Search01Icon" :size="16" />
+          <OfficeIcon name="search" :size="16" />
           <input ref="searchInput" v-model="searchQuery" role="searchbox" :aria-label="copy.search" :placeholder="copy.searchPlaceholder" @keydown.escape="searchExpanded = false">
         </label>
       </div>
@@ -749,7 +730,7 @@ defineExpose({
         >
           <span class="fs-list__main" :style="{ paddingInlineStart: `${12 + row.depth * 20}px` }">
             <span class="fs-list__disclosure" @click.stop="row.item.kind === 'folder' && toggleFolder(row.item)">
-              <HugeIcon v-if="row.item.kind === 'folder'" :icon="ChevronRightIcon" :size="14" :class="{ 'is-open': expandedFolders.has(row.item.id) }" />
+              <OfficeIcon v-if="row.item.kind === 'folder'" name="chevron-right" :size="14" :class="expandedFolders.has(row.item.id) ? 'is-open' : undefined" />
             </span>
             <FileSystemFolderIcon v-if="row.item.kind === 'folder'" class="fs-list__folder" />
             <FileSystemFileIcon v-else :name="row.item.name" compact class="fs-list__file" />
@@ -779,7 +760,7 @@ defineExpose({
             <FileSystemFolderIcon v-if="node.item.kind === 'folder'" class="fs-column__folder" />
             <FileSystemFileIcon v-else :name="node.item.name" compact class="fs-column__file" />
             <span class="fs-column__name">{{ node.item.name }}</span>
-            <HugeIcon v-if="node.item.kind === 'folder'" :icon="ChevronRightIcon" :size="14" class="fs-column__chevron" />
+            <OfficeIcon v-if="node.item.kind === 'folder'" name="chevron-right" :size="14" class="fs-column__chevron" />
           </button>
           <div v-if="column.entries.length === 0" class="fs-column__empty">{{ emptyCopy }}</div>
         </div>
@@ -882,7 +863,7 @@ defineExpose({
           tabindex="-1"
         >
           <button type="button" class="fs-preview__close" :aria-label="copy.closePreview" @click="closePreview">
-            <HugeIcon :icon="Cancel01Icon" :size="18" />
+            <OfficeIcon name="x" :size="18" />
           </button>
           <slot name="preview" :item="openedFile" :url="openedUrl">
             <div class="fs-preview__fallback">
@@ -906,14 +887,15 @@ defineExpose({
   min-inline-size: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--office-border);
-  border-radius: 12px;
-  background: var(--office-background);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-lg);
+  background: var(--office-panel-surface);
   color: var(--office-foreground);
   font-family: var(--office-font-sans);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--office-text-base);
+  line-height: var(--office-leading-base);
   outline: none;
+  box-shadow: var(--office-shadow-card);
 }
 .file-system,
 .file-system * {
@@ -921,13 +903,13 @@ defineExpose({
 }
 .fs-toolbar {
   display: grid;
-  block-size: 48px;
+  block-size: 46px;
   flex: none;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  border-block-end: 1px solid var(--office-border);
-  background: color-mix(in oklab, var(--office-muted) 40%, transparent);
+  border-block-end: var(--office-hairline) solid var(--office-chrome-rule);
+  background: var(--office-chrome-bg);
   padding-inline: 8px;
 }
 .fs-toolbar__nav,
@@ -946,8 +928,8 @@ defineExpose({
 .fs-toolbar__title {
   margin-inline-start: 6px;
   overflow: hidden;
-  color: light-dark(rgb(0 0 0), oklch(97% 0 0));
-  font-size: 14px;
+  color: var(--office-foreground);
+  font-size: var(--office-text-sm);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -960,13 +942,13 @@ defineExpose({
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--office-radius-sm);
   background: transparent;
   color: var(--office-muted-foreground);
   cursor: pointer;
 }
 .fs-ghost:hover:not(:disabled) {
-  background: var(--office-accent);
+  background: var(--office-chrome-card-hover);
   color: var(--office-foreground);
 }
 .fs-ghost:disabled {
@@ -977,8 +959,8 @@ defineExpose({
   block-size: 32px;
   align-items: center;
   gap: 2px;
-  border-radius: 10px;
-  background: color-mix(in oklab, var(--office-muted) 72%, transparent);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
   padding: 2px;
 }
 .fs-view {
@@ -988,15 +970,15 @@ defineExpose({
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--office-radius-sm);
   background: transparent;
   color: var(--office-muted-foreground);
   cursor: pointer;
 }
 .fs-view[aria-selected="true"] {
-  background: var(--office-background);
-  color: var(--office-foreground);
-  box-shadow: var(--office-shadow-xs);
+  background: var(--office-chrome-card);
+  color: var(--office-app-accent);
+  box-shadow: var(--office-shadow-card);
 }
 .fs-menu-wrap {
   position: relative;
@@ -1006,23 +988,23 @@ defineExpose({
   block-size: 28px;
   align-items: center;
   gap: 4px;
-  border: 1px solid var(--office-input);
-  border-radius: 8px;
-  background: var(--office-background);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-chrome-card);
   padding-inline: 8px;
-  color: light-dark(rgb(0 0 0), oklch(97% 0 0));
+  color: var(--office-foreground);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--office-text-sm);
 }
 .fs-search {
   display: flex;
   inline-size: 240px;
-  block-size: 32px;
+  block-size: 30px;
   align-items: center;
   gap: 6px;
-  border: 1px solid var(--office-input);
-  border-radius: 8px;
-  background: var(--office-background);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
   padding-inline: 10px;
   color: var(--office-muted-foreground);
 }
@@ -1032,9 +1014,9 @@ defineExpose({
   min-inline-size: 0;
   border: 0;
   background: transparent;
-  color: light-dark(rgb(0 0 0), oklch(97% 0 0));
+  color: var(--office-foreground);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--office-text-sm);
   outline: none;
 }
 .fs-popover {
@@ -1042,11 +1024,11 @@ defineExpose({
   inset-block-start: calc(100% + 4px);
   z-index: 50;
   min-inline-size: 176px;
-  border: 1px solid var(--office-border);
-  border-radius: 8px;
-  background: var(--office-popover);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-panel-surface);
   padding: 4px;
-  box-shadow: var(--office-shadow-md);
+  box-shadow: var(--office-shadow-float);
 }
 .fs-sort-menu {
   min-inline-size: 152px;
@@ -1166,12 +1148,11 @@ defineExpose({
   padding: 4px;
 }
 .fs-tile__visual.is-selected {
-  background: var(--office-accent);
+  background: var(--office-app-accent-soft);
 }
 .fs-tile__folder {
   inline-size: 52px;
   block-size: auto;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.08));
 }
 .fs-tile__file {
   inline-size: 46px;
@@ -1180,22 +1161,23 @@ defineExpose({
 .fs-tile__image {
   max-inline-size: 100%;
   max-block-size: 100%;
-  border-radius: 2px;
+  border-radius: var(--office-radius-xs);
   object-fit: cover;
-  box-shadow: var(--office-shadow-xs);
+  box-shadow: var(--office-shadow-card);
 }
 .fs-tile__name {
   max-inline-size: 100%;
-  border-radius: 2px;
+  border-radius: var(--office-radius-xs);
   padding: 0 6px;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   line-height: 16px;
   overflow-wrap: anywhere;
   text-align: center;
 }
 .fs-tile__name.is-selected {
-  background: var(--office-primary);
-  color: var(--office-primary-foreground);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  font-weight: 600;
 }
 .fs-list {
   display: flex;
@@ -1209,7 +1191,7 @@ defineExpose({
   display: grid;
   grid-template-columns: minmax(0, 1fr) 176px 80px;
   align-items: center;
-  border-block-end: 1px solid var(--office-border);
+  border-block-end: var(--office-hairline) solid var(--office-border);
 }
 .fs-list__head {
   position: sticky;
@@ -1255,10 +1237,10 @@ defineExpose({
   padding-inline-end: 12px;
 }
 .fs-list__row:hover {
-  background: color-mix(in oklab, var(--office-accent) 55%, transparent);
+  background: var(--office-chrome-card-hover);
 }
 .fs-list__row.is-selected {
-  background: var(--office-secondary);
+  background: var(--office-app-accent-soft);
 }
 .fs-list__disclosure {
   display: inline-flex;
@@ -1267,7 +1249,7 @@ defineExpose({
   justify-content: center;
 }
 .fs-list__disclosure svg {
-  transition: transform 150ms ease;
+  transition: transform var(--office-transition-fast);
 }
 .fs-list__disclosure svg.is-open {
   transform: rotate(90deg);
@@ -1317,7 +1299,7 @@ defineExpose({
   inline-size: 240px;
   flex: none;
   overflow-y: auto;
-  border-inline-end: 1px solid var(--office-border);
+  border-inline-end: var(--office-hairline) solid var(--office-border);
   padding: 6px;
 }
 .fs-column__row {
@@ -1327,20 +1309,21 @@ defineExpose({
   align-items: center;
   gap: 8px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--office-radius-xs);
   background: transparent;
   color: inherit;
   cursor: default;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--office-text-sm);
   padding-inline: 6px;
   text-align: start;
 }
 .fs-column__row:hover {
-  background: color-mix(in oklab, var(--office-accent) 55%, transparent);
+  background: var(--office-chrome-card-hover);
 }
 .fs-column__row.is-selected {
-  background: var(--office-secondary);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
 }
 .fs-column__folder {
   inline-size: 20px;
@@ -1538,11 +1521,11 @@ defineExpose({
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border-block-start: 1px solid var(--office-border);
-  background: color-mix(in oklab, var(--office-muted) 40%, transparent);
+  border-block-start: var(--office-hairline) solid var(--office-status-rule);
+  background: var(--office-status-bg);
   padding-inline: 12px;
   color: var(--office-muted-foreground);
-  font-size: 12px;
+  font-size: var(--office-text-2xs);
 }
 .fs-preview-backdrop {
   position: fixed;

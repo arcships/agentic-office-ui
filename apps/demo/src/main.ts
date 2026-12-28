@@ -19,6 +19,7 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     { path: "/", component: () => import("./pages/HomePage.vue") },
+    { path: "/ui-refine-compare", component: () => import("./pages/UiRefineComparePage.vue") },
     { path: "/docx-surface", component: () => import("./pages/DocxSurfacePage.vue") },
     { path: "/docx-viewer", component: () => import("./pages/DocxViewerPage.vue") },
     { path: "/docx-editor", component: () => import("./pages/DocxEditorPage.vue") },

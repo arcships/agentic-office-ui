@@ -771,14 +771,17 @@ export function createEditingDomain(ctx: XlsxControllerContext) {
       return;
     }
 
-    const baseName = name?.trim() || officeMessagesEn.xlsx.sheetTabs.defaultName;
+    const explicitName = name?.trim();
+    const baseName = explicitName || officeMessagesEn.xlsx.sheetTabs.defaultName;
     if (/[\\/:*?\[\]]/.test(baseName)) {
       throw new Error(officeMessagesEn.xlsx.diagnostics.sheetNameInvalid);
     }
 
     ctx.recordHistoryBeforeMutation();
-    let candidate = baseName;
-    let counter = 2;
+    let candidate = explicitName
+      ? baseName
+      : `${baseName} ${ctx.workbook.value.sheetCount + 1}`;
+    let counter = explicitName ? 2 : ctx.workbook.value.sheetCount + 2;
     while (ctx.workbook.value.sheetIndex(candidate) !== undefined) {
       candidate = `${baseName} ${counter}`;
       counter += 1;

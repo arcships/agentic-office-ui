@@ -3,11 +3,16 @@
     <div
       v-if="visible"
       class="docx-drag-overlay"
+      :data-office-theme="controller.documentTheme === 'dark' ? 'dark' : 'light'"
+      data-office-app="docx"
+      data-office-density="comfortable"
       :style="overlayStyle"
     >
       <!-- Import file overlay -->
       <div v-if="importMode" class="docx-drag-overlay-import">
-        <div class="docx-drag-overlay-import-icon">📂</div>
+        <div class="docx-drag-overlay-import-icon">
+          <OfficeIcon name="folder-open" :size="36" />
+        </div>
         <div class="docx-drag-overlay-import-text">
           {{ m.docx.dragOverlay.drop }}
         </div>
@@ -19,6 +24,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import type { DocxEditorController } from "@arcships/docx-core"
+import { OfficeIcon } from "@arcships/vue-ui"
 import { useDocxMessages } from "../i18n"
 
 // ── Props ──────────────────────────────────────────────────────────
@@ -54,17 +60,20 @@ const overlayStyle = computed(() => ({
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: rgba(59, 130, 246, 0.08);
-  border: 3px dashed #3b82f6;
-  border-radius: 12px;
+  background: var(--office-app-accent-soft);
+  border: 3px dashed var(--office-app-accent);
+  border-radius: var(--office-radius-xl);
 }
 .docx-drag-overlay-import-icon {
-  font-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--office-app-accent);
   margin-bottom: 12px;
 }
 .docx-drag-overlay-import-text {
-  font-size: 16px;
+  font-size: var(--office-text-base);
   font-weight: 600;
-  color: #2563eb;
+  color: var(--office-app-accent);
 }
 </style>

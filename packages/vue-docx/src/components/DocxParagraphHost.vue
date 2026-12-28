@@ -19,8 +19,9 @@
     :style="paragraphStyle"
     :spellcheck="editable ? 'true' : undefined"
     @input="onInput"
+    @mousedown="onMouseDown($event)"
     @pointerdown="onPointerDown"
-    @mouseup="onMouseUp"
+    @mouseup="onMouseUp($event)"
     @keydown="onKeydown"
     @keyup="onKeyup"
     @click="onClick"
@@ -43,15 +44,16 @@
     :data-node-index="paragraphIndex"
     :dir="paragraph.style?.direction"
     :style="[paragraphStyle, mirrorHostStyle]"
+    @mousedown="onMouseDown($event)"
     @pointerdown="onPointerDown"
-    @mouseup="onMouseUp"
+    @mouseup="onMouseUp($event)"
     @keydown="onKeydown"
     @keyup="onKeyup"
     @click="onClick"
     @focus="onFocus"
     @blur="onBlur"
   >
-    <div class="docx-paragraph-host__static" v-html="displayHtml" />
+    <div class="docx-paragraph-host__static" v-html="visibleHtml" />
     <textarea
       v-if="mirrorActive"
       ref="mirrorEl"
@@ -59,10 +61,9 @@
       :aria-label="m.docx.editor.paragraphText"
       data-docx-pagination-ignore="true"
       :style="mirrorStyle"
-      @pointerdown="onPointerDown"
       @input="onMirrorInput"
       @select="onMirrorSelection"
-      @blur="onMirrorBlur"
+      @blur="onMirrorBlur($event)"
       @compositionstart="onCompositionStart"
       @compositionend="onCompositionEnd"
     />
@@ -86,6 +87,7 @@ import {
   buildParagraphPretextLayoutSource,
   compareTextRangeBoundaries,
   layoutParagraphPretextSource,
+  normalizeTextRange,
   paragraphAvailableTextWidthPx,
   paragraphText,
   paragraphIsList,
@@ -108,6 +110,7 @@ import { renderStaticHtml } from "../render/static-html"
 import { renderParagraphRepairWindow } from "../render/paragraph-repair-window"
 import { paragraphRepairWindowKey } from "../composables/paragraph-repair-window-context"
 import {
+  docxTextRangeFromDomSelection,
   restoreDomSelectionFromTextRange,
   syncDomSelectionToEditor,
   readDocxTextHostText,
@@ -284,6 +287,13 @@ const cursorAgentInput = computed(() => props.editable && effectiveInputSurface.
 const staticInput = computed(() => mirrorInput.value || cursorAgentInput.value)
 const mirrorValue = computed(() => paragraphText(displayParagraph.value))
 const mirrorDraftValue = computed(() => draftText.value ?? mirrorValue.value)
+function liveMirrorText(): string {
+  const controller = props.controller
+  if (!controller || isSectionStory.value) return mirrorValue.value
+  const current = controller.model.nodes[props.paragraphIndex]
+  if (!current || current.type !== "paragraph") return mirrorValue.value
+  return paragraphText(reviewDisplayParagraph(current, effectiveRevisionDisplay.value))
+}
 // Absolute inside the paragraph (the reference textarea sits inside the
 // wrapped-paragraph surface): it scrolls with the page, inherits the zoom
 // transform, and its rect never has to be tracked. Nothing here is reactive.
@@ -325,16 +335,29 @@ watch(
  * overlay from the model and restore the caret the page body kept, so typing
  * survives the segment re-render.
  */
+let pendingMirrorRange: { start: number; end: number } | undefined
+let pendingMirrorPress: { caret?: number } | undefined
+
 function reattachMirror(): void {
   nextTick(() => {
     const el = mirrorEl.value
     if (!el || !mirrorActive.value) return
-    const value = mirrorValue.value
+    const value = liveMirrorText()
     const focused = paragraphEl.value?.ownerDocument?.activeElement === el
     if (!focused) {
       // Focus happens once per activation; a re-render must not steal it back
       // from another control.
       el.value = value
+      if (pendingMirrorRange) {
+        const range = pendingMirrorRange
+        pendingMirrorRange = undefined
+        const start = Math.max(0, Math.min(range.start, value.length))
+        const end = Math.max(start, Math.min(range.end, value.length))
+        el.focus?.({ preventScroll: true })
+        el.setSelectionRange?.(start, end)
+        syncMirrorSelection()
+        return
+      }
       const caret = Math.max(
         0,
         Math.min(props.mirrorCaret ?? value.length, value.length)
@@ -345,12 +368,16 @@ function reattachMirror(): void {
     }
     if (el.value === value) return
     // The model is authoritative after undo/redo/commands: re-seed in place.
-    const caret = Math.max(
+    const start = Math.max(
       0,
       Math.min(el.selectionStart ?? value.length, value.length)
     )
+    const end = Math.max(
+      start,
+      Math.min(el.selectionEnd ?? start, value.length)
+    )
     el.value = value
-    el.setSelectionRange?.(caret, caret)
+    el.setSelectionRange?.(start, end)
   })
 }
 
@@ -498,13 +525,21 @@ const paragraphStyle = computed<Record<string, any>>(() => {
       // emitting an ordinary paragraph: applying the slice height formula there
       // double-counts the bottom spacing (13.1_IEEE: height 68+13 while
       // margin-bottom 13 also stayed).
-      resolved.marginTop = `${topSpacingPx - startLineIndex * lineHeightPx}px`
+      // For continuation slices (startLineIndex > 0), offset the inner content
+      // wrapper instead of applying a negative margin-top on the host, which
+      // shifts the host upward into the page header and clips from the top.
+      resolved.marginTop = startLineIndex > 0 ? "0px" : `${topSpacingPx}px`
       resolved.marginBottom = `${bottomSpacingPx}px`
       resolved.height = `${Math.max(
         lineHeightPx,
         sliceLineCount * lineHeightPx + topSpacingPx + bottomSpacingPx
       )}px`
       resolved.overflow = props.editable ? "clip" : "hidden"
+      if (startLineIndex > 0 && props.editable) {
+        // `overflow: clip` alone does not create a BFC; prevent the inner
+        // line-slice negative margin-top from collapsing out of the host.
+        resolved.display = "flow-root"
+      }
     }
     const repair = repairWindow.value
     if (repair) {
@@ -559,7 +594,19 @@ function sectionStoryParagraphText(): string | undefined {
 const visibleHtml = computed(() => {
   const html = displayHtml.value
   const repair = repairWindow.value
-  return repair ? renderParagraphRepairWindow(html, repair.window, repair.start, repair.window.phase)?.html ?? html : html
+  if (repair) {
+    return renderParagraphRepairWindow(html, repair.window, repair.start, repair.window.phase)?.html ?? html
+  }
+  const lineRange = props.lineRange
+  if (
+    lineRange &&
+    lineRange.startLineIndex > 0 &&
+    !(lineRange.startLineIndex === 0 && lineRange.endLineIndex >= lineRange.totalLineCount)
+  ) {
+    const offsetPx = Math.round(lineRange.startLineIndex) * Math.max(1, Math.round(lineRange.lineHeightPx))
+    return `<div data-docx-line-slice="true" style="margin-top:-${offsetPx}px">${html}</div>`
+  }
+  return html
 })
 
 const displayHtml = computed(() => {
@@ -945,17 +992,19 @@ function deleteAdjacentParagraph(direction: "backward" | "forward"): boolean {
 
 function onMirrorInput(event: Event): void {
   if (!props.editable || !props.controller) return
+  props.controller.beginSelectionSession("keyboard", { settleAfterMs: 120 })
   const el = event.target as HTMLTextAreaElement
+  const base = liveMirrorText()
   if (draftText.value === null) {
-    draftBaseText = paragraphText(displayParagraph.value)
+    draftBaseText = base
     draftDocumentNonce = props.controller.documentLoadNonce
   }
   draftText.value = el.value
-  draftDirty.value = el.value !== paragraphText(displayParagraph.value)
-  syncMirrorSelection()
+  draftDirty.value = el.value !== base
   // Commit every keystroke, like the reference textarea path: the model owns
   // the text, and nothing re-renders the overlay value underneath the caret.
   if (!isComposing.value) commitDraft(true)
+  syncMirrorSelection()
 }
 
 function onMirrorSelection(): void {
@@ -965,9 +1014,17 @@ function onMirrorSelection(): void {
 
 let mirrorSettlingUntil = 0
 
-function onMirrorBlur(): void {
+function onMirrorBlur(event?: FocusEvent): void {
   if (!props.editable || !props.controller) return
   commitDraft(true)
+  const nextFocus = event?.relatedTarget as HTMLElement | null | undefined
+  if (
+    nextFocus?.closest?.(
+      ".docx-context-menu, .docx-context-menu-host, .docx-context-menu-backdrop, .docx-toolbar, .docx-toolbar-shell, .docx-selection-anchor, .office-selection-overlay"
+    )
+  ) {
+    return
+  }
   // The pointerup/click that follows a pointerdown lands on the host and blurs
   // the overlay immediately. Keep the overlay mounted while this paragraph is
   // the active one and give the caret back, otherwise the click would create
@@ -985,32 +1042,25 @@ function onMirrorBlur(): void {
   }
 }
 
-/** Activate the overlay textarea for this paragraph at a pointer position. */
-function activateMirror(event?: Event): void {
+/** Activate the overlay textarea for this paragraph with an explicit range. */
+function activateMirrorRange(start: number, end: number): void {
   if (!mirrorInput.value || isSectionStory.value) return
+  const value = liveMirrorText()
+  const safeStart = Math.max(0, Math.min(start, value.length))
+  const safeEnd = Math.max(safeStart, Math.min(end, value.length))
   mirrorSettlingUntil = Date.now() + 400
-  const pointer = event as PointerEvent | undefined
-  const control = paragraphEl.value
-  const value = mirrorValue.value
-  const caretFromPointer = pointer && control
-    ? textOffsetAtDomPoint(control, pointer.clientX ?? 0, pointer.clientY ?? 0)
-    : undefined
-  emit(
-    "mirrorActivate",
-    props.paragraphIndex,
-    Math.max(0, Math.min(caretFromPointer ?? value.length, value.length))
-  )
+  pendingMirrorRange = { start: safeStart, end: safeEnd }
+  emit("mirrorActivate", props.paragraphIndex, safeEnd)
   nextTick(() => {
     const el = mirrorEl.value
-    if (!el || !control) return
-    const offset = pointer && control
-      ? textOffsetAtDomPoint(control, pointer.clientX ?? 0, pointer.clientY ?? 0)
-      : undefined
-    const value = mirrorValue.value
-    const caret = Math.max(0, Math.min(offset ?? value.length, value.length))
-    if (el.value !== value) el.value = value
-    el.focus({ preventScroll: true })
-    el.setSelectionRange(caret, caret)
+    if (!el) return
+    const liveValue = liveMirrorText()
+    if (el.value !== liveValue) el.value = liveValue
+    const clampedStart = Math.max(0, Math.min(safeStart, liveValue.length))
+    const clampedEnd = Math.max(clampedStart, Math.min(safeEnd, liveValue.length))
+    el.focus?.({ preventScroll: true })
+    el.setSelectionRange?.(clampedStart, clampedEnd)
+    pendingMirrorRange = undefined
     syncMirrorSelection()
   })
 }
@@ -1020,13 +1070,16 @@ function syncMirrorSelection(): void {
   const controller = props.controller
   const el = mirrorEl.value
   if (!controller || !el || isSectionStory.value) return
-  const value = mirrorValue.value
+  const value = liveMirrorText()
   const start = Math.max(0, Math.min(el.selectionStart ?? 0, value.length))
   const end = Math.max(start, Math.min(el.selectionEnd ?? start, value.length))
   const location = { kind: "paragraph" as const, nodeIndex: props.paragraphIndex }
+  const liveNode = controller.model.nodes[props.paragraphIndex]
+  const activeParagraph =
+    liveNode && liveNode.type === "paragraph" ? liveNode : sourceParagraph.value
   const toSource = (offset: number): number =>
     paragraphDisplayOffsetToSourceOffset(
-      sourceParagraph.value,
+      activeParagraph,
       effectiveRevisionDisplay.value,
       offset
     )
@@ -1049,6 +1102,23 @@ function onInput(_event: Event): void {
 
 let endPointerSelection: (() => void) | undefined
 
+function onMouseDown(event: MouseEvent): void {
+  if (event.button !== 2) return
+  if (!props.editable || !props.controller || isSectionStory.value) return
+  const activeRange = props.controller.activeTextRange
+  if (!activeRange) return
+  const norm = normalizeTextRange(activeRange)
+  if (compareTextRangeBoundaries(norm.start, norm.end) >= 0) return
+  if (
+    norm.start.location.kind === "paragraph" &&
+    norm.end.location.kind === "paragraph" &&
+    props.paragraphIndex >= norm.start.location.nodeIndex &&
+    props.paragraphIndex <= norm.end.location.nodeIndex
+  ) {
+    event.preventDefault()
+  }
+}
+
 function onPointerDown(event?: Event): void {
   if (docxBookmarkNameFromClick(event?.target)) {
     // An internal link is navigation, not a caret move: keep the click from
@@ -1057,8 +1127,16 @@ function onPointerDown(event?: Event): void {
     return
   }
   if (!props.editable || !props.controller || isSectionStory.value) return
+  const pointer = event as PointerEvent | undefined
+  if (pointer && typeof pointer.button === "number" && pointer.button !== 0) return
   props.controller.beginSelectionSession("pointer", { settleAfterMs: 250 })
-  if (mirrorInput.value) activateMirror(event)
+  if (mirrorInput.value && !mirrorActive.value) {
+    const control = paragraphEl.value
+    const caret = pointer && control
+      ? textOffsetAtDomPoint(control, pointer.clientX ?? 0, pointer.clientY ?? 0)
+      : undefined
+    pendingMirrorPress = { caret }
+  }
   startPointerSelection(event)
 }
 
@@ -1119,9 +1197,54 @@ function startPointerSelection(event?: Event): void {
   })
 }
 
-function onMouseUp(): void {
+function onMouseUp(event?: MouseEvent): void {
   if (!props.editable || !props.controller || isSectionStory.value) return
-  syncCurrentSelection()
+  if (event && typeof event.button === "number" && event.button !== 0) return
+  if (mirrorInput.value) {
+    if (mirrorActive.value && mirrorEl.value) {
+      syncMirrorSelection()
+    } else if (pendingMirrorPress) {
+      const press = pendingMirrorPress
+      pendingMirrorPress = undefined
+      const root = selectionRoot()
+      const sel = root?.ownerDocument?.getSelection?.() ??
+        (typeof window !== "undefined" ? window.getSelection() : null)
+      const displayRange = sel && root ? docxTextRangeFromDomSelection(sel, root) : undefined
+      const normalized = displayRange ? normalizeTextRange(displayRange) : undefined
+      const spansMultipleParagraphs = Boolean(
+        normalized &&
+        (
+          normalized.start.location.kind !== "paragraph" ||
+          normalized.end.location.kind !== "paragraph" ||
+          normalized.start.location.nodeIndex !== normalized.end.location.nodeIndex
+        )
+      )
+      if (spansMultipleParagraphs) {
+        syncCurrentSelection()
+      } else if (
+        normalized &&
+        normalized.start.location.kind === "paragraph" &&
+        normalized.end.location.kind === "paragraph" &&
+        normalized.start.location.nodeIndex === props.paragraphIndex &&
+        normalized.end.location.nodeIndex === props.paragraphIndex
+      ) {
+        activateMirrorRange(normalized.start.offset, normalized.end.offset)
+      } else {
+        const control = paragraphEl.value
+        const caret =
+          press.caret ??
+          (control && event
+            ? textOffsetAtDomPoint(control, event.clientX ?? 0, event.clientY ?? 0)
+            : undefined) ??
+          liveMirrorText().length
+        activateMirrorRange(caret, caret)
+      }
+    } else {
+      syncCurrentSelection()
+    }
+  } else {
+    syncCurrentSelection()
+  }
   props.controller.clearSelectionSession("pointer")
   endPointerSelection = undefined
 }
@@ -1190,11 +1313,32 @@ function onKeyup(_event: KeyboardEvent): void {
     // Only a diverged model (undo/redo/command) needs a re-seed; re-focusing
     // on every key release keeps the measurement loop repaginating.
     const el = mirrorEl.value
-    if (el && el.value !== mirrorValue.value && !isComposing.value) {
-      const caret = el.selectionStart ?? el.value.length
-      el.value = mirrorValue.value
-      const next = Math.max(0, Math.min(caret, mirrorValue.value.length))
-      el.setSelectionRange(next, next)
+    const current = liveMirrorText()
+    if (el && el.value !== current && !isComposing.value) {
+      const start = el.selectionStart ?? el.value.length
+      const end = el.selectionEnd ?? start
+      el.value = current
+      const nextStart = Math.max(0, Math.min(start, current.length))
+      const nextEnd = Math.max(nextStart, Math.min(end, current.length))
+      el.setSelectionRange(nextStart, nextEnd)
+    }
+    const key = _event?.key ?? ""
+    const isSelectionKey =
+      Boolean(_event?.shiftKey || _event?.ctrlKey || _event?.metaKey) ||
+      key === "Shift" ||
+      key === "ArrowLeft" ||
+      key === "ArrowRight" ||
+      key === "ArrowUp" ||
+      key === "ArrowDown" ||
+      key === "Home" ||
+      key === "End" ||
+      key === "PageUp" ||
+      key === "PageDown"
+    if (
+      isSelectionKey ||
+      (el && (el.selectionStart ?? 0) !== (el.selectionEnd ?? 0))
+    ) {
+      syncMirrorSelection()
     }
     return
   }
@@ -1210,7 +1354,11 @@ function onClick(event: MouseEvent): void {
     props.onInternalLinkClick(bookmarkName)
     return
   }
-  syncCurrentSelection()
+  if (mirrorInput.value && mirrorActive.value && mirrorEl.value) {
+    syncMirrorSelection()
+  } else {
+    syncCurrentSelection()
+  }
   emit("click", props.paragraphIndex, event)
 }
 
@@ -1241,12 +1389,13 @@ function onCompositionEnd(_event: Event): void {
   if (mirrorInput.value && mirrorActive.value) {
     const el = mirrorEl.value
     if (el) {
+      const base = liveMirrorText()
       if (draftText.value === null) {
-        draftBaseText = paragraphText(displayParagraph.value)
+        draftBaseText = base
         draftDocumentNonce = props.controller?.documentLoadNonce
       }
       draftText.value = el.value
-      draftDirty.value = el.value !== paragraphText(displayParagraph.value)
+      draftDirty.value = el.value !== base
       commitDraft(true)
       syncMirrorSelection()
     }
@@ -1381,6 +1530,10 @@ defineExpose({
    measures a different height and pagination never converges. */
 .docx-paragraph-host__static {
   display: contents;
+}
+.docx-paragraph-mirror::selection {
+  background: var(--office-app-accent-ring);
+  color: transparent;
 }
 
 .docx-paragraph-host :deep(.docx-line) {

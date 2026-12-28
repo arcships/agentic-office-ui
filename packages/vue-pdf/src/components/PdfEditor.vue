@@ -1,88 +1,48 @@
 <script setup lang="ts">
 /**
- * PDF editor shell (issue #250).
+ * PDF editor studio (Design System v2).
  *
- * Layout source: `extend-hq/ui@70fe70c6` `apps/v4/components/extend/pdf-editor.tsx`
- * (`PDFEditor`, :4069) and its shared toolbar/ribbon primitives. The default
- * annotate state mirrors the upstream docs preview: a 48px toolbar, a 45px
- * ribbon (`49px` stacked below 640px), no side panels, and the page rendered at
- * `fit-width`. Editing commands are staged on top of the shipped `PdfViewer`
- * raster pipeline; the PDF engine remains EmbedPDF/PDFium.
+ * Full 3-pane workspace built directly on `@arcships/vue-ui` v2 chrome:
+ * - Top: `OfficeRibbon variant="ribbon"` (PDF Crimson accent)
+ * - Left: `OfficeNavPane` (thumbnails, outline, attachments, pages)
+ * - Center: `PdfViewer` + interactive annotation/form/signature/redaction
+ *   overlay + contextual `OfficeSelectionOverlay kind="region"`
+ * - Right: `OfficeInspectorPane` (properties, comments/proposals, redactions,
+ *   stamps, signatures, forms)
+ * - Bottom: unified `OfficeStatusBar` (view modes, zoom slider, fit width)
  */
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
+import { formatOfficeMessage, type OfficeMessages } from "@arcships/office-interaction"
 import {
-  ArrowDown01Icon,
-  ArrowLeft01Icon,
-  ArrowRight01Icon,
-  ArrowUpDownIcon,
-  ArrowUpRight01Icon,
-  Book01Icon,
-  BrushIcon,
-  BubbleChatIcon,
-  Camera01Icon,
-  Cancel01Icon,
-  CheckmarkSquare01Icon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CircleIcon,
-  CommentAdd01Icon,
-  Cursor01Icon,
-  CursorTextIcon,
-  Delete02Icon,
-  Download01Icon,
-  FullScreenIcon,
-  GridViewIcon,
-  HandIcon,
-  HighlighterIcon,
-  Image01Icon,
-  InformationCircleIcon,
-  InputTextIcon,
-  KeyboardIcon,
-  Layers01Icon,
-  LeftToRightListBulletIcon,
-  Link02Icon,
-  ListTreeIcon,
-  MessageMultiple01Icon,
-  MinusSignCircleIcon,
-  MinusSignIcon,
-  MoreHorizontalIcon,
-  PaperclipIcon,
-  Pen01Icon,
-  PlusSignCircleIcon,
-  PlusSignIcon,
-  PolygonIcon,
-  PrinterIcon,
-  RadioButtonIcon,
-  Redo02Icon,
-  ReplaceIcon,
-  RotateClockwiseIcon,
-  Search01Icon,
-  Shield01Icon,
-  SidebarLeftIcon,
-  SidebarRightIcon,
-  SignatureIcon,
-  SlidersHorizontalIcon,
-  SplinePointerIcon,
-  SquareIcon,
-  Stamp01Icon,
-  StampIcon,
-  StickyNote01Icon,
-  TextIcon,
-  TextStrikethroughIcon,
-  TextUnderlineIcon,
-  Tick02Icon,
-  Undo02Icon,
-  UnfoldMoreIcon,
-  Upload01Icon,
-  ViewIcon,
-  ViewOffIcon,
-  WaveIcon,
-  ZoomInAreaIcon,
-} from "@hugeicons/core-free-icons"
-import { resolveOfficeMessages, type OfficeMessages } from "@arcships/office-interaction"
-import { HugeIcon, OfficeButton, OfficeIconButton, SignaturePad } from "@arcships/vue-ui"
+  OfficeButton,
+  OfficeIcon,
+  OfficeIconButton,
+  OfficeInspectorPane,
+  OfficeNavPane,
+  OfficeRibbon,
+  OfficeSelectionOverlay,
+  OfficeStatusBar,
+  SignaturePad,
+} from "@arcships/vue-ui"
+import type {
+  OfficeInspectorPresentation,
+  OfficeInspectorTab,
+  OfficeNavTab,
+  OfficeRibbonGroup,
+  OfficeRibbonItem,
+  OfficeRibbonTab,
+  OfficeSelectionActionItem,
+  OfficeStatusViewMode,
+} from "@arcships/vue-ui"
+import { providePdfMessages } from "../i18n"
+import PdfOutlinePanel from "./PdfOutlinePanel.vue"
 import PdfViewer from "./PdfViewer.vue"
-import { pdfDisplayPointToCanonical } from "../pdf/pdf-coordinate-transform"
+import {
+  pdfCanonicalRectToDisplay,
+  pdfDisplayPointToCanonical,
+} from "../pdf/pdf-coordinate-transform"
+import type { PdfOutlineItem } from "../pdf/pdf-outline"
+import type { PdfPageLayout } from "../pdf/pdf-page-layout"
 import { usePdfAgentSession } from "../pdf/usePdfAgentSession"
 import type {
   OfficeSaveLocalOptions,
@@ -96,6 +56,7 @@ import type {
   PdfRenderPageInfo,
   PdfRenderRect,
   PdfRotation,
+  PdfSearchHit,
 } from "../pdf/pdf-render-runtime"
 import type {
   PdfEditorFeatureFlags,
@@ -103,7 +64,6 @@ import type {
   PdfEditorMode,
   PdfEditorProps,
   PdfEditorRightPanel,
-  PdfZoomLevel,
 } from "../types"
 
 const props = withDefaults(defineProps<PdfEditorProps>(), {
@@ -130,8 +90,8 @@ const emit = defineEmits<{
   save: [buffer: ArrayBuffer, fileName: string]
 }>()
 
-const m = computed<OfficeMessages>(() => resolveOfficeMessages(props.locale, undefined))
-const ui = computed(() => m.value.pdf.editor)
+const m = providePdfMessages(() => props.locale, () => undefined)
+const ui = computed(() => (m.value as OfficeMessages).pdf.editor)
 const displayFileName = computed(() => props.fileName ?? "document.pdf")
 
 function t(key: string): string {
@@ -160,94 +120,108 @@ const resolvedFeatures = computed<PdfEditorFeatureFlags>(() => ({
   ...props.features,
 }))
 
-const modes: { id: PdfEditorMode; labelKey: string; icon: typeof ViewIcon }[] = [
-  { id: "view", labelKey: "pdf.editor.modes.view", icon: ViewIcon },
-  { id: "annotate", labelKey: "pdf.editor.modes.annotate", icon: Pen01Icon },
-  { id: "sign", labelKey: "pdf.editor.modes.sign", icon: SignatureIcon },
-  { id: "forms", labelKey: "pdf.editor.modes.forms", icon: InputTextIcon },
-  { id: "redact", labelKey: "pdf.editor.modes.redact", icon: ViewOffIcon },
+const modes: { id: PdfEditorMode; labelKey: string; icon: string }[] = [
+  { id: "view", labelKey: "pdf.editor.modes.view", icon: "eye" },
+  { id: "annotate", labelKey: "pdf.editor.modes.annotate", icon: "pen" },
+  { id: "sign", labelKey: "pdf.editor.modes.sign", icon: "signature" },
+  { id: "forms", labelKey: "pdf.editor.modes.forms", icon: "text-cursor-input" },
+  { id: "redact", labelKey: "pdf.editor.modes.redact", icon: "eye-off" },
 ]
 
 const annotationGroups: {
   id: string
-  tools: { id: string; labelKey: string; hintKey?: string; icon: typeof ViewIcon }[]
+  tools: { id: string; labelKey: string; hintKey?: string; icon: string }[]
 }[] = [
   {
     id: "markup",
     tools: [
       { id: "highlight", labelKey: "pdf.editor.tools.highlight",
-        hintKey: "pdf.editor.hints.selectTextToHighlight", icon: HighlighterIcon },
+        hintKey: "pdf.editor.hints.selectTextToHighlight", icon: "highlighter" },
       { id: "underline", labelKey: "pdf.editor.tools.underline",
-        hintKey: "pdf.editor.hints.selectTextToUnderline", icon: TextUnderlineIcon },
+        hintKey: "pdf.editor.hints.selectTextToUnderline", icon: "underline" },
       { id: "strikeout", labelKey: "pdf.editor.tools.strikethrough",
-        hintKey: "pdf.editor.hints.selectTextToStrikeThrough", icon: TextStrikethroughIcon },
+        hintKey: "pdf.editor.hints.selectTextToStrikeThrough", icon: "strikethrough" },
       { id: "squiggly", labelKey: "pdf.editor.tools.squiggly",
-        hintKey: "pdf.editor.hints.selectTextForSquiggly", icon: WaveIcon },
+        hintKey: "pdf.editor.hints.selectTextForSquiggly", icon: "waves" },
     ],
   },
   {
     id: "draw",
     tools: [
       { id: "ink", labelKey: "pdf.editor.tools.pen",
-        hintKey: "pdf.editor.hints.drawFreehand", icon: Pen01Icon },
+        hintKey: "pdf.editor.hints.drawFreehand", icon: "pen" },
       { id: "inkHighlighter", labelKey: "pdf.editor.tools.highlighterPen",
-        hintKey: "pdf.editor.hints.drawTranslucentHighlighter", icon: BrushIcon },
+        hintKey: "pdf.editor.hints.drawTranslucentHighlighter", icon: "paintbrush" },
     ],
   },
   {
     id: "text",
     tools: [
       { id: "freeText", labelKey: "pdf.editor.tools.textBox",
-        hintKey: "pdf.editor.hints.clickOrDragToAddText", icon: TextIcon },
+        hintKey: "pdf.editor.hints.clickOrDragToAddText", icon: "type" },
       { id: "freeTextCallout", labelKey: "pdf.editor.tools.callout",
-        hintKey: "pdf.editor.hints.dragToAddCallout", icon: BubbleChatIcon },
+        hintKey: "pdf.editor.hints.dragToAddCallout", icon: "message-circle" },
       { id: "textComment", labelKey: "pdf.editor.tools.stickyNote",
-        hintKey: "pdf.editor.hints.clickToAddNote", icon: StickyNote01Icon },
+        hintKey: "pdf.editor.hints.clickToAddNote", icon: "sticky-note" },
     ],
   },
   {
     id: "shapes",
     tools: [
-      { id: "square", labelKey: "pdf.editor.tools.rectangle", icon: SquareIcon },
-      { id: "circle", labelKey: "pdf.editor.tools.ellipse", icon: CircleIcon },
-      { id: "line", labelKey: "pdf.editor.tools.line", icon: MinusSignIcon },
-      { id: "lineArrow", labelKey: "pdf.editor.tools.arrow", icon: ArrowUpRight01Icon },
+      { id: "square", labelKey: "pdf.editor.tools.rectangle", icon: "square" },
+      { id: "circle", labelKey: "pdf.editor.tools.ellipse", icon: "circle" },
+      { id: "line", labelKey: "pdf.editor.tools.line", icon: "minus" },
+      { id: "lineArrow", labelKey: "pdf.editor.tools.arrow", icon: "arrow-up-right" },
       { id: "polyline", labelKey: "pdf.editor.tools.polyline",
-        hintKey: "pdf.editor.hints.clickToAddPoints", icon: SplinePointerIcon },
+        hintKey: "pdf.editor.hints.clickToAddPoints", icon: "spline" },
       { id: "polygon", labelKey: "pdf.editor.tools.polygon",
-        hintKey: "pdf.editor.hints.clickToAddPoints", icon: PolygonIcon },
+        hintKey: "pdf.editor.hints.clickToAddPoints", icon: "pentagon" },
     ],
   },
   {
     id: "insert",
     tools: [
       { id: "stamp", labelKey: "pdf.editor.tools.image",
-        hintKey: "pdf.editor.hints.clickPageToPlaceImage", icon: Image01Icon },
+        hintKey: "pdf.editor.hints.clickPageToPlaceImage", icon: "image" },
       { id: "link", labelKey: "pdf.editor.tools.linkArea",
-        hintKey: "pdf.editor.hints.dragToAddLink", icon: Link02Icon },
+        hintKey: "pdf.editor.hints.dragToAddLink", icon: "link-2" },
       { id: "insertText", labelKey: "pdf.editor.tools.insertTextMark",
-        hintKey: "pdf.editor.hints.selectTextInsertionPoint", icon: CursorTextIcon },
+        hintKey: "pdf.editor.hints.selectTextInsertionPoint", icon: "text-cursor" },
       { id: "replaceText", labelKey: "pdf.editor.tools.replaceTextMark",
-        hintKey: "pdf.editor.hints.selectTextReplacement", icon: ReplaceIcon },
+        hintKey: "pdf.editor.hints.selectTextReplacement", icon: "replace" },
     ],
   },
 ]
 
 const viewer = ref<InstanceType<typeof PdfViewer> | null>(null)
 const rootRef = ref<HTMLElement | null>(null)
-const toolbarScroll = ref<HTMLElement | null>(null)
-const ribbonScroll = ref<HTMLElement | null>(null)
 const moreRoot = ref<HTMLElement | null>(null)
 const searchRoot = ref<HTMLElement | null>(null)
 const uploadInput = ref<HTMLInputElement | null>(null)
 const rootWidth = ref(0)
+type PdfRibbonTabId = "home" | "annotate" | "edit" | "forms" | "redact" | "page"
 const mode = ref<PdfEditorMode>(props.defaultMode)
+const activeRibbonTab = ref<PdfRibbonTabId>(
+  props.defaultMode === "view"
+    ? "home"
+    : props.defaultMode === "forms"
+      ? "forms"
+      : props.defaultMode === "redact"
+        ? "redact"
+        : "annotate",
+)
+const ribbonCollapsed = ref(false)
 const leftPanel = ref<PdfEditorLeftPanel | null>(null)
 const rightPanel = ref<PdfEditorRightPanel | null>(null)
+let lastBreakpoint: "desktop" | "tablet" | "mobile" | null = null
+const pageLayout = ref<PdfPageLayout>("single")
 const activePage = ref(1)
 const pageCount = ref(0)
 const zoom = ref(1)
 const rotation = ref(0)
+const markerColor = ref("#ef4444")
+const markerSwatches = ["#ef4444", "#facc15", "#2563eb", "#16a34a"] as const
+const statusNote = ref("")
 const documentState = ref<"loading" | "ready" | "error">("loading")
 const source = ref<{ kind: "url"; url: string } | undefined>(
   props.src ? { kind: "url", url: props.src } : undefined,
@@ -257,12 +231,17 @@ const formDesignMode = ref(false)
 const searchOpen = ref(false)
 const searchQuery = ref("")
 const searchResult = ref("")
+const searchHits = ref<readonly PdfSearchHit[]>([])
+const searchHitIndex = ref(-1)
+let searchGeneration = 0
+let searchAbort: AbortController | undefined
 const moreOpen = ref(false)
 const dialog = ref<"properties" | "shortcuts" | "signature" | null>(null)
 const appliedRedactions = ref(0)
 const annotationsList = ref<readonly PdfRenderAnnotation[]>([])
 const formFieldsList = ref<readonly PdfRenderAnnotation[]>([])
 const pendingRedactList = ref<readonly PdfRenderAnnotation[]>([])
+const outlineItems = ref<readonly PdfOutlineItem[]>([])
 const selectedAnnotationId = ref<string | null>(null)
 const savedSignatures = ref<string[]>([])
 const activeSignatureDataUrl = ref<string | null>(null)
@@ -285,6 +264,12 @@ const overlayDrag = ref<OverlayDragState | null>(null)
 const nonDrawingTools = new Set(["hand", "zoomArea", "capture"])
 const interactiveOverlayActive = computed(() =>
   activeTool.value !== null && !nonDrawingTools.has(activeTool.value),
+)
+
+const selectedAnnotation = computed(() =>
+  selectedAnnotationId.value
+    ? annotationsList.value.find((item) => item.id === selectedAnnotationId.value) ?? null
+    : null,
 )
 
 const agentSession = usePdfAgentSession(
@@ -314,7 +299,24 @@ const pendingProposals = agentSession.pendingProposals
 async function refreshDocumentMetadataLists(): Promise<void> {
   const runtime = viewer.value?.getRuntime()
   const doc = viewer.value?.getRenderDocument()
-  if (!runtime || !doc || typeof runtime.getPageAnnotations !== "function") {
+  if (!runtime || !doc) {
+    annotationsList.value = []
+    formFieldsList.value = []
+    pendingRedactList.value = []
+    outlineItems.value = []
+    appliedRedactions.value = 0
+    return
+  }
+  if (typeof runtime.getOutline === "function") {
+    try {
+      outlineItems.value = await runtime.getOutline(doc)
+    } catch {
+      outlineItems.value = []
+    }
+  } else {
+    outlineItems.value = []
+  }
+  if (typeof runtime.getPageAnnotations !== "function") {
     annotationsList.value = []
     formFieldsList.value = []
     pendingRedactList.value = []
@@ -368,7 +370,10 @@ async function createAnnotationAt(
   isMutating.value = true
   mutationError.value = ""
   try {
-    const created = await runtime.createAnnotation(doc, pageIndex, input, {
+    const resolvedInput: PdfAnnotationCreateInput = input.color
+      ? input
+      : { ...input, color: markerColor.value }
+    const created = await runtime.createAnnotation(doc, pageIndex, resolvedInput, {
       author: props.annotationAuthor,
     })
     const createdId = created.id
@@ -620,7 +625,7 @@ async function onOverlayPointerUp(event: PointerEvent): Promise<void> {
     await createAnnotationAt(drag.pageIndex, {
       kind: "text",
       rect: { x: drag.start.x, y: drag.start.y, width: 24, height: 24 },
-      contents: "Note",
+      contents: m.value.pdf.editor.tools.stickyNote,
     })
     return
   }
@@ -628,7 +633,7 @@ async function onOverlayPointerUp(event: PointerEvent): Promise<void> {
     await createAnnotationAt(drag.pageIndex, {
       kind: "freeText",
       rect: { x: minX, y: minY, width: Math.max(width, 140), height: Math.max(height, 36) },
-      contents: "Text",
+      contents: m.value.pdf.editor.tools.textBox,
     })
     return
   }
@@ -669,6 +674,29 @@ async function onOverlayPointerUp(event: PointerEvent): Promise<void> {
     viewer.value?.clearSelection()
     return
   }
+  if (tool === "regionSelect") {
+    const hit = annotationsList.value.find((item) => {
+      if (item.pageIndex !== drag.pageIndex || !item.rect) return false
+      return (
+        drag.start.x >= item.rect.x &&
+        drag.start.x <= item.rect.x + item.rect.width &&
+        drag.start.y >= item.rect.y &&
+        drag.start.y <= item.rect.y + item.rect.height
+      )
+    })
+    if (hit) {
+      selectedAnnotationId.value = hit.id
+      rightPanel.value = "properties"
+    } else {
+      await createAnnotationAt(drag.pageIndex, {
+        kind: "highlight",
+        rect,
+        segmentRects: [rect],
+        color: markerColor.value,
+      })
+    }
+    return
+  }
   if (tool === "signature" || tool === "initials" || tool === "stamp") {
     const sigUrl = activeSignatureDataUrl.value
     if (!sigUrl && (tool === "signature" || tool === "initials")) {
@@ -688,6 +716,74 @@ async function onOverlayPointerUp(event: PointerEvent): Promise<void> {
         kind: "stamp",
         rect: { x: minX, y: minY, width: Math.max(width, 120), height: Math.max(height, 44) },
       })
+    }
+  }
+}
+
+function selectedAnnotationStyle(
+  page: PdfRenderPageInfo | undefined,
+  pageIndex: number,
+  pageZoom: number,
+  pageRotation: PdfRotation,
+): Record<string, string> | null {
+  const sel = selectedAnnotation.value
+  if (!sel || !page || sel.pageIndex !== pageIndex || !sel.rect) return null
+  const display = pdfCanonicalRectToDisplay(page, sel.rect, pageRotation, pageZoom)
+  return {
+    left: `${display.x}px`,
+    top: `${display.y}px`,
+    width: `${Math.max(48, display.width)}px`,
+    height: `${Math.max(24, display.height)}px`,
+  }
+}
+
+const selectionActions = computed<OfficeSelectionActionItem[]>(() => [
+  { id: "hl", label: m.value.common.chrome.selHighlight, icon: "highlighter" },
+  { id: "comment", label: m.value.common.chrome.selComment, icon: "message-square-plus" },
+  { id: "redact", label: m.value.common.chrome.selRedact, icon: "eye-off" },
+  { id: "copy-ref", label: m.value.common.chrome.selCopyRef, icon: "copy" },
+  { id: "delete", label: m.value.common.chrome.selDelete, icon: "trash", danger: true },
+  { id: "cancel", label: m.value.common.chrome.selCancel, icon: "x" },
+])
+
+async function onSelectionAction(actionId: string): Promise<void> {
+  const sel = selectedAnnotation.value
+  if (actionId === "cancel") {
+    selectedAnnotationId.value = null
+    return
+  }
+  if (!sel) return
+  if (actionId === "comment") {
+    rightPanel.value = "comments"
+    return
+  }
+  if (actionId === "delete") {
+    await deleteSelectedAnnotation()
+    return
+  }
+  if (actionId === "hl" && sel.rect) {
+    await createAnnotationAt(sel.pageIndex, {
+      kind: "highlight",
+      rect: sel.rect,
+      segmentRects: [sel.rect],
+    })
+    return
+  }
+  if (actionId === "redact" && sel.rect) {
+    await createAnnotationAt(sel.pageIndex, {
+      kind: "redact",
+      rect: sel.rect,
+      segmentRects: [sel.rect],
+    })
+    rightPanel.value = "redactions"
+    return
+  }
+  if (actionId === "copy-ref") {
+    const label = `${displayFileName.value} · ${ui.value.toolbar.page} ${sel.pageIndex + 1} · ${sel.subtype ?? sel.kind}${sel.contents ? `: ${sel.contents}` : ""}`
+    try {
+      await navigator.clipboard?.writeText(label)
+    } catch {
+      // Clipboard may be unavailable in non-secure contexts.
     }
   }
 }
@@ -715,6 +811,7 @@ const overlayInkPath = computed<string>(() => {
     .map((p, idx) => `${idx === 0 ? "M" : "L"}${(p.x * drag.zoom).toFixed(1)},${(p.y * drag.zoom).toFixed(1)}`)
     .join(" ")
 })
+
 const pageEditing = ref(false)
 const pageInputRef = ref<HTMLInputElement | null>(null)
 const zoomMenuOpen = ref(false)
@@ -728,12 +825,12 @@ const searchPopup = ref<HTMLElement | null>(null)
 const searchInput = ref<HTMLInputElement | null>(null)
 const morePopup = ref<HTMLElement | null>(null)
 const metadata = ref({
-  title: "anonymous",
-  author: "anonymous",
-  subject: "unspecified",
+  title: "",
+  author: "",
+  subject: "",
   keywords: "",
-  creator: "unspecified",
-  producer: "ReportLab PDF Library - (opensource)",
+  creator: "",
+  producer: "",
 })
 
 const resolvedUrlPolicy = computed(() => {
@@ -748,6 +845,7 @@ const resolvedUrlPolicy = computed(() => {
 })
 
 const compact = computed(() => rootWidth.value > 0 && rootWidth.value <= 640)
+const isTablet = computed(() => rootWidth.value > 640 && rootWidth.value <= 960)
 const controlsDisabled = computed(() => pageCount.value < 1)
 const zoomPercent = computed(() => Math.round(zoom.value * 100))
 const canZoomOut = computed(() => !controlsDisabled.value && zoom.value > 0.1)
@@ -775,6 +873,772 @@ const zoomOptions = computed(() => {
   return options
 })
 
+const layoutOptions = computed<{ id: PdfPageLayout; label: string; icon: string }[]>(() => [
+  { id: "single", label: m.value.pdf.viewer.pageLayoutSingle, icon: "file-text" },
+  { id: "continuous", label: m.value.pdf.viewer.pageLayoutContinuous, icon: "layers" },
+  { id: "spread", label: m.value.pdf.viewer.pageLayoutSpread, icon: "columns-2" },
+])
+
+const statusBarViewModes = computed<OfficeStatusViewMode[]>(() =>
+  layoutOptions.value.map((opt) => ({
+    id: opt.id,
+    label: opt.label,
+    icon: opt.icon,
+  })),
+)
+
+const inspectorPresentation = computed<OfficeInspectorPresentation>(() => {
+  if (compact.value) return "bottom-sheet"
+  if (isTablet.value) return "overlay-right"
+  return "docked"
+})
+
+const inspectorScopeLabel = computed(() =>
+  selectedAnnotation.value
+    ? `${displayFileName.value} · ${ui.value.toolbar.page} ${selectedAnnotation.value.pageIndex + 1} · ${selectedAnnotation.value.subtype ?? selectedAnnotation.value.kind}`
+    : `${displayFileName.value} · ${ui.value.toolbar.page} ${activePage.value}`,
+)
+
+const inspectorActiveTab = computed<"properties" | "comments">(() =>
+  rightPanel.value === "comments" ? "comments" : "properties",
+)
+
+const activePageDimensions = computed(() => {
+  const sel = selectedAnnotation.value
+  if (sel?.rect) {
+    return {
+      width: Math.round(sel.rect.width),
+      height: Math.round(sel.rect.height),
+      page: sel.pageIndex + 1,
+      isSelection: true,
+    }
+  }
+  const page = viewer.value?.getRenderDocument()?.pages[activePage.value - 1]
+  if (page) {
+    return {
+      width: Math.round(page.width),
+      height: Math.round(page.height),
+      page: activePage.value,
+      isSelection: false,
+    }
+  }
+  return {
+    width: 595,
+    height: 842,
+    page: activePage.value,
+    isSelection: false,
+  }
+})
+
+const statusLeftItems = computed<string[]>(() => {
+  const items: string[] = []
+  if (pageCount.value > 0) {
+    items.push(
+      formatOfficeMessage(m.value.pdf.refine.pageIndicator, {
+        current: activePage.value,
+        total: pageCount.value,
+      }),
+    )
+  }
+  items.push(m.value.pdf.refine.pdfiumNative)
+  if (appliedRedactions.value > 0) {
+    items.push(ui.value.badge.pending.replace("{count}", String(appliedRedactions.value)))
+  } else {
+    items.push(statusNote.value || m.value.pdf.refine.ready)
+  }
+  return items
+})
+
+const statusBadgeText = computed(() => {
+  if (mutationError.value) return m.value.pdf.refine.error
+  if (documentState.value === "loading") return m.value.pdf.refine.loading
+  return m.value.pdf.refine.incrementalSave
+})
+
+const statusBarText = computed(() => {
+  if (documentState.value === "loading") return m.value.pdf.viewer.opening
+  if (mutationError.value) return undefined
+  if (isMutating.value) return m.value.common.loading
+  return undefined
+})
+
+const navTabs = computed<OfficeNavTab[]>(() => [
+  { id: "thumbnails", label: m.value.common.chrome.navPages, icon: "gallery-thumbnails" },
+  { id: "outline", label: m.value.common.chrome.navOutline, icon: "list-tree" },
+  {
+    id: "annotations",
+    label: m.value.common.chrome.navAnnotations,
+    icon: "message-square",
+    badge: annotationsList.value.length || undefined,
+  },
+])
+
+const inspectorTabs = computed<OfficeInspectorTab[]>(() => [
+  {
+    id: "properties",
+    label: m.value.common.chrome.inspectorProperties,
+    icon: "sliders",
+  },
+  {
+    id: "comments",
+    label: m.value.common.chrome.navAnnotations,
+    icon: "message-square",
+    badge: annotationsList.value.length + pendingProposals.value.length || undefined,
+  },
+])
+
+function toolLabel(tool: { labelKey: string; hintKey?: string }): string {
+  return tool.hintKey ? `${t(tool.labelKey)} · ${t(tool.hintKey)}` : t(tool.labelKey)
+}
+
+function toRibbonToolItem(
+  tool: { id: string; labelKey: string; hintKey?: string; icon: string },
+  size: "sm" | "lg" = "sm",
+): OfficeRibbonItem {
+  return {
+    id: tool.id,
+    label: t(tool.labelKey),
+    ariaLabel: toolLabel(tool),
+    icon: tool.icon,
+    size,
+    active: activeTool.value === tool.id,
+    pressed: activeTool.value === tool.id,
+    disabled: controlsDisabled.value || !resolvedFeatures.value.annotate,
+  }
+}
+
+const ribbonTabs = computed<OfficeRibbonTab[]>(() => {
+  const selectItem: OfficeRibbonItem = {
+    id: "select",
+    label: ui.value.tools.select,
+    ariaLabel: ui.value.tools.select,
+    icon: "cursor-arrow",
+    size: "lg",
+    active: activeTool.value === null,
+    pressed: activeTool.value === null,
+  }
+
+  const annotateGroups: OfficeRibbonGroup[] = [
+    {
+      id: "mark",
+      label: m.value.pdf.refine.groupMarkup,
+      items: [
+        {
+          id: "highlight",
+          label: ui.value.tools.highlight,
+          ariaLabel: toolLabel(annotationGroups[0].tools[0]),
+          icon: "highlighter",
+          size: "lg",
+          active: activeTool.value === "highlight",
+          pressed: activeTool.value === "highlight",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.annotate,
+        },
+        {
+          id: "ink",
+          label: ui.value.tools.pen,
+          ariaLabel: toolLabel(annotationGroups[1].tools[0]),
+          icon: "pen",
+          size: "lg",
+          active: activeTool.value === "ink",
+          pressed: activeTool.value === "ink",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.annotate,
+        },
+        {
+          id: "textComment",
+          label: m.value.pdf.refine.note,
+          ariaLabel: toolLabel(annotationGroups[2].tools[2]),
+          icon: "sticky-note",
+          size: "lg",
+          active: activeTool.value === "textComment",
+          pressed: activeTool.value === "textComment",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.annotate,
+        },
+        {
+          id: "stamps",
+          label: m.value.pdf.refine.stamp,
+          ariaLabel: ui.value.tools.rubberStamps,
+          icon: "rubber-stamp",
+          size: "lg",
+          active: rightPanel.value === "stamps",
+          pressed: rightPanel.value === "stamps",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.stamps,
+        },
+        {
+          id: "signature",
+          label: m.value.pdf.refine.sign,
+          ariaLabel: ui.value.tools.signature,
+          icon: "signature",
+          size: "lg",
+          active: activeTool.value === "signature" || rightPanel.value === "signatures",
+          pressed: activeTool.value === "signature" || rightPanel.value === "signatures",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.sign,
+        },
+      ],
+    },
+    {
+      id: "forms-q",
+      label: m.value.pdf.refine.groupSecurityForms,
+      items: [
+        {
+          id: "redact",
+          label: m.value.pdf.refine.redact,
+          ariaLabel: ui.value.tools.redact,
+          icon: "shield",
+          size: "lg",
+          active: activeTool.value === "redact",
+          pressed: activeTool.value === "redact",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.redact,
+        },
+        {
+          id: "freeText",
+          label: ui.value.tools.textBox,
+          ariaLabel: toolLabel(annotationGroups[2].tools[0]),
+          icon: "text-cursor-input",
+          size: "lg",
+          active: activeTool.value === "freeText",
+          pressed: activeTool.value === "freeText",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.annotate,
+        },
+        {
+          id: "regionSelect",
+          label: m.value.pdf.refine.regionSelect,
+          ariaLabel: m.value.pdf.refine.regionSelect,
+          icon: "square",
+          size: "lg",
+          active: activeTool.value === "regionSelect",
+          pressed: activeTool.value === "regionSelect",
+          disabled: controlsDisabled.value,
+        },
+      ],
+    },
+    {
+      id: "export-q",
+      label: m.value.pdf.refine.groupPageExport,
+      items: [
+        {
+          id: "rotate-cw",
+          label: m.value.pdf.refine.rotate,
+          ariaLabel: ui.value.toolbar.rotateClockwise,
+          icon: "rotate-cw",
+          size: "lg",
+          disabled: controlsDisabled.value,
+        },
+        {
+          id: "print",
+          label: m.value.pdf.refine.print,
+          ariaLabel: ui.value.menu.print,
+          icon: "printer",
+          size: "lg",
+          disabled: controlsDisabled.value || !resolvedFeatures.value.print,
+        },
+        {
+          id: "save",
+          label: m.value.pdf.refine.export,
+          ariaLabel: ui.value.toolbar.download,
+          icon: "download",
+          size: "lg",
+          disabled: controlsDisabled.value,
+        },
+      ],
+    },
+  ]
+
+  const editGroups: OfficeRibbonGroup[] = [
+    {
+      id: "edit-select",
+      label: ui.value.tools.select,
+      items: [selectItem],
+    },
+    {
+      id: "edit-markup",
+      label: m.value.common.chrome.groupTools,
+      rows: [
+        [
+          toRibbonToolItem(annotationGroups[0].tools[1], "sm"),
+          toRibbonToolItem(annotationGroups[0].tools[2], "sm"),
+        ],
+        [
+          toRibbonToolItem(annotationGroups[0].tools[3], "sm"),
+          toRibbonToolItem(annotationGroups[1].tools[1], "sm"),
+        ],
+      ],
+    },
+    {
+      id: "edit-text",
+      label: ui.value.tools.textBox,
+      rows: [
+        [
+          toRibbonToolItem(annotationGroups[2].tools[1], "sm"),
+          toRibbonToolItem(annotationGroups[4].tools[2], "sm"),
+        ],
+        [
+          toRibbonToolItem(annotationGroups[4].tools[3], "sm"),
+          toRibbonToolItem(annotationGroups[4].tools[1], "sm"),
+        ],
+      ],
+    },
+    {
+      id: "edit-shapes",
+      label: ui.value.tools.rectangle,
+      rows: [
+        annotationGroups[3].tools.slice(0, 3).map((tool) => toRibbonToolItem(tool, "sm")),
+        annotationGroups[3].tools.slice(3, 6).map((tool) => toRibbonToolItem(tool, "sm")),
+      ],
+    },
+    {
+      id: "edit-insert",
+      label: m.value.common.chrome.groupReview,
+      items: [
+        toRibbonToolItem(annotationGroups[4].tools[0], "lg"),
+        {
+          id: "delete-selected",
+          label: ui.value.tools.deleteSelected,
+          ariaLabel: ui.value.tools.deleteSelected,
+          icon: "trash",
+          size: "lg",
+          variant: "danger",
+          disabled: controlsDisabled.value || !selectedAnnotationId.value,
+        },
+      ],
+      rows: [
+        [
+          {
+            id: "comments",
+            label: ui.value.tools.comments,
+            ariaLabel: ui.value.tools.comments,
+            icon: "message-square-plus",
+            size: "sm",
+            testId: "pdf-editor-comments",
+            active: rightPanel.value === "comments",
+            pressed: rightPanel.value === "comments",
+          },
+        ],
+        [
+          {
+            id: "properties",
+            label: ui.value.tools.properties,
+            ariaLabel: ui.value.tools.properties,
+            icon: "sliders",
+            size: "sm",
+            active: rightPanel.value === "properties",
+            pressed: rightPanel.value === "properties",
+          },
+        ],
+      ],
+    },
+  ]
+
+  const homeTools: OfficeRibbonItem[] = [
+    selectItem,
+    {
+      id: "hand",
+      label: ui.value.tools.handTool,
+      ariaLabel: ui.value.tools.handTool,
+      icon: "hand",
+      size: "lg",
+      active: activeTool.value === "hand",
+      pressed: activeTool.value === "hand",
+    },
+    {
+      id: "search",
+      label: ui.value.toolbar.search,
+      ariaLabel: ui.value.toolbar.search,
+      icon: "search",
+      size: "lg",
+      shortcut: "Ctrl+F",
+      active: searchOpen.value,
+      pressed: searchOpen.value,
+      disabled: controlsDisabled.value,
+    },
+    {
+      id: "rotate-cw",
+      label: m.value.pdf.refine.rotate,
+      ariaLabel: ui.value.toolbar.rotateClockwise,
+      icon: "rotate-cw",
+      size: "lg",
+      disabled: controlsDisabled.value,
+    },
+    {
+      id: "zoomArea",
+      label: ui.value.tools.zoomToArea,
+      ariaLabel: ui.value.tools.zoomToArea,
+      icon: "zoom-in",
+      size: "lg",
+      active: activeTool.value === "zoomArea",
+      pressed: activeTool.value === "zoomArea",
+    },
+    ...(resolvedFeatures.value.capture
+      ? [{
+          id: "capture",
+          label: ui.value.tools.captureArea,
+          ariaLabel: ui.value.tools.captureArea,
+          icon: "camera",
+          size: "lg" as const,
+          active: activeTool.value === "capture",
+          pressed: activeTool.value === "capture",
+        }]
+      : []),
+  ]
+
+  const formsGroups: OfficeRibbonGroup[] = [
+    {
+      id: "forms-mode",
+      slotName: "group-forms-mode",
+      label: ui.value.panels.forms,
+      items: [
+        selectItem,
+        {
+          id: "forms-fill",
+          label: ui.value.panels.fill,
+          ariaLabel: ui.value.panels.fill,
+          icon: "edit",
+          active: !formDesignMode.value,
+        },
+        {
+          id: "forms-design",
+          label: ui.value.panels.design,
+          ariaLabel: ui.value.panels.design,
+          icon: "sliders",
+          active: formDesignMode.value,
+        },
+      ],
+    },
+    ...(formDesignMode.value
+      ? [{
+          id: "forms-fields",
+          label: ui.value.panels.formFields,
+          items: [
+            { id: "formTextField", label: ui.value.tools.textField, ariaLabel: ui.value.tools.textField, icon: "text-cursor-input", size: "lg" as const, active: activeTool.value === "formTextField" },
+            { id: "formCheckbox", label: ui.value.tools.checkbox, ariaLabel: ui.value.tools.checkbox, icon: "checkbox", size: "lg" as const, active: activeTool.value === "formCheckbox" },
+            { id: "formRadioButton", label: ui.value.tools.radioButton, ariaLabel: ui.value.tools.radioButton, icon: "circle-dot", size: "lg" as const, active: activeTool.value === "formRadioButton" },
+            { id: "formCombobox", label: ui.value.tools.combobox, ariaLabel: ui.value.tools.combobox, icon: "chevrons-up-down", size: "lg" as const, active: activeTool.value === "formCombobox" },
+            { id: "formListbox", label: ui.value.tools.listbox, ariaLabel: ui.value.tools.listbox, icon: "list", size: "lg" as const, active: activeTool.value === "formListbox" },
+          ],
+        }]
+      : []),
+    {
+      id: "forms-review",
+      label: m.value.common.chrome.groupReview,
+      items: [
+        {
+          id: "delete-selected",
+          label: ui.value.tools.deleteSelected,
+          ariaLabel: ui.value.tools.deleteSelected,
+          icon: "trash",
+          size: "lg",
+          variant: "danger",
+          disabled: controlsDisabled.value || !selectedAnnotationId.value,
+        },
+        {
+          id: "forms-panel",
+          label: ui.value.panels.formFields,
+          ariaLabel: ui.value.panels.formFields,
+          icon: "text-cursor-input",
+          size: "lg",
+          active: rightPanel.value === "forms",
+        },
+        {
+          id: "properties",
+          label: ui.value.tools.properties,
+          ariaLabel: ui.value.tools.properties,
+          icon: "sliders",
+          size: "lg",
+          active: rightPanel.value === "properties",
+        },
+      ],
+    },
+  ]
+
+  return [
+    {
+      id: "home",
+      label: m.value.common.chrome.tabHome,
+      groups: [
+        {
+          id: "home-tools",
+          label: m.value.common.chrome.groupNavigation,
+          items: homeTools,
+        },
+        {
+          id: "view-layout",
+          slotName: "group-view-layout",
+          label: ui.value.menu.pageLayout,
+          items: layoutOptions.value.map((opt) => ({
+            id: `layout:${opt.id}`,
+            label: opt.label,
+            ariaLabel: opt.label,
+            icon: opt.icon,
+            active: pageLayout.value === opt.id,
+          })),
+        },
+      ],
+    },
+    {
+      id: "annotate",
+      label: m.value.common.chrome.tabAnnotate,
+      groups: annotateGroups,
+    },
+    {
+      id: "edit",
+      label: m.value.pdf.refine.tabEdit,
+      groups: editGroups,
+    },
+    {
+      id: "forms",
+      label: m.value.common.chrome.tabForms,
+      groups: formsGroups,
+    },
+    {
+      id: "redact",
+      label: m.value.common.chrome.tabRedact,
+      groups: [
+        {
+          id: "redact-tools",
+          label: t(modes[4].labelKey),
+          items: [
+            selectItem,
+            {
+              id: "redact",
+              label: ui.value.tools.redact,
+              ariaLabel: ui.value.tools.redact,
+              icon: "eye-off",
+              size: "lg",
+              active: activeTool.value === "redact",
+              pressed: activeTool.value === "redact",
+            },
+            {
+              id: "redactSelection",
+              label: ui.value.tools.markText,
+              ariaLabel: ui.value.tools.markText,
+              icon: "strikethrough",
+              size: "lg",
+              active: activeTool.value === "redactSelection",
+              pressed: activeTool.value === "redactSelection",
+            },
+            {
+              id: "redactArea",
+              label: ui.value.tools.markArea,
+              ariaLabel: ui.value.tools.markArea,
+              icon: "text-cursor",
+              size: "lg",
+              active: activeTool.value === "redactArea",
+              pressed: activeTool.value === "redactArea",
+            },
+          ],
+        },
+        {
+          id: "redact-apply",
+          slotName: "group-redact-apply",
+          label: ui.value.panels.redactions,
+          items: [
+            {
+              id: "apply-redactions",
+              label: ui.value.badge.applyAll,
+              icon: "check",
+              disabled: appliedRedactions.value === 0 || isMutating.value,
+            },
+            {
+              id: "clear-redactions",
+              label: ui.value.badge.clear,
+              icon: "x",
+              disabled: appliedRedactions.value === 0 || isMutating.value,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "page",
+      label: m.value.common.chrome.tabPage,
+      groups: [
+        {
+          id: "page-organize",
+          label: ui.value.panels.organize,
+          items: [
+            {
+              id: "rotate-ccw",
+              label: m.value.pdf.refine.rotateLeft,
+              ariaLabel: ui.value.toolbar.rotateCounterclockwise,
+              icon: "rotate-ccw",
+              size: "lg",
+              disabled: controlsDisabled.value,
+            },
+            {
+              id: "rotate-cw",
+              label: m.value.pdf.refine.rotateRight,
+              ariaLabel: ui.value.toolbar.rotateClockwise,
+              icon: "rotate-cw",
+              size: "lg",
+              disabled: controlsDisabled.value,
+            },
+            {
+              id: "flatten",
+              label: m.value.pdf.refine.flatten,
+              ariaLabel: ui.value.menu.flattenAnnotations,
+              icon: "layers",
+              size: "lg",
+              disabled: controlsDisabled.value,
+            },
+          ],
+        },
+        {
+          id: "page-output",
+          label: m.value.pdf.refine.groupFileOutput,
+          items: [
+            ...(props.showUpload
+              ? [{
+                  id: "open-pdf",
+                  label: m.value.pdf.refine.open,
+                  ariaLabel: ui.value.menu.openPdf,
+                  icon: "upload",
+                  size: "lg" as const,
+                }]
+              : []),
+            {
+              id: "print",
+              label: m.value.pdf.refine.print,
+              ariaLabel: ui.value.menu.print,
+              icon: "printer",
+              size: "lg",
+              disabled: controlsDisabled.value || !resolvedFeatures.value.print,
+            },
+            {
+              id: "save",
+              label: m.value.pdf.refine.export,
+              ariaLabel: ui.value.toolbar.download,
+              icon: "download",
+              size: "lg",
+              disabled: controlsDisabled.value,
+            },
+            {
+              id: "doc-properties",
+              label: ui.value.tools.properties,
+              ariaLabel: ui.value.menu.documentProperties,
+              icon: "info",
+              size: "lg",
+              disabled: controlsDisabled.value,
+            },
+            {
+              id: "shortcuts",
+              label: m.value.pdf.refine.shortcuts,
+              ariaLabel: ui.value.menu.keyboardShortcuts,
+              icon: "keyboard",
+              size: "lg",
+            },
+          ],
+        },
+      ],
+    },
+  ]
+})
+
+function onRibbonCommand(id: string): void {
+  if (id === "undo") {
+    handleUndo()
+    return
+  }
+  if (id === "redo") {
+    handleRedo()
+    return
+  }
+  if (id === "save") {
+    void download()
+    return
+  }
+  if (id === "print") {
+    print()
+    return
+  }
+  if (id === "search") {
+    toggleSearch()
+    return
+  }
+  if (id === "rotate-cw") {
+    viewer.value?.rotateBy(1)
+    statusNote.value = m.value.pdf.refine.rotatedCw
+    return
+  }
+  if (id === "rotate-ccw") {
+    viewer.value?.rotateBy(-1)
+    statusNote.value = m.value.pdf.refine.rotatedCcw
+    return
+  }
+  if (id === "flatten") {
+    void flattenCurrentPage()
+    return
+  }
+  if (id === "open-pdf") {
+    uploadInput.value?.click()
+    return
+  }
+  if (id === "doc-properties") {
+    dialog.value = "properties"
+    return
+  }
+  if (id === "shortcuts") {
+    dialog.value = "shortcuts"
+    return
+  }
+  if (id === "signature") {
+    rightPanel.value = "signatures"
+    if (!activeSignatureDataUrl.value) {
+      dialog.value = "signature"
+    } else {
+      toggleTool("signature")
+    }
+    return
+  }
+  if (id === "select") {
+    activeTool.value = null
+    return
+  }
+  if (id === "stamps") {
+    toggleRightPanel("stamps")
+    return
+  }
+  if (id === "delete-selected") {
+    void deleteSelectedAnnotation()
+    return
+  }
+  if (id === "comments") {
+    toggleRightPanel("comments")
+    return
+  }
+  if (id === "properties") {
+    toggleRightPanel("properties")
+    return
+  }
+  if (id === "signatures") {
+    toggleRightPanel("signatures")
+    return
+  }
+  if (id === "forms-panel") {
+    toggleRightPanel("forms")
+    return
+  }
+  if (id === "forms-fill") {
+    setFormDesignMode(false)
+    return
+  }
+  if (id === "forms-design") {
+    setFormDesignMode(true)
+    return
+  }
+  if (id === "apply-redactions") {
+    void applyRedactions()
+    return
+  }
+  if (id === "clear-redactions") {
+    void clearPendingRedactions()
+    return
+  }
+  if (id.startsWith("layout:")) {
+    pageLayout.value = id.slice("layout:".length) as PdfPageLayout
+    return
+  }
+  toggleTool(id)
+}
+
 let uploadedObjectUrl: string | undefined
 
 function revokeUploadedObjectUrl(): void {
@@ -799,62 +1663,92 @@ watch(
 
 watch(
   () => props.defaultMode,
-  (next) => { mode.value = next },
+  (next) => {
+    mode.value = next
+    activeRibbonTab.value = next === "view"
+      ? "home"
+      : next === "forms"
+        ? "forms"
+        : next === "redact"
+          ? "redact"
+          : "annotate"
+  },
 )
 
 watch(activePage, (page) => { pageInput.value = String(page) })
 
-let resizeObserver: ResizeObserver | undefined
-
-/**
- * Reproduce the upstream ScrollArea edge fade: when the toolbar/ribbon row
- * overflows, the last `min(24px, overflow)` pixels fade out. Reference uses
- * `mask-r-from-[calc(100%-min(1.5rem,overflow))]`.
- */
-function updateScrollFades(): void {
-  for (const element of [toolbarScroll.value, ribbonScroll.value]) {
-    if (!element || typeof element.scrollWidth !== "number") continue
-    const overflow = Math.max(0, element.scrollWidth - element.clientWidth)
-    const fade = Math.min(24, overflow)
-    element.style.setProperty("--pdf-editor-fade-right", `${fade}px`)
-    element.dataset.scrollFade = fade > 0 ? "right" : "none"
+function applyDefaultPanelsForWidth(width: number): void {
+  if (!(width > 0)) return
+  const bp: "desktop" | "tablet" | "mobile" = width <= 640 ? "mobile" : width <= 960 ? "tablet" : "desktop"
+  if (bp === lastBreakpoint) return
+  lastBreakpoint = bp
+  if (bp === "desktop") {
+    if (leftPanel.value === null) leftPanel.value = "thumbnails"
+    if (rightPanel.value === null) rightPanel.value = "properties"
+  } else {
+    leftPanel.value = null
+    rightPanel.value = null
   }
 }
 
-function scheduleFadeUpdate(): void {
-  void nextTick(() => {
-    if (typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(() => updateScrollFades())
-    } else {
-      updateScrollFades()
-    }
-  })
-}
-
-watch([mode, pageCount, rootWidth], scheduleFadeUpdate)
+let resizeObserver: ResizeObserver | undefined
 
 onMounted(() => {
+  if (typeof document !== "undefined") {
+    document.addEventListener("keydown", onDocumentKeydown)
+  }
   const element = rootRef.value
   if (!element) return
-  rootWidth.value = element.clientWidth
+  const initialWidth = element.clientWidth || (typeof window !== "undefined" && window.innerWidth > 0 ? window.innerWidth : 0)
+  rootWidth.value = initialWidth
+  applyDefaultPanelsForWidth(initialWidth)
   if (typeof ResizeObserver === "function") {
     resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0]
-      if (entry) rootWidth.value = entry.contentRect.width
-      updateScrollFades()
+      if (!entry) return
+      rootWidth.value = entry.contentRect.width
+      applyDefaultPanelsForWidth(entry.contentRect.width)
     })
     resizeObserver.observe(element)
   }
-  scheduleFadeUpdate()
   document.addEventListener("pointerdown", onDocumentPointerDown)
 })
 
 onBeforeUnmount(() => {
   revokeUploadedObjectUrl()
+  searchGeneration++
+  searchAbort?.abort()
+  searchAbort = undefined
   resizeObserver?.disconnect()
   resizeObserver = undefined
-  document.removeEventListener("pointerdown", onDocumentPointerDown)
+  if (typeof document !== "undefined") {
+    document.removeEventListener("keydown", onDocumentKeydown)
+    document.removeEventListener("pointerdown", onDocumentPointerDown)
+  }
 })
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+  if (event.key !== "Escape") return
+  if (dialog.value !== null) {
+    event.preventDefault()
+    dialog.value = null
+    return
+  }
+  if (searchOpen.value) {
+    event.preventDefault()
+    closeSearch()
+    return
+  }
+  if (moreOpen.value) {
+    event.preventDefault()
+    moreOpen.value = false
+    return
+  }
+  if (zoomMenuOpen.value) {
+    event.preventDefault()
+    zoomMenuOpen.value = false
+  }
+}
 
 function onDocumentPointerDown(event: PointerEvent): void {
   const target = event.target as Node | null
@@ -870,18 +1764,29 @@ function onDocumentPointerDown(event: PointerEvent): void {
     && !zoomPopup.value?.contains(target)) {
     zoomMenuOpen.value = false
   }
-  if (moreOpen.value && morePopup.value?.contains(target)) return
+}
+
+function onRibbonTabChange(tabId: string): void {
+  const nextTab = tabId as PdfRibbonTabId
+  activeRibbonTab.value = nextTab
+  if (nextTab === "home" || nextTab === "page") {
+    setMode("view")
+  } else if (nextTab === "annotate" || nextTab === "edit") {
+    setMode("annotate")
+  } else if (nextTab === "forms") {
+    setMode("forms")
+  } else if (nextTab === "redact") {
+    setMode("redact")
+  }
 }
 
 function setMode(next: PdfEditorMode): void {
   if (mode.value === next) return
   mode.value = next
   activeTool.value = null
-  // Upstream opens the mode's detail panel when the user switches mode; the
-  // initial render starts with every panel closed.
-  if (next === "annotate") rightPanel.value = "properties"
-  else if (next === "view") rightPanel.value = null
-  else if (next === "sign") rightPanel.value = "signatures"
+  if (next === "annotate") {
+    if (rightPanel.value !== "comments") rightPanel.value = "properties"
+  } else if (next === "sign") rightPanel.value = "signatures"
   else if (next === "forms") rightPanel.value = "forms"
   else if (next === "redact") rightPanel.value = "redactions"
   emit("mode-change", next)
@@ -902,6 +1807,12 @@ function toggleTool(toolId: string): void {
 function setFormDesignMode(value: boolean): void {
   formDesignMode.value = value
   if (!value) activeTool.value = null
+}
+
+function onOutlineActivate(item: PdfOutlineItem): void {
+  if (item.pageIndex !== undefined) {
+    viewer.value?.setActivePage(item.pageIndex + 1)
+  }
 }
 
 function commitPage(): void {
@@ -954,9 +1865,16 @@ function selectZoom(value: string): void {
 }
 
 function popupPosition(element: HTMLElement | null, width: number): Record<string, string> {
-  if (!element) return {}
+  if (!element) {
+    return {
+      position: "fixed",
+      top: "124px",
+      right: "24px",
+      width: `${width}px`,
+    }
+  }
   const rect = element.getBoundingClientRect()
-  const left = Math.max(5, Math.min(rect.right - width, window.innerWidth - width - 5))
+  const left = Math.max(6, Math.min(rect.right - width, window.innerWidth - width - 6))
   return {
     position: "fixed",
     top: `${Math.round(rect.bottom + 4)}px`,
@@ -988,7 +1906,7 @@ function toggleMore(): void {
 
 function toggleZoomMenu(): void {
   if (!controlsDisabled.value && !zoomMenuOpen.value) {
-    const width = compact.value ? 134 : 123
+    const width = compact.value ? 134 : 124
     const rect = zoomRoot.value?.getBoundingClientRect()
     zoomPopupStyle.value = rect
       ? {
@@ -1007,9 +1925,6 @@ function toggleZoomMenu(): void {
 function onDocumentLoadSuccess(pages: number): void {
   pageCount.value = pages
   documentState.value = "ready"
-  // Resolve fit modes after the document has produced a page box and the
-  // host has finished laying the editor out; the first render can run before
-  // the scroll frame reports its final width.
   if (props.defaultZoom === "fit-width" || props.defaultZoom === "fit-page") {
     void nextTick(() => viewer.value?.setFitMode(props.defaultZoom as "fit-width" | "fit-page"))
   }
@@ -1029,17 +1944,97 @@ function onActivePageChange(page: number): void {
 
 async function submitSearch(): Promise<void> {
   const query = searchQuery.value.trim()
+  searchAbort?.abort()
+  const generation = ++searchGeneration
+  searchHits.value = []
+  searchHitIndex.value = -1
   if (!query) {
     searchResult.value = ""
+    return
+  }
+  const runtime = viewer.value?.getRuntime()
+  const doc = viewer.value?.getRenderDocument()
+  if (runtime && doc && typeof runtime.search === "function") {
+    const controller = new AbortController()
+    searchAbort = controller
+    searchResult.value = m.value.pdf.viewer.searchSearching
+    try {
+      const hits = await runtime.search(doc, query, { signal: controller.signal })
+      if (controller.signal.aborted || generation !== searchGeneration) return
+      searchHits.value = hits
+      if (hits.length) {
+        searchHitIndex.value = 0
+        viewer.value?.setActivePage(hits[0].pageIndex + 1)
+        searchResult.value = formatOfficeMessage(m.value.pdf.viewer.searchResultCount, {
+          current: 1,
+          total: hits.length,
+        })
+      } else {
+        searchResult.value = m.value.pdf.viewer.searchNoResults
+      }
+    } catch {
+      if (controller.signal.aborted || generation !== searchGeneration) return
+      searchResult.value = m.value.pdf.viewer.searchError
+    } finally {
+      if (searchAbort === controller) searchAbort = undefined
+    }
     return
   }
   searchResult.value = await viewer.value?.search(query) ?? ""
 }
 
+function moveSearch(delta: -1 | 1): void {
+  if (!searchHits.value.length) return
+  const next = (searchHitIndex.value + delta + searchHits.value.length) % searchHits.value.length
+  searchHitIndex.value = next
+  const hit = searchHits.value[next]
+  viewer.value?.setActivePage(hit.pageIndex + 1)
+  searchResult.value = formatOfficeMessage(m.value.pdf.viewer.searchResultCount, {
+    current: next + 1,
+    total: searchHits.value.length,
+  })
+}
+
 function closeSearch(): void {
+  searchGeneration++
+  searchAbort?.abort()
+  searchAbort = undefined
+  searchHits.value = []
+  searchHitIndex.value = -1
   searchOpen.value = false
   searchQuery.value = ""
   searchResult.value = ""
+}
+
+async function toggleFullscreen(): Promise<void> {
+  moreOpen.value = false
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen?.()
+    } else {
+      await rootRef.value?.requestFullscreen?.()
+    }
+  } catch {
+    // Fullscreen may be blocked or unsupported in headless contexts.
+  }
+}
+
+function exportAnnotationsJson(): void {
+  moreOpen.value = false
+  const json = JSON.stringify(annotationsList.value, null, 2)
+  const blob = new Blob([json], { type: "application/json;charset=utf-8" })
+  const url = URL.createObjectURL(blob)
+  try {
+    const link = document.createElement("a")
+    link.href = url
+    link.download = `${displayFileName.value}-annotations.json`
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    statusNote.value = ui.value.menu.exportAnnotations
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
 }
 
 function onFileChange(event: Event): void {
@@ -1198,22 +2193,6 @@ defineExpose<{
   isConvertedFromLegacy: () => viewer.value?.isConvertedFromLegacy() ?? false,
   getState: () => agentSession.session.getState(),
 })
-
-const leftTabs: { id: PdfEditorLeftPanel; labelKey: string; icon: typeof ViewIcon }[] = [
-  { id: "thumbnails", labelKey: "pdf.editor.panels.pages", icon: GridViewIcon },
-  { id: "outline", labelKey: "pdf.editor.panels.outline", icon: ListTreeIcon },
-  { id: "attachments", labelKey: "pdf.editor.panels.files", icon: PaperclipIcon },
-  { id: "pages", labelKey: "pdf.editor.panels.organize", icon: Layers01Icon },
-]
-
-const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewIcon }[] = [
-  { id: "properties", labelKey: "pdf.editor.panels.properties", icon: SlidersHorizontalIcon },
-  { id: "comments", labelKey: "pdf.editor.panels.comments", icon: MessageMultiple01Icon },
-  { id: "redactions", labelKey: "pdf.editor.panels.redactions", icon: ViewOffIcon },
-  { id: "stamps", labelKey: "pdf.editor.panels.stamps", icon: Stamp01Icon },
-  { id: "signatures", labelKey: "pdf.editor.panels.signatures", icon: SignatureIcon },
-  { id: "forms", labelKey: "pdf.editor.panels.formFields", icon: InputTextIcon },
-]
 </script>
 
 <template>
@@ -1224,6 +2203,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
     :data-mode="mode"
     :data-state="documentState"
     :data-office-theme="props.isDark ? 'dark' : 'light'"
+    data-office-app="pdf"
     :aria-busy="documentState === 'loading'"
     :class="['pdf-editor', props.className]"
   >
@@ -1237,443 +2217,182 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
         @change="onFileChange"
       />
 
-      <fieldset v-if="props.showToolbar" :disabled="controlsDisabled" class="pdf-editor__fieldset">
-        <div
-          data-slot="pdf-editor-toolbar"
-          class="pdf-editor-toolbar"
-          :class="{ 'pdf-editor-toolbar--compact': compact }"
-        >
-          <div class="pdf-editor-toolbar__start" :class="{ 'pdf-editor-toolbar__start--compact': compact }">
-            <span class="pdf-editor-tooltip-wrap">
-              <OfficeIconButton
-                size="icon-sm"
-                variant="ghost"
-                :label="ui.toolbar.pagesSidebar"
-                :active="leftPanel !== null"
-                :disabled="controlsDisabled"
-                @click="toggleLeftPanel('thumbnails')"
-              >
-                <HugeIcon :icon="SidebarLeftIcon" class="pdf-editor-icon" />
-              </OfficeIconButton>
-              <span class="pdf-editor-tooltip" aria-hidden="true">{{ ui.toolbar.pagesSidebar }}</span>
-            </span>
-            <div class="pdf-editor-page">
-              <span>{{ ui.toolbar.page }}</span>
-              <input
-                v-if="pageEditing"
-                ref="pageInputRef"
-                v-model="pageInput"
-                class="pdf-editor-page__input"
-                type="number"
-                inputmode="numeric"
-                min="1"
-                :max="pageCount || 1"
-                :disabled="controlsDisabled"
-                :aria-label="ui.toolbar.pageNumber"
-                @change="commitPage"
-                @blur="finishPageEdit"
-                @keydown.enter.prevent="commitPage(); finishPageEdit()"
-                @keydown.esc.prevent="pageInput = String(activePage); finishPageEdit()"
-              />
-              <button
-                v-else
-                type="button"
-                class="pdf-editor-page__button"
-                :aria-label="pageEditAria"
-                :disabled="controlsDisabled"
-                @click="startPageEdit"
-              >{{ activePage }}</button>
-              <span>{{ ui.toolbar.of }} {{ pageCount || 0 }}</span>
-            </div>
-          </div>
-
-          <div
-            class="pdf-editor-toolbar__scroll"
-            :class="{ 'pdf-editor-toolbar__scroll--compact': compact }"
+      <OfficeRibbon
+        v-if="props.showToolbar"
+        variant="ribbon"
+        :tabs="ribbonTabs"
+        :active-tab="activeRibbonTab"
+        :collapsed="ribbonCollapsed"
+        :nav-open="leftPanel !== null"
+        :inspector-open="rightPanel !== null"
+        :is-mobile="compact"
+        :file-name="displayFileName"
+        :app-badge="m.common.descriptors.pdf"
+        :can-undo="canUndo && !controlsDisabled"
+        :can-redo="canRedo && !controlsDisabled"
+        :can-save="!controlsDisabled"
+        :nav-label="ui.toolbar.pagesSidebar"
+        :inspector-label="ui.toolbar.detailsPanel"
+        :undo-label="ui.toolbar.undo"
+        :redo-label="ui.toolbar.redo"
+        :save-label="ui.toolbar.download"
+        @update:active-tab="onRibbonTabChange($event)"
+        @update:collapsed="ribbonCollapsed = $event"
+        @toggle-nav="toggleLeftPanel('thumbnails')"
+        @toggle-inspector="toggleRightPanel('properties')"
+        @command="onRibbonCommand"
+      >
+        <template #quick-access>
+          <button
+            type="button"
+            class="office-ribbon__qa-labeled"
+            :class="{ 'office-ribbon__qa-labeled--active': leftPanel !== null }"
+            :aria-label="ui.toolbar.pagesSidebar"
+            :aria-pressed="leftPanel !== null"
+            :title="ui.toolbar.pagesSidebar"
+            @click="toggleLeftPanel('thumbnails')"
           >
-            <div
-              ref="toolbarScroll"
-              class="pdf-editor-toolbar__viewport"
-            >
-            <div
-              class="pdf-editor-toolbar__row"
-              :class="{ 'pdf-editor-toolbar__row--compact': compact }"
-            >
-              <div class="pdf-editor-group">
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.undo"
-                  :disabled="controlsDisabled || !canUndo"
-                  @click="handleUndo"
-                >
-                  <HugeIcon :icon="Undo02Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.redo"
-                  :disabled="controlsDisabled || !canRedo"
-                  @click="handleRedo"
-                >
-                  <HugeIcon :icon="Redo02Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-              </div>
-              <span class="pdf-editor-sep" role="separator" />
-              <div class="pdf-editor-group">
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.zoomOut"
-                  :disabled="!canZoomOut"
-                  @click="stepZoom(-1)"
-                >
-                  <HugeIcon :icon="MinusSignCircleIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <span
-                  ref="zoomRoot"
-                  class="pdf-editor-zoom"
-                  :data-disabled="controlsDisabled ? 'true' : undefined"
-                >
-                  <button
-                    type="button"
-                    class="pdf-editor-zoom__trigger"
-                    :disabled="controlsDisabled"
-                    :aria-label="ui.toolbar.zoomLevel"
-                    :aria-expanded="zoomMenuOpen"
-                    aria-haspopup="listbox"
-                    @click="toggleZoomMenu"
-                  >
-                    <span class="pdf-editor-zoom__value">{{ zoomPercent }}%</span>
-                    <HugeIcon :icon="ArrowDown01Icon" class="pdf-editor-zoom__icon" />
-                  </button>
-                </span>
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.zoomIn"
-                  :disabled="!canZoomIn"
-                  @click="stepZoom(1)"
-                >
-                  <HugeIcon :icon="PlusSignCircleIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-              </div>
-              <span class="pdf-editor-sep" role="separator" />
-              <div class="pdf-editor-group">
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.rotateCounterclockwise"
-                  :disabled="controlsDisabled"
-                  @click="viewer?.rotateBy(-1)"
-                >
-                  <HugeIcon :icon="RotateClockwiseIcon" class="pdf-editor-icon pdf-editor-icon--mirror" />
-                </OfficeIconButton>
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.rotateClockwise"
-                  :disabled="controlsDisabled"
-                  @click="viewer?.rotateBy(1)"
-                >
-                  <HugeIcon :icon="RotateClockwiseIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-              </div>
-              <span class="pdf-editor-sep" role="separator" />
-              <span ref="searchRoot" class="pdf-editor-popover-wrap">
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.search"
-                  :active="searchOpen"
-                  :disabled="controlsDisabled"
-                  :aria-expanded="searchOpen"
-                  @click="toggleSearch"
-                >
-                  <HugeIcon :icon="Search01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-              </span>
-              <OfficeIconButton
-                size="icon-sm"
-                variant="ghost"
-                :label="ui.toolbar.detailsPanel"
-                :active="rightPanel !== null"
-                :disabled="controlsDisabled"
-                @click="toggleRightPanel('properties')"
-              >
-                <HugeIcon :icon="SidebarRightIcon" class="pdf-editor-icon" />
-              </OfficeIconButton>
-              <span class="pdf-editor-sep" role="separator" />
-              <OfficeIconButton
-                v-if="props.showDownload"
-                size="icon-sm"
-                variant="ghost"
-                :label="ui.toolbar.download"
-                :disabled="controlsDisabled"
-                @click="download"
-              >
-                <HugeIcon :icon="Download01Icon" class="pdf-editor-icon" />
-              </OfficeIconButton>
-              <span ref="moreRoot" class="pdf-editor-popover-wrap">
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.toolbar.moreActions"
-                  :active="moreOpen"
-                  aria-haspopup="menu"
-                  :aria-expanded="moreOpen"
-                  @click="toggleMore"
-                >
-                  <HugeIcon :icon="MoreHorizontalIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-              </span>
-            </div>
-            </div>
-          </div>
-        </div>
+            <OfficeIcon :name="leftPanel !== null ? 'panel-left-close' : 'panel-left-open'" :size="14" />
+            <span>{{ ui.toolbar.pagesSidebar }}</span>
+          </button>
+          <span class="office-ribbon__qa-sep" aria-hidden="true" />
+          <button
+            v-if="props.showDownload"
+            type="button"
+            class="office-ribbon__qa-btn"
+            :aria-label="ui.toolbar.download"
+            :title="ui.toolbar.download"
+            :disabled="controlsDisabled"
+            @click="download"
+          >
+            <OfficeIcon name="save" :size="14" />
+          </button>
+          <button
+            type="button"
+            class="office-ribbon__qa-btn"
+            :aria-label="ui.toolbar.undo"
+            :title="ui.toolbar.undo"
+            :disabled="controlsDisabled || !canUndo"
+            @click="handleUndo"
+          >
+            <OfficeIcon name="undo-2" :size="14" />
+          </button>
+          <button
+            type="button"
+            class="office-ribbon__qa-btn"
+            :aria-label="ui.toolbar.redo"
+            :title="ui.toolbar.redo"
+            :disabled="controlsDisabled || !canRedo"
+            @click="handleRedo"
+          >
+            <OfficeIcon name="redo-2" :size="14" />
+          </button>
+        </template>
 
-        <div data-slot="pdf-editor-ribbon" class="pdf-editor-ribbon">
-          <div class="pdf-editor-mode" :class="{ 'pdf-editor-mode--compact': compact }">
+        <template #meta>
+          <span class="office-ribbon__app-badge">{{ m.common.descriptors.pdf }}</span>
+          <span class="office-ribbon__file-name pdf-editor-meta__file" :title="displayFileName">{{ displayFileName }}</span>
+          <button
+            type="button"
+            class="office-ribbon__qa-labeled"
+            :class="{ 'office-ribbon__qa-labeled--active': rightPanel !== null }"
+            :aria-label="ui.toolbar.detailsPanel"
+            :aria-pressed="rightPanel !== null"
+            :title="ui.toolbar.detailsPanel"
+            @click="toggleRightPanel('properties')"
+          >
+            <OfficeIcon name="sliders" :size="14" />
+            <span>{{ ui.toolbar.detailsPanel }}</span>
+          </button>
+          <button
+            type="button"
+            class="office-ribbon__qa-btn"
+            :aria-label="ribbonCollapsed ? m.common.chrome.expandRibbon : m.common.chrome.collapseRibbon"
+            :aria-expanded="!ribbonCollapsed"
+            :title="ribbonCollapsed ? m.common.chrome.expandRibbon : m.common.chrome.collapseRibbon"
+            data-testid="office-ribbon-collapse-toggle"
+            @click="ribbonCollapsed = !ribbonCollapsed"
+          >
+            <OfficeIcon :name="ribbonCollapsed ? 'chevron-down' : 'chevron-up'" :size="14" />
+          </button>
+        </template>
+
+        <template #group-view-layout>
+          <div class="pdf-editor-layout-switch" role="group" :aria-label="ui.menu.pageLayout">
             <button
-              v-for="entry in modes"
-              :key="entry.id"
+              v-for="opt in layoutOptions"
+              :key="opt.id"
               type="button"
-              class="pdf-editor-mode__button"
-              :class="{ 'pdf-editor-mode__button--active': mode === entry.id }"
-              :aria-pressed="mode === entry.id"
-              :title="t(entry.labelKey)"
-              @click="setMode(entry.id)"
+              class="office-ribbon__btn office-ribbon__btn--sm"
+              :class="{ 'office-ribbon__btn--active': pageLayout === opt.id }"
+              :aria-pressed="pageLayout === opt.id"
+              :title="opt.label"
+              @click="pageLayout = opt.id"
             >
-              <HugeIcon :icon="entry.icon" class="pdf-editor-mode__icon" />
-              <span v-if="!compact">{{ t(entry.labelKey) }}</span>
+              <OfficeIcon :name="opt.icon" :size="14" />
+              <span>{{ opt.label }}</span>
             </button>
           </div>
-          <span class="pdf-editor-sep pdf-editor-sep--mode" role="separator" />
-          <div ref="ribbonScroll" class="pdf-editor-ribbon__scroll">
-            <div
-              class="pdf-editor-ribbon__row"
-              :class="{ 'pdf-editor-ribbon__row--compact': compact }"
+        </template>
+
+        <template #group-forms-mode>
+          <div class="pdf-editor-forms-slot">
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--sm"
+              :class="{ 'office-ribbon__btn--active': activeTool === null }"
+              :aria-label="ui.tools.select"
+              :aria-pressed="activeTool === null"
+              @click="activeTool = null"
             >
-              <template v-if="mode === 'annotate'">
-                <OfficeIconButton
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.tools.select"
-                  :active="activeTool === null"
-                  :disabled="controlsDisabled"
-                  @click="activeTool = null"
-                >
-                  <HugeIcon :icon="Cursor01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <template v-for="group in annotationGroups" :key="group.id">
-                  <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                  <OfficeIconButton
-                    v-for="tool in group.tools"
-                    :key="tool.id"
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="tool.hintKey ? `${t(tool.labelKey)} · ${t(tool.hintKey)}` : t(tool.labelKey)"
-                    :active="activeTool === tool.id"
-                    :disabled="controlsDisabled || !resolvedFeatures.annotate"
-                    @click="toggleTool(tool.id)"
-                  >
-                    <HugeIcon :icon="tool.icon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                </template>
-                <OfficeIconButton
-                  v-if="resolvedFeatures.stamps"
-                  size="icon-sm"
-                  variant="ghost"
-                  :label="ui.tools.rubberStamps"
-                  :active="rightPanel === 'stamps'"
-                  :disabled="controlsDisabled"
-                  @click="toggleRightPanel('stamps')"
-                >
-                  <HugeIcon :icon="StampIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <div class="pdf-editor-ribbon__tail">
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.tools.deleteSelected"
-                    :disabled="controlsDisabled || !selectedAnnotationId"
-                    @click="deleteSelectedAnnotation"
-                  >
-                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.tools.comments"
-                    data-testid="pdf-editor-comments"
-                    :active="rightPanel === 'comments'"
-                    :disabled="controlsDisabled"
-                    @click="toggleRightPanel('comments')"
-                  >
-                    <HugeIcon :icon="CommentAdd01Icon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.tools.properties"
-                    :active="rightPanel === 'properties'"
-                    :disabled="controlsDisabled"
-                    @click="toggleRightPanel('properties')"
-                  >
-                    <HugeIcon :icon="SlidersHorizontalIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                </div>
-              </template>
-              <template v-else-if="mode === 'view'">
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.select" :active="activeTool === null" @click="activeTool = null">
-                  <HugeIcon :icon="Cursor01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.handTool" @click="toggleTool('hand')">
-                  <HugeIcon :icon="HandIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.zoomToArea" @click="toggleTool('zoomArea')">
-                  <HugeIcon :icon="ZoomInAreaIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton v-if="resolvedFeatures.capture" size="icon-sm" variant="ghost" :label="ui.tools.captureArea" @click="toggleTool('capture')">
-                  <HugeIcon :icon="Camera01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                <span class="pdf-editor-ribbon__select"><HugeIcon :icon="Book01Icon" class="pdf-editor-icon" />Single page</span>
-                <span class="pdf-editor-ribbon__select">Scroll down</span>
-              </template>
-              <template v-else-if="mode === 'sign'">
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.select" :active="activeTool === null" @click="activeTool = null">
-                  <HugeIcon :icon="Cursor01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.signature" :active="activeTool === 'signature'" @click="toggleTool('signature')">
-                  <HugeIcon :icon="SignatureIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.initials" :active="activeTool === 'initials'" @click="toggleTool('initials')">
-                  <HugeIcon :icon="TextIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-              </template>
-              <template v-else-if="mode === 'forms'">
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.select" :active="activeTool === null" @click="activeTool = null">
-                  <HugeIcon :icon="Cursor01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                <div class="pdf-editor-form-mode" role="group" :aria-label="ui.panels.forms">
-                  <button
-                    type="button"
-                    class="pdf-editor-form-mode__button"
-                    :class="{ 'pdf-editor-form-mode__button--active': !formDesignMode }"
-                    :aria-label="ui.panels.fill"
-                    :aria-pressed="!formDesignMode"
-                    @click="setFormDesignMode(false)"
-                  >{{ ui.panels.fill }}</button>
-                  <button
-                    type="button"
-                    class="pdf-editor-form-mode__button"
-                    :class="{ 'pdf-editor-form-mode__button--active': formDesignMode }"
-                    :aria-label="ui.panels.design"
-                    :aria-pressed="formDesignMode"
-                    @click="setFormDesignMode(true)"
-                  >{{ ui.panels.design }}</button>
-                </div>
-                <template v-if="formDesignMode">
-                  <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.textField" :active="activeTool === 'formTextField'" @click="toggleTool('formTextField')">
-                    <HugeIcon :icon="InputTextIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.checkbox" :active="activeTool === 'formCheckbox'" @click="toggleTool('formCheckbox')">
-                    <HugeIcon :icon="CheckmarkSquare01Icon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.radioButton" :active="activeTool === 'formRadioButton'" @click="toggleTool('formRadioButton')">
-                    <HugeIcon :icon="RadioButtonIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.combobox" :active="activeTool === 'formCombobox'" @click="toggleTool('formCombobox')">
-                    <HugeIcon :icon="UnfoldMoreIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.listbox" :active="activeTool === 'formListbox'" @click="toggleTool('formListbox')">
-                    <HugeIcon :icon="LeftToRightListBulletIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                </template>
-                <div class="pdf-editor-ribbon__tail">
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.tools.deleteSelected"
-                    :disabled="controlsDisabled || !selectedAnnotationId"
-                    @click="deleteSelectedAnnotation"
-                  >
-                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.panels.formFields"
-                    :active="rightPanel === 'forms'"
-                    @click="toggleRightPanel('forms')"
-                  >
-                    <HugeIcon :icon="InputTextIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.tools.properties"
-                    :active="rightPanel === 'properties'"
-                    @click="toggleRightPanel('properties')"
-                  >
-                    <HugeIcon :icon="SlidersHorizontalIcon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                </div>
-              </template>
-              <template v-else>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.select" :active="activeTool === null" @click="activeTool = null">
-                  <HugeIcon :icon="Cursor01Icon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.redact" @click="toggleTool('redact')">
-                  <HugeIcon :icon="ViewOffIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.markText" @click="toggleTool('redactSelection')">
-                  <HugeIcon :icon="TextStrikethroughIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <OfficeIconButton size="icon-sm" variant="ghost" :label="ui.tools.markArea" @click="toggleTool('redactArea')">
-                  <HugeIcon :icon="CursorTextIcon" class="pdf-editor-icon" />
-                </OfficeIconButton>
-                <span class="pdf-editor-sep pdf-editor-sep--ribbon" role="separator" />
-                <span class="pdf-editor-badge">{{ t("pdf.editor.badge.pending").replace("{count}", String(appliedRedactions)) }}</span>
-                <OfficeButton size="sm" :disabled="appliedRedactions === 0 || isMutating" @click="applyRedactions">{{ ui.badge.applyAll }}</OfficeButton>
-                <OfficeButton size="sm" variant="ghost" :disabled="appliedRedactions === 0 || isMutating" @click="clearPendingRedactions">{{ ui.badge.clear }}</OfficeButton>
-              </template>
+              <OfficeIcon name="cursor-arrow" :size="14" />
+              <span>{{ ui.tools.select }}</span>
+            </button>
+            <div class="pdf-editor-form-mode" role="group" :aria-label="ui.panels.forms">
+              <button
+                type="button"
+                class="pdf-editor-form-mode__button"
+                :class="{ 'pdf-editor-form-mode__button--active': !formDesignMode }"
+                :aria-label="ui.panels.fill"
+                :aria-pressed="!formDesignMode"
+                @click="setFormDesignMode(false)"
+              >{{ ui.panels.fill }}</button>
+              <button
+                type="button"
+                class="pdf-editor-form-mode__button"
+                :class="{ 'pdf-editor-form-mode__button--active': formDesignMode }"
+                :aria-label="ui.panels.design"
+                :aria-pressed="formDesignMode"
+                @click="setFormDesignMode(true)"
+              >{{ ui.panels.design }}</button>
             </div>
           </div>
-        </div>
-      </fieldset>
+        </template>
+
+        <template #group-redact-apply>
+          <div class="pdf-editor-redact-slot">
+            <span class="pdf-editor-badge">{{ ui.badge.pending.replace("{count}", String(appliedRedactions)) }}</span>
+            <OfficeButton size="sm" :disabled="appliedRedactions === 0 || isMutating" @click="applyRedactions">{{ ui.badge.applyAll }}</OfficeButton>
+            <OfficeButton size="sm" variant="ghost" :disabled="appliedRedactions === 0 || isMutating" @click="clearPendingRedactions">{{ ui.badge.clear }}</OfficeButton>
+          </div>
+        </template>
+      </OfficeRibbon>
 
       <div class="pdf-editor__workspace">
-        <aside v-if="leftPanel" class="pdf-editor__side pdf-editor__side--left" data-slot="pdf-editor-left-panel">
-          <div class="pdf-editor-panel__tabs">
-            <div class="pdf-editor-panel__tab-list" role="tablist" :aria-label="ui.toolbar.pagesSidebar">
-              <button
-                v-for="tab in leftTabs"
-                :key="tab.id"
-                type="button"
-                class="pdf-editor-panel__tab pdf-editor-panel__tab--icon"
-                role="tab"
-                :title="t(tab.labelKey)"
-                :aria-label="t(tab.labelKey)"
-                :aria-selected="leftPanel === tab.id"
-                :data-active="leftPanel === tab.id ? 'true' : undefined"
-                @click="leftPanel = tab.id"
-              >
-                <HugeIcon :icon="tab.icon" class="pdf-editor-icon" />
-              </button>
-            </div>
-            <button type="button" class="pdf-editor-panel__close" :aria-label="ui.panels.closeSidebar" @click="leftPanel = null">
-              <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
-            </button>
-          </div>
+        <OfficeNavPane
+          :open="leftPanel !== null"
+          :presentation="compact ? 'overlay' : 'docked'"
+          :tabs="navTabs"
+          :active-tab="leftPanel ?? 'thumbnails'"
+          :title="ui.toolbar.pagesSidebar"
+          :close-label="ui.panels.closeSidebar"
+          class="pdf-editor__nav"
+          @update:active-tab="leftPanel = $event as PdfEditorLeftPanel"
+          @close="leftPanel = null"
+        >
           <div
             v-if="leftPanel === 'thumbnails'"
-            class="pdf-editor-panel__body pdf-editor-panel__body--thumbnails"
+            class="pdf-editor-thumbs"
             role="listbox"
             :aria-label="ui.panels.pages"
           >
@@ -1684,21 +2403,46 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
               class="pdf-editor-thumb"
               role="option"
               :aria-selected="activePage === page"
-              :aria-label="`Page ${page}`"
+              :aria-label="formatOfficeMessage(m.pdf.viewer.pageLabel, { page })"
               :data-active="activePage === page ? 'true' : undefined"
               @click="viewer?.setActivePage(page)"
             >
               <span class="pdf-editor-thumb__image">
-                <img v-if="thumbnailUrls[page]" :src="thumbnailUrls[page]" :alt="`Page ${page}`" />
+                <img
+                  v-if="thumbnailUrls[page]"
+                  :src="thumbnailUrls[page]"
+                  :alt="formatOfficeMessage(m.pdf.viewer.thumbnailAlt, { page })"
+                />
                 <span v-else class="pdf-editor-thumb__placeholder" />
               </span>
               <span class="pdf-editor-thumb__label">{{ page }}</span>
             </button>
           </div>
-          <div v-else class="pdf-editor-panel__body">
-            <p class="pdf-editor-panel__hint">{{ t(`pdf.editor.panels.${leftPanel}`) }}</p>
+          <PdfOutlinePanel
+            v-else-if="leftPanel === 'outline' && outlineItems.length > 0"
+            :items="outlineItems"
+            :active-page-index="activePage - 1"
+            :label="ui.panels.outline"
+            @activate="onOutlineActivate"
+          />
+          <div v-else-if="leftPanel === 'annotations'" class="pdf-editor-notes">
+            <template v-if="annotationsList.length">
+              <button
+                v-for="annot in annotationsList"
+                :key="annot.id"
+                type="button"
+                class="pdf-editor-note-card"
+                :data-selected="selectedAnnotationId === annot.id ? 'true' : undefined"
+                @click="selectedAnnotationId = annot.id; viewer?.setActivePage(annot.pageIndex + 1)"
+              >
+                <span class="pdf-editor-note-card__title">{{ annot.subtype ?? annot.kind }} · {{ ui.toolbar.page }} {{ annot.pageIndex + 1 }}</span>
+                <span v-if="annot.contents" class="pdf-editor-note-card__body">{{ annot.contents }}</span>
+              </button>
+            </template>
+            <p v-else class="pdf-editor-panel__hint">{{ ui.panels.noCommentsDescription }}</p>
           </div>
-        </aside>
+          <p v-else-if="leftPanel" class="pdf-editor-panel__hint">{{ t(`pdf.editor.panels.${leftPanel}`) }}</p>
+        </OfficeNavPane>
 
         <div class="pdf-editor__document">
           <PdfViewer
@@ -1708,6 +2452,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
             :class-name="'pdf-editor-viewer'"
             :show-toolbar="false"
             :show-status-bar="false"
+            :page-layout="pageLayout"
             :default-zoom="props.defaultZoom"
             :min-zoom="0.1"
             :max-zoom="8"
@@ -1717,10 +2462,25 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
             @document-load-success="onDocumentLoadSuccess"
             @document-load-error="onDocumentLoadError"
             @active-page-change="onActivePageChange"
+            @update:page-layout="pageLayout = $event"
             @zoom-change="zoom = $event"
             @rotation-change="rotation = $event"
           >
             <template #page-overlay="{ page, pageIndex, zoom: pageZoom, rotation: pageRotation }">
+              <div
+                v-if="selectedAnnotation && selectedAnnotationStyle(page, pageIndex, pageZoom, pageRotation)"
+                class="pdf-editor-sel-wrap"
+                :style="selectedAnnotationStyle(page, pageIndex, pageZoom, pageRotation) ?? undefined"
+              >
+                <OfficeSelectionOverlay
+                  kind="region"
+                  :label="`${selectedAnnotation.subtype ?? selectedAnnotation.kind} · ${ui.toolbar.page} ${selectedAnnotation.pageIndex + 1}`"
+                  :compact="compact"
+                  :inline="true"
+                  :actions="selectionActions"
+                  @action="onSelectionAction"
+                />
+              </div>
               <div
                 v-if="interactiveOverlayActive && page"
                 class="pdf-editor-overlay"
@@ -1744,43 +2504,196 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
           </PdfViewer>
         </div>
 
-        <aside v-if="rightPanel" class="pdf-editor__side pdf-editor__side--right" data-slot="pdf-editor-right-panel">
-          <div class="pdf-editor-panel__tabs">
-            <div class="pdf-editor-panel__tab-list" role="tablist" :aria-label="ui.toolbar.detailsPanel">
-              <button
-                v-for="tab in rightTabs"
-                :key="tab.id"
-                type="button"
-                class="pdf-editor-panel__tab pdf-editor-panel__tab--icon"
-                role="tab"
-                :title="t(tab.labelKey)"
-                :aria-label="t(tab.labelKey)"
-                :aria-selected="rightPanel === tab.id"
-                :data-active="rightPanel === tab.id ? 'true' : undefined"
-                @click="rightPanel = tab.id"
+        <OfficeInspectorPane
+          v-if="rightPanel"
+          :presentation="inspectorPresentation"
+          :tabs="inspectorTabs"
+          :active-tab="inspectorActiveTab"
+          :title="ui.toolbar.detailsPanel"
+          :scope-label="inspectorScopeLabel"
+          :close-label="ui.panels.closeDetails"
+          class="pdf-editor__inspector"
+          @update:active-tab="rightPanel = $event as PdfEditorRightPanel"
+          @close="rightPanel = null"
+        >
+          <div v-if="inspectorActiveTab === 'properties'" class="pdf-editor-inspector-sec">
+            <div class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ m.pdf.refine.markerColor }}</div>
+              <div class="pdf-editor-colors">
+                <button
+                  v-for="color in markerSwatches"
+                  :key="color"
+                  type="button"
+                  class="pdf-editor-color-swatch"
+                  :class="{ 'pdf-editor-color-swatch--active': markerColor === color }"
+                  :style="{ background: color }"
+                  :aria-label="`${m.pdf.refine.colorLabel} ${color}`"
+                  :aria-pressed="markerColor === color"
+                  @click="markerColor = color"
+                />
+                <label class="pdf-editor-color-custom" :title="m.pdf.refine.customColor">
+                  <input
+                    v-model="markerColor"
+                    type="color"
+                    :aria-label="m.pdf.refine.customColor"
+                  />
+                  <span class="pdf-editor-color-custom__preview" :style="{ background: markerColor }" />
+                </label>
+              </div>
+            </div>
+
+            <div class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ m.pdf.refine.selectionDimensions }}</div>
+              <div class="pdf-editor-prop-row">
+                <span>{{ m.pdf.refine.size }}</span>
+                <code class="pdf-editor-prop-code">{{ activePageDimensions.width }} × {{ activePageDimensions.height }} pt</code>
+              </div>
+              <div class="pdf-editor-prop-row">
+                <span>{{ m.pdf.refine.page }}</span>
+                <code class="pdf-editor-prop-code">{{ formatOfficeMessage(m.pdf.refine.pageBadge, { page: activePageDimensions.page }) }}</code>
+              </div>
+              <template v-if="selectedAnnotation">
+                <div class="pdf-editor-prop-row">
+                  <span>{{ m.pdf.refine.type }}</span>
+                  <code class="pdf-editor-prop-code">{{ selectedAnnotation.subtype ?? selectedAnnotation.kind }}</code>
+                </div>
+                <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
+                  <OfficeButton size="sm" variant="outline" @click="rightPanel = 'comments'">{{ ui.panels.comments }}</OfficeButton>
+                  <OfficeButton size="sm" variant="ghost" @click="deleteSelectedAnnotation">{{ ui.tools.deleteSelected }}</OfficeButton>
+                </div>
+              </template>
+            </div>
+
+            <div v-if="mode === 'sign' || rightPanel === 'signatures'" class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ ui.panels.signatures }}</div>
+              <OfficeButton size="sm" class="pdf-editor-panel__action-button" @click="dialog = 'signature'">
+                <OfficeIcon name="plus" :size="14" />
+                {{ ui.panels.createSignature }}
+              </OfficeButton>
+              <div v-if="savedSignatures.length" class="pdf-editor-list">
+                <button
+                  v-for="(sig, idx) in savedSignatures"
+                  :key="idx"
+                  type="button"
+                  class="pdf-editor-signature-item"
+                  :data-active="activeSignatureDataUrl === sig ? 'true' : undefined"
+                  @click="activeSignatureDataUrl = sig; activeTool = 'signature'"
+                >
+                  <img :src="sig" :alt="ui.panels.signatures" />
+                </button>
+              </div>
+              <p v-else class="pdf-editor-prop-hint">{{ ui.panels.noSignaturesDescription }}</p>
+            </div>
+
+            <div v-if="mode === 'forms' || rightPanel === 'forms'" class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ ui.panels.formFields }}</div>
+              <div class="pdf-editor-design-mode">
+                <div>
+                  <strong>{{ ui.panels.designMode }}</strong>
+                  <p>{{ ui.panels.designModeDescription }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="pdf-editor-switch"
+                  :class="{ 'pdf-editor-switch--on': formDesignMode }"
+                  role="switch"
+                  :aria-checked="formDesignMode"
+                  :aria-label="ui.panels.designMode"
+                  @click="setFormDesignMode(!formDesignMode)"
+                />
+              </div>
+              <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
+                <OfficeButton size="sm" variant="outline" @click="download">
+                  <OfficeIcon name="download" :size="14" />{{ ui.panels.exportValues }}
+                </OfficeButton>
+                <OfficeButton size="sm" variant="outline" :disabled="!formFieldsList.length || isMutating" @click="clearFormFieldValues">{{ ui.panels.clearValues }}</OfficeButton>
+              </div>
+              <div v-if="formFieldsList.length" class="pdf-editor-list">
+                <label v-for="field in formFieldsList" :key="field.id" class="pdf-editor-field">
+                  <span>{{ field.fieldName ?? field.id }}</span>
+                  <input
+                    v-if="field.fieldType === 'checkbox'"
+                    type="checkbox"
+                    :checked="field.fieldValue === 'Yes' || field.fieldValue === 'true' || field.fieldValue === 'On'"
+                    :disabled="field.readOnly"
+                    @change="updateFormField(field, ($event.target as HTMLInputElement).checked)"
+                  />
+                  <select
+                    v-else-if="(field.fieldType === 'combobox' || field.fieldType === 'listbox' || field.fieldType === 'radio') && field.options?.length"
+                    :value="field.fieldValue ?? ''"
+                    :disabled="field.readOnly"
+                    @change="updateFormField(field, ($event.target as HTMLSelectElement).value)"
+                  >
+                    <option v-for="opt in field.options" :key="opt.label" :value="opt.label">{{ opt.label }}</option>
+                  </select>
+                  <input
+                    v-else
+                    type="text"
+                    :value="field.fieldValue ?? ''"
+                    :disabled="field.readOnly"
+                    @change="updateFormField(field, ($event.target as HTMLInputElement).value)"
+                  />
+                </label>
+              </div>
+              <p v-else class="pdf-editor-prop-hint">{{ ui.panels.noFormFieldsDescription }}</p>
+            </div>
+
+            <div v-if="mode === 'redact' || rightPanel === 'redactions'" class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ ui.panels.redactions }}</div>
+              <template v-if="pendingRedactList.length">
+                <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
+                  <OfficeButton size="sm" :disabled="isMutating" @click="applyRedactions">{{ ui.badge.applyAll }}</OfficeButton>
+                  <OfficeButton size="sm" variant="outline" :disabled="isMutating" @click="clearPendingRedactions">{{ ui.badge.clear }}</OfficeButton>
+                </div>
+                <div class="pdf-editor-list">
+                  <div v-for="redact in pendingRedactList" :key="redact.id" class="pdf-editor-list-item">
+                    <div class="pdf-editor-list-item__meta">
+                      <span class="pdf-editor-list-item__author">{{ ui.tools.redact }} · p.{{ redact.pageIndex + 1 }}</span>
+                      <p v-if="redact.overlayText">{{ redact.overlayText }}</p>
+                    </div>
+                    <OfficeIconButton
+                      size="icon-sm"
+                      variant="ghost"
+                      :label="ui.tools.deleteSelected"
+                      @click="removeAnnotationById(redact.pageIndex, redact.id)"
+                    >
+                      <OfficeIcon name="trash" :size="14" />
+                    </OfficeIconButton>
+                  </div>
+                </div>
+              </template>
+              <p v-else class="pdf-editor-prop-hint">{{ ui.panels.noRedactionsDescription }}</p>
+            </div>
+
+            <div v-if="rightPanel === 'stamps'" class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ ui.panels.stamps }}</div>
+              <OfficeButton
+                v-if="resolvedFeatures.stamps"
+                size="sm"
+                variant="outline"
+                class="pdf-editor-panel__action-button"
+                :disabled="controlsDisabled"
+                @click="activeTool = 'stamp'"
               >
-                <HugeIcon :icon="tab.icon" class="pdf-editor-icon" />
-              </button>
+                <OfficeIcon name="image" :size="14" />
+                {{ ui.tools.image }}
+              </OfficeButton>
             </div>
-            <button type="button" class="pdf-editor-panel__close" :aria-label="ui.panels.closeDetails" @click="rightPanel = null">
-              <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
-            </button>
-          </div>
-          <div v-if="rightPanel === 'properties'" class="pdf-editor-panel__body pdf-editor-panel__body--empty">
-            <div class="pdf-editor-empty">
-              <span class="pdf-editor-empty__icon"><HugeIcon :icon="SlidersHorizontalIcon" /></span>
-              <strong>{{ ui.panels.nothingSelected }}</strong>
-              <p>{{ ui.panels.nothingSelectedDescription }}</p>
+
+            <div class="pdf-editor-prop-card">
+              <div class="pdf-editor-prop-title">{{ m.pdf.refine.securityExport }}</div>
+              <p class="pdf-editor-prop-hint">{{ m.pdf.refine.incrementalHint }}</p>
             </div>
           </div>
-          <div v-else-if="rightPanel === 'comments'" class="pdf-editor-panel__body" :class="{ 'pdf-editor-panel__body--empty': !annotationsList.length && !pendingProposals.length }">
+
+          <div v-else class="pdf-editor-inspector-sec">
             <template v-if="pendingProposals.length || annotationsList.length">
               <div v-if="pendingProposals.length" class="pdf-editor-proposals">
                 <div class="pdf-editor-proposals__head">
-                  <strong>Pending ({{ pendingProposals.length }})</strong>
+                  <strong>{{ ui.badge.pending.replace("{count}", String(pendingProposals.length)) }}</strong>
                   <div class="pdf-editor-proposals__actions">
-                    <OfficeButton size="sm" variant="outline" @click="agentSession.acceptAllProposals()">Accept all</OfficeButton>
-                    <OfficeButton size="sm" variant="ghost" @click="agentSession.rejectAllProposals()">Reject all</OfficeButton>
+                    <OfficeButton size="sm" variant="outline" @click="agentSession.acceptAllProposals()">{{ m.pdf.refine.acceptAll }}</OfficeButton>
+                    <OfficeButton size="sm" variant="ghost" @click="agentSession.rejectAllProposals()">{{ m.pdf.refine.rejectAll }}</OfficeButton>
                   </div>
                 </div>
                 <div
@@ -1805,7 +2718,7 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                   :key="annot.id"
                   class="pdf-editor-list-item"
                   :data-selected="selectedAnnotationId === annot.id ? 'true' : undefined"
-                  @click="selectedAnnotationId = annot.id"
+                  @click="selectedAnnotationId = annot.id; viewer?.setActivePage(annot.pageIndex + 1)"
                 >
                   <div class="pdf-editor-list-item__meta">
                     <span class="pdf-editor-list-item__author">{{ annot.subtype ?? annot.kind }} · p.{{ annot.pageIndex + 1 }}</span>
@@ -1817,139 +2730,51 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                     :label="ui.tools.deleteSelected"
                     @click.stop="removeAnnotationById(annot.pageIndex, annot.id)"
                   >
-                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
+                    <OfficeIcon name="trash" :size="14" />
                   </OfficeIconButton>
                 </div>
               </div>
             </template>
             <div v-else class="pdf-editor-empty">
-              <span class="pdf-editor-empty__icon"><HugeIcon :icon="MessageMultiple01Icon" /></span>
+              <span class="pdf-editor-empty__icon"><OfficeIcon name="message-square" :size="18" /></span>
               <strong>{{ ui.panels.noComments }}</strong>
               <p>{{ ui.panels.noCommentsDescription }}</p>
             </div>
           </div>
-          <div v-else-if="rightPanel === 'redactions'" class="pdf-editor-panel__body" :class="{ 'pdf-editor-panel__body--empty': !pendingRedactList.length }">
-            <template v-if="pendingRedactList.length">
-              <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
-                <OfficeButton size="sm" :disabled="isMutating" @click="applyRedactions">{{ ui.badge.applyAll }}</OfficeButton>
-                <OfficeButton size="sm" variant="outline" :disabled="isMutating" @click="clearPendingRedactions">{{ ui.badge.clear }}</OfficeButton>
-              </div>
-              <div class="pdf-editor-list">
-                <div v-for="redact in pendingRedactList" :key="redact.id" class="pdf-editor-list-item">
-                  <div class="pdf-editor-list-item__meta">
-                    <span class="pdf-editor-list-item__author">Redaction · p.{{ redact.pageIndex + 1 }}</span>
-                    <p v-if="redact.overlayText">{{ redact.overlayText }}</p>
-                  </div>
-                  <OfficeIconButton
-                    size="icon-sm"
-                    variant="ghost"
-                    :label="ui.tools.deleteSelected"
-                    @click="removeAnnotationById(redact.pageIndex, redact.id)"
-                  >
-                    <HugeIcon :icon="Delete02Icon" class="pdf-editor-icon" />
-                  </OfficeIconButton>
-                </div>
-              </div>
-            </template>
-            <div v-else class="pdf-editor-empty">
-              <span class="pdf-editor-empty__icon"><HugeIcon :icon="ViewOffIcon" /></span>
-              <strong>{{ ui.panels.noRedactions }}</strong>
-              <p>{{ ui.panels.noRedactionsDescription }}</p>
-            </div>
-          </div>
-          <div v-else-if="rightPanel === 'signatures'" class="pdf-editor-panel__body pdf-editor-panel__body--empty pdf-editor-panel__body--signatures">
-            <div class="pdf-editor-panel__action">
-              <OfficeButton size="sm" class="pdf-editor-panel__action-button" @click="dialog = 'signature'">
-                <HugeIcon :icon="PlusSignIcon" class="pdf-editor-icon" />
-                {{ ui.panels.createSignature }}
-              </OfficeButton>
-            </div>
-            <div v-if="savedSignatures.length" class="pdf-editor-list">
-              <button
-                v-for="(sig, idx) in savedSignatures"
-                :key="idx"
-                type="button"
-                class="pdf-editor-signature-item"
-                :data-active="activeSignatureDataUrl === sig ? 'true' : undefined"
-                @click="activeSignatureDataUrl = sig; activeTool = 'signature'"
-              >
-                <img :src="sig" alt="Signature" />
-              </button>
-            </div>
-            <div v-else class="pdf-editor-empty">
-              <span class="pdf-editor-empty__icon"><HugeIcon :icon="SignatureIcon" /></span>
-              <strong>{{ ui.panels.noSignatures }}</strong>
-              <p>{{ ui.panels.noSignaturesDescription }}</p>
-            </div>
-          </div>
-          <div v-else-if="rightPanel === 'forms'" class="pdf-editor-panel__body pdf-editor-panel__body--forms" :class="{ 'pdf-editor-panel__body--empty': !formFieldsList.length }">
-            <div class="pdf-editor-design-mode">
-              <div>
-                <strong>{{ ui.panels.designMode }}</strong>
-                <p>{{ ui.panels.designModeDescription }}</p>
-              </div>
-              <button
-                type="button"
-                class="pdf-editor-switch"
-                :class="{ 'pdf-editor-switch--on': formDesignMode }"
-                role="switch"
-                :aria-checked="formDesignMode"
-                :aria-label="ui.panels.designMode"
-                @click="setFormDesignMode(!formDesignMode)"
-              />
-            </div>
-            <div class="pdf-editor-panel__action pdf-editor-panel__action--row">
-              <OfficeButton size="sm" variant="outline" @click="download">
-                <HugeIcon :icon="Download01Icon" class="pdf-editor-icon" />{{ ui.panels.exportValues }}
-              </OfficeButton>
-              <OfficeButton size="sm" variant="outline">
-                <HugeIcon :icon="Upload01Icon" class="pdf-editor-icon" />{{ ui.panels.importValues }}
-              </OfficeButton>
-              <OfficeButton size="sm" variant="outline" :disabled="!formFieldsList.length || isMutating" @click="clearFormFieldValues">{{ ui.panels.clearValues }}</OfficeButton>
-            </div>
-            <div v-if="formFieldsList.length" class="pdf-editor-list">
-              <label v-for="field in formFieldsList" :key="field.id" class="pdf-editor-field">
-                <span>{{ field.fieldName ?? field.id }}</span>
-                <input
-                  v-if="field.fieldType === 'checkbox'"
-                  type="checkbox"
-                  :checked="field.fieldValue === 'Yes' || field.fieldValue === 'true' || field.fieldValue === 'On'"
-                  :disabled="field.readOnly"
-                  @change="updateFormField(field, ($event.target as HTMLInputElement).checked)"
-                />
-                <select
-                  v-else-if="(field.fieldType === 'combobox' || field.fieldType === 'listbox' || field.fieldType === 'radio') && field.options?.length"
-                  :value="field.fieldValue ?? ''"
-                  :disabled="field.readOnly"
-                  @change="updateFormField(field, ($event.target as HTMLSelectElement).value)"
-                >
-                  <option v-for="opt in field.options" :key="opt.label" :value="opt.label">{{ opt.label }}</option>
-                </select>
-                <input
-                  v-else
-                  type="text"
-                  :value="field.fieldValue ?? ''"
-                  :disabled="field.readOnly"
-                  @change="updateFormField(field, ($event.target as HTMLInputElement).value)"
-                />
-              </label>
-            </div>
-            <div v-else class="pdf-editor-empty">
-              <span class="pdf-editor-empty__icon"><HugeIcon :icon="InputTextIcon" /></span>
-              <strong>{{ ui.panels.noFormFields }}</strong>
-              <p>{{ ui.panels.noFormFieldsDescription }}</p>
-            </div>
-          </div>
-          <div v-else class="pdf-editor-panel__body">
-            <p class="pdf-editor-panel__hint">{{ t(`pdf.editor.panels.${rightPanel}`) }}</p>
-          </div>
-        </aside>
+        </OfficeInspectorPane>
       </div>
+
+      <OfficeStatusBar
+        class="pdf-editor__status-bar"
+        data-testid="pdf-editor-status-bar"
+        :left-items="statusLeftItems"
+        :status-badge="statusBadgeText"
+        :status-ok="!mutationError"
+        :status="statusBarText"
+        :error="mutationError || undefined"
+        :busy="documentState === 'loading' || isMutating"
+        :view-modes="statusBarViewModes"
+        :active-view-mode="pageLayout"
+        :zoom="zoomPercent"
+        :min-zoom="30"
+        :max-zoom="200"
+        :zoom-step="5"
+        :fit-label="ui.toolbar.fitWidth"
+        :is-mobile="compact"
+        :nav-label="ui.toolbar.pagesSidebar"
+        :inspector-label="ui.toolbar.detailsPanel"
+        @update:active-view-mode="pageLayout = $event as PdfPageLayout"
+        @update:zoom="viewer?.setZoom($event / 100)"
+        @fit="viewer?.setFitMode('fit-width')"
+        @toggle-nav="toggleLeftPanel('thumbnails')"
+        @toggle-inspector="toggleRightPanel('properties')"
+      />
 
       <Teleport to="body">
         <div
           class="pdf-editor-portal office-ui"
           :data-office-theme="props.isDark ? 'dark' : 'light'"
+          data-office-app="pdf"
         >
           <form
             v-if="searchOpen"
@@ -1976,11 +2801,23 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                 {{ searchResult || ui.toolbar.searchHint }}
               </span>
               <div class="pdf-editor-search__actions">
-                <button type="button" class="pdf-editor-search__icon" :aria-label="ui.toolbar.previousResult" :disabled="!searchResult">
-                  <HugeIcon :icon="ChevronLeftIcon" class="pdf-editor-icon" />
+                <button
+                  type="button"
+                  class="pdf-editor-search__icon"
+                  :aria-label="ui.toolbar.previousResult"
+                  :disabled="searchHits.length === 0"
+                  @click="moveSearch(-1)"
+                >
+                  <OfficeIcon name="chevron-left" :size="14" />
                 </button>
-                <button type="button" class="pdf-editor-search__icon" :aria-label="ui.toolbar.nextResult" :disabled="!searchResult">
-                  <HugeIcon :icon="ChevronRightIcon" class="pdf-editor-icon" />
+                <button
+                  type="button"
+                  class="pdf-editor-search__icon"
+                  :aria-label="ui.toolbar.nextResult"
+                  :disabled="searchHits.length === 0"
+                  @click="moveSearch(1)"
+                >
+                  <OfficeIcon name="chevron-right" :size="14" />
                 </button>
                 <OfficeButton size="sm" variant="outline" type="button" @click="closeSearch">
                   {{ ui.toolbar.clearSearch }}
@@ -1999,51 +2836,66 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
           >
             <div class="pdf-editor-menu__label">{{ displayFileName }}</div>
             <button v-if="props.showUpload" type="button" class="pdf-editor-menu__item" role="menuitem" @click="uploadInput?.click(); moreOpen = false">
-              <HugeIcon :icon="Upload01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.openPdf }}</span>
+              <OfficeIcon name="upload" :size="15" /><span>{{ ui.menu.openPdf }}</span>
             </button>
             <button v-if="props.showDownload" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="download">
-              <HugeIcon :icon="Download01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.download }}</span><kbd>⌘S</kbd>
+              <OfficeIcon name="download" :size="15" /><span>{{ ui.menu.download }}</span><kbd>⌘S</kbd>
             </button>
             <button v-if="resolvedFeatures.print" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="print">
-              <HugeIcon :icon="PrinterIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.print }}</span><kbd>⌘P</kbd>
+              <OfficeIcon name="printer" :size="15" /><span>{{ ui.menu.print }}</span><kbd>⌘P</kbd>
             </button>
             <button v-if="resolvedFeatures.capture" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false; toggleTool('capture')">
-              <HugeIcon :icon="Camera01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.captureArea }}</span>
+              <OfficeIcon name="camera" :size="15" /><span>{{ ui.menu.captureArea }}</span>
             </button>
-            <button v-if="resolvedFeatures.fullscreen" type="button" class="pdf-editor-menu__item" role="menuitem" @click="moreOpen = false">
-              <HugeIcon :icon="FullScreenIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.fullScreen }}</span>
+            <button v-if="resolvedFeatures.fullscreen" type="button" class="pdf-editor-menu__item" role="menuitem" @click="void toggleFullscreen()">
+              <OfficeIcon name="fullscreen" :size="15" /><span>{{ ui.menu.fullScreen }}</span>
             </button>
             <div class="pdf-editor-menu__sep" />
             <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="dialog = 'properties'; moreOpen = false">
-              <HugeIcon :icon="InformationCircleIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.documentProperties }}</span>
+              <OfficeIcon name="info" :size="15" /><span>{{ ui.menu.documentProperties }}</span>
             </button>
-            <button v-if="resolvedFeatures.security" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
-              <HugeIcon :icon="Shield01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.security }}</span>
+            <button v-if="resolvedFeatures.security" type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="dialog = 'properties'; moreOpen = false">
+              <OfficeIcon name="shield" :size="15" /><span>{{ ui.menu.security }}</span>
             </button>
             <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="flattenCurrentPage()">
-              <HugeIcon :icon="Layers01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.flattenAnnotations }}</span>
+              <OfficeIcon name="layers" :size="15" /><span>{{ ui.menu.flattenAnnotations }}</span>
             </button>
             <div class="pdf-editor-menu__sep" />
-            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
-              <HugeIcon :icon="Download01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.exportAnnotations }}</span>
-            </button>
-            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="moreOpen = false">
-              <HugeIcon :icon="Upload01Icon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.importAnnotations }}</span>
+            <button type="button" class="pdf-editor-menu__item" role="menuitem" :disabled="controlsDisabled" @click="exportAnnotationsJson()">
+              <OfficeIcon name="download" :size="15" /><span>{{ ui.menu.exportAnnotations }}</span>
             </button>
             <div class="pdf-editor-menu__sep" />
-            <div class="pdf-editor-menu__label pdf-editor-menu__label--page">{{ ui.menu.pageLayout }}</div>
-            <button type="button" class="pdf-editor-menu__item pdf-editor-menu__item--radio" role="menuitemradio" aria-checked="true" @click="moreOpen = false">
+            <div class="pdf-editor-menu__label">{{ ui.menu.pageLayout }}</div>
+            <button
+              type="button"
+              class="pdf-editor-menu__item pdf-editor-menu__item--radio"
+              role="menuitemradio"
+              :aria-checked="pageLayout === 'single'"
+              @click="pageLayout = 'single'; moreOpen = false"
+            >
               <span class="pdf-editor-menu__radio" />{{ ui.menu.singlePage }}
             </button>
-            <button type="button" class="pdf-editor-menu__item pdf-editor-menu__item--radio" role="menuitemradio" aria-checked="false" @click="moreOpen = false">
-              <span class="pdf-editor-menu__radio" />{{ ui.menu.twoPages }}
+            <button
+              type="button"
+              class="pdf-editor-menu__item pdf-editor-menu__item--radio"
+              role="menuitemradio"
+              :aria-checked="pageLayout === 'continuous'"
+              @click="pageLayout = 'continuous'; moreOpen = false"
+            >
+              <span class="pdf-editor-menu__radio" />{{ m.pdf.viewer.pageLayoutContinuous }}
             </button>
-            <button type="button" class="pdf-editor-menu__item pdf-editor-menu__item--radio" role="menuitemradio" aria-checked="false" @click="moreOpen = false">
-              <span class="pdf-editor-menu__radio" />{{ ui.menu.twoPagesCover }}
+            <button
+              type="button"
+              class="pdf-editor-menu__item pdf-editor-menu__item--radio"
+              role="menuitemradio"
+              :aria-checked="pageLayout === 'spread'"
+              @click="pageLayout = 'spread'; moreOpen = false"
+            >
+              <span class="pdf-editor-menu__radio" />{{ ui.menu.twoPages }}
             </button>
             <div class="pdf-editor-menu__sep" />
             <button type="button" class="pdf-editor-menu__item" role="menuitem" @click="dialog = 'shortcuts'; moreOpen = false">
-              <HugeIcon :icon="KeyboardIcon" class="pdf-editor-menu__icon" /><span>{{ ui.menu.keyboardShortcuts }}</span>
+              <OfficeIcon name="keyboard" :size="15" /><span>{{ ui.menu.keyboardShortcuts }}</span>
             </button>
           </div>
 
@@ -2066,22 +2918,29 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
               @click="selectZoom(option.value)"
             >
               <span class="pdf-editor-zoom-menu__check">
-                <HugeIcon v-if="zoomSelection === option.value" :icon="Tick02Icon" class="pdf-editor-zoom-menu__tick" />
+                <OfficeIcon v-if="zoomSelection === option.value" name="check" :size="13" />
               </span>
               <span>{{ option.label }}</span>
             </button>
           </div>
 
-          <div v-if="dialog" class="pdf-editor-dialog" role="dialog" aria-modal="true" :aria-label="dialog === 'properties' ? ui.dialogs.documentProperties : dialog === 'signature' ? ui.panels.createSignature : ui.dialogs.keyboardShortcuts">
-            <div class="pdf-editor-dialog__viewport">
+          <div
+            v-if="dialog"
+            class="pdf-editor-dialog"
+            role="dialog"
+            aria-modal="true"
+            :aria-label="dialog === 'properties' ? ui.dialogs.documentProperties : dialog === 'signature' ? ui.panels.createSignature : ui.dialogs.keyboardShortcuts"
+            @click.self="dialog = null"
+          >
+            <div class="pdf-editor-dialog__viewport" @click.self="dialog = null">
               <div class="pdf-editor-dialog__card" :class="{ 'pdf-editor-dialog__card--shortcuts': dialog === 'shortcuts' }">
                 <div class="pdf-editor-dialog__head">
                   <div>
                     <h2>{{ dialog === "properties" ? ui.dialogs.documentProperties : dialog === "signature" ? ui.panels.createSignature : ui.dialogs.keyboardShortcuts }}</h2>
                     <p v-if="dialog === 'properties'">{{ displayFileName }}</p>
                   </div>
-                  <button type="button" class="pdf-editor-panel__close" :aria-label="ui.dialogs.close" @click="dialog = null">
-                    <HugeIcon :icon="Cancel01Icon" class="pdf-editor-icon" />
+                  <button type="button" class="pdf-editor-dialog__close" :aria-label="ui.dialogs.close" @click="dialog = null">
+                    <OfficeIcon name="x" :size="15" />
                   </button>
                 </div>
                 <div v-if="dialog === 'signature'" class="pdf-editor-dialog__body">
@@ -2097,14 +2956,18 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                 <div v-else-if="dialog === 'properties'" class="pdf-editor-dialog__body">
                   <section class="pdf-editor-dialog__section">
                     <h3>{{ ui.dialogs.description }}</h3>
-                    <label v-for="field in [
-                      ['title', ui.dialogs.title],
-                      ['author', ui.dialogs.author],
-                      ['subject', ui.dialogs.subject],
-                      ['keywords', ui.dialogs.keywords],
-                      ['creator', ui.dialogs.creator],
-                      ['producer', ui.dialogs.producer],
-                    ]" :key="field[0]" class="pdf-editor-field">
+                    <label
+                      v-for="field in [
+                        ['title', ui.dialogs.title],
+                        ['author', ui.dialogs.author],
+                        ['subject', ui.dialogs.subject],
+                        ['keywords', ui.dialogs.keywords],
+                        ['creator', ui.dialogs.creator],
+                        ['producer', ui.dialogs.producer],
+                      ]"
+                      :key="field[0]"
+                      class="pdf-editor-field"
+                    >
                       <span>{{ field[1] }}</span>
                       <input v-model="metadata[field[0] as keyof typeof metadata]" type="text" />
                     </label>
@@ -2114,24 +2977,26 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
                     <dl class="pdf-editor-details">
                       <div><dt>{{ ui.dialogs.pages }}</dt><dd>{{ pageCount }}</dd></div>
                       <div><dt>{{ ui.dialogs.pageSize }}</dt><dd>595 × 842 pt</dd></div>
-                      <div><dt>{{ ui.dialogs.created }}</dt><dd>Jan 1, 2000, 8:00 AM</dd></div>
-                      <div><dt>{{ ui.dialogs.modified }}</dt><dd>Jan 1, 2000, 8:00 AM</dd></div>
                       <div><dt>{{ ui.dialogs.security }}</dt><dd>{{ ui.dialogs.noProtection }}</dd></div>
                     </dl>
                   </section>
                 </div>
                 <div v-else class="pdf-editor-dialog__body pdf-editor-dialog__body--shortcuts">
-                  <section v-for="group in [
-                    { title: ui.dialogs.groupDocument, rows: [
-                      ['Download', 'Ctrl+S'], ['Print', 'Ctrl+P'], ['Search', 'Ctrl+F'], ['Undo', 'Ctrl+Z'], ['Redo', 'Ctrl+Shift+Z'],
-                    ] },
-                    { title: ui.dialogs.groupView, rows: [
-                      ['Zoom in', 'Ctrl+='], ['Zoom out', 'Ctrl+-'], ['Fit page', 'Ctrl+0'], ['Hand tool', 'H'], ['Select tool', 'V'],
-                    ] },
-                    { title: ui.dialogs.groupEditing, rows: [
-                      [ui.dialogs.shortcutCancel, 'Esc'], [ui.dialogs.shortcutDelete, 'Delete'], [ui.dialogs.shortcutSelectAll, 'Ctrl+A'],
-                    ] },
-                  ]" :key="group.title" class="pdf-editor-dialog__section">
+                  <section
+                    v-for="group in [
+                      { title: ui.dialogs.groupDocument, rows: [
+                        [ui.menu.download, 'Ctrl+S'], [ui.menu.print, 'Ctrl+P'], [ui.toolbar.search, 'Ctrl+F'], [ui.toolbar.undo, 'Ctrl+Z'], [ui.toolbar.redo, 'Ctrl+Shift+Z'],
+                      ] },
+                      { title: ui.dialogs.groupView, rows: [
+                        [ui.toolbar.zoomIn, 'Ctrl+='], [ui.toolbar.zoomOut, 'Ctrl+-'], [ui.toolbar.fitPage, 'Ctrl+0'], [ui.tools.handTool, 'H'], [ui.tools.select, 'V'],
+                      ] },
+                      { title: ui.dialogs.groupEditing, rows: [
+                        [ui.dialogs.shortcutCancel, 'Esc'], [ui.dialogs.shortcutDelete, 'Delete'], [ui.dialogs.shortcutSelectAll, 'Ctrl+A'],
+                      ] },
+                    ]"
+                    :key="group.title"
+                    class="pdf-editor-dialog__section"
+                  >
                     <h3>{{ group.title }}</h3>
                     <dl class="pdf-editor-shortcuts">
                       <div v-for="row in group.rows" :key="row[0]"><dt>{{ row[0] }}</dt><dd><kbd>{{ row[1] }}</kbd></dd></div>
@@ -2162,383 +3027,161 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
 
 .pdf-editor {
   display: flex;
-  height: 100%;
-  max-height: 100%;
-  min-height: 0;
-  width: 100%;
   flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  min-block-size: 0;
   overflow: hidden;
   background: var(--office-background);
   color: var(--office-foreground);
   font-family: inherit;
-  /* Upstream docs set `antialiased` on <body> and keep the default font
-     feature set; the demo shell inherits CSS feature flags instead. */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: normal;
 }
 
 .pdf-editor__root {
   position: relative;
   display: flex;
-  height: 100%;
-  min-height: 0;
-  flex: 1;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-block-size: 0;
   outline: none;
-}
-
-.pdf-editor__fieldset {
-  display: contents;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 
 .pdf-editor__sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* ── Toolbar ───────────────────────────────────────────────────────────── */
-.pdf-editor-toolbar {
+.pdf-editor__workspace {
+  position: relative;
   display: flex;
-  min-height: 48px;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  border-bottom: 1px solid var(--office-border);
-  background: var(--office-background);
-  padding: 8px 12px;
-  font-size: var(--office-text-base);
-  line-height: var(--office-leading-base);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--office-canvas);
 }
 
-.pdf-editor-toolbar--compact {
-  gap: 0;
-  padding: 0;
-}
-
-.pdf-editor-toolbar__start {
+.pdf-editor__document {
+  position: relative;
   display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 8px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
 }
 
-.pdf-editor-toolbar__start--compact {
-  width: 100%;
-  padding: 8px 12px;
+.pdf-editor__document :deep(.pdf-editor-viewer) {
+  --pdf-bg: var(--office-canvas);
+  --pdf-canvas-bg: var(--office-canvas);
+  --pdf-page-bg: var(--office-paper);
+  --pdf-page-shadow: var(--office-shadow-paper);
+
+  inline-size: 100%;
+  block-size: 100%;
 }
 
-.pdf-editor-toolbar__scroll {
-  min-width: 0;
-  flex: 1 1 0%;
-  height: 31px;
-}
-
-.pdf-editor-toolbar__viewport {
-  height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-.pdf-editor-toolbar__viewport::-webkit-scrollbar {
-  display: none;
-}
-
-/* Upstream ScrollArea always renders its mask utilities, even when the row
-   does not overflow. Keep the mask unconditional: besides the right-edge
-   fade it forces Chromium to composite the row and use grayscale text AA,
-   which is what the reference viewport does at every width. */
-.pdf-editor-toolbar__viewport,
-.pdf-editor-ribbon__scroll {
-  mask-image: linear-gradient(
-    to right,
-    black calc(100% - var(--pdf-editor-fade-right, 0px)),
-    transparent
-  );
-}
-
-.pdf-editor-toolbar__scroll--compact {
-  height: 48px;
-  width: 100%;
-  flex: none;
-  border-top: 1px solid var(--office-border);
-}
-
-.pdf-editor-toolbar__scroll--compact .pdf-editor-toolbar__viewport {
-  height: 47px;
-}
-
-.pdf-editor-toolbar__row {
+.pdf-editor__nav :deep(.office-nav-pane__tabs--grid) {
   display: flex;
-  width: max-content;
-  min-width: 100%;
-  height: 28px;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
 }
 
-.pdf-editor-toolbar__row--compact {
-  height: 47px;
-  justify-content: flex-start;
-  padding: 8px 12px;
+.pdf-editor__nav :deep(.office-nav-pane__tab) {
+  padding-inline: 4px;
+}
+
+.pdf-editor__status-bar {
+  flex: 0 0 auto;
+}
+
+.pdf-editor-meta__file {
+  max-inline-size: 148px;
 }
 
 .pdf-editor-group {
-  display: flex;
+  display: inline-flex;
   flex: none;
   align-items: center;
   gap: 2px;
 }
 
-.pdf-editor-icon {
-  display: block;
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  opacity: 0.8;
-}
-
-.pdf-editor .office-icon-button[data-active="true"] {
-  box-shadow: inset 0 0 0 var(--office-border-width) color-mix(in oklab, var(--office-ring) 40%, transparent);
-}
-
-.pdf-editor-icon--mirror {
-  transform: scaleX(-1);
-}
-
-.pdf-editor-sep {
-  flex: none;
-  width: 1px;
-  height: 16px;
-  margin: 0 4px;
-  background: var(--office-border);
-}
-
-.pdf-editor-sep--ribbon {
-  margin: 0 4px;
-}
-
-.pdf-editor-sep--mode {
-  margin: 0 6px;
-}
-
-.pdf-editor-tooltip-wrap {
-  position: relative;
-  display: inline-flex;
-}
-
-.pdf-editor-tooltip {
-  display: none;
-  position: absolute;
-  inset-block-start: calc(100% + 4px);
-  inset-inline-start: 50%;
-  z-index: 80;
-  box-sizing: border-box;
-  padding: 4px 8px;
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-md);
-  background: var(--office-popover);
-  color: var(--office-popover-foreground);
-  font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
-  white-space: nowrap;
-  translate: -50% 0;
-  box-shadow:
-    0 1px 0 0 color-mix(in srgb, black 4%, transparent),
-    0 4px 6px -1px color-mix(in srgb, black 5%, transparent),
-    0 2px 4px -2px color-mix(in srgb, black 5%, transparent);
-}
-
-.pdf-editor-tooltip-wrap:has(:focus-visible) > .pdf-editor-tooltip {
-  display: block;
-}
-
 .pdf-editor-page {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  color: var(--office-primary);
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
+  gap: 4px;
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
   white-space: nowrap;
 }
 
-.pdf-editor-page__button {
-  position: relative;
+.pdf-editor-page__label,
+.pdf-editor-page__total {
+  color: var(--office-muted-foreground);
+}
+
+.pdf-editor-page__button,
+.pdf-editor-page__input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-lg);
-  background: transparent;
+  min-inline-size: 30px;
+  block-size: 24px;
+  padding: 0 6px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-base);
-  font-weight: 400;
-  cursor: text;
-}
-
-.pdf-editor-page__input:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 1px var(--office-background),
-    0 0 0 3px var(--office-ring);
-}
-
-.pdf-editor-page__input {
-  width: 56px;
-  min-width: 56px;
-  height: 32px;
-  margin: 0 4px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--office-radius-md);
-  background: transparent;
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-base);
+  font-size: var(--office-text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   text-align: center;
-  appearance: textfield;
-  cursor: text;
 }
 
-.pdf-editor-page__input::-webkit-outer-spin-button,
-.pdf-editor-page__input::-webkit-inner-spin-button {
-  margin: 0;
-  appearance: none;
+.pdf-editor-page__button {
+  cursor: pointer;
 }
 
-@media (min-width: 640px) {
-  .pdf-editor-page__button,
-  .pdf-editor-page__input {
-    height: 28px;
-    font-size: var(--office-text-sm);
-  }
+.pdf-editor-page__button:hover:not(:disabled) {
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
+}
+
+.pdf-editor-page__button:focus-visible,
+.pdf-editor-page__input:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
+}
+
+.pdf-editor-page__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .pdf-editor-zoom {
   position: relative;
   display: inline-flex;
-  flex: none;
-  width: 104px;
-  min-width: 104px;
-  height: 32px;
 }
 
 .pdf-editor-zoom__trigger {
-  position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  background: var(--office-background);
-  background: light-dark(
-    var(--office-background),
-    color-mix(in oklab, var(--office-input) 32%, transparent)
-  );
-  background-clip: padding-box;
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-base);
-  line-height: var(--office-leading-sm);
-  text-align: start;
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    color-mix(in oklab, black 5%, transparent) 0 var(--office-border-width) calc(var(--office-border-width) * 2) 0;
-  cursor: pointer;
+  gap: 4px;
+  min-inline-size: 58px;
+  padding: 0 7px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
-@media (min-width: 640px) {
-  .pdf-editor-zoom {
-    height: 28px;
-  }
-
-  .pdf-editor-zoom__trigger {
-    font-size: var(--office-text-sm);
-  }
-}
-
-.pdf-editor-zoom__trigger::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--office-radius-lg) - var(--office-border-width));
-  box-shadow: 0 var(--office-border-width) 0 0 color-mix(in srgb, black 4%, transparent);
-  pointer-events: none;
-}
-
-.pdf-editor-zoom__value {
-  flex: 1 1 0%;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pdf-editor-zoom__icon {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-inline-end: -4px;
-  opacity: 0.8;
-}
-
-@media (min-width: 640px) {
-  .pdf-editor-zoom__icon {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-.pdf-editor-zoom__native {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: transparent;
-  font: inherit;
-  appearance: none;
-  outline: none;
-  cursor: pointer;
-}
-
-[data-office-theme="dark"] .pdf-editor-zoom__trigger {
-  background-clip: border-box;
-}
-
-[data-office-theme="dark"] .pdf-editor-zoom__trigger::before {
-  box-shadow: 0 calc(var(--office-border-width) * -1) 0 0 color-mix(in oklab, white 6%, transparent);
-}
-
-.pdf-editor-zoom[data-disabled="true"] .pdf-editor-zoom__trigger {
-  opacity: 0.64;
-  box-shadow: none;
+.pdf-editor-zoom__trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .pdf-editor-popover-wrap {
@@ -2546,725 +3189,333 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   display: inline-flex;
 }
 
-.pdf-editor-portal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
-}
-
-.pdf-editor-search,
-.pdf-editor-menu,
-.pdf-editor-zoom-menu {
-  position: fixed;
-  z-index: 70;
-  box-sizing: border-box;
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-lg);
-  background: var(--office-popover);
-  background-clip: padding-box;
-  color: var(--office-popover-foreground);
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 4px 6px -1px color-mix(in srgb, black 5%, transparent),
-    0 2px 4px -2px color-mix(in srgb, black 5%, transparent);
-  pointer-events: auto;
-}
-
-.pdf-editor-search::before,
-.pdf-editor-menu::before,
-.pdf-editor-zoom-menu::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--office-radius-lg) - 1px);
-  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
-  pointer-events: none;
-}
-
-.pdf-editor-search {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 14px;
-}
-
-.pdf-editor-search__input:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 1px var(--office-background),
-    0 0 0 3px var(--office-ring);
-}
-
-.pdf-editor-search__input {
-  height: 32px;
-  padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-md);
-  background: var(--office-background);
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-sm);
-}
-
-.pdf-editor-search__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 28px;
-}
-
-.pdf-editor-search__result {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-search__actions {
-  display: flex;
-  flex: none;
+.pdf-editor-layout-switch {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
-.pdf-editor-search__icon {
+.pdf-editor-forms-slot,
+.pdf-editor-redact-slot {
   display: inline-flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-md);
-  background: var(--office-background);
-  color: var(--office-foreground);
-  cursor: pointer;
-}
-
-.pdf-editor-search__icon:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.pdf-editor-menu {
-  display: flex;
-  flex-direction: column;
-  padding: 4px;
-}
-
-.pdf-editor-menu__label {
-  display: flex;
-  height: 28px;
-  align-items: center;
-  overflow: hidden;
-  padding: 0 8px;
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pdf-editor-menu__item {
-  display: flex;
-  height: 28px;
-  flex: none;
   align-items: center;
   gap: 8px;
-  border: 0;
-  border-radius: var(--office-radius-sm);
-  background: transparent;
-  padding: 0 8px;
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-sm);
-  text-align: start;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.pdf-editor-menu__item:hover:not(:disabled) {
-  background: var(--office-accent);
-}
-
-.pdf-editor-menu__item:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.pdf-editor-menu__icon {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  opacity: 0.8;
-}
-
-.pdf-editor-menu__item kbd {
-  margin-inline-start: auto;
-  color: var(--office-muted-foreground);
-  font-family: inherit;
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-menu__item--radio {
-  gap: 8px;
-}
-
-.pdf-editor-menu__radio {
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border: 1px solid color-mix(in oklab, var(--office-muted-foreground) 55%, transparent);
-  border-radius: var(--office-radius-full);
-}
-
-.pdf-editor-menu__sep {
-  height: 1px;
-  flex: none;
-  margin: 4px -4px;
-  background: var(--office-border);
-}
-
-.pdf-editor-zoom-menu {
-  display: flex;
-  flex-direction: column;
-  padding: 4px;
-}
-
-.pdf-editor-zoom-menu__item {
-  display: flex;
-  height: 28px;
-  flex: none;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  border-radius: var(--office-radius-sm);
-  background: transparent;
-  padding: 0 8px;
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-sm);
-  text-align: start;
-  cursor: pointer;
-}
-
-.pdf-editor-zoom-menu__item[aria-selected="true"] {
-  background: var(--office-accent);
-}
-
-.pdf-editor-zoom-menu__check {
-  display: inline-flex;
-  width: 16px;
-  height: 16px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-}
-
-.pdf-editor-zoom-menu__tick {
-  width: 14px;
-  height: 14px;
-}
-
-@media (max-width: 639px) {
-  .pdf-editor-search {
-    padding: 14px;
-  }
-
-  .pdf-editor-search__input {
-    height: 40px;
-  }
-
-  .pdf-editor-menu__label,
-  .pdf-editor-menu__label--page {
-    height: 28px;
-  }
-
-  .pdf-editor-menu__item {
-    height: auto;
-    min-height: 32px;
-    padding-block: 4px;
-    line-height: var(--office-leading-base);
-    white-space: normal;
-  }
-
-  .pdf-editor-menu__item > span {
-    max-inline-size: 160px;
-  }
-
-  .pdf-editor-zoom-menu__item {
-    height: 32px;
-  }
-}
-
-/* ── Ribbon ────────────────────────────────────────────────────────────── */
-.pdf-editor-ribbon {
-  display: flex;
-  min-height: 40px;
-  align-items: center;
-  gap: 4px;
-  border-bottom: 1px solid var(--office-border);
-  background: color-mix(in oklab, var(--office-muted) 30%, transparent);
-  padding: 6px 12px;
-}
-
-.pdf-editor-mode {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-  border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
-  padding: 2px;
 }
 
 .pdf-editor-form-mode {
   display: inline-flex;
-  flex: none;
   align-items: center;
   gap: 2px;
-  border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
   padding: 2px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
 }
 
 .pdf-editor-form-mode__button {
-  display: inline-flex;
-  height: 24px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-md);
+  block-size: 24px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
   background: transparent;
-  padding: 0 8px;
   color: var(--office-muted-foreground);
   font: inherit;
   font-size: var(--office-text-xs);
   font-weight: 500;
-  white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color var(--office-transition-fast),
+    color var(--office-transition-fast);
 }
 
 .pdf-editor-form-mode__button--active {
-  border-color: var(--office-primary);
-  background: var(--office-primary);
-  color: var(--office-primary-foreground);
-}
-
-.pdf-editor-mode__button {
-  display: inline-flex;
-  height: 24px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-md);
-  background: transparent;
-  padding: 0 7px;
-  color: var(--office-muted-foreground);
-  font: inherit;
-  font-size: var(--office-text-xs);
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.pdf-editor-mode__button--active {
-  border-color: var(--office-primary);
-  background: var(--office-primary);
-  color: var(--office-primary-foreground);
-  box-shadow:
-    inset 0 var(--office-border-width) 0 color-mix(in srgb, white 16%, transparent),
-    0 var(--office-border-width) calc(var(--office-border-width) * 2) color-mix(in oklab, var(--office-primary) 24%, transparent);
-}
-
-.pdf-editor-mode__icon {
-  width: 14px;
-  height: 14px;
-  flex-shrink: 0;
-  margin-inline: -2px;
-  opacity: 0.8;
-}
-
-.pdf-editor-mode--compact .pdf-editor-mode__button {
-  width: 28px;
-  height: 28px;
-  gap: 0;
-  padding: 0;
-}
-
-.pdf-editor-ribbon__scroll {
-  min-width: 0;
-  flex: 1 1 0%;
-  align-self: stretch;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-.pdf-editor-ribbon__scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.pdf-editor-ribbon__row {
-  display: flex;
-  width: max-content;
-  min-width: 100%;
-  height: 32px;
-  align-items: center;
-  gap: 2px;
-  padding: 2px 0;
-}
-
-.pdf-editor-ribbon__row--compact {
-  height: 36px;
-}
-
-.pdf-editor-ribbon__tail {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin-inline-start: auto;
-}
-
-.pdf-editor-ribbon__select {
-  display: inline-flex;
-  height: 28px;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  background: var(--office-background);
-  padding: 0 9px;
-  font-size: var(--office-text-sm);
+  background: var(--office-panel-surface);
+  color: var(--office-app-accent);
+  box-shadow: var(--office-shadow-card);
+  font-weight: 600;
 }
 
 .pdf-editor-badge {
   display: inline-flex;
-  height: 20px;
   align-items: center;
-  border: 1px solid var(--office-border);
+  padding: 2px 8px;
   border-radius: var(--office-radius-full);
-  padding: 0 8px;
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
   font-size: var(--office-text-xs);
   font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* ── Workspace / panels ────────────────────────────────────────────────── */
-.pdf-editor__workspace {
-  position: relative;
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  overflow: hidden;
-  background: color-mix(in oklab, var(--office-muted) 30%, transparent);
-}
-
-.pdf-editor__document {
-  position: relative;
-  display: flex;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* The editor owns its side panels; the viewer's internal thumbnail drawer
-   would otherwise paint its closed-state shadow into the workspace. */
-.pdf-editor :deep(.pdf-sidebar) {
-  display: none;
-}
-
-.pdf-editor__side {
-  display: flex;
-  height: 100%;
-  min-height: 0;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--office-sidebar);
-}
-
-.pdf-editor__side--left {
-  width: 224px;
-  flex: none;
-  border-right: 1px solid var(--office-border);
-}
-
-.pdf-editor__side--right {
-  width: 336px;
-  flex: none;
-  border-left: 1px solid var(--office-border);
-}
-
-@media (max-width: 639px) {
-  .pdf-editor__side--right {
-    width: 335px;
-  }
-
-  .pdf-editor-panel__tabs {
-    min-height: 41px;
-  }
-
-  .pdf-editor-panel__tab--icon,
-  .pdf-editor-panel__close {
-    width: 32px;
-    height: 32px;
-  }
-}
-
-.pdf-editor-panel__tabs {
-  display: flex;
-  min-height: 37px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  border-bottom: 1px solid var(--office-border);
-  padding: 4px 6px;
-}
-
-.pdf-editor-panel__tab-list {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 2px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;
-}
-
-.pdf-editor-panel__tab-list::-webkit-scrollbar {
-  display: none;
-}
-
-.pdf-editor-panel__tab {
-  display: inline-flex;
-  height: 28px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-md);
-  background: transparent;
-  padding: 0 8px;
-  color: var(--office-muted-foreground);
-  font: inherit;
-  font-size: var(--office-text-sm);
-  cursor: pointer;
-}
-
-.pdf-editor-panel__tab--icon {
-  width: 28px;
-  padding: 0;
-}
-
-.pdf-editor-panel__tab[data-active="true"] {
-  background: var(--office-accent);
-  color: var(--office-accent-foreground);
-}
-
-.pdf-editor-panel__close {
-  display: inline-flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  margin-inline-start: auto;
-  border: 0;
-  border-radius: var(--office-radius-md);
-  background: transparent;
-  color: var(--office-foreground);
-  cursor: pointer;
-}
-
-.pdf-editor-panel__body {
-  min-height: 0;
-  flex: 1;
-  overflow: auto;
-  padding: 12px;
-}
-
-.pdf-editor-panel__body--empty {
+.pdf-editor-thumbs {
   display: flex;
   flex-direction: column;
-  padding: 0;
-}
-
-.pdf-editor-panel__body--thumbnails {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 32px 30px 16px 16px;
-}
-
-.pdf-editor-panel__hint {
-  margin: 0 0 12px;
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
+  gap: 8px;
 }
 
 .pdf-editor-thumb {
   display: flex;
-  width: 124px;
-  height: 170px;
-  flex: none;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 0;
-  border: 0;
+  gap: 4px;
+  inline-size: 100%;
+  padding: 6px;
+  border: var(--office-hairline) solid transparent;
   border-radius: var(--office-radius-md);
   background: transparent;
-  padding: 0 8px;
-  color: var(--office-muted-foreground);
-  font: inherit;
-  font-size: var(--office-text-xs);
-  cursor: default;
-}
-
-.pdf-editor-thumb:hover,
-.pdf-editor-thumb[data-active="true"] {
-  background: var(--office-sidebar-accent);
-}
-
-.pdf-editor-thumb[data-active="true"] {
   color: var(--office-foreground);
+  cursor: pointer;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
+}
+
+.pdf-editor-thumb:hover {
+  background: var(--office-chrome-card-hover);
+}
+
+.pdf-editor-thumb[data-active="true"] {
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent-soft);
 }
 
 .pdf-editor-thumb__image {
   display: flex;
-  width: 108px;
-  height: 146px;
-  flex: none;
   align-items: center;
   justify-content: center;
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: var(--office-radius-md);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xs);
+  background: var(--office-panel-surface);
 }
 
 .pdf-editor-thumb__image img {
-  display: block;
-  width: 92px;
-  height: 130px;
-  border-radius: var(--office-radius-sm);
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: contain;
 }
 
 .pdf-editor-thumb__placeholder {
-  display: block;
-  width: 92px;
-  height: 130px;
-  border-radius: var(--office-radius-sm);
-  background: var(--office-background);
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--office-muted);
+  opacity: 0.35;
 }
 
 .pdf-editor-thumb__label {
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-editor-panel__hint {
+  margin: 0;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-inspector-sec {
   display: flex;
-  width: 100%;
-  height: 24px;
-  flex: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdf-editor-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-editor-note-card {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 3px;
+  inline-size: 100%;
+  padding: 8px 10px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-inline-start: 2.5px solid var(--office-app-accent);
+  border-radius: var(--office-radius-md);
+  background: var(--office-panel-surface);
+  color: var(--office-foreground);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--office-transition-fast), background-color var(--office-transition-fast);
+}
+
+.pdf-editor-note-card:hover {
+  background: var(--office-chrome-card-hover);
+}
+
+.pdf-editor-note-card[data-selected="true"] {
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent-soft);
+}
+
+.pdf-editor-note-card__title {
+  font-size: var(--office-text-2xs);
+  font-weight: 600;
+}
+
+.pdf-editor-note-card__body {
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
+  line-height: 1.4;
+}
+
+.pdf-editor-prop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-panel-surface);
+}
+
+.pdf-editor-prop-title {
+  color: var(--office-foreground);
+  font-size: var(--office-text-2xs);
+  font-weight: 600;
+}
+
+.pdf-editor-prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
+}
+
+.pdf-editor-prop-code {
+  color: var(--office-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-2xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdf-editor-prop-hint {
+  margin: 0;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
+  line-height: 1.45;
+}
+
+.pdf-editor-colors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdf-editor-color-swatch {
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--office-radius-full);
+  cursor: pointer;
+}
+
+.pdf-editor-color-swatch--active {
+  border-color: var(--office-foreground);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
+}
+
+.pdf-editor-color-custom {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-variant-numeric: tabular-nums;
-  line-height: var(--office-leading-xs);
+  inline-size: 24px;
+  block-size: 24px;
+  border: var(--office-hairline) dashed var(--office-border-strong);
+  border-radius: var(--office-radius-full);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pdf-editor-color-custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pdf-editor-color-custom__preview {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: var(--office-radius-full);
+}
+
+.pdf-editor-panel__action {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdf-editor-panel__action--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.pdf-editor-panel__action-button {
+  inline-size: 100%;
 }
 
 .pdf-editor-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 40px 16px;
+  gap: 6px;
+  padding: 20px 12px;
   text-align: center;
 }
 
 .pdf-editor-empty__icon {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 36px;
+  block-size: 36px;
   border-radius: var(--office-radius-full);
-  background: var(--office-muted);
+  background: var(--office-field-bg);
   color: var(--office-muted-foreground);
-}
-
-.pdf-editor-empty__icon svg {
-  width: 20px;
-  height: 20px;
 }
 
 .pdf-editor-empty strong {
   color: var(--office-foreground);
   font-size: var(--office-text-sm);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .pdf-editor-empty p {
-  max-width: 224px;
   margin: 0;
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
-}
-
-.pdf-editor-panel__action {
-  flex: none;
-  border-bottom: 1px solid var(--office-border);
-  padding: 8px 12px;
-}
-
-.pdf-editor-panel__action-button {
-  width: 100%;
-}
-
-.pdf-editor-panel__body--signatures,
-.pdf-editor-panel__body--forms {
-  padding: 0;
-}
-
-.pdf-editor-panel__body--forms {
-  display: block;
-}
-
-.pdf-editor-panel__action--row {
-  display: flex;
-  height: 40px;
-  flex-wrap: nowrap;
-  gap: 4px;
-  overflow: hidden;
-}
-
-.pdf-editor-panel__action--row .office-button {
-  height: 24px;
-  min-height: 24px;
-  padding-inline: 8px;
-  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-sm);
 }
 
 .pdf-editor-design-mode {
   display: flex;
-  height: 70px;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-block-end: 8px;
-  overflow: hidden;
-  padding: 8px 12px;
+  gap: 10px;
+  padding: 8px 10px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-panel-surface);
 }
 
 .pdf-editor-design-mode strong {
   font-size: var(--office-text-sm);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .pdf-editor-design-mode p {
@@ -3276,19 +3527,22 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
 
 .pdf-editor-switch {
   position: relative;
-  width: 32px;
-  height: 18px;
   flex: none;
-  border: 1px solid var(--office-border);
+  inline-size: 32px;
+  block-size: 18px;
+  padding: 0;
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-full);
   background: var(--office-muted);
-  padding: 0;
   cursor: pointer;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
 }
 
 .pdf-editor-switch--on {
-  border-color: var(--office-primary);
-  background: var(--office-primary);
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent);
 }
 
 .pdf-editor-switch::after {
@@ -3296,326 +3550,42 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   position: absolute;
   inset-block-start: 2px;
   inset-inline-start: 2px;
-  width: 14px;
-  height: 14px;
+  inline-size: 14px;
+  block-size: 14px;
   border-radius: var(--office-radius-full);
   background: var(--office-background);
-  box-shadow: 0 1px 2px 0 color-mix(in srgb, black 12%, transparent);
+  box-shadow: var(--office-shadow-card);
+  transition: transform var(--office-transition-fast);
 }
 
 .pdf-editor-switch--on::after {
   transform: translateX(14px);
 }
 
-.pdf-editor-props {
-  margin: 0;
+/* ── Live editing & selection overlays ────────────────────────────────── */
+.pdf-editor-sel-wrap {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
 }
 
-.pdf-editor-props h3 {
-  margin: 0 0 8px;
-  font-size: var(--office-text-xs);
-  font-weight: 600;
-  color: var(--office-muted-foreground);
-}
-
-.pdf-editor-props dl,
-.pdf-editor-props {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pdf-editor-props > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-props dt {
-  color: var(--office-muted-foreground);
-}
-
-.pdf-editor-props dd {
-  margin: 0;
-  text-align: end;
-}
-
-.pdf-editor-props kbd {
-  display: inline-flex;
-  min-width: 20px;
-  height: 20px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--office-radius-sm);
-  background: var(--office-muted);
-  padding: 0 4px;
-  font-family: inherit;
-  font-size: var(--office-text-xs);
-}
-
-@media (max-width: 639px) {
-  .pdf-editor-panel__tabs {
-    min-height: 41px;
-  }
-
-  .pdf-editor-panel__tab--icon,
-  .pdf-editor-panel__close {
-    width: 32px;
-    height: 32px;
-  }
-}
-
-.pdf-editor-dialog {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: color-mix(in srgb, black 32%, transparent);
-  backdrop-filter: blur(4px);
+.pdf-editor-sel-wrap :deep(button) {
   pointer-events: auto;
 }
 
-.pdf-editor-dialog__viewport {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  grid-template-rows: 1fr auto 3fr;
-  justify-items: center;
-  box-sizing: border-box;
-  padding: 16px;
-}
-
-.pdf-editor-dialog__card {
-  display: flex;
-  width: 512px;
-  height: 699px;
-  max-width: 100%;
-  max-height: 100%;
-  min-height: 0;
-  flex-direction: column;
-  grid-row: 2;
-  overflow: hidden;
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-xl);
-  background: var(--office-popover);
-  box-shadow:
-    0 1px 0 0 color-mix(in srgb, black 4%, transparent),
-    0 10px 15px -3px color-mix(in srgb, black 10%, transparent),
-    0 4px 6px -4px color-mix(in srgb, black 10%, transparent);
-}
-
-.pdf-editor-dialog__card--shortcuts {
-  width: 448px;
-  height: 670px;
-  max-width: 100%;
-}
-
-.pdf-editor-dialog__head {
-  display: flex;
-  flex: none;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 24px;
-}
-
-.pdf-editor-dialog__head h2 {
-  margin: 0;
-  color: var(--office-foreground);
-  font-size: var(--office-text-base);
-  font-weight: 500;
-  line-height: var(--office-leading-sm);
-}
-
-.pdf-editor-dialog__head p {
-  margin: 4px 0 0;
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-dialog__body {
-  display: flex;
-  min-height: 0;
-  flex: 1;
-  flex-direction: column;
-  gap: 16px;
-  overflow: auto;
-  padding: 0 24px 12px;
-}
-
-.pdf-editor-dialog__body--shortcuts {
-  gap: 16px;
-}
-
-.pdf-editor-dialog__section h3 {
-  margin: 0 0 8px;
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
-  font-weight: 500;
-}
-
-.pdf-editor-dialog__body--shortcuts .pdf-editor-dialog__section {
-  gap: 8px;
-}
-
-.pdf-editor-dialog__body--shortcuts .pdf-editor-dialog__section h3 {
-  margin-block-end: 0;
-}
-
-.pdf-editor-dialog__section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pdf-editor-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-field input {
-  width: 100%;
-  height: 28px;
-  padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-md);
-  background: var(--office-background);
-  color: var(--office-foreground);
-  font: inherit;
-  font-size: var(--office-text-sm);
-}
-
-.pdf-editor-details,
-.pdf-editor-shortcuts {
-  display: flex;
-  margin: 0;
-  flex-direction: column;
-  gap: 6px;
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-details > div,
-.pdf-editor-shortcuts > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.pdf-editor-details dt {
-  width: 72px;
-  flex: none;
-  color: var(--office-muted-foreground);
-}
-
-.pdf-editor-details dd {
-  margin: 0;
-  flex: 1;
-}
-
-.pdf-editor-shortcuts {
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-lg);
-}
-
-.pdf-editor-shortcuts > div {
-  height: 28px;
-  border-bottom: 1px solid var(--office-border);
-  padding: 0 12px;
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
-}
-
-.pdf-editor-shortcuts > div:last-child {
-  border-bottom: 0;
-}
-
-.pdf-editor-shortcuts dt {
-  margin: 0;
-}
-
-.pdf-editor-shortcuts dd {
-  display: flex;
-  gap: 4px;
-  margin: 0;
-}
-
-.pdf-editor-shortcuts kbd {
-  display: inline-flex;
-  height: 20px;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--office-radius-sm);
-  background: var(--office-muted);
-  padding: 0 4px;
-  font-family: inherit;
-  font-size: var(--office-text-xs);
-}
-
-.pdf-editor-dialog__foot {
-  display: flex;
-  flex: none;
-  justify-content: flex-end;
-  gap: 8px;
-  border-top: 1px solid var(--office-border);
-  padding: 8px 16px;
-}
-
-.pdf-editor-dialog__card--shortcuts .pdf-editor-dialog__foot {
-  border-top: 0;
-}
-
-@media (max-width: 639px) {
-  .pdf-editor-dialog__viewport {
-    grid-template-rows: 1fr auto;
-    padding: 0;
-    padding-top: 48px;
-  }
-
-  .pdf-editor-dialog__card {
-    width: 100%;
-    height: calc(100dvh - 70px);
-    max-width: none;
-    max-height: calc(100dvh - 70px);
-    border-inline: 0;
-    border-bottom: 0;
-    border-radius: 0;
-  }
-
-  .pdf-editor-dialog__card--shortcuts {
-    height: calc(100dvh - 167px);
-    max-height: calc(100dvh - 167px);
-  }
-
-  .pdf-editor-dialog__foot {
-    flex-direction: column-reverse;
-    gap: 8px;
-    padding: 16px;
-  }
-
-  .pdf-editor-dialog__foot .office-button {
-    width: 100%;
-  }
-}
-
-/* ── Live editing overlay & panels ─────────────────────────────────────── */
 .pdf-editor-overlay {
   position: absolute;
   inset: 0;
   z-index: 4;
+  color: var(--office-app-accent);
   cursor: crosshair;
   touch-action: none;
-  color: var(--office-primary);
 }
 
 .pdf-editor-overlay__box {
   position: absolute;
-  border: 1.5px solid var(--office-primary);
-  background: color-mix(in oklab, var(--office-primary) 16%, transparent);
+  border: 1.5px solid var(--office-app-accent);
+  background: var(--office-app-accent-soft);
   pointer-events: none;
 }
 
@@ -3627,10 +3597,10 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
 .pdf-editor-overlay__ink {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  inline-size: 100%;
+  block-size: 100%;
   color: var(--office-foreground);
+  pointer-events: none;
 }
 
 .pdf-editor-proposals,
@@ -3638,7 +3608,6 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px;
 }
 
 .pdf-editor-proposals__head {
@@ -3661,20 +3630,22 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-md);
-  background: var(--office-background);
   padding: 8px 10px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-panel-surface);
   font-size: var(--office-text-xs);
+  cursor: pointer;
 }
 
 .pdf-editor-list-item[data-selected="true"] {
-  border-color: var(--office-primary);
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent-soft);
 }
 
 .pdf-editor-list-item__meta {
-  min-width: 0;
-  flex: 1;
+  flex: 1 1 auto;
+  min-inline-size: 0;
 }
 
 .pdf-editor-list-item__meta p {
@@ -3692,21 +3663,415 @@ const rightTabs: { id: PdfEditorRightPanel; labelKey: string; icon: typeof ViewI
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-md);
-  background: var(--office-background);
+  inline-size: 100%;
   padding: 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-panel-surface);
   cursor: pointer;
 }
 
 .pdf-editor-signature-item[data-active="true"] {
-  border-color: var(--office-primary);
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent-soft);
 }
 
 .pdf-editor-signature-item img {
-  max-width: 100%;
-  max-height: 56px;
+  max-inline-size: 100%;
+  max-block-size: 56px;
   object-fit: contain;
+}
+
+.pdf-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-field input:not([type="checkbox"]),
+.pdf-editor-field select {
+  inline-size: 100%;
+  block-size: 28px;
+  padding: 0 9px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
+  font: inherit;
+  font-size: var(--office-text-xs);
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
+}
+
+.pdf-editor-field input:not([type="checkbox"]):hover:not(:disabled),
+.pdf-editor-field select:hover:not(:disabled) {
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
+}
+
+.pdf-editor-field input:not([type="checkbox"]):focus-visible,
+.pdf-editor-field select:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
+}
+
+.pdf-editor-field input[type="checkbox"] {
+  inline-size: 16px;
+  block-size: 16px;
+  accent-color: var(--office-app-accent);
+  cursor: pointer;
+}
+
+/* ── Portalled search, menu, zoom & dialog ────────────────────────────── */
+.pdf-editor-search,
+.pdf-editor-menu,
+.pdf-editor-zoom-menu {
+  z-index: 80;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-lg);
+  background: var(--office-panel-surface);
+  color: var(--office-popover-foreground);
+  box-shadow: var(--office-shadow-pop);
+}
+
+.pdf-editor-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.pdf-editor-search__input {
+  inline-size: 100%;
+  block-size: 28px;
+  padding: 0 9px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
+  font: inherit;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-search__input:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
+}
+
+.pdf-editor-search__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.pdf-editor-search__result {
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-search__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdf-editor-search__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 26px;
+  block-size: 26px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  color: var(--office-foreground);
+  cursor: pointer;
+}
+
+.pdf-editor-search__icon:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.pdf-editor-menu,
+.pdf-editor-zoom-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px;
+}
+
+.pdf-editor-menu__label {
+  padding: 6px 8px;
+  overflow: hidden;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pdf-editor-menu__sep {
+  block-size: var(--office-hairline);
+  margin: 4px -4px;
+  background: var(--office-border);
+}
+
+.pdf-editor-menu__item,
+.pdf-editor-zoom-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 28px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  color: var(--office-foreground);
+  font: inherit;
+  font-size: var(--office-text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.pdf-editor-menu__item kbd {
+  margin-inline-start: auto;
+  color: var(--office-muted-foreground);
+  font-family: inherit;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-menu__item:hover:not(:disabled),
+.pdf-editor-zoom-menu__item:hover {
+  background: var(--office-chrome-card-hover);
+}
+
+.pdf-editor-menu__item:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pdf-editor-menu__radio {
+  inline-size: 12px;
+  block-size: 12px;
+  border: var(--office-hairline) solid var(--office-border-strong);
+  border-radius: var(--office-radius-full);
+}
+
+.pdf-editor-menu__item[aria-checked="true"] .pdf-editor-menu__radio {
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent);
+}
+
+.pdf-editor-zoom-menu__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 14px;
+  color: var(--office-app-accent);
+}
+
+.pdf-editor-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: color-mix(in oklab, var(--office-foreground) 32%, transparent);
+  backdrop-filter: blur(4px);
+  pointer-events: auto;
+}
+
+.pdf-editor-dialog__viewport {
+  display: grid;
+  inline-size: 100%;
+  block-size: 100%;
+  grid-template-rows: 1fr auto 3fr;
+  justify-items: center;
+  padding: 16px;
+}
+
+.pdf-editor-dialog__card {
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  inline-size: min(512px, 100%);
+  max-block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xl);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-pop);
+}
+
+.pdf-editor-dialog__card--shortcuts {
+  inline-size: min(448px, 100%);
+}
+
+.pdf-editor-dialog__head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-block-end: var(--office-hairline) solid var(--office-border-subtle);
+}
+
+.pdf-editor-dialog__head h2 {
+  margin: 0;
+  color: var(--office-foreground);
+  font-size: var(--office-text-base);
+  font-weight: 600;
+}
+
+.pdf-editor-dialog__head p {
+  margin: 4px 0 0;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-dialog__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  color: var(--office-icon-ink);
+  cursor: pointer;
+}
+
+.pdf-editor-dialog__close:hover {
+  background: var(--office-chrome-card-hover);
+}
+
+.pdf-editor-dialog__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 16px 20px;
+}
+
+.pdf-editor-dialog__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pdf-editor-dialog__section h3 {
+  margin: 0;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
+  font-weight: 600;
+}
+
+.pdf-editor-details,
+.pdf-editor-shortcuts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-details > div,
+.pdf-editor-shortcuts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pdf-editor-details dt {
+  flex: none;
+  inline-size: 72px;
+  color: var(--office-muted-foreground);
+}
+
+.pdf-editor-details dd {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.pdf-editor-shortcuts {
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-lg);
+}
+
+.pdf-editor-shortcuts > div {
+  block-size: 28px;
+  padding: 0 12px;
+  border-block-end: var(--office-hairline) solid var(--office-border);
+  font-size: var(--office-text-sm);
+}
+
+.pdf-editor-shortcuts > div:last-child {
+  border-block-end: 0;
+}
+
+.pdf-editor-shortcuts dd {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+}
+
+.pdf-editor-shortcuts kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 20px;
+  padding: 0 5px;
+  border-radius: var(--office-radius-sm);
+  background: var(--office-muted);
+  font-family: inherit;
+  font-size: var(--office-text-xs);
+}
+
+.pdf-editor-dialog__foot {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  border-block-start: var(--office-hairline) solid var(--office-border-subtle);
+}
+
+@media (max-width: 1120px) {
+  .pdf-editor-meta__file,
+  .pdf-editor-page__label {
+    display: none;
+  }
+}
+
+@media (max-width: 1280px) {
+  .pdf-editor :deep(.office-ribbon__qa-labeled span) {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .pdf-editor-dialog__viewport {
+    grid-template-rows: 1fr auto;
+    padding: 0;
+    padding-block-start: 48px;
+  }
+
+  .pdf-editor-dialog__card {
+    inline-size: 100%;
+    border-inline: 0;
+    border-block-end: 0;
+    border-radius: 0;
+  }
 }
 </style>

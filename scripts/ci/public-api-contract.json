@@ -99,8 +99,8 @@
         "getSheetsWasmModule"
       ],
       "rootDeclarationFingerprint": {
-        "count": 532,
-        "sha256": "5a084ad6631c1ccddf6794769770407f6c08ab434229e455b7808e0002d827b7"
+        "count": 533,
+        "sha256": "5c513d6c3621ec70e789096ffa5a7ff6833b6ad614bf25284ad88cf835c47dd0"
       }
     },
     {
@@ -233,8 +233,8 @@
       },
       "deprecatedSymbols": [],
       "rootDeclarationFingerprint": {
-        "count": 325,
-        "sha256": "6e868ea45d570548d302575be5eb6764c749eec74f4bb434cccb3da05773f0cf"
+        "count": 355,
+        "sha256": "a68d506dfc71c5378abcc2aee87593e8ab093838ab700d8cef75a53a485c1569"
       }
     },
     {

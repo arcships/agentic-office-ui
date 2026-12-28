@@ -54,14 +54,8 @@ test("PdfEditor preserves default initial chrome with no overlay or side panels"
 
   assert.ok(findByTestId(root, "pdf-editor"));
   assert.equal(findByTestId(root, "pdf-editor-overlay"), undefined, "no drawing overlay when tool is inactive");
-  assert.equal(
-    walk(root).some((node) => node.props?.["data-slot"] === "pdf-editor-left-panel"),
-    false,
-  );
-  assert.equal(
-    walk(root).some((node) => node.props?.["data-slot"] === "pdf-editor-right-panel"),
-    false,
-  );
+  assert.equal(findByTestId(root, "office-nav-pane"), undefined);
+  assert.equal(findByTestId(root, "office-inspector-pane"), undefined);
 
   // Exposed OfficeEditableSession<"pdf"> contract
   assert.ok(instance, "PdfEditor must expose its imperative API via ref");

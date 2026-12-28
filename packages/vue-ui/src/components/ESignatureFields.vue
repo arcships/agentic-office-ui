@@ -1,13 +1,8 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed } from "vue"
-import {
-  Download01Icon,
-  FilePenIcon,
-  Pen01Icon,
-} from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import OfficeButton from "./ui/OfficeButton.vue"
 import { useOfficeUiMessages } from "../i18n"
 import type { ESignatureField, ESignatureFieldsProps } from "../types"
@@ -94,7 +89,7 @@ function exportSigned(field: ESignatureField) {
           >
           <div class="e-signature-field__row">
             <div class="e-signature-field__icon">
-              <HugeIcon :icon="FilePenIcon" class="e-signature-field__glyph" />
+              <OfficeIcon name="square-pen" class="e-signature-field__glyph" />
             </div>
             <div class="e-signature-field__body">
               <div class="e-signature-field__head">
@@ -125,7 +120,7 @@ function exportSigned(field: ESignatureField) {
                   data-slot="e-signature-field-sign"
                   @click="activate(field)"
                 >
-                  <HugeIcon :icon="Pen01Icon" class="e-signature-field__action-icon" />
+                  <OfficeIcon name="pen" class="e-signature-field__action-icon" />
                   {{ isSigned(field) ? m.vueUi.signaturePad.edit : m.vueUi.signaturePad.sign }}
                 </OfficeButton>
                 <OfficeButton
@@ -149,7 +144,7 @@ function exportSigned(field: ESignatureField) {
           data-slot="e-signature-export"
           @click="exportSigned(activeExportField!)"
         >
-          <HugeIcon :icon="Download01Icon" class="e-signature-field__action-icon" />
+          <OfficeIcon name="download" class="e-signature-field__action-icon" />
           {{ props.exporting ? m.vueUi.signaturePad.exporting : m.vueUi.signaturePad.export }}
         </OfficeButton>
       </div>
@@ -198,9 +193,9 @@ function exportSigned(field: ESignatureField) {
   line-height: var(--office-leading-xs);
 }
 .e-signature-fields__state {
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: color-mix(in oklab, var(--office-muted) 30%, transparent);
+  background: var(--office-field-bg);
   padding: var(--office-ui-space-3);
   color: var(--office-muted-foreground);
   font-size: var(--office-text-sm);
@@ -212,9 +207,10 @@ function exportSigned(field: ESignatureField) {
   color: var(--office-destructive);
 }
 .e-signature-field {
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
   padding: var(--office-ui-space-3);
 }
 .e-signature-field__row {
@@ -274,9 +270,9 @@ function exportSigned(field: ESignatureField) {
 .e-signature-field__preview {
   margin-top: var(--office-ui-space-3);
   overflow: hidden;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: #fff;
+  background: var(--office-paper);
 }
 .e-signature-field__preview-image {
   display: block;

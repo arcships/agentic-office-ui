@@ -1,9 +1,10 @@
 <template>
   <div class="pptx-demo">
     <header class="pptx-demo__header">
-      <div>
-        <h1>PowerPoint 网页预览与播放</h1>
-        <p>同一份文件可以切换浏览和演示模式，演示模式支持动画、媒体、键盘与全屏控制。</p>
+      <div class="pptx-demo__title">
+        <h1>PowerPoint Viewer</h1>
+        <span v-if="fileName" class="pptx-demo__pill">{{ fileName }}</span>
+        <span class="pptx-demo__status" data-testid="pptx-demo-status" role="status">{{ status }}</span>
       </div>
       <div class="pptx-demo__actions">
         <div class="pptx-demo__mode" aria-label="PPTX 显示模式">
@@ -17,7 +18,6 @@
       </div>
     </header>
 
-    <p v-if="fileName" class="pptx-demo__file">当前文件：{{ fileName }}</p>
     <PptxViewer
       v-model:mode="mode"
       :source="source"
@@ -30,7 +30,7 @@
       :show-present-toggle="false"
       :show-search="false"
       :show-view-mode="false"
-      height="710px"
+      height="calc(100vh - 128px)"
       @action="status = `动作：${$event.kind}`"
       @capability="status = `发现 ${$event.discovered} 项播放能力，严格执行 ${$event.strict} 项`"
       @load-error="status = $event.message"
@@ -41,7 +41,6 @@
       @playback-state-change="status = `演示状态：${$event.status}，第 ${$event.slideIndex + 1} 页`"
       @playback-error="status = `演示错误：${$event.message}`"
     />
-    <p class="pptx-demo__status" data-testid="pptx-demo-status" role="status">{{ status }}</p>
   </div>
 </template>
 
@@ -100,22 +99,22 @@ function onDropFile(file: File): void {
 </script>
 
 <style scoped>
-.pptx-demo { display: flex; flex: 1; flex-direction: column; gap: 10px; min-height: 0; padding: 18px 24px 24px; }
-.pptx-demo__header { align-items: center; display: flex; gap: 24px; justify-content: space-between; }
-.pptx-demo__header h1 { font-size: 20px; margin: 0 0 4px; }
-.pptx-demo__header p,
-.pptx-demo__file,
-.pptx-demo__status { color: var(--muted-foreground); font-size: 13px; margin: 0; }
-.pptx-demo__upload { background: var(--primary); border-radius: 8px; color: var(--primary-foreground); cursor: pointer; flex: 0 0 auto; font-size: 13px; font-weight: 600; padding: 8px 12px; }
+.pptx-demo { display: flex; flex: 1; flex-direction: column; gap: 8px; min-height: 0; padding: 10px 14px 12px; }
+.pptx-demo__header { align-items: center; background: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; padding: 6px 10px; }
+.pptx-demo__title { align-items: center; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.pptx-demo__header h1 { font-size: 14px; font-weight: 650; margin: 0; }
+.pptx-demo__pill,
+.pptx-demo__status { background: var(--background); border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); font-size: 12px; margin: 0; padding: 2px 8px; }
+.pptx-demo__upload { background: var(--primary); border-radius: var(--radius); color: var(--primary-foreground); cursor: pointer; flex: 0 0 auto; font-size: 12px; font-weight: 600; padding: 5px 10px; }
 .pptx-demo__upload input { display: none; }
 .pptx-demo__actions,
-.pptx-demo__mode { align-items: center; display: flex; gap: 8px; }
-.pptx-demo__mode { background: var(--muted); border-radius: 8px; padding: 3px; }
-.pptx-demo__mode button { background: transparent; border: 0; border-radius: 6px; color: var(--muted-foreground); cursor: pointer; font: inherit; padding: 6px 10px; }
-.pptx-demo__mode button[aria-pressed="true"] { background: var(--background); color: var(--foreground); font-weight: 600; }
-.pptx-demo :deep(.pptx-viewer) { border: 1px solid var(--border); border-radius: 12px; flex: 1; font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-feature-settings: normal; }
+.pptx-demo__mode { align-items: center; display: flex; gap: 6px; }
+.pptx-demo__mode { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 2px; }
+.pptx-demo__mode button { background: transparent; border: 0; border-radius: 5px; color: var(--muted-foreground); cursor: pointer; font: inherit; font-size: 12px; padding: 3px 8px; }
+.pptx-demo__mode button[aria-pressed="true"] { background: var(--muted); color: var(--foreground); font-weight: 600; }
+.pptx-demo :deep(.pptx-viewer) { border: 1px solid var(--border); border-radius: var(--radius); flex: 1; min-height: 620px; font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-feature-settings: normal; }
 @media (max-width: 640px) {
-  .pptx-demo { padding: 24px; }
-  .pptx-demo__header { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .pptx-demo { padding: 8px; }
+  .pptx-demo__header { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
 </style>

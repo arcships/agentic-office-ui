@@ -336,17 +336,12 @@ test("component style guards keep the four token rules and freeze only existing 
   // #175: the generic baseline is legacy-only; the #161b parity literals live
   // in the exact allowlist instead of being double-frozen here.
   assert.equal(parityAllowlist.schemaVersion, 1);
-  // #226 added the two entries of the shared zoom cluster it moved out of
-  // XlsxToolbar (SelectTrigger ring geometry). #242 added three exact editor
-  // formula values (fx dark surface plus the asymmetric group borders) that
-  // the office tokens cannot reproduce. #283 added the two tooltip shadow and
-  // derived-radius literals; #287 adds the PDF editor focus/popover/dialog
-  // shadow and popover-radius literals. They stay explicit parity entries,
-  // never legacy-debt baseline rows.
-  assert.equal(parityAllowlist.entries.length, 30);
+  // Scope A Wave A retired 15 more parity entries (63 literals), leaving 3
+  // explicit parity entries (27 literals).
+  assert.equal(parityAllowlist.entries.length, 3);
   assert.equal(
     parityAllowlist.entries.reduce((total, entry) => total + entry.count, 0),
-    156,
+    27,
   );
   for (const entry of parityAllowlist.entries) {
     assert.ok(entry.file && !entry.file.includes("*"));
@@ -363,7 +358,7 @@ test("component style guards keep the four token rules and freeze only existing 
     STYLE_GUARD_EVIDENCE_DIR: path.join(rootPath, "output/style-guard-test"),
   });
   assert.equal(lint.status, 0, `${lint.stdout}\n${lint.stderr}`);
-  assert.match(lint.stdout, /156 parity-literal/);
+  assert.match(lint.stdout, /27 parity-literal/);
   assert.match(lint.stdout, /0 new/);
 });
 

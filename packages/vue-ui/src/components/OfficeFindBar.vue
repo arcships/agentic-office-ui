@@ -246,19 +246,19 @@ defineExpose({
 }
 
 .office-find-bar__input {
-  background: #fff;
-  border: 1px solid #d4d4d8;
-  border-radius: 7px;
-  color: #18181b;
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   font: inherit;
-  height: 32px;
+  height: 28px;
   padding: 0 8px;
   width: 152px;
 }
 
 .office-find-bar__status {
-  color: #71717a;
-  font-size: 11px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
   min-width: 74px;
   text-align: center;
   white-space: nowrap;
@@ -266,12 +266,12 @@ defineExpose({
 
 .office-find-bar button {
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 5px;
+  border: var(--office-hairline) solid transparent;
+  border-radius: var(--office-radius-sm);
   color: inherit;
   cursor: pointer;
   font: inherit;
-  font-size: 18px;
+  font-size: var(--office-text-base);
   height: 28px;
   line-height: 20px;
   padding: 0;
@@ -279,19 +279,19 @@ defineExpose({
 }
 
 .office-find-bar button:hover:not(:disabled) {
-  background: #f4f4f5;
+  background: var(--office-chrome-card-hover);
 }
 
 .office-find-bar button.office-find-bar__option {
-  font-size: 11px;
+  font-size: var(--office-text-2xs);
   font-weight: 700;
   line-height: 1;
 }
 
 .office-find-bar button.office-find-bar__option--active {
-  background: #e0e7ff;
-  border-color: #818cf8;
-  color: #312e81;
+  background: var(--office-app-accent-soft);
+  border-color: var(--office-app-accent-ring);
+  color: var(--office-app-accent);
 }
 
 .office-find-bar button:disabled {
@@ -300,20 +300,21 @@ defineExpose({
 }
 
 .office-find-bar :focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 2px;
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .office-find-bar button.office-find-bar__action {
-  border-color: #d4d4d8;
-  font-size: 12px;
+  border-color: var(--office-border);
+  background: var(--office-chrome-card);
+  font-size: var(--office-text-xs);
   height: 28px;
   padding: 0 8px;
   width: auto;
 }
 
 .office-find-bar button.office-find-bar__action:hover:not(:disabled) {
-  background: #f4f4f5;
+  background: var(--office-chrome-card-hover);
 }
 
 .office-find-bar__input--replace {
@@ -321,8 +322,8 @@ defineExpose({
 }
 
 .office-find-bar__replace-status {
-  color: #71717a;
-  font-size: 11px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
   white-space: nowrap;
 }
 </style>

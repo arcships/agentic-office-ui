@@ -425,22 +425,32 @@ defineExpose({
   gap: 6px;
 }
 .docx-form-field-dialog__label {
-  color: var(--office-muted-foreground, #4b5563);
+  color: var(--office-muted-foreground);
   flex: 0 0 7.5rem;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
 }
 .docx-form-field-dialog__control {
-  border: 1px solid var(--office-border, #d1d5db);
-  border-radius: 4px;
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  color: var(--office-foreground);
   flex: 1;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--office-text-xs);
   min-width: 0;
-  padding: 4px 6px;
+  padding: 5px 8px;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
 }
-.docx-form-field-dialog__control:focus {
-  border-color: var(--office-primary, #3b82f6);
-  outline: 1px solid var(--office-primary, #3b82f6);
+.docx-form-field-dialog__control:hover:not(:disabled) {
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
+}
+.docx-form-field-dialog__control:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .docx-form-field-dialog__options {
   display: flex;
@@ -460,13 +470,13 @@ defineExpose({
   align-self: flex-start;
 }
 .docx-form-field-dialog__hint {
-  color: var(--office-muted-foreground, #6b7280);
-  font-size: 12px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
   margin: 0;
 }
 .docx-form-field-dialog__error {
-  color: var(--office-destructive-foreground, #b91c1c);
-  font-size: 12px;
+  color: var(--office-destructive-foreground);
+  font-size: var(--office-text-2xs);
   margin: 0;
 }
 .docx-form-field-dialog__save,
@@ -474,26 +484,26 @@ defineExpose({
   cursor: pointer;
 }
 .docx-form-field-dialog__save {
-  background: var(--office-primary, #2563eb);
-  border-color: var(--office-primary, #2563eb);
-  color: var(--office-primary-foreground, #ffffff);
+  background: var(--office-app-accent);
+  border-color: var(--office-app-accent);
+  color: var(--office-primary-foreground);
 }
 .docx-form-field-dialog--dark .docx-form-field-dialog__label {
-  color: var(--office-muted-foreground, #a1a1aa);
+  color: var(--office-muted-foreground);
 }
 .docx-form-field-dialog--dark .docx-form-field-dialog__control {
-  background: var(--office-background, #09090b);
-  border-color: var(--office-border, #3f3f46);
-  color: var(--office-popover-foreground, #f4f4f5);
+  background: var(--office-field-bg);
+  border-color: var(--office-border);
+  color: var(--office-foreground);
 }
 .docx-form-field-dialog--dark .docx-form-field-dialog__option-remove,
 .docx-form-field-dialog--dark .docx-form-field-dialog__add-option,
 .docx-form-field-dialog--dark .docx-form-field-dialog__cancel {
-  background: var(--office-muted, #27272a);
-  border-color: var(--office-border, #3f3f46);
-  color: var(--office-popover-foreground, #e4e4e7);
+  background: var(--office-chrome-card);
+  border-color: var(--office-border);
+  color: var(--office-foreground);
 }
 .docx-form-field-dialog--dark .docx-form-field-dialog__hint {
-  color: var(--office-muted-foreground, #a1a1aa);
+  color: var(--office-muted-foreground);
 }
 </style>
