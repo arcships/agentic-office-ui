@@ -1,5 +1,5 @@
 <template>
-  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'">
+  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'" app="xlsx">
     <!--
       `xlsx-toolbar--dark` stays as a dark-mode marker: the visual-matrix
       harness and the blackbox suites assert it, while every colour now comes
@@ -35,7 +35,7 @@
             :disabled="controlsDisabled"
             @click="toggleSearch"
           >
-            <HugeIcon :icon="Search01Icon" class="xlsx-toolbar__icon" />
+            <OfficeIcon name="search" class="xlsx-toolbar__icon" />
           </OfficeIconButton>
           <div v-if="searchOpen" class="xlsx-toolbar__search-panel" data-testid="xlsx-search-panel">
             <OfficeFindBar
@@ -115,7 +115,7 @@
             :aria-pressed="isDark ? 'true' : 'false'"
             @click="emit('toggleTheme')"
           >
-            <HugeIcon :icon="isDark ? Sun03Icon : Moon02Icon" class="xlsx-toolbar__icon" />
+            <OfficeIcon :name="isDark ? 'sun' : 'moon'" class="xlsx-toolbar__icon" />
           </OfficeIconButton>
           <OfficeToolbarSeparator class="xlsx-toolbar__separator" />
         </template>
@@ -131,7 +131,7 @@
             :active="actionsOpen || hostActionsOpen"
             @click="toggleActions"
           >
-            <HugeIcon :icon="MoreHorizontalIcon" class="xlsx-toolbar__icon" />
+            <OfficeIcon name="more-horizontal" class="xlsx-toolbar__icon" />
           </OfficeIconButton>
           <!--
             The editor default menu is the upstream two rows (Download/Upload).
@@ -171,8 +171,7 @@
                 :disabled="action.disabled"
                 @click="runAction(action)"
               >
-                <HugeIcon v-if="action.hugeicon" :icon="action.hugeicon" class="xlsx-toolbar__menu-icon" />
-                <OfficeIcon v-else-if="action.icon" :name="action.icon" />
+                <OfficeIcon v-if="action.icon" :name="action.icon" class="xlsx-toolbar__menu-icon" />
                 <span>{{ action.label }}</span>
               </button>
             </div>
@@ -211,22 +210,12 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { formatOfficeMessage } from "@arcships/office-interaction";
 import type { XlsxViewerController } from "@arcships/xlsx-core";
 import {
-  Download01Icon,
-  Moon02Icon,
-  MoreHorizontalIcon,
-  Search01Icon,
-  Sun03Icon,
-  Upload01Icon,
-} from "@hugeicons/core-free-icons";
-import {
-  HugeIcon,
   OfficeFindBar,
   OfficeIcon,
   OfficeIconButton,
   OfficeThemeProvider,
   OfficeToolbar,
   OfficeToolbarSeparator,
-  type HugeIconData,
   type OfficeIconName,
 } from "@arcships/vue-ui";
 import { useXlsxSearch, type XlsxSearchOptions, type XlsxSurfaceSearch } from "../composables/useXlsxSearch";
@@ -446,7 +435,6 @@ interface ToolbarMenuAction {
   testId?: string;
   label?: string;
   icon?: OfficeIconName;
-  hugeicon?: HugeIconData;
   checked?: boolean;
   disabled?: boolean;
   separator?: boolean;
@@ -467,14 +455,14 @@ const menuActions = computed<ToolbarMenuAction[]>(() => {
     actions.push({
       testId: "xlsx-toolbar-download",
       label: m.value.xlsx.toolbar.download,
-      hugeicon: Download01Icon,
+      icon: "download",
       disabled: !controller.canExport,
       run: () => controller.exportXlsx(),
     });
     actions.push({
       testId: "xlsx-toolbar-upload",
       label: m.value.xlsx.toolbar.upload,
-      hugeicon: Upload01Icon,
+      icon: "upload",
       run: () => emit("upload"),
     });
     return actions;

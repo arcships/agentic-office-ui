@@ -12,7 +12,12 @@ import {
   SPREADSHEET_NS,
   type ArchiveEntries
 } from "../images";
-import type { XlsxAutoFilterColumnState } from "../types";
+import type { XlsxAutoFilterColumnState, XlsxCellRange } from "../types";
+import {
+  cellAddressToA1,
+  insertSheetChild,
+  type WorkbookAuthoringAssets,
+} from "./sheet-authoring";
 
 /**
  * Value filters the viewer applied or cleared, keyed by workbook sheet index
@@ -169,4 +174,46 @@ export function applyWorkbookAutoFilterOverrides(
     }
   }
   return changed ? zipSync(archive) : bytes;
+}
+
+/**
+ * Sets or removes the worksheet-level `<autoFilter>` element in the source
+ * archive for a single worksheet.
+ *
+ * Passing `null` removes any existing `<autoFilter>` element. Passing a range
+ * replaces it with `<autoFilter ref="..."/>` placed in OOXML schema order.
+ */
+export function setWorkbookAutoFilter(
+  assets: WorkbookAuthoringAssets,
+  workbookSheetIndex: number,
+  range: XlsxCellRange | null
+): boolean {
+  const sheetPath = assets.sheetPathsByWorkbookSheetIndex[workbookSheetIndex];
+  if (!sheetPath || !assets.archive[sheetPath]) {
+    return false;
+  }
+  const sheetXml = readArchiveText(assets.archive, sheetPath);
+  const sheetDocument = sheetXml ? parseXml(sheetXml) : null;
+  if (!sheetDocument?.documentElement) {
+    return false;
+  }
+
+  for (const existing of getLocalElements(sheetDocument, "autoFilter")) {
+    existing.parentNode?.removeChild(existing);
+  }
+
+  if (range) {
+    const startRow = Math.max(0, Math.min(range.start.row, range.end.row));
+    const startCol = Math.max(0, Math.min(range.start.col, range.end.col));
+    const endRow = Math.max(0, Math.max(range.start.row, range.end.row));
+    const endCol = Math.max(0, Math.max(range.start.col, range.end.col));
+    const startRef = cellAddressToA1({ row: startRow, col: startCol });
+    const endRef = cellAddressToA1({ row: endRow, col: endCol });
+    const autoFilterNode = createSpreadsheetElement(sheetDocument, "autoFilter");
+    autoFilterNode.setAttribute("ref", startRef === endRef ? startRef : `${startRef}:${endRef}`);
+    insertSheetChild(sheetDocument, autoFilterNode);
+  }
+
+  assets.archive[sheetPath] = strToU8(serializeXml(sheetDocument));
+  return true;
 }

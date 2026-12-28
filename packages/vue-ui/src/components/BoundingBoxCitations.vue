@@ -1,16 +1,7 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from "vue"
-import {
-  CancelCircleIcon,
-  HashIcon,
-  InputTextIcon,
-  SecondBracketIcon,
-  SourceCodeSquareIcon,
-  TextCheckIcon,
-  Undo02Icon,
-} from "@hugeicons/core-free-icons"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import OfficeButton from "./ui/OfficeButton.vue"
 import OfficeInput from "./ui/OfficeInput.vue"
 import { useOfficeUiMessages } from "../i18n"
@@ -195,12 +186,12 @@ function revertField(field: BoundingBoxReviewField) {
   updateExpected(field, field.expected)
 }
 
-function fieldIcon(type: BoundingBoxReviewFieldSchema["type"]) {
-  if (type === "number" || type === "integer") return HashIcon
-  if (type === "boolean") return TextCheckIcon
-  if (type === "array") return SecondBracketIcon
-  if (type === "object") return SourceCodeSquareIcon
-  return InputTextIcon
+function fieldIcon(type: BoundingBoxReviewFieldSchema["type"]): string {
+  if (type === "number" || type === "integer") return "hash"
+  if (type === "boolean") return "spell-check"
+  if (type === "array") return "braces"
+  if (type === "object") return "square-code"
+  return "text-cursor-input"
 }
 
 function focusField(field: BoundingBoxReviewField, select = false) {
@@ -312,7 +303,7 @@ const jsonValue = computed(() => {
             data-slot="bounding-box-tab-form"
             @click="activeTab = 'form'"
           >
-            <HugeIcon :icon="TextCheckIcon" class="review-tab__icon" />
+            <OfficeIcon name="spell-check" class="review-tab__icon" />
             {{ m.vueUi.boundingBox.formTab }}
           </button>
           <button
@@ -323,7 +314,7 @@ const jsonValue = computed(() => {
             data-slot="bounding-box-tab-json"
             @click="activeTab = 'json'"
           >
-            <HugeIcon :icon="SourceCodeSquareIcon" class="review-tab__icon" />
+            <OfficeIcon name="square-code" class="review-tab__icon" />
             {{ m.vueUi.boundingBox.jsonTab }}
           </button>
         </div>
@@ -377,7 +368,7 @@ const jsonValue = computed(() => {
                   data-slot="bounding-box-revert"
                   @click.stop="revertField(field)"
                 >
-                  <HugeIcon :icon="Undo02Icon" class="review-card__action-icon" />
+                  <OfficeIcon name="undo-2" class="review-card__action-icon" />
                 </OfficeButton>
                 <OfficeButton
                   v-if="props.showExpected && !props.readOnly"
@@ -388,10 +379,10 @@ const jsonValue = computed(() => {
                   data-slot="bounding-box-set-null"
                   @click.stop="setNull(field)"
                 >
-                  <HugeIcon :icon="CancelCircleIcon" class="review-card__action-icon" />
+                  <OfficeIcon name="circle-x" class="review-card__action-icon" />
                 </OfficeButton>
                 <div class="review-card__type">
-                  <HugeIcon :icon="fieldIcon(field.schema.type)" class="review-card__type-icon" />
+                  <OfficeIcon :name="fieldIcon(field.schema.type)" class="review-card__type-icon" />
                   {{ field.schema.type }}
                 </div>
               </div>
@@ -514,9 +505,9 @@ const jsonValue = computed(() => {
   width: 100%;
   min-height: 560px;
   overflow: hidden;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
+  background: var(--office-canvas);
 }
 .review-page__frame--loading {
   background: var(--office-muted);
@@ -554,19 +545,22 @@ const jsonValue = computed(() => {
   min-height: 560px;
   flex: 0 0 42%;
   max-width: 60%;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
 }
 .bounding-box-citations--panel .review-panel {
   width: 100%;
 }
 .review-panel__toolbar {
   display: flex;
-  min-height: 48px;
+  min-height: 46px;
   align-items: center;
   justify-content: space-between;
   gap: var(--office-ui-space-3);
-  border-bottom: var(--office-border-width) solid var(--office-border);
+  border-bottom: var(--office-hairline) solid var(--office-chrome-rule);
+  background: var(--office-chrome-bg);
   padding-inline: var(--office-ui-space-3);
 }
 .review-tabs {
@@ -579,7 +573,7 @@ const jsonValue = computed(() => {
   justify-content: center;
   column-gap: 2px;
   border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
+  background: var(--office-field-bg);
   padding: 2px;
   color: color-mix(in oklab, var(--office-muted-foreground) 72%, transparent);
   font-size: var(--office-text-xs);
@@ -615,15 +609,13 @@ const jsonValue = computed(() => {
   color: var(--office-muted-foreground);
 }
 .review-tab.is-active {
-  background: var(--office-background);
-  color: var(--office-foreground);
-  box-shadow:
-    0 1px 3px 0 color-mix(in oklab, black 5%, transparent),
-    0 1px 2px -1px color-mix(in oklab, black 5%, transparent);
+  background: var(--office-chrome-card);
+  color: var(--office-app-accent);
+  box-shadow: var(--office-shadow-card);
 }
 .review-tab:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--office-ring);
+  box-shadow: var(--office-ui-ring-shadow);
 }
 .review-tab__icon {
   width: 16px;

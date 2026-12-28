@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue"
-import { ChevronRightIcon } from "@hugeicons/core-free-icons"
 import {
   SCHEMA_BUILDER_ARRAY_ITEM_TYPES,
   SCHEMA_BUILDER_FIELD_TYPES,
 } from "../schema-builder"
 import { useOfficeUiMessages } from "../i18n"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import OfficePopover from "./ui/OfficePopover.vue"
 import SchemaBuilderTypeBadge from "./SchemaBuilderTypeBadge.vue"
 import type {
@@ -153,8 +152,8 @@ function selectItemType(type: SchemaBuilderArrayItemType): void {
         </button>
         <button type="button" class="sb-type-menu__item" @click="selectType('array')">
           <SchemaBuilderTypeBadge type="array" :label="copy.types.array" />
-          <HugeIcon
-            :icon="ChevronRightIcon"
+          <OfficeIcon
+            name="chevron-right"
             :size="14"
             class="sb-type-menu__chevron"
             aria-hidden="true"

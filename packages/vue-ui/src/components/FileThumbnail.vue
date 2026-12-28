@@ -7,17 +7,8 @@ import {
   ref,
   useSlots,
   watch,
-  type Component,
 } from "vue"
-import {
-  File,
-  FileArchive,
-  FileAudio,
-  FileImage,
-  FileSpreadsheet,
-  FileText,
-  FileVideo,
-} from "@lucide/vue"
+import OfficeIcon from "./OfficeIcon.vue"
 import type { FileThumbnailProps } from "../types"
 import { useOfficeUiMessages } from "../i18n"
 
@@ -102,46 +93,46 @@ const extension = computed(() => {
   return parts.length > 1 ? parts[parts.length - 1]!.toLowerCase() : ""
 })
 
-const typeGlyph = computed<Component>(() => {
+const typeGlyph = computed<string>(() => {
   const type = props.file.type.toLowerCase()
-  if (type.startsWith("image/")) return FileImage
-  if (type === "application/pdf") return FileText
+  if (type.startsWith("image/")) return "file-image"
+  if (type === "application/pdf") return "file-text"
   if (type.includes("sheet") || type.includes("excel") || type.includes("csv")) {
-    return FileSpreadsheet
+    return "file-spreadsheet"
   }
-  if (type.includes("word") || type.includes("document")) return FileText
-  if (type.startsWith("video/")) return FileVideo
-  if (type.startsWith("audio/")) return FileAudio
+  if (type.includes("word") || type.includes("document")) return "file-text"
+  if (type.startsWith("video/")) return "file-video"
+  if (type.startsWith("audio/")) return "file-audio"
   if (type.includes("zip") || type.includes("rar") || type.includes("archive")) {
-    return FileArchive
+    return "file-archive"
   }
 
-  const byExtension: Record<string, Component> = {
-    pdf: FileText,
-    doc: FileText,
-    docx: FileText,
-    txt: FileText,
-    rtf: FileText,
-    xls: FileSpreadsheet,
-    xlsx: FileSpreadsheet,
-    csv: FileSpreadsheet,
-    png: FileImage,
-    jpg: FileImage,
-    jpeg: FileImage,
-    gif: FileImage,
-    webp: FileImage,
-    svg: FileImage,
-    zip: FileArchive,
-    rar: FileArchive,
-    "7z": FileArchive,
-    mp4: FileVideo,
-    mov: FileVideo,
-    webm: FileVideo,
-    mp3: FileAudio,
-    wav: FileAudio,
-    m4a: FileAudio,
+  const byExtension: Record<string, string> = {
+    pdf: "file-text",
+    doc: "file-text",
+    docx: "file-text",
+    txt: "file-text",
+    rtf: "file-text",
+    xls: "file-spreadsheet",
+    xlsx: "file-spreadsheet",
+    csv: "file-spreadsheet",
+    png: "file-image",
+    jpg: "file-image",
+    jpeg: "file-image",
+    gif: "file-image",
+    webp: "file-image",
+    svg: "file-image",
+    zip: "file-archive",
+    rar: "file-archive",
+    "7z": "file-archive",
+    mp4: "file-video",
+    mov: "file-video",
+    webm: "file-video",
+    mp3: "file-audio",
+    wav: "file-audio",
+    m4a: "file-audio",
   }
-  return byExtension[extension.value] ?? File
+  return byExtension[extension.value] ?? "file"
 })
 
 const imageAlt = computed(() => props.alt ?? props.file.name)
@@ -263,9 +254,9 @@ onBeforeUnmount(cancelReveal)
         data-slot="file-thumbnail-fallback"
         aria-hidden="true"
       >
-        <component
-          :is="typeGlyph"
+        <OfficeIcon
           v-if="props.showTypeGlyph"
+          :name="typeGlyph"
           class="file-thumbnail__glyph"
           :size="24"
         />
@@ -286,10 +277,11 @@ onBeforeUnmount(cancelReveal)
   box-sizing: border-box;
   width: 3rem;
   overflow: hidden;
-  border: 1px solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-background);
+  background: var(--office-panel-surface);
   color: var(--office-foreground);
+  box-shadow: var(--office-shadow-card);
 }
 .file-thumbnail,
 .file-thumbnail * {
@@ -377,7 +369,7 @@ onBeforeUnmount(cancelReveal)
 .file-thumbnail__meta {
   min-width: 0;
   padding: var(--office-ui-space-2);
-  border-top: 1px solid var(--office-border);
+  border-top: var(--office-hairline) solid var(--office-border);
 }
 .file-thumbnail__name,
 .file-thumbnail__type {

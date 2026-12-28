@@ -31,7 +31,7 @@
             aria-hidden="true"
             @click.stop="activateToggle(entry)"
           >
-            {{ entry.expanded ? "▾" : "▸" }}
+            <OfficeIcon :name="entry.expanded ? 'chevron-down' : 'chevron-right'" :size="12" />
           </span>
           <span v-else class="pdf-outline__chevron pdf-outline__chevron--leaf" aria-hidden="true" />
           <span class="pdf-outline__label">{{ entry.item.title || labelForEntry(entry) }}</span>
@@ -43,6 +43,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue"
+import { OfficeIcon } from "@arcships/vue-ui"
 import type { PdfOutlineItem } from "../pdf/pdf-outline"
 
 interface OutlineEntry {
@@ -264,12 +265,13 @@ function handleItemKey(event: KeyboardEvent, entry: OutlineEntry): boolean {
   min-width: 0;
   flex-direction: column;
   gap: 4px;
+  padding: 6px;
 }
 .pdf-outline__title {
   margin: 0;
   padding: 4px 8px;
-  color: var(--pdf-muted, #6b7280);
-  font-size: 11px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-micro);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -278,7 +280,7 @@ function handleItemKey(event: KeyboardEvent, entry: OutlineEntry): boolean {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -286,32 +288,48 @@ function handleItemKey(event: KeyboardEvent, entry: OutlineEntry): boolean {
 .pdf-outline__item {
   display: flex;
   min-width: 0;
-  align-items: baseline;
+  align-items: center;
   gap: 4px;
-  border-radius: 4px;
-  color: var(--pdf-fg, #111827);
+  border: var(--office-hairline) solid transparent;
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   cursor: pointer;
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-sm);
   padding-bottom: 4px;
   padding-right: 8px;
   padding-top: 4px;
   user-select: none;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    color var(--office-transition-fast);
 }
-.pdf-outline__item:hover { background: rgb(37 99 235 / 0.08); }
+.pdf-outline__item:hover {
+  background: var(--office-chrome-card-hover);
+}
 .pdf-outline__item--active {
-  background: rgb(37 99 235 / 0.14);
-  color: var(--pdf-link, #1d4ed8);
+  border-color: var(--office-app-accent-ring);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
   font-weight: 600;
 }
-.pdf-outline__item:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
-.pdf-outline__chevron {
-  flex: 0 0 12px;
-  width: 12px;
-  color: var(--pdf-muted, #6b7280);
-  text-align: center;
+.pdf-outline__item:focus-visible {
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
-.pdf-outline__chevron--leaf { visibility: hidden; }
+.pdf-outline__chevron {
+  display: inline-flex;
+  flex: 0 0 14px;
+  align-items: center;
+  justify-content: center;
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--office-muted-foreground);
+}
+.pdf-outline__chevron--leaf {
+  visibility: hidden;
+}
 .pdf-outline__label {
   min-width: 0;
   overflow: hidden;

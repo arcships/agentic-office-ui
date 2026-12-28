@@ -142,8 +142,8 @@ function removeEntry(entryName: string) {
   text-align: left;
 }
 .xlsx-names__select span {
-  color: #71717a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
+  color: var(--office-muted-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-2xs);
 }
 </style>

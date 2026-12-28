@@ -97,6 +97,7 @@ import { createSheetVisibilityDomain } from "./sheet-visibility";
 import { createStructureDomain } from "./structure";
 import { createPrintDomain } from "./print";
 import { createAuthoringDomain } from "./authoring";
+import { createDataOpsDomain } from "./data-ops";
 import { createClipboardDomain } from "./clipboard";
 import { createAutoFilterDomain } from "./auto-filter";
 import {
@@ -1612,6 +1613,11 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
   const sheetVisibilityDomain = createSheetVisibilityDomain(ctx);
   const structureDomain = createStructureDomain(ctx);
   const authoringDomain = createAuthoringDomain(ctx);
+  const dataOpsDomain = createDataOpsDomain(ctx, {
+    authoringDomain,
+    autoFilterDomain,
+    sortTable: historyDomain.sortTable,
+  });
 
   // Replace placeholder with actual implementation from chart domain
   _setChartSeriesFormula = chartImageDomain.setChartSeriesFormula;
@@ -2039,6 +2045,9 @@ export function useXlsxViewerController(options: UseXlsxViewerControllerOptions)
     applyAutoFilterValues: autoFilterDomain.applyAutoFilterValues,
     clearAutoFilter: autoFilterDomain.clearAutoFilter,
     sortAutoFilter: autoFilterDomain.sortAutoFilter,
+    sortActiveColumn: dataOpsDomain.sortActiveColumn,
+    toggleSelectionAutoFilter: dataOpsDomain.toggleSelectionAutoFilter,
+    createPivotSummarySheet: dataOpsDomain.createPivotSummarySheet,
     get tabs() { return tabs.value; },
     get tables() { return historyDomain.tables.value; },
     get definedNames() {

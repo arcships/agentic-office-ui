@@ -1,6 +1,6 @@
 {
   "name": "@arcships/vue-ui",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "license": "Apache-2.0",
   "description": "Vue 3 UI primitives for Office object outlines, region selection, uploads, and document workflows",
   "keywords": [
@@ -67,9 +67,8 @@
     "vue-tsc": "^3.3.6"
   },
   "dependencies": {
-    "@arcships/office-interaction": "^0.10.0",
-    "@hugeicons/core-free-icons": "4.4.0",
-    "@lucide/vue": "^1.76.0",
+    "@arcships/office-interaction": "^0.11.0",
+    "kubai-icons-vue": "0.35.2",
     "papaparse": "5.5.3",
     "reka-ui": "^2.11",
     "signature_pad": "^5.1.3"

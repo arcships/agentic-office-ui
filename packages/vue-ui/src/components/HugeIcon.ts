@@ -7,7 +7,11 @@
  */
 import { defineComponent, h, type PropType, type VNode } from "vue"
 
-/** Shape of the icon data exported by `@hugeicons/core-free-icons`. */
+/**
+ * @deprecated Migrate to `<OfficeIcon name="..." />` backed by `kubai-icons-vue`.
+ * Kept as a zero-dependency SVG tuple renderer for backward compatibility.
+ * Shape of the icon data exported by `@hugeicons/core-free-icons`.
+ */
 export type HugeIconData = ReadonlyArray<
   readonly [string, Readonly<Record<string, string | number>>]
 >
@@ -34,6 +38,9 @@ function normalizeAttributes(
 }
 
 /**
+ * @deprecated Migrate to `<OfficeIcon name="..." />` backed by `kubai-icons-vue`.
+ * Kept as a zero-dependency SVG tuple renderer for backward compatibility.
+ *
  * Render Hugeicons icon data as an accessible inline SVG.
  *
  * The SVG keeps the upstream 24x24 viewBox; callers size it with CSS, exactly

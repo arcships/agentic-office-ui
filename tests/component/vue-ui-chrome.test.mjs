@@ -43,9 +43,13 @@ const {
   OfficeEmptyState,
   OfficeErrorState,
   OfficeIconButton,
+  OfficeInspectorPane,
   OfficeLoadingState,
+  OfficeNavPane,
   OfficePageControl,
+  OfficeRibbon,
   OfficeSearchPopover,
+  OfficeSelectionOverlay,
   OfficeStatusBar,
   OfficeToolbar,
   OfficeToolbarGroup,
@@ -1062,4 +1066,250 @@ test("DocumentViewerSidebar mode prop overrides auto and the skeleton is standal
     byTestId("document-viewer-sidebar-skeleton").querySelectorAll('[data-slot="sidebar-skeleton-item"]').length,
     2,
   )
+})
+
+// ── Design System v2 chrome primitives ────────────────────────────────────
+
+test("OfficeRibbon supports ribbon mode with named group slots, fieldset readOnly, subbar and item metadata", async (t) => {
+  const commands = []
+  const { cleanup } = mount(OfficeRibbon, {
+    props: {
+      tabs: [
+        {
+          id: "home",
+          label: "Home",
+          groups: [
+            {
+              id: "font",
+              label: "Font",
+              items: [
+                {
+                  id: "bold",
+                  label: "Bold",
+                  icon: "bold",
+                  testId: "ribbon-bold",
+                  pressed: true,
+                  ariaLabel: "Toggle bold",
+                  badge: 2,
+                  variant: "accent",
+                },
+              ],
+            },
+            {
+              id: "custom",
+              label: "Custom",
+              slotName: "custom-picker",
+              items: [],
+            },
+          ],
+        },
+      ],
+      activeTab: "home",
+      canUndo: false,
+      canRedo: true,
+      canSave: false,
+      readOnly: true,
+      saveTestId: "qa-save",
+      undoTestId: "qa-undo",
+      redoTestId: "qa-redo",
+      navTestId: "custom-nav",
+      inspectorTestId: "custom-inspector",
+      onCommand: (id) => commands.push(id),
+    },
+    slots: {
+      "group-font": () => h("div", { "data-testid": "font-slot" }, "Font picker"),
+      "custom-picker": () => h("div", { "data-testid": "custom-slot" }, "Custom picker"),
+      subbar: () => h("div", { "data-testid": "ribbon-subbar-content" }, "Formula bar"),
+    },
+  })
+  t.after(cleanup)
+  await flush(0)
+
+  const ribbon = byTestId("office-ribbon")
+  assert.equal(ribbon.dataset.variant, "ribbon")
+  assert.ok(byTestId("custom-nav"))
+  assert.ok(byTestId("custom-inspector"))
+  assert.equal(byTestId("qa-save").disabled, true)
+  assert.equal(byTestId("qa-undo").disabled, true)
+  assert.equal(byTestId("qa-redo").disabled, true, "readOnly disables quick access redo")
+  const fieldset = bySlot("ribbon-fieldset")
+  assert.equal(fieldset.tagName, "FIELDSET")
+  assert.equal(fieldset.disabled, true)
+  assert.equal(byTestId("font-slot").textContent, "Font picker")
+  assert.equal(byTestId("custom-slot").textContent, "Custom picker")
+  assert.equal(byTestId("ribbon-subbar-content").textContent, "Formula bar")
+  assert.equal(commands.length, 0)
+})
+
+test("OfficeRibbon renders declarative item testId, pressed, ariaLabel, badge and variant", async (t) => {
+  const { cleanup } = mount(OfficeRibbon, {
+    props: {
+      tabs: [
+        {
+          id: "home",
+          label: "Home",
+          groups: [
+            {
+              id: "actions",
+              label: "Actions",
+              items: [
+                {
+                  id: "flag",
+                  label: "Flag",
+                  icon: "bookmark",
+                  testId: "btn-flag",
+                  pressed: true,
+                  ariaLabel: "Flag document",
+                  badge: 3,
+                  variant: "danger",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+      activeTab: "home",
+    },
+  })
+  t.after(cleanup)
+  await flush(0)
+
+  const btn = byTestId("btn-flag")
+  assert.equal(btn.getAttribute("aria-pressed"), "true")
+  assert.equal(btn.getAttribute("aria-label"), "Flag document")
+  assert.match(btn.className, /office-ribbon__btn--danger/)
+  assert.match(btn.textContent, /3/)
+})
+
+test("OfficeRibbon viewer variant renders single-row reading header with viewer-center slot", async (t) => {
+  const toggled = []
+  const { cleanup } = mount(OfficeRibbon, {
+    props: {
+      variant: "viewer",
+      fileName: "Quarterly.pdf",
+      appBadge: "PDF",
+      navOpen: true,
+      inspectorOpen: false,
+      onToggleNav: () => toggled.push("nav"),
+      onToggleInspector: () => toggled.push("inspector"),
+    },
+    slots: {
+      "viewer-center": () => h("span", { "data-testid": "viewer-center-slot" }, "Page 1 / 12"),
+      subbar: () => h("div", { "data-testid": "viewer-find-bar" }, "Find bar"),
+    },
+  })
+  t.after(cleanup)
+  await flush(0)
+
+  const ribbon = byTestId("office-ribbon")
+  assert.equal(ribbon.dataset.variant, "viewer")
+  assert.match(ribbon.className, /office-ribbon--viewer/)
+  assert.equal(bySlot("ribbon-tabs"), null)
+  assert.equal(byTestId("viewer-center-slot").textContent, "Page 1 / 12")
+  assert.equal(byTestId("viewer-find-bar").textContent, "Find bar")
+  click(byTestId("office-ribbon-nav-toggle"))
+  click(byTestId("office-ribbon-inspector-toggle"))
+  assert.deepEqual(toggled, ["nav", "inspector"])
+})
+
+test("OfficeNavPane supports docked/overlay presentations, tabs and close events", async (t) => {
+  const events = []
+  const { cleanup } = mount(OfficeNavPane, {
+    props: {
+      open: true,
+      presentation: "overlay",
+      width: 240,
+      tabs: [
+        { id: "pages", label: "Pages", icon: "file-text", badge: 4 },
+        { id: "outline", label: "Outline", icon: "list" },
+        { id: "search", label: "Search", icon: "search" },
+      ],
+      activeTab: "pages",
+      "onUpdate:activeTab": (id) => events.push(["tab", id]),
+      onClose: () => events.push(["close"]),
+    },
+    slots: {
+      header: () => h("div", { "data-testid": "nav-header-slot" }, "Filter"),
+      default: () => h("div", { "data-testid": "nav-body-slot" }, "Item 1"),
+    },
+  })
+  t.after(cleanup)
+  await flush(0)
+
+  const pane = byTestId("office-nav-pane")
+  assert.equal(pane.dataset.presentation, "overlay")
+  assert.equal(pane.getAttribute("role"), "navigation")
+  assert.match(pane.getAttribute("style"), /--office-nav-pane-width: 240px/)
+  assert.ok(bySlot("nav-scrim"))
+  assert.equal(byTestId("nav-header-slot").textContent, "Filter")
+  assert.equal(byTestId("nav-body-slot").textContent, "Item 1")
+
+  const outlineTab = document.querySelector('[data-nav-tab="outline"]')
+  click(outlineTab)
+  click(byTestId("office-nav-close"))
+  click(bySlot("nav-scrim"))
+  assert.deepEqual(events, [["tab", "outline"], ["close"], ["close"]])
+
+  const tabsList = pane.querySelector('[role="tablist"]')
+  assert.doesNotMatch(tabsList.className, /office-nav-pane__tabs--grid/)
+})
+
+test("OfficeInspectorPane switches to 2-column grid for 3 or more tabs", async (t) => {
+  const { cleanup } = mount(OfficeInspectorPane, {
+    props: {
+      tabs: [
+        { id: "props", label: "Properties", icon: "info" },
+        { id: "review", label: "Review", icon: "message-square" },
+        { id: "format", label: "Format", icon: "paintbrush" },
+        { id: "objects", label: "Objects", icon: "layers" },
+      ],
+      activeTab: "props",
+    },
+  })
+  t.after(cleanup)
+  await flush(0)
+
+  const tablist = byTestId("office-inspector-pane").querySelector('[role="tablist"]')
+  assert.match(tablist.className, /office-inspector-pane__tabs--grid/)
+  assert.equal(tablist.dataset.tabCount, "4")
+})
+
+test("OfficeSelectionOverlay supports controlled activeIds and disabled state", async (t) => {
+  const actions = []
+  const { cleanup } = mount(OfficeSelectionOverlay, {
+    props: {
+      kind: "text",
+      activeIds: ["bold", "hl"],
+      onAction: (id) => actions.push(id),
+    },
+  })
+  await flush(0)
+
+  const bold = document.querySelector('[aria-label="Bold"]')
+  const italic = document.querySelector('[aria-label="Italic"]')
+  assert.match(bold.className, /office-sel__btn--active/)
+  assert.equal(bold.getAttribute("aria-pressed"), "true")
+  assert.doesNotMatch(italic.className, /office-sel__btn--active/)
+  assert.equal(italic.getAttribute("aria-pressed"), "false")
+  click(italic)
+  await flush(0)
+  assert.deepEqual(actions, ["italic"])
+  assert.doesNotMatch(italic.className, /office-sel__btn--active/, "controlled activeIds governs active state")
+  cleanup()
+
+  const disabledActions = []
+  const { cleanup: cleanup2 } = mount(OfficeSelectionOverlay, {
+    props: {
+      kind: "object",
+      disabled: true,
+      onAction: (id) => disabledActions.push(id),
+    },
+  })
+  t.after(cleanup2)
+  await flush(0)
+
+  const del = document.querySelector('[aria-label="Delete"]')
+  assert.equal(del.disabled, true)
+  click(del)
+  assert.deepEqual(disabledActions, [])
 })

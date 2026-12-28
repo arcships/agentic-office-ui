@@ -1,8 +1,7 @@
 <!-- Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn. -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
-import { CheckmarkCircle02Icon, Delete02Icon, Pen01Icon } from "@hugeicons/core-free-icons"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import OfficeButton from "./ui/OfficeButton.vue"
 import { useOfficeUiMessages } from "../i18n"
 import type { SignaturePadProps } from "../types"
@@ -294,7 +293,7 @@ onBeforeUnmount(() => {
           data-slot="signature-clear"
           @click="clearPad"
         >
-          <HugeIcon :icon="Delete02Icon" class="signature-pad__control-icon" />
+          <OfficeIcon name="trash" class="signature-pad__control-icon" />
           {{ m.vueUi.signaturePad.clear }}
         </OfficeButton>
         <div class="signature-pad__controls-end">
@@ -315,7 +314,7 @@ onBeforeUnmount(() => {
             data-slot="signature-confirm"
             @click="confirm"
           >
-            <HugeIcon :icon="hasValue ? CheckmarkCircle02Icon : Pen01Icon" class="signature-pad__control-icon" />
+            <OfficeIcon :name="hasValue ? 'circle-check' : 'pen'" class="signature-pad__control-icon" />
             {{ m.vueUi.signaturePad.confirm }}
           </OfficeButton>
         </div>
@@ -334,9 +333,9 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
 }
 .signature-pad__state {
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: color-mix(in oklab, var(--office-muted) 30%, transparent);
+  background: var(--office-field-bg);
   padding: var(--office-ui-space-3);
   color: var(--office-muted-foreground);
   font-size: var(--office-text-sm);
@@ -348,12 +347,12 @@ onBeforeUnmount(() => {
   color: var(--office-destructive);
 }
 .signature-pad__frame {
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-xl);
-  background: #fff;
+  background: var(--office-paper);
   padding: var(--office-ui-space-3);
   color: #020617;
-  box-shadow: var(--office-shadow-xs);
+  box-shadow: var(--office-shadow-card);
 }
 .signature-pad__stage {
   display: flex;
@@ -398,9 +397,9 @@ onBeforeUnmount(() => {
 .signature-pad__typed-input {
   width: 100%;
   height: 34px;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-popover);
+  background: var(--office-field-bg);
   padding-inline: calc(var(--office-ui-space-3) - 1px);
   color: var(--office-foreground);
   font: inherit;
@@ -413,8 +412,8 @@ onBeforeUnmount(() => {
   }
 }
 .signature-pad__typed-input:focus-visible {
-  border-color: var(--office-ring);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--office-ring) 24%, transparent);
+  border-color: var(--office-app-accent);
+  box-shadow: var(--office-ui-ring-shadow);
 }
 .signature-pad__typed-input:disabled {
   opacity: 0.64;

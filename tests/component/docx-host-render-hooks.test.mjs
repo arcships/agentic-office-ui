@@ -845,7 +845,7 @@ test("a read-only editor still opens a Copy-only context menu", async (t) => {
     walk(menu)
       .filter((node) => node.props?.role === "menuitem")
       .map((node) => textContent(node).trim()),
-    ["📋Copy⌘C"],
+    ["CopyCtrl+C"],
     "read-only documents only offer Copy",
   );
 

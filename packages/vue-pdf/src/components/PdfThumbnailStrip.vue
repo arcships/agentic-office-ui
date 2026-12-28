@@ -260,7 +260,7 @@ onMounted(() => {
   justify-content: space-between;
   flex-direction: column;
   overflow: hidden;
-  border: 0;
+  border: var(--office-hairline) solid transparent;
   border-radius: var(--office-radius-md);
   background: transparent;
   color: var(--office-muted-foreground);
@@ -268,22 +268,29 @@ onMounted(() => {
   font-size: var(--office-text-xs);
   line-height: var(--office-leading-xs);
   text-align: center;
-  cursor: default;
+  cursor: pointer;
   user-select: none;
-  transition: box-shadow var(--office-ui-duration-fast) ease;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
   box-sizing: border-box;
 }
 .thumbnail:hover {
-  background: var(--office-sidebar-accent);
-}
-.thumbnail.active {
-  background: var(--office-sidebar-accent);
+  background: var(--office-chrome-card-hover);
   color: var(--office-foreground);
 }
+.thumbnail.active {
+  border-color: var(--office-app-accent-ring);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  font-weight: 600;
+}
 .pdf-thumbnails__viewport:focus-visible .thumbnail.active {
-  box-shadow:
-    0 0 0 2px var(--office-ring),
-    0 0 0 3px var(--office-background);
+  box-shadow: var(--office-shadow-card);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .thumbnail__image {
   display: flex;
@@ -298,14 +305,18 @@ onMounted(() => {
 .thumbnail__img {
   display: block;
   max-width: none;
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-sm);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-card);
   object-fit: contain;
 }
 .thumbnail__placeholder {
   display: grid;
   place-items: center;
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-sm);
-  background: var(--office-background);
+  background: var(--office-panel-surface);
   color: var(--office-muted-foreground);
 }
 .thumbnail__label {

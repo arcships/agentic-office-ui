@@ -229,8 +229,8 @@ defineExpose({ startEdit, save, cancel, editing })
   min-inline-size: 0;
 }
 .docx-link-card__url {
-  color: var(--office-info-foreground, #1d4ed8);
-  font-size: 12px;
+  color: var(--office-app-accent);
+  font-size: var(--office-text-xs);
   max-width: 20rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -241,15 +241,15 @@ defineExpose({ startEdit, save, cancel, editing })
   gap: 6px;
 }
 .docx-link-card__action {
-  min-block-size: var(--office-ui-height-xs, 28px);
+  min-block-size: var(--office-ui-height-xs);
 }
 .docx-link-card__action--primary {
-  background: var(--office-primary, #2563eb);
-  border-color: var(--office-primary, #2563eb);
-  color: var(--office-primary-foreground, #ffffff);
+  background: var(--office-app-accent);
+  border-color: var(--office-app-accent);
+  color: var(--office-primary-foreground);
 }
 .docx-link-card__action--danger {
-  color: var(--office-destructive-foreground, #b91c1c);
+  color: var(--office-destructive-foreground);
 }
 .docx-link-card__field {
   display: flex;
@@ -257,31 +257,38 @@ defineExpose({ startEdit, save, cancel, editing })
   gap: 4px;
 }
 .docx-link-card__label {
-  color: var(--office-muted-foreground, #6b7280);
-  font-size: 11px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
 }
 .docx-link-card__input {
-  border: 1px solid var(--office-border, #d1d5db);
-  border-radius: 4px;
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   font: inherit;
-  font-size: 12px;
-  padding: 3px 6px;
+  font-size: var(--office-text-xs);
+  padding: 4px 8px;
   width: 100%;
 }
+.docx-link-card__input:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
+}
 .docx-link-card--dark .docx-link-card__url {
-  color: var(--office-info-foreground, #93c5fd);
+  color: var(--office-app-accent);
 }
 .docx-link-card--dark .docx-link-card__action {
-  background: var(--office-muted, #27272a);
-  border-color: var(--office-border, #3f3f46);
-  color: var(--office-popover-foreground, #e4e4e7);
+  background: var(--office-chrome-card);
+  border-color: var(--office-border);
+  color: var(--office-foreground);
 }
 .docx-link-card--dark .docx-link-card__label {
-  color: var(--office-muted-foreground, #a1a1aa);
+  color: var(--office-muted-foreground);
 }
 .docx-link-card--dark .docx-link-card__input {
-  background: var(--office-background, #09090b);
-  border-color: var(--office-border, #3f3f46);
-  color: var(--office-popover-foreground, #f4f4f5);
+  background: var(--office-field-bg);
+  border-color: var(--office-border);
+  color: var(--office-foreground);
 }
 </style>

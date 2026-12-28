@@ -1,29 +1,17 @@
 <script setup lang="ts">
 /**
- * PDF toolbar (issue #162).
+ * PDF viewer reading header (Design System v2).
  *
- * Layout source: `tools/extend-reference/src/vendor/extend/pdf-toolbar.tsx`
- * (Extend UI `PDFViewerToolbar`, pinned 70fe70c6). The default row is the
- * upstream row: sidebar toggle, Page + page button + of N on the left; rotate,
- * zoom, search and the actions trigger on the right. Everything the upstream
- * toolbar does not show (file name, first/last page, layout, download, print)
- * lives in the `...` actions menu; the commands and test ids are unchanged.
+ * Built on `OfficeRibbon variant="viewer"` while preserving the public
+ * `.pdf-toolbar` hooks, all 26 `data-testid`s, all 14 emits, and keyboard
+ * escape/search/menu contracts shared by `PdfViewer` and `PdfSurface`.
  */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import {
-  ChevronDownIcon,
-  CircleMinusIcon,
-  CirclePlusIcon,
-  MoreHorizontalIcon,
-  RotateClockwiseIcon,
-  Search01Icon,
-  SidebarLeftIcon,
-} from "@hugeicons/core-free-icons"
-import {
-  HugeIcon,
   OfficeButton,
   OfficeIcon,
   OfficeIconButton,
+  OfficeRibbon,
 } from "@arcships/vue-ui"
 import { usePdfMessages } from "../i18n"
 import type { PdfPageLayout } from "../pdf/pdf-page-layout"
@@ -111,17 +99,12 @@ const displayPage = computed(() => {
 const displayTotal = computed(() =>
   props.totalPages > 0 ? String(props.totalPages) : "–",
 )
-/** Upstream's page button width is the text width plus 18px padding and 2px border. */
 const zoomPercent = computed(() => Math.round(props.zoom * 100))
 const canZoomOut = computed(
   () => !props.disabled && props.zoom > zoomOptions[0],
 )
 const canZoomIn = computed(
   () => !props.disabled && props.zoom < zoomOptions[zoomOptions.length - 1],
-)
-const canGoPrevious = computed(() => !props.disabled && displayPage.value > 1)
-const canGoNext = computed(
-  () => !props.disabled && displayPage.value < (props.totalPages || 0),
 )
 
 const pageInput = ref(String(displayPage.value))
@@ -181,11 +164,13 @@ function onPageKeydown(event: KeyboardEvent): void {
       break
     case "ArrowUp":
       event.preventDefault()
-      if (canGoNext.value) emit("selectPage", displayPage.value + 1)
+      if (displayPage.value < (props.totalPages || 0)) {
+        emit("selectPage", displayPage.value + 1)
+      }
       break
     case "ArrowDown":
       event.preventDefault()
-      if (canGoPrevious.value) emit("selectPage", displayPage.value - 1)
+      if (displayPage.value > 1) emit("selectPage", displayPage.value - 1)
       break
     case "Home":
       event.preventDefault()
@@ -322,344 +307,357 @@ defineExpose({
     data-testid="pdf-toolbar"
     @keydown.esc.stop.prevent="onToolbarEscape"
   >
-    <div class="pdf-toolbar__leading">
-      <span class="pdf-toolbar__tooltip-trigger">
-        <OfficeIconButton
-          variant="ghost"
-          size="icon-sm"
-          data-testid="pdf-sidebar-toggle"
-          :label="m.pdf.viewer.toggleThumbnails"
-          :active="sidebarOpen"
-          :disabled="disabled || sidebarDisabled"
-          @click="emit('toggleSidebar')"
-        >
-          <HugeIcon :icon="SidebarLeftIcon" class="pdf-toolbar__icon" />
-        </OfficeIconButton>
-      </span>
-      <div class="pdf-toolbar__page">
-        <span>{{ m.common.page.label }}</span>
-        <span
-          class="pdf-toolbar__page-control"
-          :data-disabled="disabled ? 'true' : undefined"
-        >
-          <span class="pdf-toolbar__page-display" aria-hidden="true">{{ displayPage }}</span>
-          <input
-            v-model="pageInput"
-            class="office-ui pdf-toolbar__page-input"
-            type="number"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            min="1"
-            :max="totalPages || 1"
-            :disabled="disabled"
-            :aria-label="m.pdf.viewer.pageInput"
-            data-testid="pdf-page-input"
-            @focus="onPageFocus"
-            @blur="onPageBlur"
-            @change="commitPage()"
-            @keydown="onPageKeydown"
-          />
-        </span>
-        <span class="pdf-toolbar__page-total">
-          {{ m.common.page.of }}
-          <span data-testid="pdf-page-count">{{ displayTotal }}</span>
-        </span>
-      </div>
-    </div>
-
-    <div class="pdf-toolbar__trailing">
-      <template v-if="showRotateControls">
-        <div class="pdf-toolbar__group">
+    <OfficeRibbon
+      variant="viewer"
+      class="pdf-toolbar__ribbon"
+      :label="m.common.chrome.readingHeader"
+      :file-name="fileName"
+      :nav-open="sidebarOpen"
+      :show-inspector-toggle="false"
+      :show-quick-access="false"
+    >
+      <template #quick-access>
+        <div class="pdf-toolbar__leading">
           <span class="pdf-toolbar__tooltip-trigger">
             <OfficeIconButton
               variant="ghost"
               size="icon-sm"
-              data-testid="pdf-rotate-counterclockwise"
-              :label="m.pdf.viewer.rotateCounterclockwise"
-              :disabled="disabled"
-              @click="emit('rotate', -1)"
+              data-testid="pdf-sidebar-toggle"
+              :label="m.pdf.viewer.toggleThumbnails"
+              :active="sidebarOpen"
+              :disabled="disabled || sidebarDisabled"
+              @click="emit('toggleSidebar')"
             >
-              <HugeIcon :icon="RotateClockwiseIcon" class="pdf-toolbar__icon" />
+              <OfficeIcon name="sidebar" :size="15" class="pdf-toolbar__icon" />
             </OfficeIconButton>
           </span>
-          <span class="pdf-toolbar__tooltip-trigger">
-            <OfficeIconButton
-              variant="ghost"
-              size="icon-sm"
-              data-testid="pdf-rotate"
-              :label="m.pdf.viewer.rotateClockwise"
-              :disabled="disabled"
-              @click="emit('rotate', 1)"
-            >
-              <HugeIcon :icon="RotateClockwiseIcon" class="pdf-toolbar__icon pdf-toolbar__icon--mirror" />
-            </OfficeIconButton>
-          </span>
+          <span class="office-ribbon__app-badge" aria-hidden="true">{{ m.common.descriptors.pdf }}</span>
+          <span class="office-ribbon__file-name" :title="fileName">{{ fileName }}</span>
         </div>
-        <div class="pdf-toolbar__separator" role="separator" aria-orientation="vertical" />
       </template>
 
-      <div class="pdf-toolbar__group">
-        <span class="pdf-toolbar__tooltip-trigger">
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            data-testid="pdf-zoom-out"
-            :label="m.common.zoom.out"
-            :disabled="!canZoomOut"
-            @click="stepZoom(-1)"
+      <template #viewer-center>
+        <div class="pdf-toolbar__page">
+          <span class="pdf-toolbar__page-label">{{ m.common.page.label }}</span>
+          <span
+            class="pdf-toolbar__page-control"
+            :data-disabled="disabled ? 'true' : undefined"
           >
-            <HugeIcon :icon="CircleMinusIcon" class="pdf-toolbar__icon" />
-          </OfficeIconButton>
-        </span>
-        <span class="pdf-toolbar__zoom" :data-disabled="disabled ? 'true' : undefined">
-          <button
-            type="button"
-            class="office-ui pdf-toolbar__zoom-trigger"
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            <span class="pdf-toolbar__zoom-value">{{ zoomPercent }}%</span>
-            <HugeIcon :icon="ChevronDownIcon" class="pdf-toolbar__zoom-icon" />
-          </button>
-          <select
-            class="office-ui pdf-toolbar__zoom-native"
-            :value="zoom"
-            :disabled="disabled"
-            :aria-label="m.common.zoom.level"
-            data-testid="pdf-zoom-select"
-            @change="onZoomSelect"
-          >
-            <option v-for="value in zoomOptions" :key="value" :value="value">
-              {{ Math.round(value * 100) }}%
-            </option>
-          </select>
-        </span>
-        <span class="pdf-toolbar__tooltip-trigger">
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            data-testid="pdf-zoom-in"
-            :label="m.common.zoom.in"
-            :disabled="!canZoomIn"
-            @click="stepZoom(1)"
-          >
-            <HugeIcon :icon="CirclePlusIcon" class="pdf-toolbar__icon" />
-          </OfficeIconButton>
-        </span>
-      </div>
-
-      <div class="pdf-toolbar__separator" role="separator" aria-orientation="vertical" />
-
-      <span ref="searchRoot" class="pdf-toolbar__search-wrap">
-        <span class="pdf-toolbar__tooltip-trigger">
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            data-testid="pdf-search-toggle"
-            :label="m.pdf.viewer.searchPlaceholder"
-            :active="searchOpen"
-            :disabled="disabled"
-            @click="toggleSearch"
-          >
-            <HugeIcon :icon="Search01Icon" class="pdf-toolbar__icon" />
-          </OfficeIconButton>
-        </span>
-        <form
-          v-if="searchOpen"
-          class="pdf-toolbar__popover pdf-toolbar__search"
-          role="search"
-          @submit.prevent="submitSearch"
-          @keydown.esc.stop.prevent="closeSearch()"
-        >
-          <div class="pdf-toolbar__search-row">
+            <span class="pdf-toolbar__page-display" aria-hidden="true">{{ displayPage }}</span>
             <input
-              ref="searchInput"
-              v-model="searchDraft"
-              class="office-ui office-input pdf-toolbar__search-input"
-              type="text"
-              autocomplete="off"
-              spellcheck="false"
+              v-model="pageInput"
+              class="office-ui pdf-toolbar__page-input"
+              type="number"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              min="1"
+              :max="totalPages || 1"
               :disabled="disabled"
-              :aria-label="m.pdf.viewer.searchLabel"
-              :placeholder="m.pdf.viewer.searchPlaceholder"
-              data-testid="pdf-search-input"
-              @keydown.enter.prevent="submitSearch"
+              :aria-label="m.pdf.viewer.pageInput"
+              data-testid="pdf-page-input"
+              @focus="onPageFocus"
+              @blur="onPageBlur"
+              @change="commitPage()"
+              @keydown="onPageKeydown"
             />
-            <OfficeButton
-              variant="outline"
-              size="sm"
-              type="submit"
-              data-testid="pdf-search-submit"
-              :disabled="disabled || !searchDraft.trim()"
-            >{{ m.pdf.viewer.search }}</OfficeButton>
-          </div>
-          <div class="pdf-toolbar__search-row">
-            <span
-              class="pdf-toolbar__search-result"
-              data-testid="pdf-search-result"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            >{{ searchResult }}</span>
-            <OfficeIconButton
-              variant="outline"
-              size="icon-sm"
-              data-testid="pdf-search-prev"
-              :label="m.common.search.previous"
-              :disabled="!searchHasHits"
-              @click="emit('searchPrevious')"
-            >
-              <OfficeIcon name="chevron-left" />
-            </OfficeIconButton>
-            <OfficeIconButton
-              variant="outline"
-              size="icon-sm"
-              data-testid="pdf-search-next"
-              :label="m.common.search.next"
-              :disabled="!searchHasHits"
-              @click="emit('searchNext')"
-            >
-              <OfficeIcon name="chevron-right" />
-            </OfficeIconButton>
-          </div>
-          <div class="pdf-toolbar__search-row pdf-toolbar__search-row--clear">
-            <OfficeButton
-              variant="outline"
-              size="sm"
-              type="button"
-              data-testid="pdf-search-clear"
-              @click="emit('clearSearch')"
-            >{{ m.pdf.viewer.searchClear }}</OfficeButton>
-          </div>
-        </form>
-      </span>
-
-      <div class="pdf-toolbar__separator" role="separator" aria-orientation="vertical" />
-
-      <span ref="actionsRoot" class="pdf-toolbar__actions-wrap">
-        <span class="pdf-toolbar__tooltip-trigger">
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            data-testid="pdf-actions"
-            :label="m.pdf.viewer.moreActions"
-            :active="actionsOpen"
-            :disabled="disabled"
-            aria-haspopup="menu"
-            :aria-expanded="actionsOpen"
-            @click="toggleActions"
-          >
-            <HugeIcon :icon="MoreHorizontalIcon" class="pdf-toolbar__icon" />
-          </OfficeIconButton>
-        </span>
-        <div
-          v-if="actionsOpen"
-          class="pdf-toolbar__popover pdf-toolbar__menu"
-          role="menu"
-          :aria-label="m.pdf.viewer.moreActions"
-          data-testid="pdf-actions-menu"
-          @keydown.esc.stop.prevent="closeActions"
-        >
-          <div class="pdf-toolbar__menu-label" role="presentation">
-            <span>{{ m.common.chrome.fileName }}</span>
-            <span class="pdf-toolbar__menu-file">{{ fileName }}</span>
-          </div>
-          <div class="pdf-toolbar__menu-separator" role="separator" />
-          <div
-            class="pdf-toolbar__menu-group"
-            role="group"
-            :aria-label="m.pdf.viewer.pageLayout"
-            :data-layout-disabled="pageLayoutDisabled ? 'true' : undefined"
-            data-testid="pdf-page-layout"
-          >
-            <button
-              v-for="layout in pageLayouts"
-              :key="layout"
-              type="button"
-              class="pdf-toolbar__menu-item"
-              role="menuitemradio"
-              :aria-checked="layout === pageLayout"
-              :data-layout-active="layout === pageLayout ? 'true' : undefined"
-              :data-testid="`pdf-page-layout-${layout}`"
-              :disabled="disabled || pageLayoutDisabled"
-              @click="selectLayout(layout)"
-            >
-              <OfficeIcon
-                :name="layoutIcons[layout]"
-              />
-              <span>{{ layoutLabels[layout] }}</span>
-            </button>
-          </div>
-          <div class="pdf-toolbar__menu-separator" role="separator" />
-          <button
-            type="button"
-            class="pdf-toolbar__menu-item"
-            role="menuitem"
-            data-testid="pdf-previous-page"
-            :disabled="disabled || displayPage <= 1"
-            @click="runAction('previous')"
-          >{{ m.common.page.previous }}</button>
-          <button
-            type="button"
-            class="pdf-toolbar__menu-item"
-            role="menuitem"
-            data-testid="pdf-next-page"
-            :disabled="disabled || displayPage >= (props.totalPages || 0)"
-            @click="runAction('next')"
-          >{{ m.common.page.next }}</button>
-          <button
-            type="button"
-            class="pdf-toolbar__menu-item"
-            role="menuitem"
-            data-testid="pdf-first-page"
-            :disabled="disabled || displayPage <= 1"
-            @click="runAction('first')"
-          >{{ m.common.page.first }}</button>
-          <button
-            type="button"
-            class="pdf-toolbar__menu-item"
-            role="menuitem"
-            data-testid="pdf-last-page"
-            :disabled="disabled || props.totalPages < 1 || displayPage >= props.totalPages"
-            @click="runAction('last')"
-          >{{ m.common.page.last }}</button>
-          <div class="pdf-toolbar__menu-separator" role="separator" />
-          <button
-            v-if="showPrint"
-            type="button"
-            class="pdf-toolbar__menu-item"
-            role="menuitem"
-            data-testid="pdf-print"
-            :disabled="disabled"
-            @click="runAction('print')"
-          >
-            <OfficeIcon name="printer" />
-            <span>{{ m.pdf.viewer.print }}</span>
-          </button>
-          <button
-            v-if="showDownload"
-            type="button"
-            class="pdf-toolbar__menu-item"
-            role="menuitem"
-            data-testid="pdf-download"
-            :disabled="disabled || !canDownload"
-            @click="runAction('download')"
-          >
-            <OfficeIcon name="download" />
-            <span>{{ m.pdf.viewer.download }}</span>
-          </button>
+          </span>
+          <span class="pdf-toolbar__page-total">
+            {{ m.common.page.of }}
+            <span data-testid="pdf-page-count">{{ displayTotal }}</span>
+          </span>
         </div>
-      </span>
-    </div>
+      </template>
+
+      <template #meta>
+        <div class="pdf-toolbar__trailing">
+          <template v-if="showRotateControls">
+            <div class="pdf-toolbar__group">
+              <span class="pdf-toolbar__tooltip-trigger">
+                <OfficeIconButton
+                  variant="ghost"
+                  size="icon-sm"
+                  data-testid="pdf-rotate-counterclockwise"
+                  :label="m.pdf.viewer.rotateCounterclockwise"
+                  :disabled="disabled"
+                  @click="emit('rotate', -1)"
+                >
+                  <OfficeIcon name="rotate-ccw" :size="15" class="pdf-toolbar__icon" />
+                </OfficeIconButton>
+              </span>
+              <span class="pdf-toolbar__tooltip-trigger">
+                <OfficeIconButton
+                  variant="ghost"
+                  size="icon-sm"
+                  data-testid="pdf-rotate"
+                  :label="m.pdf.viewer.rotateClockwise"
+                  :disabled="disabled"
+                  @click="emit('rotate', 1)"
+                >
+                  <OfficeIcon name="rotate-cw" :size="15" class="pdf-toolbar__icon" />
+                </OfficeIconButton>
+              </span>
+            </div>
+            <div class="pdf-toolbar__separator" role="separator" aria-orientation="vertical" />
+          </template>
+
+          <div class="pdf-toolbar__group">
+            <span class="pdf-toolbar__tooltip-trigger">
+              <OfficeIconButton
+                variant="ghost"
+                size="icon-sm"
+                data-testid="pdf-zoom-out"
+                :label="m.common.zoom.out"
+                :disabled="!canZoomOut"
+                @click="stepZoom(-1)"
+              >
+                <OfficeIcon name="circle-minus" :size="15" class="pdf-toolbar__icon" />
+              </OfficeIconButton>
+            </span>
+            <span class="pdf-toolbar__zoom" :data-disabled="disabled ? 'true' : undefined">
+              <button
+                type="button"
+                class="office-ui pdf-toolbar__zoom-trigger"
+                :disabled="disabled"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <span class="pdf-toolbar__zoom-value">{{ zoomPercent }}%</span>
+                <OfficeIcon name="chevron-down" :size="13" class="pdf-toolbar__zoom-icon" />
+              </button>
+              <select
+                class="office-ui pdf-toolbar__zoom-native"
+                :value="zoom"
+                :disabled="disabled"
+                :aria-label="m.common.zoom.level"
+                data-testid="pdf-zoom-select"
+                @change="onZoomSelect"
+              >
+                <option v-for="value in zoomOptions" :key="value" :value="value">
+                  {{ Math.round(value * 100) }}%
+                </option>
+              </select>
+            </span>
+            <span class="pdf-toolbar__tooltip-trigger">
+              <OfficeIconButton
+                variant="ghost"
+                size="icon-sm"
+                data-testid="pdf-zoom-in"
+                :label="m.common.zoom.in"
+                :disabled="!canZoomIn"
+                @click="stepZoom(1)"
+              >
+                <OfficeIcon name="circle-plus" :size="15" class="pdf-toolbar__icon" />
+              </OfficeIconButton>
+            </span>
+          </div>
+
+          <div class="pdf-toolbar__separator" role="separator" aria-orientation="vertical" />
+
+          <span ref="searchRoot" class="pdf-toolbar__search-wrap">
+            <span class="pdf-toolbar__tooltip-trigger">
+              <OfficeIconButton
+                variant="ghost"
+                size="icon-sm"
+                data-testid="pdf-search-toggle"
+                :label="m.pdf.viewer.searchPlaceholder"
+                :active="searchOpen"
+                :disabled="disabled"
+                @click="toggleSearch"
+              >
+                <OfficeIcon name="search" :size="15" class="pdf-toolbar__icon" />
+              </OfficeIconButton>
+            </span>
+            <form
+              v-if="searchOpen"
+              class="pdf-toolbar__popover pdf-toolbar__search"
+              role="search"
+              @submit.prevent="submitSearch"
+              @keydown.esc.stop.prevent="closeSearch()"
+            >
+              <div class="pdf-toolbar__search-row">
+                <input
+                  ref="searchInput"
+                  v-model="searchDraft"
+                  class="office-ui office-input pdf-toolbar__search-input"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  :disabled="disabled"
+                  :aria-label="m.pdf.viewer.searchLabel"
+                  :placeholder="m.pdf.viewer.searchPlaceholder"
+                  data-testid="pdf-search-input"
+                  @keydown.enter.prevent="submitSearch"
+                />
+                <OfficeButton
+                  variant="outline"
+                  size="sm"
+                  type="submit"
+                  data-testid="pdf-search-submit"
+                  :disabled="disabled || !searchDraft.trim()"
+                >{{ m.pdf.viewer.search }}</OfficeButton>
+              </div>
+              <div class="pdf-toolbar__search-row">
+                <span
+                  class="pdf-toolbar__search-result"
+                  data-testid="pdf-search-result"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >{{ searchResult }}</span>
+                <OfficeIconButton
+                  variant="outline"
+                  size="icon-sm"
+                  data-testid="pdf-search-prev"
+                  :label="m.common.search.previous"
+                  :disabled="!searchHasHits"
+                  @click="emit('searchPrevious')"
+                >
+                  <OfficeIcon name="chevron-left" :size="14" />
+                </OfficeIconButton>
+                <OfficeIconButton
+                  variant="outline"
+                  size="icon-sm"
+                  data-testid="pdf-search-next"
+                  :label="m.common.search.next"
+                  :disabled="!searchHasHits"
+                  @click="emit('searchNext')"
+                >
+                  <OfficeIcon name="chevron-right" :size="14" />
+                </OfficeIconButton>
+              </div>
+              <div class="pdf-toolbar__search-row pdf-toolbar__search-row--clear">
+                <OfficeButton
+                  variant="outline"
+                  size="sm"
+                  type="button"
+                  data-testid="pdf-search-clear"
+                  @click="emit('clearSearch')"
+                >{{ m.pdf.viewer.searchClear }}</OfficeButton>
+              </div>
+            </form>
+          </span>
+
+          <div class="pdf-toolbar__separator" role="separator" aria-orientation="vertical" />
+
+          <span ref="actionsRoot" class="pdf-toolbar__actions-wrap">
+            <span class="pdf-toolbar__tooltip-trigger">
+              <OfficeIconButton
+                variant="ghost"
+                size="icon-sm"
+                data-testid="pdf-actions"
+                :label="m.pdf.viewer.moreActions"
+                :active="actionsOpen"
+                :disabled="disabled"
+                aria-haspopup="menu"
+                :aria-expanded="actionsOpen"
+                @click="toggleActions"
+              >
+                <OfficeIcon name="more-horizontal" :size="15" class="pdf-toolbar__icon" />
+              </OfficeIconButton>
+            </span>
+            <div
+              v-if="actionsOpen"
+              class="pdf-toolbar__popover pdf-toolbar__menu"
+              role="menu"
+              :aria-label="m.pdf.viewer.moreActions"
+              data-testid="pdf-actions-menu"
+              @keydown.esc.stop.prevent="closeActions"
+            >
+              <div class="pdf-toolbar__menu-label" role="presentation">
+                <span>{{ m.common.chrome.fileName }}</span>
+                <span class="pdf-toolbar__menu-file">{{ fileName }}</span>
+              </div>
+              <div class="pdf-toolbar__menu-separator" role="separator" />
+              <div
+                class="pdf-toolbar__menu-group"
+                role="group"
+                :aria-label="m.pdf.viewer.pageLayout"
+                :data-layout-disabled="pageLayoutDisabled ? 'true' : undefined"
+                data-testid="pdf-page-layout"
+              >
+                <button
+                  v-for="layout in pageLayouts"
+                  :key="layout"
+                  type="button"
+                  class="pdf-toolbar__menu-item"
+                  role="menuitemradio"
+                  :aria-checked="layout === pageLayout"
+                  :data-layout-active="layout === pageLayout ? 'true' : undefined"
+                  :data-testid="`pdf-page-layout-${layout}`"
+                  :disabled="disabled || pageLayoutDisabled"
+                  @click="selectLayout(layout)"
+                >
+                  <OfficeIcon :name="layoutIcons[layout]" :size="15" />
+                  <span>{{ layoutLabels[layout] }}</span>
+                </button>
+              </div>
+              <div class="pdf-toolbar__menu-separator" role="separator" />
+              <button
+                type="button"
+                class="pdf-toolbar__menu-item"
+                role="menuitem"
+                data-testid="pdf-previous-page"
+                :disabled="disabled || displayPage <= 1"
+                @click="runAction('previous')"
+              >{{ m.common.page.previous }}</button>
+              <button
+                type="button"
+                class="pdf-toolbar__menu-item"
+                role="menuitem"
+                data-testid="pdf-next-page"
+                :disabled="disabled || displayPage >= (props.totalPages || 0)"
+                @click="runAction('next')"
+              >{{ m.common.page.next }}</button>
+              <button
+                type="button"
+                class="pdf-toolbar__menu-item"
+                role="menuitem"
+                data-testid="pdf-first-page"
+                :disabled="disabled || displayPage <= 1"
+                @click="runAction('first')"
+              >{{ m.common.page.first }}</button>
+              <button
+                type="button"
+                class="pdf-toolbar__menu-item"
+                role="menuitem"
+                data-testid="pdf-last-page"
+                :disabled="disabled || props.totalPages < 1 || displayPage >= props.totalPages"
+                @click="runAction('last')"
+              >{{ m.common.page.last }}</button>
+              <div class="pdf-toolbar__menu-separator" role="separator" />
+              <button
+                v-if="showPrint"
+                type="button"
+                class="pdf-toolbar__menu-item"
+                role="menuitem"
+                data-testid="pdf-print"
+                :disabled="disabled"
+                @click="runAction('print')"
+              >
+                <OfficeIcon name="printer" :size="15" />
+                <span>{{ m.pdf.viewer.print }}</span>
+              </button>
+              <button
+                v-if="showDownload"
+                type="button"
+                class="pdf-toolbar__menu-item"
+                role="menuitem"
+                data-testid="pdf-download"
+                :disabled="disabled || !canDownload"
+                @click="runAction('download')"
+              >
+                <OfficeIcon name="download" :size="15" />
+                <span>{{ m.pdf.viewer.download }}</span>
+              </button>
+            </div>
+          </span>
+        </div>
+      </template>
+    </OfficeRibbon>
   </div>
 </template>
 
 <style scoped>
-/*
- * The row is the upstream Extend `min-h-12 px-3 py-2 gap-2` toolbar with
- * `justify-between`. Do not add OfficeToolbar's own padding/gap here: parity
- * measures this component against the pinned reference.
- */
 .pdf-toolbar,
 .pdf-toolbar * {
   box-sizing: border-box;
@@ -668,35 +666,58 @@ defineExpose({
 .pdf-toolbar {
   position: relative;
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-block-size: 48px;
-  padding: 8px 12px;
-  border-block-end: 1px solid var(--office-border);
-  background: var(--office-background);
+  align-items: stretch;
+  inline-size: 100%;
+  min-inline-size: 0;
   color: var(--office-foreground);
   font-family: inherit;
   font-size: var(--office-text-base);
   line-height: var(--office-leading-base);
 }
 
+.pdf-toolbar__ribbon {
+  flex: 1 1 auto;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
 .pdf-toolbar__leading,
 .pdf-toolbar__trailing {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   min-inline-size: 0;
 }
 
 .pdf-toolbar__leading {
-  gap: 8px;
+  gap: 6px;
 }
 
 .pdf-toolbar__trailing {
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px;
+}
+
+.pdf-toolbar__leading :deep(.office-icon-button),
+.pdf-toolbar__trailing :deep(.office-icon-button) {
+  inline-size: 26px;
+  block-size: 26px;
+  border: var(--office-hairline) solid transparent;
+  border-radius: var(--office-radius-sm);
+  color: var(--office-icon-ink);
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    color var(--office-transition-fast);
+}
+
+.pdf-toolbar__leading :deep(.office-icon-button:hover:not(:disabled)),
+.pdf-toolbar__trailing :deep(.office-icon-button:hover:not(:disabled)) {
+  border-color: var(--office-border);
+  background: var(--office-chrome-card-hover);
+  color: var(--office-foreground);
 }
 
 .pdf-toolbar__tooltip-trigger {
@@ -705,50 +726,54 @@ defineExpose({
 
 .pdf-toolbar__icon {
   display: block;
-  inline-size: 16px;
-  block-size: 16px;
   flex-shrink: 0;
-  opacity: 0.8;
+  opacity: 0.86;
 }
 
-.pdf-toolbar__icon--mirror {
-  transform: scaleX(-1);
-}
-
-.pdf-toolbar .office-icon-button[data-active="true"] {
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--office-ring) 40%, transparent);
+.pdf-toolbar :deep(.office-icon-button[data-active="true"]) {
+  border-color: var(--office-app-accent-ring);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  box-shadow: var(--office-shadow-card);
 }
 
 .pdf-toolbar__page {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  color: var(--office-primary);
-  font-size: var(--office-text-sm);
+  gap: 4px;
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
   line-height: var(--office-leading-sm);
   white-space: nowrap;
+}
+
+.pdf-toolbar__page-label,
+.pdf-toolbar__page-total {
+  color: var(--office-muted-foreground);
 }
 
 .pdf-toolbar__page-control {
   position: relative;
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  block-size: 28px;
-  inline-size: auto;
-  flex: none;
-  margin: 0;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-lg);
-  background: transparent;
-  color: inherit;
+  min-inline-size: 32px;
+  block-size: 26px;
+  padding: 0 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
   font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   cursor: text;
 }
 
 .pdf-toolbar__page-display {
   display: block;
-  line-height: 20px;
+  line-height: 1.2;
   pointer-events: none;
 }
 
@@ -775,51 +800,47 @@ defineExpose({
 }
 
 .pdf-toolbar__page-control:hover:not([data-disabled="true"]) {
-  background: var(--office-accent);
-  color: var(--office-accent-foreground);
+  border-color: var(--office-border-strong);
+  background: var(--office-chrome-card-hover);
 }
 
 .pdf-toolbar__page-control:focus-within {
-  box-shadow:
-    0 0 0 1px var(--office-background),
-    0 0 0 3px var(--office-ring);
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .pdf-toolbar__page-control[data-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.64;
+  opacity: 0.55;
 }
 
 .pdf-toolbar__page-input:disabled {
   cursor: not-allowed;
 }
 
-.pdf-toolbar__page-total {
-  color: inherit;
-}
-
 .pdf-toolbar__group {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .pdf-toolbar__separator {
   flex: none;
-  inline-size: 1px;
+  inline-size: var(--office-hairline);
   block-size: 16px;
-  margin: 0 4px;
-  background: var(--office-border);
+  margin: 0 3px;
+  background: var(--office-chrome-divider);
 }
 
 .pdf-toolbar__zoom {
   position: relative;
   display: inline-flex;
   flex: none;
-  inline-size: 104px;
-  min-inline-size: 104px;
-  block-size: 28px;
+  inline-size: 86px;
+  min-inline-size: 86px;
+  block-size: 26px;
 }
 
 .pdf-toolbar__zoom-trigger {
@@ -827,40 +848,22 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
   inline-size: 100%;
   block-size: 100%;
   margin: 0;
-  padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  background: var(--office-background);
-  background: light-dark(
-    var(--office-background),
-    color-mix(in oklab, var(--office-input) 32%, transparent)
-  );
-  background-clip: padding-box;
+  padding: 0 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-sm);
+  font-size: var(--office-text-xs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
   line-height: var(--office-leading-sm);
   text-align: start;
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    color-mix(in oklab, black 5%, transparent) 0 1px 2px 0;
   cursor: pointer;
-}
-
-.pdf-toolbar__zoom-trigger::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--office-radius-lg) - 1px);
-  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
-  pointer-events: none;
 }
 
 .pdf-toolbar__zoom-value {
@@ -873,10 +876,7 @@ defineExpose({
 
 .pdf-toolbar__zoom-icon {
   flex: none;
-  inline-size: 16px;
-  block-size: 16px;
-  margin-inline-end: -4px;
-  opacity: 0.8;
+  opacity: 0.72;
 }
 
 .pdf-toolbar__zoom-native {
@@ -899,33 +899,20 @@ defineExpose({
   display: none;
 }
 
-[data-office-theme="dark"] .pdf-toolbar__zoom-trigger {
-  background-clip: border-box;
-}
-
-[data-office-theme="dark"] .pdf-toolbar__zoom-trigger::before {
-  box-shadow: 0 -1px 0 0 color-mix(in oklab, white 6%, transparent);
-}
-
 .pdf-toolbar__zoom-native option {
-  color: var(--office-foreground);
   background: var(--office-popover);
+  color: var(--office-foreground);
 }
 
 .pdf-toolbar__zoom[data-disabled="true"] .pdf-toolbar__zoom-trigger {
-  opacity: 0.64;
-  box-shadow: none;
-}
-
-.pdf-toolbar__zoom[data-disabled="true"] .pdf-toolbar__zoom-trigger::before {
-  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.72;
 }
 
 .pdf-toolbar__zoom:focus-within .pdf-toolbar__zoom-trigger {
-  border-color: var(--office-ring);
-  box-shadow:
-    0 0 0 1px var(--office-background),
-    0 0 0 3px var(--office-ring);
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .pdf-toolbar__search-wrap,
@@ -939,11 +926,11 @@ defineExpose({
   inset-block-start: calc(100% + 6px);
   inset-inline-end: 0;
   z-index: 50;
-  border: 1px solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
-  background: var(--office-popover);
+  background: var(--office-panel-surface);
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-shadow-md);
+  box-shadow: var(--office-shadow-pop);
 }
 
 .pdf-toolbar__search {
@@ -971,7 +958,7 @@ defineExpose({
   min-inline-size: 0;
   block-size: 28px;
   padding: 0 9px;
-  border: 1px solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-input);
   border-radius: var(--office-radius-md);
   background: var(--office-background);
   color: var(--office-foreground);
@@ -981,9 +968,9 @@ defineExpose({
 }
 
 .pdf-toolbar__search-input:focus-visible {
-  border-color: var(--office-ring);
-  outline: 2px solid color-mix(in oklab, var(--office-ring) 40%, transparent);
-  outline-offset: 1px;
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .pdf-toolbar__search-result {
@@ -1030,7 +1017,7 @@ defineExpose({
 }
 
 .pdf-toolbar__menu-separator {
-  block-size: 1px;
+  block-size: var(--office-hairline);
   margin: 4px -4px;
   background: var(--office-border);
 }
@@ -1054,70 +1041,71 @@ defineExpose({
 
 .pdf-toolbar__menu-item:hover:not(:disabled),
 .pdf-toolbar__menu-item:focus-visible {
-  background: var(--office-accent);
-  color: var(--office-accent-foreground);
+  background: var(--office-chrome-card-hover);
+  color: var(--office-foreground);
   outline: none;
 }
 
 .pdf-toolbar__menu-item[data-layout-active="true"] {
-  background: color-mix(in oklab, var(--office-primary) 10%, transparent);
-  color: var(--office-primary);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
   font-weight: 600;
 }
 
 .pdf-toolbar__menu-item:disabled {
   cursor: not-allowed;
-  opacity: 0.64;
+  opacity: 0.55;
 }
 
-.pdf-toolbar__menu-item svg.office-icon {
-  flex: none;
-  inline-size: 16px;
-  block-size: 16px;
-  opacity: 0.8;
+@media (max-width: 780px) {
+  .pdf-toolbar__leading :deep(.office-ribbon__file-name) {
+    display: none;
+  }
 }
 
-/* Tailwind's `sm:` breakpoint: below 640px the upstream button/select sizes
-   are h-8 (32px) instead of h-7 (28px). */
 @media (max-width: 639px) {
-  .pdf-toolbar__page-control,
-  .pdf-toolbar__zoom,
-  .pdf-toolbar__zoom-trigger {
-    block-size: 32px;
+  .pdf-toolbar :deep(.office-ribbon__viewer-bar) {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    padding-inline: 8px;
   }
 
-  .pdf-toolbar__page-control,
-  .pdf-toolbar__zoom-trigger {
-    font-size: var(--office-text-base);
-    line-height: var(--office-leading-base);
+  .pdf-toolbar :deep(.office-ribbon__viewer-left) {
+    flex: 0 0 auto;
   }
 
-  .pdf-toolbar__page-display {
-    line-height: var(--office-leading-base);
+  .pdf-toolbar :deep(.office-ribbon__viewer-center) {
+    flex: 0 0 auto;
   }
 
-  .pdf-toolbar__zoom-icon {
-    inline-size: 18px;
-    block-size: 18px;
+  .pdf-toolbar :deep(.office-ribbon__viewer-meta) {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+
+  .pdf-toolbar__leading :deep(.office-ribbon__app-badge),
+  .pdf-toolbar__page-label {
+    display: none;
+  }
+
+  .pdf-toolbar__zoom {
+    inline-size: 80px;
+    min-inline-size: 80px;
   }
 }
 
 @media (pointer: coarse) {
-  .pdf-toolbar button {
-    min-block-size: 44px;
-    min-inline-size: 44px;
-  }
-
+  .pdf-toolbar button,
   .pdf-toolbar select,
   .pdf-toolbar input {
-    min-block-size: 44px;
-    min-inline-size: 44px;
+    min-block-size: 36px;
+    min-inline-size: 36px;
   }
 
   .pdf-toolbar__zoom-native {
     inset-block-start: 50%;
     inset-block-end: auto;
-    block-size: 44px;
+    block-size: 36px;
     translate: 0 -50%;
   }
 }

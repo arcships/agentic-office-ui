@@ -91,8 +91,10 @@ export { default as OfficeIcon } from "./components/OfficeIcon.vue"
 export { HugeIcon } from "./components/HugeIcon"
 export type { HugeIconData } from "./components/HugeIcon"
 export {
+  OFFICE_APP_ATTRIBUTE,
   OFFICE_DARK_MEDIA_QUERY,
   OFFICE_DENSITY_ATTRIBUTE,
+  OFFICE_REDUCE_MOTION_ATTRIBUTE,
   OFFICE_THEME_ATTRIBUTE,
   OFFICE_THEME_INJECTION_KEY,
   OFFICE_THEME_RESOLVED_ATTRIBUTE,
@@ -102,24 +104,33 @@ export {
   useOfficeTheme,
 } from "./composables/office-theme"
 export type {
+  OfficeApp,
   OfficeDensity,
   OfficeResolvedTheme,
   OfficeTheme,
   OfficeThemeContext,
 } from "./composables/office-theme"
 export {
+  CUSTOM_OFFICE_ICONS,
+  CUSTOM_OFFICE_ICON_NAMES,
   OFFICE_ICONS,
+  OFFICE_ICON_DUOTONE_MAP,
+  OFFICE_ICON_LAYERED_MAP,
   OFFICE_ICON_NAMES,
   OFFICE_ICON_REGISTRY_INJECTION_KEY,
   normalizeOfficeIconName,
   provideOfficeIcons,
+  resolveCustomOfficeIcon,
   resolveOfficeIcon,
+  resolveOfficeIconForStyle,
   useOfficeIcons,
 } from "./icons"
 export type {
+  CustomOfficeIconDef,
   OfficeIconComponent,
   OfficeIconName,
   OfficeIconRegistry,
+  OfficeIconStyle,
 } from "./icons"
 
 // Shared keyboard semantics for Office context menus

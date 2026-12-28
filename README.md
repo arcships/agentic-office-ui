@@ -25,7 +25,7 @@ Agentic Office UI is an open-source component library for displaying DOCX, XLSX,
 
 It sits between a person and an agent. The library owns preview and selection; your application owns the conversation, the agent, the document tool, and the product workflow.
 
-> **Release status:** `0.10.0` is the current release line. It aligns all eleven public packages (adding `@arcships/ofd-core` and `@arcships/vue-ofd`), ships full-format WPS/OFD/legacy/ODF/iWork support, unified Agent editing sessions, DOCX reflow anchor re-resolution, OFD CA hook & optional TTF PDF embedding, and UX/a11y/perf polish. Screenshot capture and automatic diff review remain outside the core preview surface.
+> **Release status:** `0.11.0` is the current release line. It aligns all twelve public packages (adding `@arcships/office-agent`), ships the Design System v2 refinement with single-track Kubai Icons, XLSX and DOCX editing overhauls, PPTX/PDF/OFD polish, and unified multimodal Office Agent runtime support. Screenshot capture and automatic diff review remain outside the core preview surface.
 
 ## Why this exists
 
@@ -80,6 +80,7 @@ pnpm add @arcships/vue-xlsx @arcships/xlsx-core
 pnpm add @arcships/vue-pdf
 pnpm add @arcships/vue-pptx @arcships/pptx-core
 pnpm add @arcships/vue-ofd @arcships/ofd-core
+pnpm add @arcships/office-agent
 ```
 
 Render a complete viewer and import its public stylesheet:
@@ -101,7 +102,7 @@ Equivalent high-level entries are available as `DocxViewer`, `XlsxViewer`, and `
 
 ## Turn a selection into a reference
 
-The unified reference API below is available in `0.10.0`. Applications that import shared types or utilities directly should declare `@arcships/office-interaction` as a direct dependency.
+The unified reference API below is available in `0.11.0`. Applications that import shared types or utilities directly should declare `@arcships/office-interaction` as a direct dependency.
 
 ```vue
 <script setup lang="ts">
@@ -162,8 +163,9 @@ See the [reference selection guide](docs/guide/reference-selection.md) for `cont
 | [`@arcships/vue-ui`](packages/vue-ui/README.md) | Office selection primitives plus upload, signature, thumbnail, citation, layout, and CSV viewer components |
 | [`@arcships/ofd-core`](packages/ofd-core/README.md) | GB/T 33190-2016 OFD & GB/T 38540-2020 seal parser, editing model, incremental saver, and PDF exporter |
 | [`@arcships/vue-ofd`](packages/vue-ofd/README.md) | Vue 3 OFD viewer, editor, page canvas, and Agent session composables |
+| [`@arcships/office-agent`](packages/office-agent/README.md) | Headless browser/Node Office Agent runtime, JSON-RPC/MCP bridge, LLM adapters, and 6 browser transports |
 
-The eleven public packages share one release train. The current source and release line are `0.10.0`. PPTX packages became public in `0.3.0`, and `0.4.0` added their minimal composable interface. OFD packages joined the public release set in `0.10.0`.
+The twelve public packages share one release train. The current source and release line are `0.11.0`. PPTX packages became public in `0.3.0`, and `0.4.0` added their minimal composable interface. OFD packages joined the public release set in `0.10.0`, and `@arcships/office-agent` joined in `0.11.0`.
 
 `@arcships/xlsx-core` bundles the patched duke-sheets 0.1.24 WASM as a private asset; there is no separate public `@arcships/duke-sheets-wasm` package.
 
@@ -210,7 +212,7 @@ Every release candidate is checked through the public package boundary—not onl
 - unit and component behavior;
 - real-browser black-box and stress workflows;
 - deterministic builds in two isolated copies;
-- eleven real npm archives installed in an external consumer;
+- twelve real npm archives installed in an external consumer;
 - Vue and browser compatibility matrices;
 - documentation contracts and release-readiness checks.
 

@@ -5,6 +5,7 @@ import {
   OFFICE_DARK_MEDIA_QUERY,
   provideOfficeTheme,
   resolveOfficeTheme,
+  type OfficeApp,
   type OfficeDensity,
   type OfficeTheme,
   type OfficeThemeContext,
@@ -19,6 +20,10 @@ export interface OfficeThemeProviderProps {
   locale?: string
   /** Optional control density. Defaults to `comfortable`. */
   density?: OfficeDensity
+  /** Optional format accent palette written to `data-office-app`. */
+  app?: OfficeApp
+  /** Disable icon and chrome motion inside this subtree (`data-office-reduce-motion="true"`). */
+  reduceMotion?: boolean
   /** Optional message overrides merged on top of the locale catalog. */
   messages?: OfficeMessagesOverride
   /** Element used for the provider host. Defaults to `div`. */
@@ -29,6 +34,8 @@ const props = withDefaults(defineProps<OfficeThemeProviderProps>(), {
   theme: "system",
   locale: undefined,
   density: "comfortable",
+  app: undefined,
+  reduceMotion: false,
   messages: undefined,
   as: "div",
 })
@@ -45,6 +52,8 @@ const context: OfficeThemeContext = Object.freeze({
   theme: computed(() => props.theme),
   resolvedTheme,
   density: computed(() => props.density),
+  app: computed(() => props.app),
+  reduceMotion: computed(() => props.reduceMotion),
   locale: computed(() => props.locale ?? inheritedLocale.value),
   isDark: computed(() => resolvedTheme.value === "dark"),
 })
@@ -105,6 +114,9 @@ onBeforeUnmount(teardownMediaQuery)
     :data-office-theme="theme"
     :data-office-theme-resolved="resolvedTheme"
     :data-office-density="density"
+    :data-office-app="app"
+    :data-office-reduce-motion="reduceMotion ? 'true' : undefined"
+    :data-kubai-still="reduceMotion ? '' : undefined"
     :lang="locale"
   >
     <span ref="portalTarget" class="office-theme__portal" />

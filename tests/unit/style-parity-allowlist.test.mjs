@@ -504,10 +504,14 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   // adds the upstream CSV state typography, radii and search ring; #300 adds
   // the FileSystem four-view typography/radius, disclosure transition and the
   // generic file-card surface inks.
-  assert.equal(validation.entries.length, 30);
+  // Stage 3 v2 chrome replacement retired all 12 legacy Extend chrome entries
+  // (pptx-viewer-toolbar-*, pptx-slide-card-transition, xlsx-zoom-cluster-*,
+  // xlsx-formula-*, pdf-editor-chrome-*), and Scope A Wave A retired 15 more
+  // entries (63 literals), leaving 3 entries (27 literals).
+  assert.equal(validation.entries.length, 3);
   assert.equal(
     validation.entries.reduce((total, entry) => total + entry.count, 0),
-    156,
+    27,
   );
   for (const entry of validation.entries) {
     assert.ok(entry.file.startsWith("packages/"), `${entry.id} must name component CSS`);
@@ -520,36 +524,9 @@ test("the committed ledgers cover the #161b parity literals and keep legacy debt
   assert.deepEqual(
     validation.entries.map((entry) => entry.id).sort(),
     [
-      "csv-native-grid-typography",
-      "csv-native-selection-ring",
-      "csv-viewer-search-ring",
-      "csv-viewer-state-radius",
       "csv-viewer-state-typography",
-      "file-system-disclosure-transition",
-      "file-system-file-icon-ink",
-      "file-system-file-icon-label",
-      "file-system-file-icon-radius",
-      "file-system-file-icon-surface",
-      "file-system-file-icon-typography",
       "file-system-radius",
       "file-system-typography",
-      "pdf-editor-chrome-radius",
-      "pdf-editor-chrome-shadow",
-      "pptx-slide-card-transition",
-      "pptx-viewer-toolbar-ring-radius",
-      "pptx-viewer-toolbar-ring-shadow",
-      "pptx-viewer-toolbar-tooltip-radius",
-      "pptx-viewer-toolbar-tooltip-shadow",
-      "schema-builder-drag-shadow",
-      "schema-builder-radius",
-      "schema-builder-transition",
-      "schema-builder-typography",
-      "schema-json-native-typography",
-      "xlsx-formula-fx-dark-surface",
-      "xlsx-formula-group-dark-bottom-border",
-      "xlsx-formula-group-dark-top-border",
-      "xlsx-zoom-cluster-ring-radius",
-      "xlsx-zoom-cluster-ring-shadow",
     ],
   );
 

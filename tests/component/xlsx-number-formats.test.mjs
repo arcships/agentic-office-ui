@@ -11,7 +11,7 @@ import {
 } from "./vue-test-renderer.mjs";
 
 const { getSheetsWasmModule, setWasmSource } = await importFromDemo("@arcships/xlsx-core");
-const { XlsxRibbon, useXlsxViewerController } = await importFromDemo("@arcships/vue-xlsx");
+const { XlsxViewer, useXlsxViewerController } = await importFromDemo("@arcships/vue-xlsx");
 
 function configureWasm() {
   const bytes = readFileSync(
@@ -213,7 +213,7 @@ test("undoing an applied number format restores the cell's previous format", asy
   assert.equal(controller.getCellDisplayValue(cell), "77");
 });
 
-test("the ribbon reports built-in ids and section formats", async (t) => {
+test("the inspector reports built-in ids and section formats", async (t) => {
   const state = vue.reactive({
     numberFormat: { formatType: "builtin", id: 14 },
     revision: 0,
@@ -222,38 +222,103 @@ test("the ribbon reports built-in ids and section formats", async (t) => {
     free() {},
     getCellStyleAt: () => ({ numberFormat: state.numberFormat }),
   };
+  const activeSheet = {
+    name: "Sheet1",
+    rowCount: 10,
+    colCount: 5,
+    themePalette: null,
+  };
+  const previousResizeObserver = globalThis.ResizeObserver;
+  const previousWindow = globalThis.window;
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+  if (globalThis.window === undefined) {
+    globalThis.window = {
+      devicePixelRatio: 1,
+      addEventListener() {},
+      removeEventListener() {},
+      requestAnimationFrame: () => 0,
+      cancelAnimationFrame() {},
+    };
+  }
+  t.after(() => {
+    if (previousResizeObserver === undefined) delete globalThis.ResizeObserver;
+    else globalThis.ResizeObserver = previousResizeObserver;
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  });
+
   const controller = {
     get activeCell() { return { col: 0, row: 0 }; },
-    get activeSheet() { return { themePalette: null }; },
-    get revision() { return state.revision; },
+    get activeCellAddress() { return "A1"; },
+    get activeSheet() { return activeSheet; },
+    get activeTabIndex() { return 0; },
+    get charts() { return []; },
+    get comments() { return []; },
+    get conditionalFormatRules() { return []; },
+    get conditionalFormats() { return []; },
+    get definedNames() { return []; },
+    get displayFileName() { return "number-formats.xlsx"; },
+    get error() { return null; },
+    get formControls() { return []; },
+    get hiddenSheets() { return []; },
+    get images() { return []; },
+    get isLoading() { return false; },
     get isWorkerBacked() { return false; },
     get readOnly() { return false; },
+    get revision() { return state.revision; },
     get selection() { return null; },
-    get tabs() { return []; },
+    get shapes() { return []; },
+    get sourceState() { return "ready"; },
+    get tables() { return []; },
+    get tabs() { return [{ kind: "worksheet", name: "Sheet1", index: 0 }]; },
+    get zoom() { return 1; },
     getActiveWorksheet: () => worksheet,
+    getCellDisplayValue: () => "",
+    getCellFormula: () => null,
+    getCellInputValue: () => "",
+    getSheetFrozenState: () => ({ rows: 0, cols: 0 }),
   };
 
-  const { app, root } = await mount(XlsxRibbon, { controller });
-  t.after(() => app.unmount());
-
-  const select = numberFormatSelect(root);
-  assert.ok(select, "ribbon renders the number format select");
-
-  const cases = [
-    [{ formatType: "builtin", id: 14 }, "date"],
-    [{ formatType: "builtin", id: 49 }, "text"],
-    [{ formatType: "custom", formatString: "#,##0.00_);[Red](#,##0.00)" }, "number"],
-    [{ formatType: "custom", formatString: "$#,##0.00" }, "currency"],
-    [{ formatType: "custom", formatString: "0.00%" }, "percent"],
-    [{ formatType: "custom", formatString: "h:mm:ss" }, "date"],
-    [{ formatType: "general", formatString: "General" }, "general"],
-  ];
-
-  for (const [numberFormat, expected] of cases) {
-    state.numberFormat = numberFormat;
-    state.revision += 1;
+  const { app, root } = await mount(XlsxViewer, {
+    controller,
+    showRibbon: true,
+    showCharts: false,
+    showImages: false,
+    chromeVariant: "editor",
+  });
+  try {
+    const inspectorToggle = walk(root).find(
+      (node) => node.type === "button" && node.props?.["data-testid"] === "office-ribbon-inspector-toggle",
+    );
+    assert.ok(inspectorToggle, "ribbon renders the inspector toggle");
+    inspectorToggle.props.onClick();
     await vue.nextTick();
-    assert.equal(select.value, expected, JSON.stringify(numberFormat));
+
+    const select = numberFormatSelect(root);
+    assert.ok(select, "inspector renders the number format select");
+
+    const cases = [
+      [{ formatType: "builtin", id: 14 }, "date"],
+      [{ formatType: "builtin", id: 49 }, "text"],
+      [{ formatType: "custom", formatString: "#,##0.00_);[Red](#,##0.00)" }, "number"],
+      [{ formatType: "custom", formatString: "$#,##0.00" }, "currency"],
+      [{ formatType: "custom", formatString: "0.00%" }, "percent"],
+      [{ formatType: "custom", formatString: "h:mm:ss" }, "date"],
+      [{ formatType: "general", formatString: "General" }, "general"],
+    ];
+
+    for (const [numberFormat, expected] of cases) {
+      state.numberFormat = numberFormat;
+      state.revision += 1;
+      await vue.nextTick();
+      assert.equal(select.value, expected, JSON.stringify(numberFormat));
+    }
+  } finally {
+    app.unmount();
   }
 });
 

@@ -1,19 +1,21 @@
 <template>
   <div class="page xlsx-demo-page" :class="{ 'xlsx-demo-page--editor': editor }" data-testid="xlsx-viewer-page">
-    <header class="product-header">
-      <div>
-        <h1>Excel/CSV 电子表格</h1>
-        <p class="desc">查看和编辑单元格；XLSX 还支持公式、样式、图表与图片。</p>
+    <header class="demo-bar" aria-label="XLSX controls">
+      <div class="demo-bar__title">
+        <h1>{{ editor ? "XLSX Editor" : "XLSX Viewer" }}</h1>
+        <span class="demo-pill" :title="controller?.displayFileName || displayName || selectedSample">
+          {{ controller?.displayFileName || displayName || selectedSample }}
+        </span>
       </div>
-      <div class="controls control-panel product-actions">
-      <label>
-        示例工作簿
-        <select v-model="selectedSample" data-testid="xlsx-sample-select" @change="loadSelectedSample">
-          <option v-for="sample in samples" :key="sample.file" :value="sample.file">{{ sample.label }}</option>
-        </select>
-      </label>
-      <button data-testid="xlsx-load-sample" @click="loadSelectedSample">加载示例</button>
-      <label class="inline"><input v-model="readOnly" data-testid="xlsx-read-only" type="checkbox" /> 只读</label>
+      <div class="demo-bar__actions">
+        <label class="demo-field-inline">
+          <span>示例</span>
+          <select v-model="selectedSample" data-testid="xlsx-sample-select" @change="loadSelectedSample">
+            <option v-for="sample in samples" :key="sample.file" :value="sample.file">{{ sample.label }}</option>
+          </select>
+        </label>
+        <button data-testid="xlsx-load-sample" type="button" @click="loadSelectedSample">加载示例</button>
+        <label class="demo-field-inline"><input v-model="readOnly" data-testid="xlsx-read-only" type="checkbox" /> 只读</label>
       </div>
     </header>
     <input ref="fileInputRef" class="visually-hidden" data-testid="xlsx-file-input" type="file" aria-label="上传 Excel 或 CSV 文件" accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv" @change="onFileChange" />
@@ -111,9 +113,11 @@ import {
 } from "@arcships/vue-xlsx"
 import { resolvePaperSize, type XlsxViewerController } from "@arcships/xlsx-core"
 import { readDemoTheme } from "../lib/demo-visual-settings"
+import { readRouteCapture } from "../lib/route-capture"
 import "@fontsource-variable/geist"
 
 const props = withDefaults(defineProps<{ editor?: boolean }>(), { editor: false })
+const routeCapture = readRouteCapture()
 
 const XlsxViewerWrapper = defineComponent({
   props: {
@@ -149,9 +153,10 @@ const XlsxViewerWrapper = defineComponent({
       showDefaultToolbar: true,
       showRibbon: props.editor,
       showFormulaBar: props.editor,
-      showStatusBar: false,
+      showStatusBar: props.editor || routeCapture.statusBar,
+      enableSheetManagement: props.editor,
       showUpload: true,
-      height: props.editor ? "640px" : "702px",
+      height: props.editor ? "100%" : "702px",
       onUpload: () => emit("upload"),
       onFileDrop: (file: File) => emit("file-drop", file),
       onToggleTheme: () => emit("toggle-theme"),
@@ -387,34 +392,31 @@ loadSelectedSample()
 </script>
 
 <style scoped>
-.page { padding: 17px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h1 { margin-bottom: 4px; font-size: 1.5em; }
-.desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
-.product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-.product-header .desc { margin-bottom: 0; }
-.product-actions { margin-bottom: 0; }
-.product-surface { box-shadow: 0 10px 30px rgb(15 23 42 / 8%); }
-.verification-section { margin-top: 8px; }
-.runtime-details { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; color: var(--muted-foreground); }
-.runtime-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--foreground); }
-.controls, .policy-panel { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
-.controls label, .policy-panel label { display: flex; gap: 6px; align-items: flex-start; flex-direction: column; font-size: 13px; color: var(--muted-foreground); }
-.controls label.inline, .policy-panel .checkbox-label { flex-direction: row; align-items: center; min-height: 36px; }
-.controls select, .controls button, .controls input[type="file"], .policy-panel input, .policy-panel button { min-height: 36px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
-.controls button, .policy-panel button { cursor: pointer; }
-.controls button:disabled, .policy-panel button:disabled { opacity: 0.5; cursor: not-allowed; }
-.policy-panel { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
-.policy-panel h3 { flex-basis: 100%; margin: 0; font-size: 14px; }
+.page { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 4px 12px 12px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 32px; padding: 2px 10px; border: 0; border-bottom: 0.5px solid var(--border); border-radius: 0; background: transparent; }
+.demo-bar__title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+h1 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted-foreground); white-space: nowrap; }
+.demo-pill { padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); border: 0.5px solid var(--border); color: var(--muted-foreground); font-size: 11px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.demo-bar__actions button { min-height: 24px; padding: 2px 8px; font-size: 11.5px; }
+.demo-field-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted-foreground); white-space: nowrap; cursor: pointer; }
+.demo-field-inline select { max-width: 240px; min-height: 24px; padding: 1px 6px; font-size: 11.5px; }
+.product-surface { box-shadow: var(--shadow-sm); }
+.verification-section { margin-top: 2px; }
+.runtime-details { border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; background: var(--surface-subtle); color: var(--muted-foreground); }
+.runtime-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--foreground); }
+.policy-panel { display: flex; gap: 10px 12px; align-items: flex-end; flex-wrap: wrap; margin: 10px 0; padding: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--background); }
+.policy-panel label { display: flex; gap: 4px; align-items: flex-start; flex-direction: column; font-size: 12px; color: var(--muted-foreground); }
+.policy-panel .checkbox-label { flex-direction: row; align-items: center; min-height: 30px; }
 .policy-panel input:not([type="checkbox"]) { min-width: 180px; }
-.error { color: #dc2626; font-size: 13px; margin: 0 0 12px; }
-.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); font-size: 13px; }
+.error { margin: 0; padding: 6px 10px; border: 0.5px solid var(--destructive); border-radius: var(--radius-md); background: color-mix(in oklch, var(--destructive) 8%, var(--background)); color: color-mix(in oklch, var(--destructive) 78%, var(--foreground)); font-size: 12px; }
+.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 12px; padding: 8px 12px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); font-size: 12px; color: var(--muted-foreground); }
 .worker-note { grid-column: 1 / -1; color: #92400e; }
 :global(:root[data-theme="dark"] .worker-note) { color: #fbbf24; }
 .viewer-container {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: clip;
-  margin-bottom: 24px;
   background: transparent;
   position: relative;
   /* L2 route parity: the upstream docs preview card is 702px tall for the
@@ -424,7 +426,7 @@ h1 { margin-bottom: 4px; font-size: 1.5em; }
   transition: border-color 0.2s, background 0.2s;
 }
 
-.xlsx-demo-page--editor .viewer-container { height: 628px; }
+.xlsx-demo-page--editor .viewer-container { height: calc(100dvh - 88px); min-height: 620px; }
 
 /* L2 route parity: the reference route inherits the docs host font (Geist).
  * The demo shell uses the system sans stack, so scope the same host font to the
@@ -435,21 +437,21 @@ h1 { margin-bottom: 4px; font-size: 1.5em; }
   --office-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   border-color: light-dark(
     color-mix(in oklab, black 8%, transparent),
-    color-mix(in oklab, white 6%, transparent)
+    color-mix(in oklab, white 10%, transparent)
   );
 }
 
 .viewer-container :deep(.xlsx-viewer) { height: 702px; min-height: 0; }
-.xlsx-demo-page--editor .viewer-container :deep(.xlsx-viewer) { height: 640px; }
+.xlsx-demo-page--editor .viewer-container :deep(.xlsx-viewer) { height: 100%; min-height: 0; }
 .viewer-container--drag-active { border-color: #3b82f6; border-width: 2px; background: rgba(59, 130, 246, 0.04); }
 .drag-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(59, 130, 246, 0.08); z-index: 100; pointer-events: none; }
-.drag-overlay span { color: #3b82f6; font-size: 18px; font-weight: 600; }
+.drag-overlay span { color: #3b82f6; font-size: 16px; font-weight: 600; }
 .empty { display: flex; align-items: center; justify-content: center; height: 240px; color: var(--muted-foreground); }
-.diagnostics { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 12px; font-size: 13px; }
-.diagnostics h3 { margin: 0 0 8px; }
+.diagnostics { margin-top: 12px; border-top: 0.5px solid var(--border); padding-top: 10px; font-size: 12px; }
 .diagnostics ol { margin: 0; padding-left: 20px; }
 .visually-hidden { position: fixed; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
-  .product-header { align-items: stretch; }
+  .page { padding: 6px 8px 10px; }
+  .demo-field-inline select { max-width: 180px; }
 }
 </style>

@@ -174,40 +174,60 @@ test("XlsxRibbon is a shared toolbar of clusters and honours the read-only gate"
   const mounted = await mount(XlsxRibbon, { controller, readOnly: false });
   try {
     const root = findByTestId(mounted.root, "xlsx-format-toolbar");
-    const classes = classesOf(root);
-    assert.ok(classes.includes("office-toolbar"), `shared ribbon shell: ${classes}`);
-    assert.ok(root.props.role === "toolbar", "the ribbon exposes the toolbar role");
-
+    assert.ok(root, "the ribbon keeps its public test id");
+    assert.equal(root.props.role, "toolbar", "the ribbon exposes the toolbar role");
     assert.ok(
-      nodesWithClass(mounted.root, "office-toolbar__group").length >= 8,
-      "every ribbon cluster is an OfficeToolbarGroup",
+      nodesWithClass(mounted.root, "office-ribbon").length >= 1,
+      "the ribbon sits on OfficeRibbon",
+    );
+    assert.equal(
+      nodesWithClass(mounted.root, "office-ribbon__group").length,
+      5,
+      "the home tab exposes strictly 5 airy GenOffice groups",
+    );
+    assert.equal(
+      walk(mounted.root).filter((node) => node.type === "select").length,
+      0,
+      "the home tab renders zero <select> boxes",
     );
     assert.ok(
-      nodesWithClass(mounted.root, "office-toolbar__separator").length >= 6,
-      "clusters stay separated by OfficeToolbarSeparator",
+      nodesWithClass(mounted.root, "office-ribbon__btn").length >= 15,
+      "ribbon actions and toggles use shared office-ribbon buttons",
     );
-    assert.ok(
-      nodesWithClass(mounted.root, "office-button").length >= 20,
-      "ribbon actions and toggles use OfficeButton/OfficeIconButton",
-    );
-
-    const freeze = findByTestId(mounted.root, "xlsx-ribbon-freeze");
-    assert.equal(freeze.props["aria-pressed"], false, "an inactive toggle has no pressed state");
     assert.ok(findByTestId(mounted.root, "xlsx-ribbon-read-only"), "read-only switch is kept");
 
-    // Issue #170: the ribbon draws every glyph through `HugeIcon` (the icon set
-    // the pinned Extend editor resolves), so the source keeps no inline `<svg>`
-    // and the rendered icons are Hugeicons icon data (24x24, stroked paths).
+    // Switch to the Data tab to check the freeze toggle state.
+    const dataTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "data");
+    assert.ok(dataTab, "data tab is rendered");
+    dataTab.props.onClick();
+    await vue.nextTick();
+    const freeze = findByTestId(mounted.root, "xlsx-ribbon-freeze");
+    assert.equal(freeze.props["aria-pressed"], false, "an inactive toggle has no pressed state");
+
+    // Switch back to Home for the icon audit.
+    const homeTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "home");
+    homeTab.props.onClick();
+    await vue.nextTick();
+
+    // Design System v2 / Kubai Icons: the ribbon draws every glyph through
+    // `OfficeIcon` (backed by `kubai-icons-vue/line` + custom office icons),
+    // so the source keeps no inline `<svg>` and the rendered icons are 24x24
+    // stroked SVGs.
     assert.equal(RIBBON_SOURCE.includes("<svg"), false, "the ribbon keeps no inline SVG");
-    assert.match(RIBBON_SOURCE, /HugeIcon/, "the ribbon renders Hugeicons");
-    assert.doesNotMatch(RIBBON_SOURCE, /icon="(undo-2|redo-2|align-left|align-center|align-right|link|table|check)"/, "no Lucide registry glyph survives in the ribbon");
+    assert.match(RIBBON_SOURCE, /OfficeIcon/, "the ribbon renders OfficeIcon");
+    assert.doesNotMatch(RIBBON_SOURCE, /HugeIcon|@hugeicons\/core-free-icons|@lucide\/vue/, "no legacy icon imports survive in the ribbon");
     const icons = walk(mounted.root).filter((node) => node.type === "svg");
-    assert.ok(icons.length >= 29, `every ribbon glyph is an icon: ${icons.length}`);
+    assert.ok(icons.length >= 20, `every ribbon glyph is an icon: ${icons.length}`);
     for (const icon of icons) {
-      assert.equal(icon.props.viewBox, "0 0 24 24", "Hugeicons keep the upstream 24x24 viewBox");
+      assert.equal(icon.props.viewBox, "0 0 24 24", "Kubai and custom office icons keep the 24x24 viewBox");
+      const html = String(icon.props.innerHTML ?? "");
       assert.ok(
-        walk(icon).some((node) => node.type === "path" && node.props.stroke === "currentColor"),
-        "Hugeicons carry their own stroke data instead of CSS overrides",
+        icon.props.stroke === "currentColor"
+          || icon.props.fill === "currentColor"
+          || html.includes('stroke="currentColor"')
+          || html.includes('fill="currentColor"')
+          || walk(icon).some((node) => node.type === "path" && (node.props.stroke === "currentColor" || node.props.fill === "currentColor")),
+        "icons inherit currentColor instead of CSS overrides",
       );
     }
   } finally {
@@ -216,7 +236,6 @@ test("XlsxRibbon is a shared toolbar of clusters and honours the read-only gate"
 
   const locked = await mount(XlsxRibbon, { controller, readOnly: true });
   try {
-    // The old `<fieldset disabled>` gate now lives on each control.
     const cut = findByTestId(locked.root, "xlsx-ribbon-cut");
     assert.equal(cut.props.disabled, true, "a read-only ribbon disables edit commands");
     const readOnly = findByTestId(locked.root, "xlsx-ribbon-read-only");
@@ -424,20 +443,20 @@ test("sheet tabs resolve their palette from the shared theme and tokens", async 
     assert.equal(strip.props.style, undefined, "the strip is styled by CSS, not inline values");
     assert.match(
       SHEET_TABS_SOURCE,
-      /\.xlsx-sheettabs \{[^}]*background: color-mix\(in oklab, var\(--office-muted\) 40%/,
-      "the strip background is the reference's muted token wash",
+      /\.xlsx-sheettabs \{[^}]*background: var\(--office-chrome-bg\)/,
+      "the strip background uses the v2 chrome background token",
     );
     const tabs = nodesWithClass(mounted.root, "xlsx-sheettabs__tab");
     assert.ok(tabs.length >= 2, "tabs still render");
     assert.match(
       SHEET_TABS_SOURCE,
-      /\.xlsx-sheettabs__tab \{[^}]*color: inherit/,
-      "tabs inherit the tablist colour like the upstream trigger",
+      /\.xlsx-sheettabs__tab \{[^}]*color: var\(--office-muted-foreground\)/,
+      "inactive tabs use the muted foreground token",
     );
     assert.match(
       SHEET_TABS_SOURCE,
-      /\.xlsx-sheettabs__list \{[^}]*color: color-mix\(in oklab, var\(--office-muted-foreground\) 72%/,
-      "inactive tabs use the muted token at the reference alpha",
+      /\.xlsx-sheettabs__tab--active \{[^}]*background: var\(--office-chrome-card\)/,
+      "active tab renders as a raised chrome card",
     );
     tabs.at(-1).props.onClick();
     await vue.nextTick();
@@ -522,8 +541,8 @@ test("the editor ribbon is a glyph row with a merge dropdown and the sheet row",
     const root = findByTestId(mounted.root, "xlsx-format-toolbar");
     assert.ok(classesOf(root).includes("xlsx-ribbon--editor"), "the row marks the editor variant");
 
-    // Clipboard commands are glyph buttons instead of text labels.
-    for (const testId of ["xlsx-ribbon-cut", "xlsx-ribbon-copy", "xlsx-ribbon-paste", "xlsx-ribbon-paste-special"]) {
+    // Clipboard commands are labeled icon buttons on the Home tab.
+    for (const testId of ["xlsx-ribbon-cut", "xlsx-ribbon-copy", "xlsx-ribbon-paste"]) {
       const button = findByTestId(mounted.root, testId);
       assert.ok(button, `${testId} stays reachable`);
       assert.equal(classesOf(button).includes("xlsx-ribbon__icon-button"), true, `${testId} is an icon button`);
@@ -532,40 +551,47 @@ test("the editor ribbon is a glyph row with a merge dropdown and the sheet row",
     // Merge is one dropdown whose menu owns merge across and unmerge.
     const mergeTrigger = findByTestId(mounted.root, "xlsx-ribbon-merge-center");
     assert.ok(mergeTrigger, "the merge dropdown trigger keeps its test id");
-    // The menu body is portalled on open, so its entries are pinned in source.
+    // The menu body opens on click, so its entries are pinned in source.
     for (const entry of ["xlsx-ribbon-merge-and-center", "xlsx-ribbon-merge-across", "xlsx-ribbon-unmerge"]) {
       assert.match(RIBBON_SOURCE, new RegExp(`testId: "${entry}"`), `${entry} is a merge menu entry`);
     }
-    assert.match(RIBBON_SOURCE, /content-test-id="xlsx-ribbon-merge-menu"/, "the merge menu carries its test id");
+    assert.match(RIBBON_SOURCE, /data-testid="xlsx-ribbon-merge-menu"/, "the merge menu carries its test id");
 
-    // A single text button must not survive in the glyph row.
-    const textButtons = nodesWithClass(mounted.root, "xlsx-ribbon__action-button");
-    assert.equal(textButtons.length, 0, `the editor row renders no text command buttons (${textButtons.length})`);
+    // Editor top-right stays clean (no zoom select, search, theme or overflow clutter).
+    for (const clutter of ["xlsx-zoom-select", "xlsx-search-toggle", "xlsx-workbook-theme", "xlsx-toolbar-actions"]) {
+      assert.equal(findByTestId(mounted.root, clutter), undefined, `${clutter} left the editor top-right meta`);
+    }
 
-    // Commands the upstream app bar owns are gone from the row, and the
-    // read-only switch stays with the host.
+    // Commands moved to Formulas/Data/View tabs or kept by the host are absent from Home.
     for (const removed of [
       "xlsx-ribbon-names",
       "xlsx-ribbon-page-setup",
-      "xlsx-ribbon-number-format",
       "xlsx-ribbon-read-only",
     ]) {
-      assert.equal(findByTestId(mounted.root, removed), undefined, `${removed} left the editor row`);
+      assert.equal(findByTestId(mounted.root, removed), undefined, `${removed} left the editor Home tab`);
     }
 
-    // The second line ends with the sheet and zoom clusters.
-    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-add-sheet"), "the sheet row can add a sheet");
-    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-remove-sheet"), "the sheet row can remove a sheet");
-    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-sheet-select"), "the sheet row selects the active sheet");
-    assert.ok(findByTestId(mounted.root, "xlsx-zoom-select"), "the sheet row owns the zoom cluster");
-    assert.ok(
-      nodesWithClass(mounted.root, "xlsx-ribbon__controls").length > 0,
-      "the row keeps the shared wrapping cluster container",
-    );
+    // Switch to the Formulas tab for paste special and number format.
+    const formulasTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "formulas");
+    assert.ok(formulasTab, "formulas tab is rendered");
+    formulasTab.props.onClick();
+    await vue.nextTick();
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-paste-special"), "formulas tab keeps paste special");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-number-format"), "formulas tab keeps number format");
+
+    // Switch to the View tab for sheet management, search, theme and zoom controls.
+    const viewTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "view");
+    assert.ok(viewTab, "view tab is rendered");
+    viewTab.props.onClick();
+    await vue.nextTick();
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-add-sheet"), "the view tab can add a sheet");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-remove-sheet"), "the view tab can remove a sheet");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-sheet-select"), "the view tab selects the active sheet");
+    assert.ok(findByTestId(mounted.root, "xlsx-zoom-select"), "the zoom cluster stays accessible");
+    assert.ok(findByTestId(mounted.root, "xlsx-search-toggle"), "search stays reachable on the View tab");
+    assert.ok(findByTestId(mounted.root, "xlsx-workbook-theme"), "dark mode toggle stays reachable on the View tab");
   } finally {
-    // Not unmounted on purpose: the merge dropdown is a Reka `DropdownMenu` and
-    // its portalled teardown needs a real `Element.parent`, which the host-node
-    // renderer does not model. Each mount owns a fresh host root.
+    mounted.app.unmount();
   }
 });
 
@@ -573,11 +599,15 @@ test("the viewer ribbon keeps the text commands the editor row moves away", asyn
   const { controller } = toolbarController();
   const mounted = await mount(XlsxRibbon, { controller });
   try {
-    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-names"), "the default row keeps the name manager");
-    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-page-setup"), "the default row keeps page setup");
-    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-read-only"), "the default row keeps the read-only switch");
-    assert.equal(findByTestId(mounted.root, "xlsx-ribbon-sheet-select"), undefined, "no sheet row in the default ribbon");
-    assert.equal(findByTestId(mounted.root, "xlsx-zoom-select"), undefined, "no zoom cluster in the default ribbon");
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-read-only"), "the default ribbon keeps the read-only switch");
+    const dataTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "data");
+    dataTab.props.onClick();
+    await vue.nextTick();
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-names"), "the data tab keeps the name manager");
+    const viewTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "view");
+    viewTab.props.onClick();
+    await vue.nextTick();
+    assert.ok(findByTestId(mounted.root, "xlsx-ribbon-page-setup"), "the view tab keeps page setup");
   } finally {
     mounted.app.unmount();
   }
@@ -594,9 +624,9 @@ test("the editor formula row is one container around the name box, fx and input"
     const input = findByTestId(mounted.root, "xlsx-formula-input");
     assert.ok(nameBox, "the name box stays inside the container");
     assert.ok(input, "the input stays inside the container");
-    assert.equal(nameBox.props.readonly ?? nameBox.props.readOnly, true, "the reference name box is read-only");
-    assert.equal(nameBox.props.role, undefined, "the read-only name box is not a combobox");
-    assert.equal(nameBox.props["aria-autocomplete"], undefined, "no autocomplete contract on the read-only name box");
+    assert.equal(nameBox.props.readonly ?? nameBox.props.readOnly, undefined, "the editor name box is editable");
+    assert.equal(nameBox.props.role, "combobox", "the editable name box exposes the combobox role");
+    assert.equal(nameBox.props["aria-autocomplete"], "list", "the editable name box supports defined-name autocomplete");
     // Issue #226 blocker: host page CSS styles bare `.page` inputs (36px
     // min-height + shadow), which overflowed this 32px row and painted over the
     // grid's column-header band. Both fields opt out of that chrome, and the
@@ -610,13 +640,13 @@ test("the editor formula row is one container around the name box, fx and input"
   const source = readComponent("XlsxFormulaBar");
   assert.match(
     source,
-    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__group \{[^}]*border: var\(--office-border-width\) solid light-dark\(var\(--office-input\), #2f2f2f\)/,
-    "the editor row wraps its inputs in one bordered group",
+    /\.xlsx-formula-bar--editor \.xlsx-formula-bar__group \{[^}]*block-size: 31px/,
+    "the editor row uses a compact flush 32px layout without an outer rounded border box",
   );
   assert.match(
     source,
-    /--xlsx-formula-editor-field-block-size: calc\(2rem - 2 \* var\(--office-border-width\)\)/,
-    "the editor fields fill the group's content box",
+    /--xlsx-formula-editor-field-block-size: 30px/,
+    "the editor fields fill the compact formula bar",
   );
   assert.match(
     source,
@@ -626,17 +656,12 @@ test("the editor formula row is one container around the name box, fx and input"
 });
 
 test("the lean editor row keeps the upstream pivot group and muted placeholder", () => {
-  const ribbon = readComponent("XlsxEditorRibbon");
+  const ribbon = readComponent("XlsxRibbon");
   assert.match(ribbon, /data-testid="xlsx-ribbon-insert-pivot"/, "the insert-pivot command renders");
   assert.match(ribbon, /data-testid="xlsx-ribbon-pivot-fields"/, "the pivot-fields command renders");
   assert.match(ribbon, /emit\('pivot', 'insert'\)/, "insert-pivot emits the host pivot event");
   assert.match(ribbon, /togglePivotFields/, "pivot-fields toggles its pressed state");
   assert.match(ribbon, /emit\("pivot", "fields"\)/, "pivot-fields emits the host pivot event");
-  assert.match(
-    ribbon,
-    /:model-value="fontFamilyValue"\s+:display-value="fontFamilyValue"/,
-    "the font-family trigger keeps a raw fallback for fonts outside the popup options",
-  );
 
   const formula = readComponent("XlsxFormulaBar");
   assert.match(
@@ -647,8 +672,8 @@ test("the lean editor row keeps the upstream pivot group and muted placeholder",
 
   assert.match(
     formula,
-    /if \(isEditorChrome\.value\) return;\s+event\.preventDefault\(\);\s+cancelFormulaEdit\(\)/,
-    "Escape leaves the editor draft intact",
+    /\} else if \(event\.key === "Escape"\) \{\s*event\.preventDefault\(\);\s*cancelFormulaEdit\(\);/,
+    "Escape cancels formula edits in Editor mode",
   );
 
   const viewer = readComponent("XlsxViewer");

@@ -9,6 +9,7 @@
  * tokens; it is intentionally local to the XLSX editor chrome.
  */
 import { computed, onMounted, ref, watch } from "vue"
+import { OfficeIcon } from "@arcships/vue-ui"
 import { useXlsxMessages } from "../i18n"
 
 const m = useXlsxMessages()
@@ -231,7 +232,7 @@ function maxChromaForHue(hueDegrees: number): number {
 
 function drawPlane(): void {
   const canvas = planeCanvas.value
-  const context = canvas?.getContext("2d")
+  const context = canvas?.getContext?.("2d")
   if (!canvas || !context) return
   const image = context.createImageData(canvas.width, canvas.height)
   image.data.set(oklchPlanePixels(canvas.width, canvas.height, Math.round(oklch.value.h * 2) / 2))
@@ -279,11 +280,7 @@ function commitHex(event: Event) {
         <span class="xlsx-border-color-panel__hue-thumb" :style="{ top: `${(hsl.h / 360) * 100}%` }" />
       </span>
       <button type="button" class="xlsx-border-color-panel__eyedropper" :aria-label="m.xlsx.ribbon.pickColorFromScreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m2 22 1-1h3l9-9" />
-          <path d="M3 21v-3l9-9" />
-          <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
-        </svg>
+        <OfficeIcon name="pen-tool" :size="16" />
       </button>
     </div>
     <div class="xlsx-border-color-panel__fields">
@@ -295,7 +292,7 @@ function commitHex(event: Event) {
             <span class="xlsx-border-color-panel__input">{{ format(oklch.h) }}</span>
           </div>
           <button type="button" class="xlsx-border-color-panel__copy" :aria-label="m.xlsx.ribbon.copyOklchValue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <OfficeIcon name="copy" :size="16" />
           </button>
         </div>
         <div class="xlsx-border-color-panel__labels"><span>L</span><span>C</span><span>H</span></div>
@@ -308,7 +305,7 @@ function commitHex(event: Event) {
             <span class="xlsx-border-color-panel__input">{{ format(hsl.l) }}</span>
           </div>
           <button type="button" class="xlsx-border-color-panel__copy" :aria-label="m.xlsx.ribbon.copyHslValue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <OfficeIcon name="copy" :size="16" />
           </button>
         </div>
         <div class="xlsx-border-color-panel__labels"><span>H</span><span>S</span><span>L</span></div>
@@ -321,7 +318,7 @@ function commitHex(event: Event) {
             <span class="xlsx-border-color-panel__input">{{ Math.round(rgb.b) }}</span>
           </div>
           <button type="button" class="xlsx-border-color-panel__copy" :aria-label="m.xlsx.ribbon.copyRgbValue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <OfficeIcon name="copy" :size="16" />
           </button>
         </div>
         <div class="xlsx-border-color-panel__labels"><span>R</span><span>G</span><span>B</span></div>
@@ -335,10 +332,7 @@ function commitHex(event: Event) {
           @change="commitHex"
         />
         <button type="button" class="xlsx-border-color-panel__format" :aria-label="m.xlsx.ribbon.colorFormat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m7 15 5 5 5-5" />
-            <path d="m7 9 5-5 5 5" />
-          </svg>
+          <OfficeIcon name="chevrons-up-down" :size="16" />
         </button>
       </div>
     </div>
@@ -428,9 +422,9 @@ function commitHex(event: Event) {
   inline-size: 32px;
   block-size: 32px;
   padding: 0;
-  border: var(--office-border-width) solid var(--office-input);
-  border-radius: var(--office-radius-md);
-  background: var(--office-popover);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
   color: var(--office-muted-foreground);
   cursor: pointer;
 }

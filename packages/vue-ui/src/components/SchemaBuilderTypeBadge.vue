@@ -1,36 +1,27 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import {
-  CancelCircleIcon,
-  InputNumericIcon,
-  InputTextIcon,
-  LeftToRightListBulletIcon,
-  SecondBracketIcon,
-  SourceCodeSquareIcon,
-  TextCheckIcon,
-} from "@hugeicons/core-free-icons"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 
 const props = defineProps<{
   type: string
   label: string
 }>()
 
-const icon = computed(() => {
+const icon = computed<string>(() => {
   const type = props.type.replace(/^array-/, "")
-  if (type === "number" || type === "integer") return InputNumericIcon
-  if (type === "boolean") return TextCheckIcon
-  if (type === "null") return CancelCircleIcon
-  if (type === "enum") return LeftToRightListBulletIcon
-  if (type === "object") return SourceCodeSquareIcon
-  if (type === "array") return SecondBracketIcon
-  return InputTextIcon
+  if (type === "number" || type === "integer") return "hash"
+  if (type === "boolean") return "spell-check"
+  if (type === "null") return "circle-x"
+  if (type === "enum") return "list"
+  if (type === "object") return "square-code"
+  if (type === "array") return "braces"
+  return "text-cursor-input"
 })
 </script>
 
 <template>
   <span class="sb-type-badge" :data-type="props.type">
-    <HugeIcon :icon="icon" :size="14" />
+    <OfficeIcon :name="icon" :size="14" />
     <span class="sb-type-badge__label">{{ props.label }}</span>
   </span>
 </template>

@@ -174,7 +174,10 @@
           :key="`section-region-${region}-${pageIndex}`"
           data-docx-pagination-ignore="true"
           class="docx-page-section-activate"
-          :class="`docx-page-section-activate--${region}`"
+          :class="[
+            `docx-page-section-activate--${region}`,
+            { 'docx-page-section-activate--active': activeSectionRegion === region },
+          ]"
           :style="regionActivateStyle(region)"
         >
           <button
@@ -1034,7 +1037,7 @@ const surfaceStyle = computed(() => ({
   boxSizing: "border-box" as const,
   // Draw the paper outline inside the box so the content area keeps exactly
   // the page size pagination lays out (border-box height minus margins).
-  boxShadow: "inset 0 0 0 1px #d4d4d4, 0 8px 24px rgba(0, 0, 0, 0.08)",
+  boxShadow: "var(--office-shadow-paper, inset 0 0 0 1px #d4d4d4, 0 8px 24px rgba(0, 0, 0, 0.08))",
   ...pageMarginPaddingStyle(props.pageLayout.marginsPx ?? { top: 72, bottom: 72, left: 72, right: 72 }),
 }))
 
@@ -1185,8 +1188,16 @@ watch(
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
+  min-block-size: 20px;
   z-index: 6;
-  pointer-events: none;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity var(--office-transition-fast);
+}
+.docx-page-section-activate:hover,
+.docx-page-section-activate:focus-within,
+.docx-page-section-activate--active {
+  opacity: 1;
 }
 .docx-page-section-activate > * {
   pointer-events: auto;
@@ -1194,25 +1205,28 @@ watch(
 .docx-page-section-activate__button,
 .docx-page-section-activate__done {
   padding: 1px 8px;
-  border: 1px dashed rgb(100 116 139 / 55%);
-  border-radius: 4px;
-  background: rgb(255 255 255 / 78%);
-  color: rgb(51 65 85);
-  font: 11px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border: var(--office-hairline) dashed var(--office-border-strong);
+  border-radius: var(--office-radius-xs);
+  background: var(--office-panel-surface);
+  color: var(--office-muted-foreground);
+  font-family: inherit;
+  font-size: var(--office-text-micro);
+  line-height: 1.5;
   cursor: pointer;
-  opacity: 0.72;
 }
 .docx-page-section-activate__button:hover,
 .docx-page-section-activate__button:focus-visible,
 .docx-page-section-activate__done:hover,
 .docx-page-section-activate__done:focus-visible {
-  opacity: 1;
   border-style: solid;
+  color: var(--office-foreground);
   outline: none;
 }
 .docx-page-section-activate__status {
-  color: rgb(100 116 139);
-  font: 10px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--office-muted-foreground);
+  font-family: inherit;
+  font-size: var(--office-text-micro);
+  line-height: 1.5;
 }
 @media print {
   .docx-page-section-activate {

@@ -217,15 +217,15 @@ function reset(): void {
 .fs-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; }
 .fs-page__controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--office-muted-foreground); }
 .fs-page__controls select {
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-background);
+  background: var(--office-field-bg, var(--office-background));
   color: var(--office-foreground);
   font: inherit;
   padding: 5px 8px;
 }
 .fs-page__reset {
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-md);
   background: var(--office-background);
   color: var(--office-foreground);
@@ -240,9 +240,10 @@ function reset(): void {
   gap: 20px;
 }
 .fs-page__panel {
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-lg);
   background: var(--office-card);
+  box-shadow: var(--office-shadow-card);
   color: var(--office-card-foreground);
   padding: 16px;
 }

@@ -330,7 +330,7 @@ try {
     throw new Error(`installed tgz exports do not match the public contract: ${JSON.stringify(exportContractChecks)}`);
   }
   const forbiddenPublicResources = walk(path.join(consumerDir, "public"))
-    .map((file) => path.relative(path.join(consumerDir, "public"), file))
+    .map((file) => path.relative(path.join(consumerDir, "public"), file).split(path.sep).join("/"))
     .filter((file) => file.endsWith(".wasm") || /worker/i.test(file));
   if (forbiddenPublicResources.length) {
     throw new Error(`consumer public contains copied runtime resources: ${forbiddenPublicResources.join(", ")}`);
@@ -347,7 +347,7 @@ try {
       forbiddenTemplateReferences,
       installChecks,
       exportContractChecks,
-      publicFiles: walk(path.join(consumerDir, "public")).map((file) => path.relative(consumerDir, file)),
+      publicFiles: walk(path.join(consumerDir, "public")).map((file) => path.relative(consumerDir, file).split(path.sep).join("/")),
       forbiddenPublicResources,
     }, null, 2)}\n`,
   );
@@ -438,7 +438,7 @@ process.stdout.write(JSON.stringify({ status: "PASS", matrix }, null, 2));`,
   const builtRuntimeFiles = walk(path.join(consumerDir, "dist"))
     .filter((file) => file.endsWith(".wasm") || /worker.*\.js$/.test(path.basename(file)))
     .map((file) => ({
-      path: path.relative(consumerDir, file),
+      path: path.relative(consumerDir, file).split(path.sep).join("/"),
       sha256: createHash("sha256").update(readFileSync(file)).digest("hex"),
     }));
   const expectedWasmHashes = new Set(

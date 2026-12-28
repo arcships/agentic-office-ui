@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import { Add01Icon, DragDropVerticalIcon } from "@hugeicons/core-free-icons"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { useOfficeUiMessages } from "../i18n"
-import { HugeIcon } from "./HugeIcon"
+import OfficeIcon from "./OfficeIcon.vue"
 import type { SchemaBuilderEnumValue } from "../types"
 
 const props = defineProps<{
@@ -69,7 +68,7 @@ function valueDragLabel(value: SchemaBuilderEnumValue): string {
           @keydown.up.prevent="moveValue(value.id, -1)"
           @keydown.down.prevent="moveValue(value.id, 1)"
         >
-          <HugeIcon :icon="DragDropVerticalIcon" :size="14" />
+          <OfficeIcon name="grip-vertical" :size="14" />
         </button>
         <input
           class="sb-inline-input sb-inline-input--value"
@@ -90,7 +89,7 @@ function valueDragLabel(value: SchemaBuilderEnumValue): string {
       </div>
     </div>
     <button v-if="!props.readOnly" type="button" class="sb-add-row" @click="addValue">
-      <HugeIcon :icon="Add01Icon" :size="16" />
+      <OfficeIcon name="plus" :size="16" />
       {{ copy.addEnumValue }}
     </button>
   </div>

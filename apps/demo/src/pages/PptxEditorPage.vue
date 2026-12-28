@@ -1,9 +1,10 @@
 <template>
   <div class="pptx-editor-page" data-testid="pptx-editor-page">
     <header class="pptx-editor-page__header">
-      <div>
-        <h1>PPTX Editor — 原生编辑与演示</h1>
-        <p>支持可视化拖拽/缩放/文本编辑、布局审计、安全脚本、Agent 修订与无损导出，一键切换 Edit / Present 播放模式。</p>
+      <div class="pptx-editor-page__title">
+        <h1>PPTX Editor</h1>
+        <span class="pptx-editor-page__pill" data-testid="pptx-editor-filename">{{ fileName }}</span>
+        <span class="pptx-editor-page__pill" data-testid="pptx-editor-status" role="status">{{ status }}</span>
       </div>
       <div class="pptx-editor-page__actions">
         <button
@@ -34,18 +35,13 @@
       </div>
     </header>
 
-    <div class="pptx-editor-page__meta">
-      <span><strong>文件：</strong><span data-testid="pptx-editor-filename">{{ fileName }}</span></span>
-      <span><strong>状态：</strong><span data-testid="pptx-editor-status" role="status">{{ status }}</span></span>
-    </div>
-
     <div class="pptx-editor-page__surface product-surface" data-testid="pptx-editor-region">
       <PptxEditor
         ref="editorRef"
         :source="source"
         :file-name="fileName"
         :is-dark="isDark"
-        height="720px"
+        height="100%"
         :initial-zoom="0.72"
         @error="onEditorError"
         @save="onEditorSave"
@@ -123,96 +119,118 @@ onMounted(() => {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
   min-height: 0;
-  padding: 18px 24px 24px;
+  padding: 4px 12px 10px;
 }
 
 .pptx-editor-page__header {
   align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 0.5px solid var(--border);
+  border-radius: 0;
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   justify-content: space-between;
+  min-height: 32px;
+  padding: 2px 10px;
+}
+
+.pptx-editor-page__title {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
 }
 
 .pptx-editor-page__header h1 {
-  font-size: 20px;
-  margin: 0 0 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
 }
 
-.pptx-editor-page__header p,
-.pptx-editor-page__meta {
+.pptx-editor-page__pill {
+  background: var(--surface-subtle);
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
   color: var(--muted-foreground);
-  font-size: 13px;
-  margin: 0;
+  font-size: 11px;
+  padding: 1px 7px;
 }
 
 .pptx-editor-page__actions {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .pptx-editor-page__btn {
   background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
   color: var(--foreground);
   cursor: pointer;
   font: inherit;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 500;
-  padding: 7px 12px;
+  min-height: 24px;
+  padding: 2px 8px;
 }
 
 .pptx-editor-page__btn:hover {
-  background: var(--muted);
+  background: var(--accent);
 }
 
 .pptx-editor-page__upload {
-  background: var(--primary);
-  border-radius: var(--radius);
-  color: var(--primary-foreground);
+  align-items: center;
+  background: var(--secondary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  color: var(--foreground);
   cursor: pointer;
+  display: inline-flex;
   flex: 0 0 auto;
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
-  padding: 7px 12px;
+  min-height: 24px;
+  padding: 2px 8px;
+}
+
+.pptx-editor-page__upload:hover {
+  background: var(--accent);
 }
 
 .pptx-editor-page__upload input {
   display: none;
 }
 
-.pptx-editor-page__meta {
-  align-items: center;
-  background: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 8px 12px;
-}
-
 .pptx-editor-page__surface {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  flex: 1;
-  min-height: 720px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  flex: 0 0 auto;
+  height: calc(100dvh - 88px);
+  min-height: 640px;
   overflow: hidden;
 }
 
 @media (max-width: 720px) {
   .pptx-editor-page {
-    padding: 16px;
+    padding: 6px 8px 10px;
   }
 
   .pptx-editor-page__header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
   }
 }
 </style>

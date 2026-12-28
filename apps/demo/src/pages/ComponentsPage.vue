@@ -1,7 +1,7 @@
 <template>
   <OfficeThemeProvider :theme="theme">
     <div class="page" data-testid="components-page">
-      <h1>🧩 Components — Verification</h1>
+      <h1>Components</h1>
       <p class="desc">Verify SignaturePad, ESignatureFields, FileUpload, FileThumbnail, BoundingBoxCitations, LayoutBlocks, DocumentSplits, Spinner and Tooltip with real fixtures.</p>
 
       <div class="component-grid product-surface">
@@ -350,26 +350,26 @@ function onSignatureUpdate(value: string | null) {
 </script>
 
 <style scoped>
-.page { padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; min-width: 0; }
-h1 { margin-bottom: 4px; font-size: 1.5em; }
-h2 { font-size: 16px; margin-bottom: 12px; }
-h3 { font-size: 13px; margin-bottom: 8px; }
-.desc { color: var(--muted-foreground); margin-bottom: 24px; font-size: 14px; }
-.component-grid { display: flex; flex-direction: column; gap: 32px; }
-section { border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; background: var(--background); }
+.page { padding: 24px; max-width: 1240px; margin: 0 auto; width: 100%; min-width: 0; }
+h1 { margin-bottom: 4px; font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+h2 { font-size: 14px; font-weight: 650; margin-bottom: 10px; }
+h3 { font-size: 12px; font-weight: 600; margin-bottom: 8px; color: var(--muted-foreground); }
+.desc { color: var(--muted-foreground); margin-bottom: 20px; font-size: 13px; line-height: 1.5; }
+.component-grid { display: flex; flex-direction: column; gap: 16px; }
+section { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background: var(--card); box-shadow: var(--shadow-sm); }
 .sig-actions, .spinner-row, .tooltip-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
-.sig-actions button, .button-like { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; background: var(--background); color: var(--foreground); }
-.sig-actions button:hover, .button-like:hover { background: var(--muted); }
+.sig-actions button, .button-like { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 0.5px solid var(--border); border-radius: var(--radius-md); cursor: pointer; background: var(--background); color: var(--foreground); font-size: 12px; box-shadow: var(--shadow-sm); }
+.sig-actions button:hover, .button-like:hover { background: var(--accent); }
 .sig-preview, .result { font-size: 12px; color: var(--muted-foreground); margin-top: 8px; }
 .demo-subhead { margin-top: 20px; }
-.thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; min-width: 0; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 20px; align-items: start; min-width: 0; }
+.thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px; min-width: 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 16px; align-items: start; min-width: 0; }
 .split--stack { grid-template-columns: minmax(0, 1fr); }
 .review-surface { width: 100%; min-width: 0; overflow-x: auto; }
 .review-surface :deep(input) { min-width: 0; max-width: 100%; width: 100%; }
-.side-panel { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--muted); }
+.side-panel { border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 12px; background: var(--surface-subtle); }
 .side-panel pre { max-height: 260px; overflow: auto; white-space: pre-wrap; font-size: 11px; }
-.loading-card { display: inline-flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--muted-foreground); }
+.loading-card { display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 0.5px solid var(--border); border-radius: var(--radius-md); color: var(--muted-foreground); }
 @media (max-width: 820px) { .split { grid-template-columns: minmax(0, 1fr); } section { padding: 14px; } }
 </style>
 

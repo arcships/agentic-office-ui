@@ -33,6 +33,18 @@ function withDocumentStub(t) {
   }
 }
 
+function withWindowStub(t, innerWidth) {
+  const original = globalThis.window;
+  globalThis.window = {
+    innerWidth,
+    location: { href: "http://localhost/", protocol: "http:", origin: "http://localhost" },
+  };
+  t.after(() => {
+    if (original === undefined) delete globalThis.window;
+    else globalThis.window = original;
+  });
+}
+
 function labels(root) {
   return walk(root)
     .map((node) => node.props?.["aria-label"])
@@ -43,8 +55,17 @@ function classes(node) {
   return String(node?.props?.class || "").split(/\s+/).filter(Boolean);
 }
 
-test("PdfEditor ships the upstream docs default chrome", async (t) => {
+function findTab(root, title) {
+  return walk(root).find(
+    (node) =>
+      classes(node).includes("office-ribbon__tab") &&
+      textContent(node).trim() === title,
+  );
+}
+
+test("PdfEditor ships the v2 GenOffice studio chrome", async (t) => {
   withDocumentStub(t);
+  withWindowStub(t, 1440);
   const { root } = await mount(PdfEditor, {
     src: undefined,
     fileName: "attention-is-all-you-need.pdf",
@@ -62,42 +83,129 @@ test("PdfEditor ships the upstream docs default chrome", async (t) => {
   assert.ok(rootClasses.includes("pdf-editor"), "the editor root class is public");
 });
 
-test("PdfEditor renders the toolbar, ribbon and no side panels by default", async (t) => {
+test("PdfEditor opens both side panes on desktop and closes both on mobile", async (t) => {
   withDocumentStub(t);
+  withWindowStub(t, 1440);
+  const desktop = await mount(PdfEditor, {
+    fileName: "attention-is-all-you-need.pdf",
+    defaultMode: "annotate",
+  });
+  await vue.nextTick();
+
+  const navPane = findByTestId(desktop.root, "office-nav-pane");
+  const inspectorPane = findByTestId(desktop.root, "office-inspector-pane");
+  assert.ok(navPane, "the left nav pane starts open on desktop");
+  assert.ok(inspectorPane, "the right inspector pane starts open on desktop");
+
+  const navTabs = walk(navPane)
+    .filter((node) => classes(node).includes("office-nav-pane__tab"))
+    .map((node) => textContent(node).trim());
+  assert.deepEqual(navTabs, ["Pages", "Outline", "Annotations"]);
+
+  const inspectorTabs = walk(inspectorPane)
+    .filter((node) => classes(node).includes("office-inspector-pane__tab"))
+    .map((node) => textContent(node).trim());
+  assert.deepEqual(inspectorTabs, ["Properties", "Annotations"]);
+
+  // Mobile (<= 640px) starts with both panes closed.
+  globalThis.window.innerWidth = 390;
+  const mobile = await mount(PdfEditor, {
+    fileName: "attention-is-all-you-need.pdf",
+    defaultMode: "annotate",
+  });
+  await vue.nextTick();
+  assert.equal(
+    findByTestId(mobile.root, "office-nav-pane"),
+    undefined,
+    "the left nav pane starts closed on mobile",
+  );
+  assert.equal(
+    findByTestId(mobile.root, "office-inspector-pane"),
+    undefined,
+    "the right inspector pane starts closed on mobile",
+  );
+});
+
+test("PdfEditor exposes airy Annotate groups and all drawing commands across tabs", async (t) => {
+  withDocumentStub(t);
+  withWindowStub(t, 1440);
   const { root } = await mount(PdfEditor, {
     fileName: "attention-is-all-you-need.pdf",
     defaultMode: "annotate",
   });
+  await vue.nextTick();
 
   assert.ok(
-    walk(root).some((node) => node.props?.["data-slot"] === "pdf-editor-toolbar"),
-    "the 48px toolbar is part of the default chrome",
+    findByTestId(root, "office-ribbon"),
+    "the v2 OfficeRibbon chrome is mounted",
   );
   assert.ok(
-    walk(root).some((node) => node.props?.["data-slot"] === "pdf-editor-ribbon"),
-    "the ribbon is part of the default chrome",
+    walk(root).some((node) => node.props?.["data-slot"] === "ribbon-body"),
+    "the ribbon body is part of the default chrome",
   );
-  const names = labels(root);
+
+  // Annotate tab has strictly 3 airy GenOffice groups.
+  const annotateGroups = walk(root).filter(
+    (node) => node.props?.["data-ribbon-group"],
+  );
+  assert.deepEqual(
+    annotateGroups.map((node) => node.props["data-ribbon-group"]),
+    ["mark", "forms-q", "export-q"],
+  );
+
+  const annotateLabels = labels(root);
   for (const label of [
     "Pages sidebar",
+    "Download",
     "Undo",
     "Redo",
-    "Zoom out",
-    "Zoom in",
-    "Search",
     "Details panel",
-    "Download",
-    "More actions",
-    "Select",
     "Highlight · Select text to highlight",
+    "Pen · Draw freehand",
+    "Sticky note · Click to add a note",
+    "Rubber stamps",
+    "Signature",
+    "Redact · Select text or drag an area",
+    "Text box · Click or drag to add text",
+    "Region Select",
+    "Rotate clockwise",
+    "Print…",
+  ]) {
+    assert.ok(annotateLabels.includes(label), `missing Annotate/chrome command: ${label}`);
+  }
+
+  // No duplicate page/zoom/rotate clutter in top-right ribbon meta bar.
+  const ribbon = findByTestId(root, "office-ribbon");
+  const ribbonLabels = labels(ribbon);
+  assert.equal(ribbonLabels.includes("Zoom out"), false, "zoom out lives in status bar, not ribbon");
+  assert.equal(ribbonLabels.includes("Zoom in"), false, "zoom in lives in status bar, not ribbon");
+  assert.equal(ribbonLabels.includes("More actions"), false, "more actions menu removed from ribbon meta");
+
+  // Status bar shows Page X / Y exactly once (no duplicate Page 1 of 4 Page 1 of 4) and owns zoom controls.
+  const statusBar = findByTestId(root, "pdf-editor-status-bar");
+  assert.ok(statusBar, "status bar is mounted");
+  const statusLabels = labels(statusBar);
+  assert.ok(statusLabels.includes("Zoom out"), "status bar owns zoom out");
+  assert.ok(statusLabels.includes("Zoom in"), "status bar owns zoom in");
+  assert.equal(
+    findByTestId(statusBar, "office-status-bar-page"),
+    undefined,
+    "status bar does not duplicate page readout alongside leftItems",
+  );
+
+  // Switch to Edit tab and verify all secondary drawing/annotation commands are present.
+  const editTab = findTab(root, "Edit");
+  assert.ok(editTab, "Edit tab is present");
+  editTab.props.onClick();
+  await vue.nextTick();
+  const editLabels = labels(root);
+  for (const label of [
+    "Select",
     "Underline · Select text to underline",
     "Strikethrough · Select text to strike through",
     "Squiggly · Select text for a squiggly underline",
-    "Pen · Draw freehand",
     "Highlighter pen · Draw a translucent highlighter stroke",
-    "Text box · Click or drag to add text",
     "Callout · Drag to add a callout with a leader line",
-    "Sticky note · Click to add a note",
     "Rectangle",
     "Ellipse",
     "Line",
@@ -108,34 +216,29 @@ test("PdfEditor renders the toolbar, ribbon and no side panels by default", asyn
     "Link area · Drag to add a link rectangle",
     "Insert text mark · Select text to mark an insertion point",
     "Replace text mark · Select text to mark it for replacement",
-    "Rubber stamps",
+    "Delete selected",
     "Comments",
     "Properties",
   ]) {
-    assert.ok(names.includes(label), `missing toolbar/ribbon command: ${label}`);
+    assert.ok(editLabels.includes(label), `missing Edit tab command: ${label}`);
   }
 
-  assert.equal(
-    walk(root).some((node) => node.props?.["data-slot"] === "pdf-editor-left-panel"),
-    false,
-    "the left panel starts closed",
-  );
-  assert.equal(
-    walk(root).some((node) => node.props?.["data-slot"] === "pdf-editor-right-panel"),
-    false,
-    "the right panel starts closed",
-  );
-  assert.match(textContent(root), /Page/, "the page control uses the upstream label");
+  // Switch to Home tab and verify Search & navigation commands are present.
+  const homeTab = findTab(root, "Home");
+  assert.ok(homeTab, "Home tab is present");
+  homeTab.props.onClick();
+  await vue.nextTick();
+  const homeLabels = labels(root);
+  for (const label of ["Select", "Hand tool", "Search", "Rotate clockwise", "Zoom to area", "Capture area as image"]) {
+    assert.ok(homeLabels.includes(label), `missing Home tab command: ${label}`);
+  }
 });
 
 test("PdfEditor Forms uses Fill/Design and reveals form tools only in Design", async (t) => {
   withDocumentStub(t);
+  withWindowStub(t, 1440);
   const { root } = await mount(PdfEditor, { defaultMode: "annotate" });
-  const formsMode = walk(root).find(
-    (node) =>
-      classes(node).includes("pdf-editor-mode__button") &&
-      textContent(node).trim() === "Forms",
-  );
+  const formsMode = findTab(root, "Forms");
   assert.ok(formsMode, "Forms mode is in the mode strip");
   formsMode.props.onClick();
   await vue.nextTick();
@@ -175,11 +278,29 @@ test("PdfEditor comments and forms copy matches the upstream empty state", async
   assert.equal(en.panels.design, "Design");
 });
 
-test("PdfEditor mode switch keeps the upstream five modes and order", async (t) => {
+test("PdfEditor ribbon tab strip matches the GenOffice six-tab order", async (t) => {
   withDocumentStub(t);
+  withWindowStub(t, 1440);
   const { root } = await mount(PdfEditor, { defaultMode: "annotate" });
-  const labels = walk(root)
-    .filter((node) => classes(node).includes("pdf-editor-mode__button"))
+  const tabLabels = walk(root)
+    .filter((node) => classes(node).includes("office-ribbon__tab"))
     .map((node) => textContent(node).trim());
-  assert.deepEqual(labels, ["View", "Annotate", "Sign", "Forms", "Redact"]);
+  assert.deepEqual(tabLabels, ["Home", "Annotate", "Edit", "Forms", "Redact", "Page"]);
+});
+
+test("PdfEditor wires dialog Escape/backdrop dismissal, search navigation, and removes dead import action", async (t) => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(
+    new URL("../../packages/vue-pdf/src/components/PdfEditor.vue", import.meta.url),
+    "utf8",
+  );
+  assert.match(source, /document\.addEventListener\("keydown",\s*onDocumentKeydown\)/);
+  assert.match(source, /document\.removeEventListener\("keydown",\s*onDocumentKeydown\)/);
+  assert.match(source, /class="pdf-editor-dialog"[\s\S]*?@click\.self="dialog = null"/);
+  assert.match(source, /class="pdf-editor-dialog__viewport"\s*@click\.self="dialog = null"/);
+  assert.match(source, /@click="moveSearch\(-1\)"/);
+  assert.match(source, /@click="moveSearch\(1\)"/);
+  assert.match(source, /@click="void toggleFullscreen\(\)"/);
+  assert.match(source, /@click="exportAnnotationsJson\(\)"/);
+  assert.doesNotMatch(source, /ui\.menu\.importAnnotations/);
 });

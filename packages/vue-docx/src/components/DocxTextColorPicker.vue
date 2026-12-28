@@ -8,6 +8,7 @@
  * component reproduces that panel geometry with the Office tokens.
  */
 import { computed, onMounted, ref, watch } from "vue"
+import { OfficeIcon } from "@arcships/vue-ui"
 import { useDocxMessages } from "../i18n"
 
 const m = useDocxMessages()
@@ -278,11 +279,7 @@ function commitHex(event: Event) {
         <span class="docx-text-color-picker__hue-thumb" :style="{ top: `${(hsl.h / 360) * 100}%` }" />
       </span>
       <button type="button" class="docx-text-color-picker__eyedropper" :aria-label="m.docx.editor.pickColorFromScreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m2 22 1-1h3l9-9" />
-          <path d="M3 21v-3l9-9" />
-          <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
-        </svg>
+        <OfficeIcon name="pen-tool" :size="16" />
       </button>
     </div>
     <div class="docx-text-color-picker__fields">
@@ -294,7 +291,7 @@ function commitHex(event: Event) {
             <span class="docx-text-color-picker__input">{{ format(oklch.h) }}</span>
           </div>
           <button type="button" class="docx-text-color-picker__copy" :aria-label="m.docx.editor.copyOklchValue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <OfficeIcon name="copy" :size="16" />
           </button>
         </div>
         <div class="docx-text-color-picker__labels"><span>L</span><span>C</span><span>H</span></div>
@@ -307,7 +304,7 @@ function commitHex(event: Event) {
             <span class="docx-text-color-picker__input">{{ format(hsl.l) }}</span>
           </div>
           <button type="button" class="docx-text-color-picker__copy" :aria-label="m.docx.editor.copyHslValue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <OfficeIcon name="copy" :size="16" />
           </button>
         </div>
         <div class="docx-text-color-picker__labels"><span>H</span><span>S</span><span>L</span></div>
@@ -320,7 +317,7 @@ function commitHex(event: Event) {
             <span class="docx-text-color-picker__input">{{ Math.round(rgb.b) }}</span>
           </div>
           <button type="button" class="docx-text-color-picker__copy" :aria-label="m.docx.editor.copyRgbValue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <OfficeIcon name="copy" :size="16" />
           </button>
         </div>
         <div class="docx-text-color-picker__labels"><span>R</span><span>G</span><span>B</span></div>
@@ -334,10 +331,7 @@ function commitHex(event: Event) {
           @change="commitHex"
         />
         <button type="button" class="docx-text-color-picker__format" :aria-label="m.docx.editor.colorFormat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m7 15 5 5 5-5" />
-            <path d="m7 9 5-5 5 5" />
-          </svg>
+          <OfficeIcon name="chevrons-up-down" :size="16" />
         </button>
       </div>
     </div>
@@ -427,11 +421,26 @@ function commitHex(event: Event) {
   inline-size: 32px;
   block-size: 32px;
   padding: 0;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-popover);
+  background: var(--office-field-bg);
   color: var(--office-muted-foreground);
   cursor: pointer;
+}
+
+.docx-text-color-picker__eyedropper:hover,
+.docx-text-color-picker__copy:hover,
+.docx-text-color-picker__format:hover {
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
+}
+
+.docx-text-color-picker__eyedropper:focus-visible,
+.docx-text-color-picker__copy:focus-visible,
+.docx-text-color-picker__format:focus-visible,
+.docx-text-color-picker__hex:focus-visible {
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .docx-text-color-picker__eyedropper svg,
@@ -476,15 +485,15 @@ function commitHex(event: Event) {
   flex: 1 1 auto;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   min-inline-size: 0;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-popover);
-  box-shadow: var(--office-shadow-xs);
+  background: var(--office-field-bg);
+  box-shadow: var(--office-shadow-card);
   overflow: hidden;
 }
 
 .docx-text-color-picker__input + .docx-text-color-picker__input {
-  border-inline-start: var(--office-border-width) solid var(--office-input);
+  border-inline-start: var(--office-hairline) solid var(--office-border);
 }
 
 .docx-text-color-picker__copy {
@@ -494,9 +503,9 @@ function commitHex(event: Event) {
   justify-content: center;
   inline-size: 32px;
   padding: 0;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-popover);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   cursor: pointer;
 }
@@ -527,14 +536,14 @@ function commitHex(event: Event) {
 .docx-text-color-picker__hex {
   flex: 1 1 auto;
   min-inline-size: 0;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-popover);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   font: inherit;
   font-variant-numeric: tabular-nums;
   text-align: center;
-  box-shadow: var(--office-shadow-xs);
+  box-shadow: var(--office-shadow-card);
 }
 
 .docx-text-color-picker__format {
@@ -544,9 +553,9 @@ function commitHex(event: Event) {
   justify-content: center;
   inline-size: 32px;
   padding: 0;
-  border: var(--office-border-width) solid var(--office-input);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-popover);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   cursor: pointer;
 }

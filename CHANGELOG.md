@@ -2,6 +2,32 @@
 
 All notable changes to the `@arcships` package family are documented in this file.
 
+## [0.11.0] - 2026-12-28
+
+0.11.0 expands the public release train from eleven to twelve packages with `@arcships/office-agent`, delivers the Design System v2 refinement and Kubai Icons single-track migration, overhauls XLSX and DOCX editing interactions, and polishes PPTX, PDF, and OFD viewers and editors.
+
+### New public package
+- **`@arcships/office-agent`**: headless browser/Node Office Agent runtime with unified in-memory sessions, JSON-RPC/MCP bridge (42 RPC methods, 27 MCP tools with native multimodal content blocks), OpenAI/Anthropic/Gemini tool-result adapters, 6 browser transports, systematic 6-pillar editing with canonical read-write handles, multimodal audio/video lifecycle, and 4-class script governance (including read-only CFBF/OLE2 + MS-OVBA extraction and zero-`eval` Class D declarative batch DSL).
+
+### Design System v2 & Kubai Icons single-track migration
+- Standardized all Vue packages on `kubai-icons-vue` via `<OfficeIcon>`, removing `@hugeicons/core-free-icons` and `@lucide/vue` dependencies from every Vue package.
+- Added `OfficeRibbon`, `OfficeNavPane`, `OfficeInspectorPane`, and `OfficeSelectionOverlay` shared chrome components with hairline `0.5px` borders and refined Design System v2 tokens.
+
+### XLSX Editor editing overhaul
+- Fixed row/column insertion, chart insertion/selection, dialog auto-close, and popover dismissal.
+- Added Escape handling in the Name Box and formula bar, Sort / AutoFilter / Pivot Summary operations, and Inspector Objects Edit/Delete actions.
+
+### DOCX Editor fixes
+- Preserved text selection on right-click across `mirror`, `contenteditable`, multi-paragraph ranges, and table cells; fixed first-drag mirror activation.
+- Kept visible blue selection highlighting under open context menus via the CSS Custom Highlight API and `color: currentcolor` on `::selection`.
+- Fixed teleported portal theming for `DocxContextMenu`, `DocxPageSetupDialog`, and `DocxDragOverlay`.
+- Fixed split-paragraph margins and added dynamic `DocxHorizontalRuler`.
+
+### PPTX / PDF / OFD polish
+- PPTX: streamlined Present mode to a single bar.
+- PDF: added search prev/next navigation, modal Escape/backdrop dismissal, and Fullscreen, Security, and Export annotation flows.
+- OFD: separated Stamp vs Sign modals and fixed landmark accessibility issues.
+
 ## [0.10.0] - 2026-12-26
 
 0.10.0 expands the public release train from nine to eleven packages with full-format WPS/OFD support, unified four-format Agent editing sessions, UX/accessibility/performance polish, DOCX reflow anchor re-resolution, and OFD CA verification hook & optional TTF PDF embedding.

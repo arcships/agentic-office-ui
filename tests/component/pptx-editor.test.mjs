@@ -545,3 +545,45 @@ test("PptxEditorStage renders preserve-mode exported deck after fresh parseEdita
     mounted.cleanup();
   }
 });
+
+test("PptxEditor uses unified present top bar, selDuplicate for element actions, and compact inspector tab labels", async () => {
+  const editor = usePptxEditor({ deckOptions: { title: "Chrome Deck", slideCount: 1 } });
+  const stub = createStubViewerSession(1);
+  const tbRes = editor.addTextbox({
+    text: "Selected box",
+    box: { x: pxToEmu(60), y: pxToEmu(60), width: pxToEmu(260), height: pxToEmu(60) },
+  });
+  editor.selectElements([tbRes.createdIds[0]]);
+
+  const mounted = mountDom(PptxEditor, {
+    editor,
+    viewerSessionFactory: () => stub.session,
+    viewerDocumentSessionFactory: () => stub.session,
+  });
+
+  try {
+    await vue.nextTick();
+
+    // Compact inspector tabs prevent truncation on a 264px pane.
+    const tabLabels = [...mounted.host.querySelectorAll(".office-inspector-pane__tab-label")]
+      .map((el) => el.textContent?.trim());
+    assert.deepEqual(tabLabels, ["Layout", "Objects"]);
+
+    // Selection overlay duplicate button says "Duplicate", not "Duplicate slide".
+    const selHud = mounted.host.querySelector(".pptx-editor__selection-hud");
+    assert.ok(selHud);
+    assert.match(selHud.textContent ?? "", /Duplicate/);
+    assert.doesNotMatch(selHud.textContent ?? "", /Duplicate slide/);
+
+    // Present mode renders only PptxViewer's unified top bar with exit button (no double bar).
+    await mounted.exposed.setMode("present");
+    await waitFor(() => Boolean(byTestId("pptx-exit-present", mounted.host)), "unified exit present button");
+    assert.equal(mounted.host.querySelector(".pptx-editor__present-bar"), null);
+    assert.ok(byTestId("pptx-present-topbar", mounted.host));
+
+    byTestId("pptx-exit-present", mounted.host).click();
+    await waitFor(() => byTestId("pptx-editor-present", mounted.host) === null, "exit present returns to edit");
+  } finally {
+    mounted.cleanup();
+  }
+});

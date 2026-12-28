@@ -1,21 +1,16 @@
 /**
- * Icon allowlist helpers (#180).
+ * Icon allowlist helpers — Kubai Icons single-track policy (#180 / #366).
  *
- * The icon policy is a controlled dual track, documented in
- * `docs/design/icon-policy.md`:
+ * Documented in `docs/design/icon-policy.md`:
  *
- * - `OfficeIcon` is the default adapter. It renders `@lucide/vue` icons from
- *   the shared `OFFICE_ICONS` registry, so a component asks for a *name* and
- *   the adapter owns the package import.
- * - `HugeIcon` renders `@hugeicons/core-free-icons` data. It exists only for
- *   viewer chrome and Extend-parity components that must match the pinned
- *   upstream glyphs pixel for pixel. Every direct import of that data lives in
- *   `tests/icons/allowlist.json`, one exact file at a time.
- *
- * `scripts/ci/verify-icons.mjs` turns that ledger into a gate: a direct
- * `@hugeicons/*` import outside the ledger fails, a file that mixes Lucide and
- * Hugeicons data fails unless the entry declares `mixed`, and any third icon
- * library fails everywhere — in source and in `package.json`.
+ * - `OfficeIcon` is the sole component-level icon entry across all packages
+ *   and apps.
+ * - `kubai-icons-vue` is the sole allowed icon data package, imported ONLY by
+ *   `packages/vue-ui/src/icons.ts` (registered in `tests/icons/allowlist.json`
+ *   under `track: "default-adapter"`).
+ * - Legacy packages (`@lucide/vue`, `@hugeicons/core-free-icons`) and any
+ *   third-party icon library fail closed in both source imports and
+ *   `package.json` dependency blocks.
  *
  * The helpers here are pure apart from the optional existence checks, so the
  * policy can be unit tested without a workspace build.
@@ -23,33 +18,29 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-/** The pinned Extend UI commit every `upstreamSource` snapshot comes from. */
+/** The pinned Extend UI commit referenced by historical attribution docs. */
 export { PINNED_UPSTREAM_COMMIT } from "./style-parity-allowlist.mjs";
 
-/** Package that backs the default `OfficeIcon` adapter. */
+/** Legacy package removed from workspace packages/apps in Stage 3C. */
 export const DEFAULT_ICON_PACKAGE = "@lucide/vue";
 
-/** Package that backs the pixel-parity `HugeIcon` exception. */
+/** Legacy parity package removed from workspace packages/apps in Stage 3C. */
 export const PARITY_ICON_PACKAGE = "@hugeicons/core-free-icons";
 
-/** The only icon data packages allowed in `packages/*\/src` and `apps/*\/src`. */
+/** The sole icon data package backing Design System v2 (`kubai-icons-vue`). */
+export const KUBAI_ICON_PACKAGE = "kubai-icons-vue";
+
+/** The only icon data package allowed in `packages/*\/src` and `apps/*\/src`. */
 export const KNOWN_ICON_PACKAGES = Object.freeze([
-  DEFAULT_ICON_PACKAGE,
-  PARITY_ICON_PACKAGE,
+  KUBAI_ICON_PACKAGE,
 ]);
 
-/**
- * `default-adapter` is the single Lucide entry point.
- * `office-chrome` is the viewer toolbar/ribbon subset.
- * `extend-parity` is the ported Extend component set.
- */
+/** Only the single-track `default-adapter` entry in `packages/vue-ui/src` is allowed. */
 export const ICON_TRACKS = Object.freeze([
   "default-adapter",
-  "office-chrome",
-  "extend-parity",
 ]);
 
-/** Vendored upstream snapshots that anchor a parity exception. */
+/** Legacy vendored snapshot prefixes kept exported for reference helpers. */
 export const UPSTREAM_SNAPSHOT_PREFIXES = [
   "tools/extend-reference/src/vendor/",
   "tools/extend-reference/src/upstream/",
@@ -135,11 +126,8 @@ export function iconPackageName(specifier) {
 }
 
 /**
- * Is this package name an icon library outside the two allowed tracks?
- *
- * Exact known packages win first, so `@hugeicons/core-free-icons` stays valid.
- * A declared `exemptDependencies` entry (a non-icon package whose name merely
- * contains "icon") also opts out; that list is part of the reviewed ledger.
+ * Is this package name a disallowed icon library (including removed legacy
+ * packages `@lucide/vue` and `@hugeicons/core-free-icons`)?
  */
 export function isThirdPartyIconLibrary(name, exemptDependencies = []) {
   const packageName = String(name ?? "").trim();
@@ -153,10 +141,6 @@ export function isThirdPartyIconLibrary(name, exemptDependencies = []) {
 
 /**
  * Every import specifier in a source file that resolves to a package.
- *
- * The regexes intentionally cover `.vue` SFCs without a full parser: only
- * module specifiers matter for this guard, and a false positive would have to
- * be a literal `from "@scope/icon-package"` inside a string.
  */
 export function collectImports(sourceText) {
   const text = String(sourceText ?? "");
@@ -180,7 +164,7 @@ export function collectImports(sourceText) {
   );
 }
 
-/** Icon packages a source file imports, in declaration order. */
+/** Allowed icon packages a source file imports, in declaration order. */
 export function iconImportsIn(sourceText) {
   return collectImports(sourceText).filter((entry) =>
     KNOWN_ICON_PACKAGES.includes(entry.package),
@@ -213,22 +197,15 @@ function nonEmptyString(value) {
 }
 
 /**
- * Validate the icon ledger.
+ * Validate the Kubai single-track icon ledger.
  *
  * Every failure is a `{code, file, message}` object; callers print them and
  * exit non-zero. Nothing here "repairs" an entry: a malformed, stale or
  * expired entry fails closed instead of silently exempting a file.
- *
- * @param {unknown} data parsed `tests/icons/allowlist.json`
- * @param {object} options
- * @param {string} options.root repository (or fixture) root for existence checks
- * @param {string[]} [options.knownSurfaces] parity surface ids from the manifest
- * @param {string} [options.today] ISO date used for `reviewBy` expiry
  */
 export function validateIconAllowlist(data, options = {}) {
   const {
     root = process.cwd(),
-    knownSurfaces = [],
     today = new Date().toISOString().slice(0, 10),
   } = options;
   const failures = [];
@@ -275,7 +252,6 @@ export function validateIconAllowlist(data, options = {}) {
       surface,
       upstreamSource,
       mixed,
-      mixedReason,
       issue,
       reason,
       reviewBy,
@@ -317,7 +293,7 @@ export function validateIconAllowlist(data, options = {}) {
           fail(
             "ICON_ALLOWLIST_PACKAGES",
             label,
-            `${packageName} is not a valid icon package; use ${KNOWN_ICON_PACKAGES.join(" or ")}`,
+            `${packageName} is not allowed; single-track policy permits only ${KUBAI_ICON_PACKAGE}`,
           );
           valid = false;
         }
@@ -329,88 +305,30 @@ export function validateIconAllowlist(data, options = {}) {
     }
 
     if (!ICON_TRACKS.includes(track)) {
-      fail("ICON_ALLOWLIST_TRACK", label, `track must be one of ${ICON_TRACKS.join(", ")}`);
-      valid = false;
-    }
-
-    const packages = Array.isArray(iconPackages) ? iconPackages : [];
-    const usesParity = packages.includes(PARITY_ICON_PACKAGE);
-    const usesDefault = packages.includes(DEFAULT_ICON_PACKAGE);
-
-    if (track === "default-adapter") {
-      if (packages.length !== 1 || !usesDefault) {
-        fail("ICON_ALLOWLIST_TRACK", label, "default-adapter entries may only declare the Lucide package");
-        valid = false;
-      }
-      if (isSafeRelativeFile(file) && !file.startsWith("packages/vue-ui/src/")) {
-        fail(
-          "ICON_ALLOWLIST_TRACK",
-          file,
-          "the default Lucide adapter lives in packages/vue-ui/src; other packages must use OfficeIcon names",
-        );
-        valid = false;
-      }
-    } else if (track !== undefined && !usesParity) {
       fail(
         "ICON_ALLOWLIST_TRACK",
         label,
-        `${track} entries must declare ${PARITY_ICON_PACKAGE}; only default-adapter may be Lucide-only`,
+        `track must be ${ICON_TRACKS.join(", ")} (single-track Kubai Icons policy)`,
       );
       valid = false;
     }
 
-    if (usesParity && usesDefault) {
-      if (mixed !== true) {
-        fail(
-          "ICON_ALLOWLIST_MIXED",
-          label,
-          "a file that imports both icon data packages needs `mixed: true` and a mixedReason",
-        );
-        valid = false;
-      } else if (!nonEmptyString(mixedReason)) {
-        fail("ICON_ALLOWLIST_MIXED", label, "mixed entries need a mixedReason");
-        valid = false;
-      }
-    }
-
-    if (track !== "default-adapter") {
-      if (!nonEmptyString(surface)) {
-        fail("ICON_ALLOWLIST_SURFACE", label, "parity entries must name the parity surface they follow");
-        valid = false;
-      } else if (knownSurfaces.length > 0 && !knownSurfaces.includes(surface)) {
-        fail(
-          "ICON_ALLOWLIST_SURFACE",
-          label,
-          `${surface} is not a surface in tools/parity-fixtures/manifest.json`,
-        );
-        valid = false;
-      }
-      const snapshotRoot = nonEmptyString(upstreamSource)
-        ? UPSTREAM_SNAPSHOT_PREFIXES.find((prefix) => upstreamSource.startsWith(prefix))
-        : undefined;
-      if (!snapshotRoot) {
-        fail(
-          "ICON_ALLOWLIST_UPSTREAM",
-          label,
-          `parity entries must point at a pinned snapshot under ${UPSTREAM_SNAPSHOT_PREFIXES.join(" or ")}`,
-        );
-        valid = false;
-      } else if (!existsSync(path.join(root, upstreamSource))) {
-        fail(
-          "ICON_ALLOWLIST_UPSTREAM",
-          label,
-          `${upstreamSource} is not a vendored snapshot in this repository`,
-        );
-        valid = false;
-      }
+    const packages = Array.isArray(iconPackages) ? iconPackages : [];
+    if (track === "default-adapter" && isSafeRelativeFile(file) && file !== "packages/vue-ui/src/icons.ts") {
+      fail(
+        "ICON_ALLOWLIST_TRACK",
+        file,
+        "only packages/vue-ui/src/icons.ts may import kubai-icons-vue directly; other files must use <OfficeIcon name=\"...\">",
+      );
+      valid = false;
     }
 
     if (!nonEmptyString(issue) || !/^#\d+$/u.test(issue)) {
-      fail("ICON_ALLOWLIST_OWNER", label, "issue must be a GitHub issue reference like #180");
+      fail("ICON_ALLOWLIST_OWNER", label, "issue must be a GitHub issue reference like #366");
       valid = false;
     }
     if (!nonEmptyString(reason)) {
-      fail("ICON_ALLOWLIST_OWNER", label, "reason must explain why the exception is needed");
+      fail("ICON_ALLOWLIST_OWNER", label, "reason must explain why the entry is needed");
       valid = false;
     }
     if (!isValidDate(reviewBy)) {

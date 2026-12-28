@@ -1015,25 +1015,20 @@ test("PptxViewer forces the upstream loading surface while a host fetches", asyn
   assert.deepEqual(mounted.warnings, []);
 });
 
-test("pptx-toolbar keeps the upstream sm-breakpoint text sizes", async () => {
+test("pptx-toolbar uses Design System v2 OfficeRibbon viewer variant and tokens", async () => {
   const { readFileSync } = await import("node:fs");
   const source = readFileSync(
     new URL("../../packages/vue-pptx/src/PptxViewerToolbar.vue", import.meta.url),
     "utf8",
   );
-  // Upstream `Button size=sm` / `SelectTrigger size=sm` use text-base below the
-  // 640px viewport breakpoint and text-sm above it.
+  assert.match(source, /<OfficeRibbon[\s\S]*?variant="viewer"/);
   assert.match(
     source,
-    /\.pptx-toolbar__slide-display\s*\{[^}]*font-size:\s*var\(--office-text-base\)/,
+    /\.pptx-toolbar__slide-display\s*\{[^}]*font-size:\s*var\(--office-text-xs\)/,
   );
   assert.match(
     source,
-    /\.pptx-toolbar__zoom\s+:deep\(\.pptx-toolbar__zoom-trigger\)\s*\{[^}]*font-size:\s*var\(--office-text-base\)/,
-  );
-  assert.match(
-    source,
-    /@media \(min-width: 640px\)\s*\{[\s\S]*?font-size:\s*var\(--office-text-sm\)/,
+    /\.pptx-toolbar__zoom\s+:deep\(\.pptx-toolbar__zoom-trigger\)\s*\{[^}]*font-size:\s*var\(--office-text-xs\)/,
   );
 });
 

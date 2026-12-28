@@ -34,7 +34,7 @@ function menuItems() {
   return menu ? walk(menu).filter((node) => node.props?.role === "menuitem") : [];
 }
 
-async function mountContextMenu() {
+async function mountContextMenu(extraProps = {}) {
   const context = vue.ref(undefined);
   const closes = [];
   const Harness = vue.defineComponent({
@@ -43,6 +43,7 @@ async function mountContextMenu() {
         vue.h(DocxContextMenu, {
           context: context.value,
           controller: { selectedRunStyle: {} },
+          ...extraProps,
           onClose: () => {
             closes.push("close");
             context.value = undefined;
@@ -86,6 +87,9 @@ test("DocxContextMenu anchors at pointer coordinates and exposes menu semantics"
   assert.equal(menu.props.role, "menu");
   assert.equal(menu.props["aria-orientation"], "vertical");
   assert.equal(menu.props.tabindex, "-1");
+  assert.equal(menu.props["data-office-theme"], "light");
+  assert.equal(menu.props["data-office-app"], "docx");
+  assert.equal(menu.props["data-office-density"], "comfortable");
   assert.equal(menu.props.style.position, "fixed");
   assert.equal(menu.props.style.left, "120px");
   assert.equal(menu.props.style.top, "90px");
@@ -99,6 +103,54 @@ test("DocxContextMenu anchors at pointer coordinates and exposes menu semantics"
     "separators carry separator semantics",
   );
 
+  assert.deepEqual(mounted.warnings, []);
+});
+
+test("DocxContextMenu propagates dark theme tokens and dismisses on document Escape", async (t) => {
+  const originalDocument = globalThis.document;
+  const listeners = new Map();
+  globalThis.document = {
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, new Set());
+      listeners.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {
+      listeners.get(type)?.delete(fn);
+    },
+  };
+  t.after(() => {
+    if (originalDocument === undefined) delete globalThis.document;
+    else globalThis.document = originalDocument;
+  });
+
+  const mounted = await mountContextMenu({ isDark: true });
+  t.after(() => mounted.app.unmount());
+  mounted.context.value = { kind: "text", position: { x: 80, y: 60 } };
+  await waitFor(menuElement, "dark context menu to render");
+
+  const menu = menuElement();
+  assert.equal(menu.props["data-office-theme"], "dark");
+  assert.equal(menu.props["data-office-app"], "docx");
+  assert.equal(menu.props["data-office-density"], "comfortable");
+
+  const keydownListeners = [...(listeners.get("keydown") ?? [])];
+  assert.equal(keydownListeners.length, 1, "document keydown listener is attached while open");
+
+  let prevented = false;
+  let stopped = false;
+  for (const fn of keydownListeners) {
+    fn({
+      key: "Escape",
+      preventDefault() { prevented = true; },
+      stopPropagation() { stopped = true; },
+    });
+  }
+  assert.equal(prevented, true);
+  assert.equal(stopped, true);
+  assert.deepEqual(mounted.closes, ["close"]);
+  await vue.nextTick();
+  assert.equal(menuElement(), undefined, "document Escape closes the menu");
+  assert.equal(listeners.get("keydown")?.size ?? 0, 0, "document keydown listener is cleaned up on close");
   assert.deepEqual(mounted.warnings, []);
 });
 

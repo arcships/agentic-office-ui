@@ -360,6 +360,11 @@ test("the toolbar exposes a new-comment action that follows the selection", asyn
   });
   const { app, root, warnings } = await mount(Harness);
   try {
+    const reviewTab = walk(root).find((node) => node.props?.["data-ribbon-tab"] === "review");
+    assert.ok(reviewTab, "the ribbon renders the review tab");
+    reviewTab.props.onClick();
+    await vue.nextTick();
+
     const button = findByTestId(root, "editor-add-comment");
     assert.ok(button, "the toolbar renders the comment action");
     assert.equal(button.props.disabled, true, "no selection, no comment action");

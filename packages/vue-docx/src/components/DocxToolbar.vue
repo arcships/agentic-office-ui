@@ -1,890 +1,994 @@
 <template>
-  <div class="docx-toolbar-shell" :class="{ 'docx-toolbar-shell--dark': toolbarTheme === 'dark' }" data-testid="docx-editor-toolbar">
-    <OfficeThemeProvider :theme="toolbarTheme">
-    <OfficeToolbar class="docx-toolbar-topbar">
-      <template #leading>
-        <OfficeToolbarGroup gap="sm" class="docx-toolbar-topbar__leading">
-          <OfficeButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="showThumbnails ? 'active' : undefined"
+  <div
+    class="docx-toolbar-shell"
+    :class="{ 'docx-toolbar-shell--dark': toolbarTheme === 'dark' }"
+    data-testid="docx-editor-toolbar"
+    data-office-app="docx"
+  >
+    <OfficeThemeProvider :theme="toolbarTheme" app="docx">
+      <OfficeRibbon
+        variant="ribbon"
+        :tabs="ribbonTabs"
+        :active-tab="activeRibbonTab"
+        :collapsed="ribbonCollapsed"
+        :is-mobile="props.isMobile"
+        :quick-actions="mobileQuickActions"
+        :nav-open="showThumbnails"
+        :inspector-open="inspectorOpen"
+        :read-only="ribbonReadOnly"
+        :show-nav-toggle="props.isMobile"
+        :show-inspector-toggle="props.isMobile && showInspectorToggle"
+        :show-quick-access="props.isMobile"
+        :can-undo="controller.canUndo"
+        :can-redo="controller.canRedo"
+        undo-test-id="editor-undo"
+        redo-test-id="editor-redo"
+        nav-test-id="editor-toggle-thumbnails"
+        inspector-test-id="office-ribbon-inspector-toggle"
+        :app-badge="APP_BADGE"
+        :file-name="controller.fileName"
+        @update:active-tab="setActiveTab"
+        @update:collapsed="ribbonCollapsed = $event"
+        @toggle-nav="emit('toggleThumbnails')"
+        @toggle-inspector="emit('toggleInspector')"
+        @command="onRibbonCommand"
+      >
+        <template #quick-access>
+          <button
+            type="button"
+            class="office-ribbon__qa-labeled"
+            :class="{ 'office-ribbon__qa-labeled--active': showThumbnails, active: showThumbnails }"
             data-testid="editor-toggle-thumbnails"
             :aria-label="m.docx.editor.togglePages"
             :aria-pressed="showThumbnails"
             :title="m.docx.editor.togglePages"
             @click="emit('toggleThumbnails')"
           >
-            <OfficeIcon name="columns-2" />
-          </OfficeButton>
-          <span class="docx-toolbar-page-label" data-testid="docx-editor-page-current">
-            Page {{ currentPage ?? 1 }} of {{ totalPages || "-" }}
-          </span>
-        </OfficeToolbarGroup>
-      </template>
-
-      <template #trailing>
-        <OfficeToolbarGroup gap="md" class="docx-toolbar-topbar__actions">
-          <!-- Host-owned find surface; off by default. -->
-          <slot v-if="showFind || findOpen" name="find" />
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-toggle-theme"
-            :label="toolbarTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
-            :title="toolbarTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
-            @click="controller.setDocumentTheme(toolbarTheme === 'light' ? 'dark' : 'light')"
-          >
-            <OfficeIcon :hugeicon="toolbarTheme === 'light' ? Moon02Icon : Sun03Icon" />
-          </OfficeIconButton>
-
-          <OfficeToolbarSeparator />
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-toggle-tracked-changes"
-            :class="controller.showTrackedChanges ? 'active' : undefined"
-            :aria-pressed="controller.showTrackedChanges"
-            :label="m.docx.editor.showTrackedChanges"
-            :title="m.docx.editor.showTrackedChanges"
-            @click="controller.toggleShowTrackedChanges()"
-          >
-            <OfficeIcon :hugeicon="FileDiffIcon" />
-          </OfficeIconButton>
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-toggle-comments"
-            :class="controller.showComments ? 'active' : undefined"
-            :aria-pressed="controller.showComments"
-            :label="m.docx.gutter.showComments"
-            :title="m.docx.gutter.showComments"
-            @click="controller.toggleShowComments()"
-          >
-            <OfficeIcon :hugeicon="Comment01Icon" />
-          </OfficeIconButton>
-          <OfficeIconButton
-            v-if="canToggleReadOnly"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-toggle-readonly"
-            :class="readOnly ? 'active' : undefined"
-            :aria-pressed="readOnly"
-            :label="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
-            :title="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
-            @click="emit('update:readOnly', !readOnly)"
-          >
-            <OfficeIcon :hugeicon="EditOffIcon" />
-          </OfficeIconButton>
-          <OfficeToolbarSeparator />
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            data-testid="editor-import"
-            :label="m.docx.editor.importDocx"
-            :title="m.docx.editor.importTitle"
-            :disabled="controller.isImporting"
-            @click="onImport"
-          >
-            <OfficeIcon :hugeicon="Upload01Icon" />
-          </OfficeIconButton>
+            <OfficeIcon :name="showThumbnails ? 'panel-left-close' : 'panel-left-open'" :size="14" />
+            <span>{{ m.common.chrome.navigation }}</span>
+          </button>
+          <span class="office-ribbon__qa-sep" aria-hidden="true" />
           <!-- Export stays a native action: it never gets a disabled attribute,
                even while the document is read-only. -->
           <button
             data-testid="editor-export"
             type="button"
-            class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn"
+            class="office-ribbon__qa-btn"
             :aria-label="m.docx.editor.downloadDocx"
             :title="m.docx.editor.exportTitle"
             :disabled="controller.isImporting ? true : undefined"
             @click="controller.exportDocx()"
           >
-            <span class="office-button__content">
-              <OfficeIcon :hugeicon="Download01Icon" />
-            </span>
+            <OfficeIcon name="save" :size="14" />
           </button>
-        </OfficeToolbarGroup>
-      </template>
-    </OfficeToolbar>
-
-    <div class="docx-toolbar-shell__formatting">
-      <OfficeToolbar class="docx-toolbar">
-        <!-- Formatting controls disable as a group in read-only; the zoom
-             cluster stays outside so the reader can still scale the page. -->
-        <fieldset class="docx-toolbar-fields" :disabled="readOnly">
-        <!-- Undo/Redo -->
-        <OfficeToolbarGroup gap="sm">
-          <OfficeButton
+          <button
+            type="button"
+            class="office-ribbon__qa-btn"
+            data-testid="editor-import"
+            :aria-label="m.docx.editor.importDocx"
+            :title="m.docx.editor.importTitle"
+            :disabled="controller.isImporting"
+            @click="onImport"
+          >
+            <OfficeIcon name="upload" :size="13" />
+          </button>
+          <button
             data-testid="editor-undo"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :disabled="!controller.canUndo"
+            type="button"
+            class="office-ribbon__qa-btn"
+            :disabled="readOnly || !controller.canUndo"
             :title="m.docx.editor.undo"
             :aria-label="m.docx.editor.undo"
             @click="controller.undo()"
           >
-            <OfficeIcon name="undo-2" />
-          </OfficeButton>
-          <OfficeButton
+            <OfficeIcon name="undo-2" :size="14" />
+          </button>
+          <button
             data-testid="editor-redo"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :disabled="!controller.canRedo"
+            type="button"
+            class="office-ribbon__qa-btn"
+            :disabled="readOnly || !controller.canRedo"
             :title="m.docx.editor.redo"
             :aria-label="m.docx.editor.redo"
             @click="controller.redo()"
           >
-            <OfficeIcon name="redo-2" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Paragraph style -->
-        <template v-if="hasDocument">
-          <OfficeSelect
-            :model-value="styleSelectValue"
-            :display-value="styleDisplayValue"
-            :options="pageParagraphStyleOptions"
-            :aria-label="m.docx.editor.paragraphStyle"
-            :disabled="readOnly"
-            size="sm"
-            class="docx-toolbar-select-control docx-toolbar-style-select"
-            content-class="docx-select-content docx-style-select-content"
-            :content-theme="toolbarTheme"
-            @update:model-value="onStyleSelect"
-            @update:open="onStyleSelectOpen"
-          />
+            <OfficeIcon name="redo-2" :size="14" />
+          </button>
         </template>
-        <OfficeToolbarGroup
-          v-else
-          ref="stylePickerEl"
-          gap="sm"
-          class="docx-toolbar-style-picker"
-          data-testid="editor-paragraph-style-picker"
-          @pointerenter="onStylePickerEnter"
-          @pointerleave="onStylePickerLeave"
-        >
-          <select
-            class="office-ui docx-toolbar-select"
-            data-testid="editor-paragraph-style"
-            :value="styleSelectValue"
-            @change="onStyleNativeChange"
-            :title="m.docx.editor.paragraphStyle"
-            :aria-label="m.docx.editor.paragraphStyle"
-          >
-            <option v-for="option of paragraphStyleOptions" :key="option.value" :value="option.value">
-              {{ option.label }}
-            </option>
-          </select>
-        </OfficeToolbarGroup>
-        <DocxStylePreviewPopover
-          v-if="showStylePreview && stylePreviewOpen"
-          :open="stylePreviewOpen"
-          :card-only="hasDocument"
-          :styles="controller.availableParagraphStyles"
-          :preview-style-id="stylePreviewStyleId"
-          :document-theme="toolbarTheme"
-          :x="stylePreviewPosition.x"
-          :y="stylePreviewPosition.y"
-          @hover="stylePreviewStyleId = $event"
-          @select="onStylePreviewSelect"
-          @pointerenter="cancelStylePreviewClose"
-          @pointerleave="scheduleStylePreviewClose"
-        />
 
-        <!-- Font family / size / spacing -->
-        <template v-if="hasDocument">
-          <OfficeSelect
-            :model-value="fontFamilySelectValue"
-            :options="fontFamilyOptions"
-            :aria-label="m.docx.editor.fontFamily"
-            :disabled="readOnly"
-            size="sm"
-            class="docx-toolbar-select-control docx-toolbar-font-select"
-            content-class="docx-select-content docx-font-select-content"
-            :content-theme="toolbarTheme"
-            @update:model-value="onFontFamilySelect"
-          />
-          <OfficeSelect
-            :model-value="fontSizeSelectValue"
-            :display-value="fontSizeSelectValue"
-            :options="fontSizeOptions"
-            :aria-label="m.docx.editor.fontSize"
-            :disabled="readOnly"
-            size="sm"
-            class="docx-toolbar-select-control docx-toolbar-size-select"
-            content-class="docx-select-content docx-size-select-content"
-            :content-theme="toolbarTheme"
-            @update:model-value="onFontSizeSelect"
-          />
-          <OfficeSelect
-            :model-value="lineSpacingValue"
-            :display-value="lineSpacingValue"
-            :options="lineSpacingOptions"
-            :aria-label="m.docx.editor.lineSpacing"
-            :disabled="readOnly"
-            size="sm"
-            class="docx-toolbar-select-control docx-toolbar-spacing-select"
-            content-class="docx-select-content docx-spacing-select-content"
-            :content-theme="toolbarTheme"
-            @update:model-value="onLineSpacingSelect"
-          />
+        <template #meta>
+          <span class="office-ribbon__app-badge">{{ APP_BADGE }}</span>
+          <span
+            v-if="controller.fileName"
+            class="office-ribbon__file-name"
+            :title="controller.fileName"
+          >{{ controller.fileName }}</span>
+          <button
+            v-if="showInspectorToggle"
+            type="button"
+            class="office-ribbon__qa-labeled"
+            :class="{ 'office-ribbon__qa-labeled--active': inspectorOpen }"
+            data-testid="office-ribbon-inspector-toggle"
+            :aria-label="m.common.chrome.inspector"
+            :aria-pressed="inspectorOpen"
+            :title="m.common.chrome.inspector"
+            @click="emit('toggleInspector')"
+          >
+            <OfficeIcon name="sliders" :size="14" />
+            <span>{{ m.common.chrome.inspector }}</span>
+          </button>
+          <button
+            type="button"
+            class="office-ribbon__qa-btn"
+            data-testid="office-ribbon-collapse-toggle"
+            :aria-label="ribbonCollapsed ? m.common.chrome.expandRibbon : m.common.chrome.collapseRibbon"
+            :aria-expanded="!ribbonCollapsed"
+            :title="ribbonCollapsed ? m.common.chrome.expandRibbon : m.common.chrome.collapseRibbon"
+            @click="ribbonCollapsed = !ribbonCollapsed"
+          >
+            <OfficeIcon :name="ribbonCollapsed ? 'chevron-down' : 'chevron-up'" :size="14" />
+          </button>
         </template>
-        <OfficeToolbarGroup v-else gap="sm">
-          <select
-            class="office-ui docx-toolbar-select"
-            data-testid="editor-font-family"
-            :value="fontFamilySelectValue"
-            @change="onFontFamilyNative"
-            :title="m.docx.editor.fontFamily"
-            :aria-label="m.docx.editor.fontFamily"
-          >
-            <option v-for="option of fontFamilyOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
-          </select>
-          <select
-            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            data-testid="editor-font-size"
-            :value="fontSizeSelectValue"
-            @change="onFontSizeNative"
-            :title="m.docx.editor.fontSize"
-            :aria-label="m.docx.editor.fontSize"
-          >
-            <option v-for="size of fontSizes" :key="size" :value="size">{{ size }}</option>
-          </select>
-          <select
-            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            data-testid="editor-line-spacing"
-            :value="lineSpacingValue"
-            @change="onLineSpacingNative"
-            :title="m.docx.editor.lineSpacing"
-            :aria-label="m.docx.editor.lineSpacing"
-          >
-            <option v-for="spacing of LINE_SPACING_OPTIONS" :key="spacing" :value="spacing">{{ spacing }}</option>
-          </select>
-        </OfficeToolbarGroup>
 
-        <OfficeToolbarSeparator />
+        <template v-if="findOpen" #subbar>
+          <slot name="find" />
+        </template>
 
-        <!-- Text style toggles -->
-        <OfficeToolbarGroup gap="sm">
-          <OfficeButton
-            data-testid="editor-bold"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn docx-toolbar-btn--text"
-            :class="selectedRunStyle?.bold ? 'active' : undefined"
-            :title="m.docx.editor.bold"
-            :aria-label="m.docx.editor.bold"
-            :aria-pressed="Boolean(selectedRunStyle?.bold)"
-            :data-tooltip="m.docx.editor.bold"
-            @click="controller.toggleBold()"
-          >
-            <OfficeIcon :hugeicon="TextBoldIcon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-italic"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn docx-toolbar-btn--text"
-            :class="selectedRunStyle?.italic ? 'active' : undefined"
-            :title="m.docx.editor.italic"
-            :aria-label="m.docx.editor.italic"
-            :aria-pressed="Boolean(selectedRunStyle?.italic)"
-            @click="controller.toggleItalic()"
-          >
-            <OfficeIcon :hugeicon="TextItalicIcon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-underline"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn docx-toolbar-btn--text"
-            :class="selectedRunStyle?.underline ? 'active' : undefined"
-            :title="m.docx.editor.underline"
-            :aria-label="m.docx.editor.underline"
-            :aria-pressed="Boolean(selectedRunStyle?.underline)"
-            @click="controller.toggleUnderline()"
-          >
-            <OfficeIcon :hugeicon="TextUnderlineIcon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-strike"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn docx-toolbar-btn--text"
-            :class="selectedRunStyle?.strike ? 'active' : undefined"
-            :title="m.docx.editor.strikethrough"
-            :aria-label="m.docx.editor.strikethrough"
-            :aria-pressed="Boolean(selectedRunStyle?.strike)"
-            @click="controller.toggleStrike()"
-          >
-            <OfficeIcon :hugeicon="TextStrikethroughIcon" />
-          </OfficeButton>
-          <OfficeButton
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="selectedRunStyle?.verticalAlign === 'superscript' ? 'active' : undefined"
-            :title="m.docx.editor.superscript"
-            :aria-label="m.docx.editor.superscript"
-            :aria-pressed="selectedRunStyle?.verticalAlign === 'superscript'"
-            @click="controller.toggleSuperscript()"
-          >
-            <OfficeIcon :hugeicon="TextSuperscriptIcon" />
-          </OfficeButton>
-          <OfficeButton
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="selectedRunStyle?.verticalAlign === 'subscript' ? 'active' : undefined"
-            :title="m.docx.editor.subscript"
-            :aria-label="m.docx.editor.subscript"
-            :aria-pressed="selectedRunStyle?.verticalAlign === 'subscript'"
-            @click="controller.toggleSubscript()"
-          >
-            <OfficeIcon :hugeicon="TextSubscriptIcon" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Text color + Highlight color -->
-        <OfficeToolbarGroup gap="sm">
-          <template v-if="hasDocument">
-            <OfficePopover
-              side="bottom"
-              align="end"
-              :side-offset="8"
-              content-class="docx-text-color-popover"
-              content-test-id="docx-text-color-picker"
-              :content-data="{ 'data-docx-popup': 'text-color', 'data-office-theme': toolbarTheme }"
+        <!-- Tab: Home · 1. Clipboard -->
+        <template #group-clipboard>
+          <div class="docx-ribbon-clipboard">
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              data-testid="editor-paste"
+              :title="m.docx.contextMenu.paste"
+              :aria-label="m.docx.contextMenu.paste"
+              @click="void controller.paste()"
             >
-              <template #trigger>
-                <button
-                  type="button"
-                  class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn docx-toolbar-color-trigger"
+              <OfficeIcon name="clipboard-paste" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.contextMenu.paste }}</span>
+            </button>
+            <div class="office-ribbon__rows docx-ribbon-rows--1">
+              <button
+                type="button"
+                class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+                data-testid="editor-copy"
+                :title="m.docx.contextMenu.copy"
+                :aria-label="m.docx.contextMenu.copy"
+                @click="void controller.copy()"
+              >
+                <OfficeIcon name="copy" :size="14" />
+                <span class="office-ribbon__btn-label">{{ m.docx.contextMenu.copy }}</span>
+              </button>
+              <button
+                type="button"
+                class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+                data-testid="editor-cut"
+                :title="m.docx.contextMenu.cut"
+                :aria-label="m.docx.contextMenu.cut"
+                @click="onCut"
+              >
+                <OfficeIcon name="scissors" :size="14" />
+                <span class="office-ribbon__btn-label">{{ m.docx.contextMenu.cut }}</span>
+              </button>
+            </div>
+          </div>
+        </template>
+
+        <!-- Tab: Home · 2. Font (2x3 labeled rows, ZERO selects) -->
+        <template #group-font>
+          <div class="office-ribbon__rows docx-ribbon-rows--3">
+            <button
+              data-testid="editor-bold"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="selectedRunStyle?.bold ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.bold"
+              :aria-label="m.docx.editor.bold"
+              :aria-pressed="Boolean(selectedRunStyle?.bold)"
+              @click="controller.toggleBold()"
+            >
+              <OfficeIcon name="bold" :size="14" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.bold }}</span>
+            </button>
+            <button
+              data-testid="editor-italic"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="selectedRunStyle?.italic ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.italic"
+              :aria-label="m.docx.editor.italic"
+              :aria-pressed="Boolean(selectedRunStyle?.italic)"
+              @click="controller.toggleItalic()"
+            >
+              <OfficeIcon name="italic" :size="14" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.italic }}</span>
+            </button>
+            <button
+              data-testid="editor-underline"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="selectedRunStyle?.underline ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.underline"
+              :aria-label="m.docx.editor.underline"
+              :aria-pressed="Boolean(selectedRunStyle?.underline)"
+              @click="controller.toggleUnderline()"
+            >
+              <OfficeIcon name="underline" :size="14" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.underline }}</span>
+            </button>
+
+            <template v-if="hasDocument">
+              <OfficePopover
+                side="bottom"
+                align="start"
+                :side-offset="8"
+                content-class="docx-text-color-popover"
+                content-test-id="docx-highlight-color-picker"
+                :content-data="{ 'data-docx-popup': 'highlight-color', 'data-office-theme': toolbarTheme }"
+              >
+                <template #trigger>
+                  <button
+                    type="button"
+                    class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+                    data-testid="editor-highlight-color"
+                    :aria-label="m.docx.editor.highlightColor"
+                    :title="m.docx.editor.highlightColor"
+                    :disabled="readOnly"
+                  >
+                    <OfficeIcon name="highlighter" :size="14" />
+                    <span class="office-ribbon__btn-label">{{ labels.highlight }}</span>
+                    <OfficeIcon name="chevron-down" :size="10" class="office-ribbon__btn-caret" />
+                  </button>
+                </template>
+                <div class="docx-highlight-popover-body">
+                  <div class="docx-highlight-swatches">
+                    <button
+                      v-for="swatch in highlightPresetSwatches"
+                      :key="swatch.value"
+                      type="button"
+                      class="docx-highlight-swatch-btn"
+                      :class="{ 'docx-highlight-swatch-btn--active': selectedRunStyle?.highlight === swatch.value }"
+                      :title="swatch.label"
+                      :aria-label="swatch.label"
+                      @click="controller.setHighlight(swatch.value)"
+                    >
+                      <span class="docx-highlight-swatch-dot" :style="{ backgroundColor: swatch.color }" />
+                    </button>
+                    <button
+                      type="button"
+                      class="docx-highlight-clear-btn"
+                      :title="m.docx.contextMenu.noHighlight"
+                      :aria-label="m.docx.contextMenu.noHighlight"
+                      @click="controller.setHighlight(undefined)"
+                    >
+                      {{ m.docx.contextMenu.noHighlight }}
+                    </button>
+                  </div>
+                  <DocxTextColorPicker :color="highlightColorValue" :on-change="onHighlightColorPicked" />
+                </div>
+              </OfficePopover>
+
+              <OfficePopover
+                side="bottom"
+                align="end"
+                :side-offset="8"
+                content-class="docx-text-color-popover"
+                content-test-id="docx-text-color-picker"
+                :content-data="{ 'data-docx-popup': 'text-color', 'data-office-theme': toolbarTheme }"
+              >
+                <template #trigger>
+                  <button
+                    type="button"
+                    class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+                    data-testid="editor-text-color"
+                    :aria-label="m.docx.editor.textColor"
+                    :title="m.docx.editor.textColor"
+                    :disabled="readOnly"
+                  >
+                    <OfficeIcon name="baseline" :size="14" />
+                    <span class="office-ribbon__btn-label">{{ labels.textColor }}</span>
+                    <OfficeIcon name="chevron-down" :size="10" class="office-ribbon__btn-caret" />
+                  </button>
+                </template>
+                <DocxTextColorPicker :color="textColorValue" :on-change="onTextColorPicked" />
+              </OfficePopover>
+            </template>
+            <template v-else>
+              <div class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-color-row" :title="m.docx.editor.highlightColor">
+                <input
+                  type="color"
+                  class="docx-toolbar-color-input"
+                  data-testid="editor-highlight-color"
+                  :value="highlightColorValue"
+                  :aria-label="m.docx.editor.highlightColor"
+                  @input="onHighlightNative"
+                />
+                <OfficeIcon name="highlighter" :size="14" />
+                <span class="office-ribbon__btn-label">{{ labels.highlight }}</span>
+                <OfficeIcon name="chevron-down" :size="10" class="office-ribbon__btn-caret" />
+              </div>
+              <div class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-color-row" :title="m.docx.editor.textColor">
+                <input
+                  type="color"
+                  class="docx-toolbar-color-input"
                   data-testid="editor-text-color"
+                  :value="textColorValue"
                   :aria-label="m.docx.editor.textColor"
-                  :title="m.docx.editor.textColor"
-                  :disabled="readOnly"
-                >
-                  <OfficeIcon :hugeicon="TextColorIcon" />
-                  <span class="docx-toolbar-color-bar" :style="{ backgroundColor: textColorValue }" />
-                </button>
-              </template>
-              <DocxTextColorPicker :color="textColorValue" :on-change="onTextColorPicked" />
-            </OfficePopover>
+                  @input="onTextColorNative"
+                />
+                <OfficeIcon name="baseline" :size="14" />
+                <span class="office-ribbon__btn-label">{{ labels.textColor }}</span>
+                <OfficeIcon name="chevron-down" :size="10" class="office-ribbon__btn-caret" />
+              </div>
+            </template>
+
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              data-testid="editor-clear-formatting"
+              :title="m.common.chrome.clearFormatting"
+              :aria-label="m.common.chrome.clearFormatting"
+              @click="onClearFormatting"
+            >
+              <OfficeIcon name="eraser" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.clear }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: Home · 3. Paragraph (2x3 labeled rows, ZERO selects) -->
+        <template #group-paragraph>
+          <div class="office-ribbon__rows docx-ribbon-rows--3">
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="controller.hasUnorderedList ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.bulletList"
+              :aria-label="m.docx.editor.bulletList"
+              :aria-pressed="controller.hasUnorderedList"
+              @click="controller.toggleList('unordered')"
+            >
+              <OfficeIcon name="list" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.bullets }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="controller.hasOrderedList ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.numberedList"
+              :aria-label="m.docx.editor.numberedList"
+              :aria-pressed="controller.hasOrderedList"
+              @click="controller.toggleList('ordered')"
+            >
+              <OfficeIcon name="list-ordered" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.numbered }}</span>
+            </button>
+            <button
+              data-testid="editor-align-left"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="paragraphAlignment === 'left' ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.alignLeft"
+              :aria-label="m.docx.editor.alignLeft"
+              :aria-pressed="paragraphAlignment === 'left'"
+              @click="controller.setAlignment('left')"
+            >
+              <OfficeIcon name="align-left" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.alignLeft }}</span>
+            </button>
+            <button
+              data-testid="editor-align-center"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="paragraphAlignment === 'center' ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.alignCenter"
+              :aria-label="m.docx.editor.alignCenter"
+              :aria-pressed="paragraphAlignment === 'center'"
+              @click="controller.setAlignment('center')"
+            >
+              <OfficeIcon name="align-center" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.alignCenter }}</span>
+            </button>
+            <button
+              data-testid="editor-align-right"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="paragraphAlignment === 'right' ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.alignRight"
+              :aria-label="m.docx.editor.alignRight"
+              :aria-pressed="paragraphAlignment === 'right'"
+              @click="controller.setAlignment('right')"
+            >
+              <OfficeIcon name="align-right" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.alignRight }}</span>
+            </button>
+            <button
+              data-testid="editor-align-justify"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--row docx-toolbar-btn"
+              :class="paragraphAlignment === 'justify' ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.justify"
+              :aria-label="m.docx.editor.justify"
+              :aria-pressed="paragraphAlignment === 'justify'"
+              @click="controller.setAlignment('justify')"
+            >
+              <OfficeIcon name="align-justify" :size="14" />
+              <span class="office-ribbon__btn-label">{{ labels.alignJustify }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: Home · 4. Styles (3 big 48px stacked tiles, ZERO selects) -->
+        <template #group-styles>
+          <div class="docx-ribbon-style-tiles">
+            <button
+              type="button"
+              class="office-ribbon__style-tile"
+              :class="{ 'office-ribbon__style-tile--active': !isHeadingActive(1) && !isHeadingActive(2) }"
+              :aria-pressed="!isHeadingActive(1) && !isHeadingActive(2)"
+              :aria-label="m.docx.editor.normal"
+              :title="m.docx.editor.normal"
+              @click="applyStyleId(undefined)"
+            >
+              <OfficeIcon name="type" :size="18" />
+              <span>{{ m.docx.editor.normal }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__style-tile"
+              :class="{ 'office-ribbon__style-tile--active': isHeadingActive(1) }"
+              :aria-pressed="isHeadingActive(1)"
+              :aria-label="labels.heading1"
+              :title="labels.heading1"
+              @click="controller.setHeading(1)"
+            >
+              <OfficeIcon name="heading-1" :size="18" />
+              <span>{{ labels.heading1 }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__style-tile"
+              :class="{ 'office-ribbon__style-tile--active': isHeadingActive(2) }"
+              :aria-pressed="isHeadingActive(2)"
+              :aria-label="labels.heading2"
+              :title="labels.heading2"
+              @click="controller.setHeading(2)"
+            >
+              <OfficeIcon name="heading-2" :size="18" />
+              <span>{{ labels.heading2 }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: Home · 5. Review (3 big 48px buttons) -->
+        <template #group-review-quick>
+          <div class="docx-ribbon-lg-row">
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.commentComposer ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.addComment"
+              :aria-label="m.docx.editor.addComment"
+              @click="onQuickComment"
+            >
+              <OfficeIcon name="message-square-plus" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.comment }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.showTrackedChanges ? 'office-ribbon__btn--active active' : undefined"
+              :title="labels.revisions"
+              :aria-label="labels.revisions"
+              @click="onQuickRevisions"
+            >
+              <OfficeIcon name="message-square-diff" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.revisions }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="findOpen ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.find"
+              :aria-label="m.docx.editor.find"
+              @click="emit('toggleFind')"
+            >
+              <OfficeIcon name="search" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.find }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: Insert · Objects -->
+        <template #group-insert>
+          <div class="docx-ribbon-lg-row">
+            <button
+              data-testid="editor-insert-table"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :title="m.docx.editor.insertTable"
+              :aria-label="m.docx.editor.insertTable"
+              @click="controller.insertTable()"
+            >
+              <OfficeIcon name="table" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.table }}</span>
+            </button>
+            <button
+              data-testid="editor-insert-image"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :title="m.docx.editor.insertImage"
+              :aria-label="m.docx.editor.insertImage"
+              @click="onInsertImage"
+            >
+              <OfficeIcon name="image-plus" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.image }}</span>
+            </button>
+            <button
+              data-testid="editor-link"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.selectedLink ? 'office-ribbon__btn--active active' : undefined"
+              :title="m.docx.editor.link"
+              :aria-label="m.docx.editor.link"
+              :aria-pressed="Boolean(controller.selectedLink)"
+              @click="onLinkClick"
+            >
+              <OfficeIcon name="link-2" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.link }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :title="labels.bookmark"
+              :aria-label="labels.bookmark"
+              @click="onInsertBookmark"
+            >
+              <OfficeIcon name="bookmark" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.bookmark }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.commentComposer ? 'office-ribbon__btn--active active' : undefined"
+              :disabled="readOnly || !canAddComment"
+              :title="m.docx.editor.addCommentTitle"
+              :aria-label="m.docx.editor.addComment"
+              @click="onAddComment"
+            >
+              <OfficeIcon name="message-square-plus" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.comment }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: Insert · Contextual Table Tools -->
+        <template #group-table>
+          <div
+            v-if="selectedTableCell"
+            class="docx-ribbon-table-grid"
+            data-testid="editor-table-actions"
+          >
+            <div class="docx-ribbon-row">
+              <OfficeButton data-testid="editor-table-row-above" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertRowAbove" :aria-label="m.docx.contextMenu.insertRowAbove" @click="insertSelectedTableRow('above')">
+                <OfficeIcon name="arrow-up" :size="13" />
+                <span>{{ m.docx.contextMenu.insertRowAbove }}</span>
+              </OfficeButton>
+              <OfficeButton data-testid="editor-table-row-below" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertRowBelow" :aria-label="m.docx.contextMenu.insertRowBelow" @click="insertSelectedTableRow('below')">
+                <OfficeIcon name="arrow-down" :size="13" />
+                <span>{{ m.docx.contextMenu.insertRowBelow }}</span>
+              </OfficeButton>
+              <OfficeButton data-testid="editor-table-column-left" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertColumnLeft" :aria-label="m.docx.contextMenu.insertColumnLeft" @click="insertSelectedTableColumn('left')">
+                <OfficeIcon name="arrow-left" :size="13" />
+                <span>{{ m.docx.contextMenu.insertColumnLeft }}</span>
+              </OfficeButton>
+              <OfficeButton data-testid="editor-table-column-right" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertColumnRight" :aria-label="m.docx.contextMenu.insertColumnRight" @click="insertSelectedTableColumn('right')">
+                <OfficeIcon name="arrow-right" :size="13" />
+                <span>{{ m.docx.contextMenu.insertColumnRight }}</span>
+              </OfficeButton>
+              <OfficeButton data-testid="editor-table-delete-row" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteRow" :aria-label="m.docx.contextMenu.deleteRow" @click="deleteSelectedTableRow()">
+                <OfficeIcon name="trash" :size="13" />
+                <span>{{ m.docx.contextMenu.deleteRow }}</span>
+              </OfficeButton>
+              <OfficeButton data-testid="editor-table-delete-column" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteColumn" :aria-label="m.docx.contextMenu.deleteColumn" @click="deleteSelectedTableColumn()">
+                <OfficeIcon name="column-delete" :size="13" />
+                <span>{{ m.docx.contextMenu.deleteColumn }}</span>
+              </OfficeButton>
+            </div>
+            <div class="docx-ribbon-row">
+              <OfficeButton
+                data-testid="editor-table-merge"
+                variant="ghost"
+                size="xs"
+                class="docx-toolbar-btn"
+                :title="m.docx.contextMenu.mergeCells"
+                :aria-label="m.docx.contextMenu.mergeCells"
+                :disabled="!canMergeSelectedTableCells"
+                @click="mergeSelectedTableCells()"
+              >
+                <OfficeIcon name="cells" :size="13" />
+                <span>{{ m.docx.contextMenu.mergeCells }}</span>
+              </OfficeButton>
+              <OfficeButton
+                data-testid="editor-table-split"
+                variant="ghost"
+                size="xs"
+                class="docx-toolbar-btn"
+                :title="m.docx.contextMenu.splitCell"
+                :aria-label="m.docx.contextMenu.splitCell"
+                :disabled="!canSplitSelectedTableCell"
+                @click="splitSelectedTableCell()"
+              >
+                <OfficeIcon name="columns-2" :size="13" />
+                <span>{{ m.docx.contextMenu.splitCell }}</span>
+              </OfficeButton>
+              <OfficeButton
+                data-testid="editor-table-clear"
+                variant="ghost"
+                size="xs"
+                class="docx-toolbar-btn"
+                :title="m.docx.contextMenu.clearContents"
+                :aria-label="m.docx.contextMenu.clearContents"
+                :disabled="!canClearSelectedTableCells"
+                @click="clearSelectedTableCells()"
+              >
+                <OfficeIcon name="eraser" :size="13" />
+                <span>{{ m.docx.contextMenu.clearContents }}</span>
+              </OfficeButton>
+              <OfficeButton
+                data-testid="editor-table-select-all"
+                variant="ghost"
+                size="xs"
+                class="docx-toolbar-btn"
+                :title="m.docx.contextMenu.selectTable"
+                :aria-label="m.docx.contextMenu.selectTable"
+                @click="selectWholeTable()"
+              >
+                <OfficeIcon name="table" :size="13" />
+                <span>{{ m.docx.contextMenu.selectTable }}</span>
+              </OfficeButton>
+              <OfficeButton
+                data-testid="editor-table-delete"
+                variant="ghost"
+                size="xs"
+                class="docx-toolbar-btn docx-toolbar-btn--danger"
+                :title="m.docx.contextMenu.deleteTable"
+                :aria-label="m.docx.contextMenu.deleteTable"
+                @click="deleteSelectedTable()"
+              >
+                <OfficeIcon name="trash" :size="13" />
+                <span>{{ m.docx.contextMenu.deleteTable }}</span>
+              </OfficeButton>
+            </div>
+          </div>
+        </template>
+
+        <!-- Tab: Layout · Page setup -->
+        <template #group-page-setup>
+          <div class="docx-ribbon-lg-row">
+            <button
+              v-if="showPageSetup"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="{ 'office-ribbon__btn--active active': pageSetupOpen }"
+              data-testid="editor-page-setup"
+              :title="m.docx.pageSetup.open"
+              :aria-label="m.docx.pageSetup.open"
+              :aria-expanded="pageSetupOpen"
+              @click="pageSetupOpen = true"
+            >
+              <OfficeIcon name="ruler" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.pageSetup.title }}</span>
+            </button>
+            <button
+              v-else
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="{ 'office-ribbon__btn--active active': pageSetupOpen }"
+              :title="m.docx.pageSetup.open"
+              :aria-label="m.docx.pageSetup.open"
+              :aria-expanded="pageSetupOpen"
+              @click="pageSetupOpen = true"
+            >
+              <OfficeIcon name="ruler" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.pageSetup.title }}</span>
+            </button>
+
+            <label v-if="showColumnControls" class="docx-ribbon-field">
+              <OfficeIcon name="columns" :size="15" />
+              <select
+                data-testid="editor-columns"
+                class="office-ui office-ribbon__select"
+                :value="pageSetup.columns.value.count"
+                :title="m.docx.editor.columns"
+                :aria-label="m.docx.editor.columns"
+                @change="onColumnsNative"
+              >
+                <option v-for="option of columnOptions" :key="option.count" :value="option.count">
+                  {{ option.label }}
+                </option>
+              </select>
+            </label>
             <OfficeDropdownMenu
-              :items="highlightItems"
+              v-else-if="hasDocument"
+              :items="columnsMenuItems"
               :disabled="readOnly"
               side="bottom"
               align="start"
-              content-class="docx-highlight-menu"
               :content-data="{ 'data-office-theme': toolbarTheme }"
-              :menu-label="m.docx.editor.highlightColor"
+              :menu-label="m.docx.editor.columns"
             >
               <template #trigger>
                 <button
                   type="button"
-                  class="office-ui office-button office-button--ghost office-button--size-icon-sm docx-toolbar-btn docx-toolbar-color-trigger"
-                  data-testid="editor-highlight-color"
-                  :aria-label="m.docx.editor.highlightColor"
-                  :title="m.docx.editor.highlightColor"
+                  class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+                  :aria-label="m.docx.editor.columns"
+                  :title="m.docx.editor.columns"
                   :disabled="readOnly"
                 >
-                  <OfficeIcon :hugeicon="HighlighterIcon" />
-                  <span class="docx-toolbar-color-bar" :style="{ backgroundColor: highlightColorValue }" />
+                  <OfficeIcon name="columns" :size="18" />
+                  <span class="office-ribbon__btn-label-row">
+                    <span class="office-ribbon__btn-label">{{ m.docx.editor.columns }}</span>
+                    <OfficeIcon name="chevron-down" :size="10" class="office-ribbon__btn-caret" />
+                  </span>
                 </button>
               </template>
             </OfficeDropdownMenu>
-          </template>
-          <template v-else>
-            <div class="docx-toolbar-color-picker" :title="m.docx.editor.textColor">
-              <input
-                type="color"
-                class="docx-toolbar-color-input"
-                data-testid="editor-text-color"
-                :value="textColorValue"
-                :aria-label="m.docx.editor.textColor"
-                @input="onTextColorNative"
-              />
-              <span class="docx-toolbar-color-label">A</span>
-            </div>
-            <div class="docx-toolbar-color-picker" :title="m.docx.editor.highlightColor">
-              <input
-                type="color"
-                class="docx-toolbar-color-input"
-                data-testid="editor-highlight-color"
-                :value="highlightColorValue"
-                :aria-label="m.docx.editor.highlightColor"
-                @input="onHighlightNative"
-              />
-              <span class="docx-toolbar-color-label docx-toolbar-highlight-label">H</span>
-            </div>
-          </template>
-          <OfficeButton
-            data-testid="editor-link"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="controller.selectedLink ? 'active' : undefined"
-            :title="m.docx.editor.link"
-            :aria-label="m.docx.editor.link"
-            :aria-pressed="Boolean(controller.selectedLink)"
-            @click="onLinkClick"
-          >
-            <OfficeIcon :hugeicon="Link02Icon" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
 
-        <OfficeToolbarSeparator />
-
-        <!-- Alignment -->
-        <OfficeToolbarGroup gap="sm">
-          <OfficeButton
-            data-testid="editor-align-left"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="paragraphAlignment === 'left' ? 'active' : undefined"
-            :title="m.docx.editor.alignLeft"
-            :aria-label="m.docx.editor.alignLeft"
-            :aria-pressed="paragraphAlignment === 'left'"
-            @click="controller.setAlignment('left')"
-          >
-            <OfficeIcon :hugeicon="TextAlignLeft01Icon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-align-center"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="paragraphAlignment === 'center' ? 'active' : undefined"
-            :title="m.docx.editor.alignCenter"
-            :aria-label="m.docx.editor.alignCenter"
-            :aria-pressed="paragraphAlignment === 'center'"
-            @click="controller.setAlignment('center')"
-          >
-            <OfficeIcon :hugeicon="TextAlignCenterIcon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-align-right"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="paragraphAlignment === 'right' ? 'active' : undefined"
-            :title="m.docx.editor.alignRight"
-            :aria-label="m.docx.editor.alignRight"
-            :aria-pressed="paragraphAlignment === 'right'"
-            @click="controller.setAlignment('right')"
-          >
-            <OfficeIcon :hugeicon="TextAlignRight01Icon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-align-justify"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="paragraphAlignment === 'justify' ? 'active' : undefined"
-            :title="m.docx.editor.justify"
-            :aria-label="m.docx.editor.justify"
-            :aria-pressed="paragraphAlignment === 'justify'"
-            @click="controller.setAlignment('justify')"
-          >
-            <OfficeIcon :hugeicon="TextAlignJustifyLeftIcon" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Lists -->
-        <OfficeToolbarGroup gap="sm">
-          <OfficeButton
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="controller.hasUnorderedList ? 'active' : undefined"
-            :title="m.docx.editor.bulletList"
-            :aria-label="m.docx.editor.bulletList"
-            :aria-pressed="controller.hasUnorderedList"
-            @click="controller.toggleList('unordered')"
-          >
-            <OfficeIcon :hugeicon="LeftToRightListBulletIcon" />
-          </OfficeButton>
-          <OfficeButton
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="controller.hasOrderedList ? 'active' : undefined"
-            :title="m.docx.editor.numberedList"
-            :aria-label="m.docx.editor.numberedList"
-            :aria-pressed="controller.hasOrderedList"
-            @click="controller.toggleList('ordered')"
-          >
-            <OfficeIcon :hugeicon="LeftToRightListNumberIcon" />
-          </OfficeButton>
-          <OfficeButton
-            v-if="showListDepth"
-            data-testid="editor-indent"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :title="m.docx.editor.increaseIndentTitle"
-            :aria-label="m.docx.editor.increaseIndent"
-            :disabled="!canIncreaseListDepth"
-            @click="controller.adjustSelectedListDepth(1)"
-          >
-            <OfficeIcon name="arrow-right" />
-          </OfficeButton>
-          <OfficeButton
-            v-if="showListDepth"
-            data-testid="editor-outdent"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :title="m.docx.editor.decreaseIndentTitle"
-            :aria-label="m.docx.editor.decreaseIndent"
-            :disabled="!canDecreaseListDepth"
-            @click="controller.adjustSelectedListDepth(-1)"
-          >
-            <OfficeIcon name="arrow-left" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Borders -->
-        <template v-if="hasDocument">
-          <OfficeDropdownMenu
-            :items="borderMenuItems"
-            :disabled="readOnly"
-            side="bottom"
-            align="start"
-            content-class="docx-border-menu"
-            :content-data="{ 'data-office-theme': toolbarTheme }"
-            :menu-label="m.docx.editor.borders"
-          >
-            <template #trigger>
-              <button
-                type="button"
-                class="office-ui office-button office-button--ghost office-button--size-sm docx-toolbar-btn docx-toolbar-border-trigger"
-                data-testid="editor-borders"
-                :aria-label="borderTriggerLabel && borderTriggerLabel !== m.docx.editor.borders ? `${m.docx.editor.borders}: ${borderTriggerLabel}` : m.docx.editor.borders"
+            <template v-if="hasDocument">
+              <OfficeDropdownMenu
+                :items="borderMenuItems"
                 :disabled="readOnly"
+                side="bottom"
+                align="start"
+                content-class="docx-border-menu"
+                :content-data="{ 'data-office-theme': toolbarTheme }"
+                :menu-label="m.docx.editor.borders"
               >
-                <OfficeIcon :hugeicon="borderTriggerIcon" />
-                <span>{{ borderTriggerLabel }}</span>
-              </button>
+                <template #trigger>
+                  <button
+                    type="button"
+                    class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+                    data-testid="editor-borders"
+                    :aria-label="borderTriggerLabel && borderTriggerLabel !== m.docx.editor.borders ? `${m.docx.editor.borders}: ${borderTriggerLabel}` : m.docx.editor.borders"
+                    :title="m.docx.editor.borders"
+                    :disabled="readOnly"
+                  >
+                    <OfficeIcon :name="borderTriggerIcon" :size="18" />
+                    <span class="office-ribbon__btn-label-row">
+                      <span class="office-ribbon__btn-label">{{ borderTriggerLabel }}</span>
+                      <OfficeIcon name="chevron-down" :size="10" class="office-ribbon__btn-caret" />
+                    </span>
+                  </button>
+                </template>
+              </OfficeDropdownMenu>
             </template>
-          </OfficeDropdownMenu>
+            <select
+              v-else
+              class="office-ui office-ribbon__select"
+              data-testid="editor-borders"
+              :value="activeBorderPresetValue"
+              :title="m.docx.editor.borders"
+              :aria-label="m.docx.editor.borders"
+              @change="onBorderNative"
+            >
+              <option value="">{{ m.docx.editor.borders }}</option>
+              <option v-for="preset of borderPresets" :key="preset.value" :value="preset.value">
+                {{ preset.label }}
+              </option>
+            </select>
+          </div>
         </template>
-        <select
-          v-else
-          class="office-ui docx-toolbar-select"
-          data-testid="editor-borders"
-          :value="activeBorderPresetValue"
-          @change="onBorderNative"
-          :title="m.docx.editor.borders"
-          :aria-label="m.docx.editor.borders"
-        >
-          <option value="">{{ m.docx.editor.borders }}</option>
-          <option v-for="preset of borderPresets" :key="preset.value" :value="preset.value">
-            {{ preset.label }}
-          </option>
-        </select>
 
-        <OfficeToolbarSeparator />
-
-        <!-- Insert image + Insert table + New comment -->
-        <OfficeToolbarGroup gap="sm">
-          <OfficeButton
-            data-testid="editor-insert-image"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :title="m.docx.editor.insertImage"
-            :aria-label="m.docx.editor.insertImage"
-            @click="onInsertImage"
-          >
-            <OfficeIcon :hugeicon="ImageAdd01Icon" />
-          </OfficeButton>
-          <OfficeButton
-            data-testid="editor-insert-table"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :title="m.docx.editor.insertTable"
-            :aria-label="m.docx.editor.insertTable"
-            @click="controller.insertTable()"
-          >
-            <OfficeIcon :hugeicon="Table01Icon" />
-          </OfficeButton>
-          <select
-            v-if="showColumnControls"
-            data-testid="editor-columns"
-            class="office-ui docx-toolbar-select docx-toolbar-select-sm"
-            :value="pageSetup.columns.value.count"
-            @change="onColumnsNative"
-            :title="m.docx.editor.columns"
-            :aria-label="m.docx.editor.columns"
-          >
-            <option v-for="option of columnOptions" :key="option.count" :value="option.count">
-              {{ option.label }}
-            </option>
-          </select>
-          <span v-else class="docx-toolbar-columns-label">
-            <OfficeIcon :hugeicon="ColumnsThreeCogIcon" />
-            <span>{{ m.docx.editor.columnsShortOne }}</span>
-          </span>
-          <OfficeButton
-            v-if="showCommentTools"
-            data-testid="editor-add-comment"
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="controller.commentComposer ? 'active' : undefined"
-            :disabled="readOnly || !canAddComment"
-            :title="m.docx.editor.addCommentTitle"
-            :aria-label="m.docx.editor.addComment"
-            @click="onAddComment"
-          >
-            <OfficeIcon :hugeicon="Comment01Icon" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <OfficeToolbarSeparator />
-
-        <!-- Page setup (host opt-in; absent from the reference toolbar) -->
-        <OfficeToolbarGroup v-if="showPageSetup" gap="sm">
-          <OfficeButton
-            type="button"
-            variant="ghost"
-            size="icon-sm"
-            class="docx-toolbar-btn"
-            :class="pageSetupOpen ? 'active' : undefined"
-            data-testid="editor-page-setup"
-            :title="m.docx.pageSetup.open"
-            :aria-label="m.docx.pageSetup.open"
-            :aria-expanded="pageSetupOpen"
-            @click="pageSetupOpen = true"
-          >
-            <OfficeIcon name="settings" />
-          </OfficeButton>
-        </OfficeToolbarGroup>
-
-        <!-- Table structure commands for the selected cell/range -->
-        <OfficeToolbarGroup
-          v-if="selectedTableCell"
-          gap="sm"
-          class="docx-toolbar-group--table"
-          data-testid="editor-table-actions"
-        >
-          <OfficeButton data-testid="editor-table-row-above" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertRowAbove" @click="insertSelectedTableRow('above')">R↑</OfficeButton>
-          <OfficeButton data-testid="editor-table-row-below" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertRowBelow" @click="insertSelectedTableRow('below')">R↓</OfficeButton>
-          <OfficeButton data-testid="editor-table-column-left" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertColumnLeft" @click="insertSelectedTableColumn('left')">C←</OfficeButton>
-          <OfficeButton data-testid="editor-table-column-right" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.insertColumnRight" @click="insertSelectedTableColumn('right')">C→</OfficeButton>
-          <OfficeButton data-testid="editor-table-delete-row" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteRow" @click="deleteSelectedTableRow()">R×</OfficeButton>
-          <OfficeButton data-testid="editor-table-delete-column" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteColumn" @click="deleteSelectedTableColumn()">C×</OfficeButton>
-          <OfficeButton
-            data-testid="editor-table-merge"
-            variant="ghost"
-            size="xs"
-            class="docx-toolbar-btn"
-            :title="m.docx.contextMenu.mergeCells"
-            :disabled="!canMergeSelectedTableCells"
-            @click="mergeSelectedTableCells()"
-          >⧉</OfficeButton>
-          <OfficeButton
-            data-testid="editor-table-split"
-            variant="ghost"
-            size="xs"
-            class="docx-toolbar-btn"
-            :title="m.docx.contextMenu.splitCell"
-            :disabled="!canSplitSelectedTableCell"
-            @click="splitSelectedTableCell()"
-          >⧅</OfficeButton>
-          <OfficeButton
-            data-testid="editor-table-select-all"
-            variant="ghost"
-            size="xs"
-            class="docx-toolbar-btn"
-            :title="m.docx.contextMenu.selectTable"
-            @click="selectWholeTable()"
-          >▦</OfficeButton>
-          <OfficeButton
-            data-testid="editor-table-clear"
-            variant="ghost"
-            size="xs"
-            class="docx-toolbar-btn"
-            :title="m.docx.contextMenu.clearContents"
-            :disabled="!canClearSelectedTableCells"
-            @click="clearSelectedTableCells()"
-          >⌫</OfficeButton>
-          <OfficeButton data-testid="editor-table-delete" variant="ghost" size="xs" class="docx-toolbar-btn" :title="m.docx.contextMenu.deleteTable" @click="deleteSelectedTable()">T×</OfficeButton>
-        </OfficeToolbarGroup>
-        </fieldset>
-
-        <OfficeToolbarGroup gap="sm" class="docx-toolbar-zoom">
-          <template v-if="hasDocument">
-            <OfficeButton
+        <!-- Tab: Review -->
+        <template #group-review>
+          <div class="docx-ribbon-lg-row">
+            <button
+              v-if="showCommentTools"
+              data-testid="editor-add-comment"
               type="button"
-              variant="ghost"
-              size="icon-sm"
-              class="docx-toolbar-btn"
-              :aria-label="m.common.zoom.out"
-              :title="m.common.zoom.out"
-              :disabled="zoomPercent <= zoomLevels[0]"
-              @click="stepZoom(-1)"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.commentComposer ? 'office-ribbon__btn--active active' : undefined"
+              :disabled="readOnly || !canAddComment"
+              :title="m.docx.editor.addCommentTitle"
+              :aria-label="m.docx.editor.addComment"
+              @click="onAddComment"
             >
-              <OfficeIcon :hugeicon="MinusSignCircleIcon" />
-            </OfficeButton>
-            <OfficeSelect
-              :model-value="String(Math.round(zoomPercent))"
-              :display-value="`${Math.round(zoomPercent)}%`"
-              :options="zoomSelectOptions"
-              :aria-label="m.common.zoom.level"
-              align="end"
-              size="sm"
-              class="docx-toolbar-select-control docx-toolbar-zoom-select"
-              content-class="docx-select-content docx-zoom-select-content"
-              :content-theme="toolbarTheme"
-              @update:model-value="onZoomSelect"
+              <OfficeIcon name="message-square-plus" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.comment }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.showTrackedChanges ? 'office-ribbon__btn--active active' : undefined"
+              data-testid="editor-toggle-tracked-changes"
+              :aria-pressed="controller.showTrackedChanges"
+              :aria-label="m.docx.editor.showTrackedChanges"
+              :title="m.docx.editor.showTrackedChanges"
+              @click="controller.toggleShowTrackedChanges()"
+            >
+              <OfficeIcon name="message-square-diff" :size="18" />
+              <span class="office-ribbon__btn-label">{{ labels.revisions }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :disabled="controller.trackedChanges.length === 0"
+              :title="m.docx.editor.acceptAllTitle"
+              :aria-label="m.docx.editor.acceptAll"
+              @click="controller.acceptAllTrackedChanges()"
+            >
+              <OfficeIcon name="circle-check" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.acceptAll }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :disabled="controller.trackedChanges.length === 0"
+              :title="m.docx.editor.rejectAllTitle"
+              :aria-label="m.docx.editor.rejectAll"
+              @click="controller.rejectAllTrackedChanges()"
+            >
+              <OfficeIcon name="circle-x" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.rejectAll }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="controller.showComments ? 'office-ribbon__btn--active active' : undefined"
+              data-testid="editor-toggle-comments"
+              :aria-pressed="controller.showComments"
+              :aria-label="m.docx.gutter.showComments"
+              :title="m.docx.gutter.showComments"
+              @click="controller.toggleShowComments()"
+            >
+              <OfficeIcon name="message-square" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.gutter.comments }}</span>
+            </button>
+            <button
+              v-if="canToggleReadOnly"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="readOnly ? 'office-ribbon__btn--active active' : undefined"
+              data-testid="editor-toggle-readonly"
+              :aria-pressed="readOnly"
+              :aria-label="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
+              :title="readOnly ? m.docx.editor.switchToEditMode : m.docx.editor.switchToReadOnly"
+              @click="emit('update:readOnly', !readOnly)"
+            >
+              <OfficeIcon :name="readOnly ? 'pen-off' : 'pencil'" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.common.readOnly }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: View -->
+        <template #group-view>
+          <div class="docx-ribbon-lg-row">
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="showThumbnails ? 'office-ribbon__btn--active active' : undefined"
+              :aria-pressed="showThumbnails"
+              :aria-label="m.common.chrome.navigation"
+              :title="m.common.chrome.navigation"
+              @click="emit('toggleThumbnails')"
+            >
+              <OfficeIcon name="sidebar" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.common.chrome.navigation }}</span>
+            </button>
+            <button
+              v-if="showInspectorToggle"
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="inspectorOpen ? 'office-ribbon__btn--active active' : undefined"
+              :aria-pressed="inspectorOpen"
+              :aria-label="m.common.chrome.inspector"
+              :title="m.common.chrome.inspector"
+              @click="emit('toggleInspector')"
+            >
+              <OfficeIcon name="sliders" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.common.chrome.inspector }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              :class="showRuler ? 'office-ribbon__btn--active active' : undefined"
+              data-testid="editor-toggle-ruler"
+              :aria-pressed="showRuler"
+              :aria-label="m.common.chrome.ruler"
+              :title="m.common.chrome.ruler"
+              @click="emit('toggleRuler')"
+            >
+              <OfficeIcon name="ruler" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.common.chrome.ruler }}</span>
+            </button>
+            <button
+              type="button"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              data-testid="editor-toggle-theme"
+              :aria-label="toolbarTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
+              :title="toolbarTheme === 'light' ? m.docx.editor.useDarkDocument : m.docx.editor.useLightDocument"
+              @click="controller.setDocumentTheme(toolbarTheme === 'light' ? 'dark' : 'light')"
+            >
+              <OfficeIcon :name="toolbarTheme === 'light' ? 'moon' : 'sun'" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.docx.editor.toggleTheme }}</span>
+            </button>
+          </div>
+        </template>
+
+        <!-- Tab: View · Zoom -->
+        <template #group-zoom>
+          <div class="docx-ribbon-zoom">
+            <OfficeZoomControl
+              :model-value="zoomPercent"
+              :options="zoomSelectOptions.map((option) => Number(option.value))"
+              :show-fit="false"
+              :native-select="true"
+              select-test-id="editor-zoom"
+              :select-title="m.common.zoom.level"
+              :label="m.common.zoom.level"
+              @update:model-value="onZoomValue"
             />
-            <OfficeButton
+            <button
               type="button"
-              variant="ghost"
-              size="icon-sm"
-              class="docx-toolbar-btn"
-              :aria-label="m.common.zoom.in"
-              :title="m.common.zoom.in"
-              :disabled="zoomPercent >= zoomLevels[zoomLevels.length - 1]"
-              @click="stepZoom(1)"
+              class="office-ribbon__btn office-ribbon__btn--lg docx-toolbar-btn"
+              data-testid="editor-fit-width"
+              :aria-label="m.common.chrome.fitWidth"
+              :title="m.common.chrome.fitWidth"
+              @click="emit('fitWidth')"
             >
-              <OfficeIcon :hugeicon="PlusSignCircleIcon" />
-            </OfficeButton>
-          </template>
-          <OfficeZoomControl
-            v-else
-            :model-value="zoomPercent"
-            :options="zoomSelectOptions.map((option) => Number(option.value))"
-            :show-fit="false"
-            :native-select="true"
-            select-test-id="editor-zoom"
-            :select-title="m.common.zoom.level"
-            :label="m.common.zoom.level"
-            @update:model-value="onZoomValue"
-          />
-        </OfficeToolbarGroup>
-      </OfficeToolbar>
-    </div>
+              <OfficeIcon name="move-horizontal" :size="18" />
+              <span class="office-ribbon__btn-label">{{ m.common.chrome.fitWidth }}</span>
+            </button>
+          </div>
+        </template>
+      </OfficeRibbon>
 
-    <DocxPageSetupDialog
-      v-if="pageSetupOpen"
-      :section-index="pageSetup.activeSectionIndex.value"
-      :sections="pageSetupSectionOptions"
-      :page-size="pageSetup.pageSize.value"
-      :margins="pageSetup.margins.value"
-      :read-only="readOnly"
-      :is-dark="toolbarTheme === 'dark'"
-      @apply="onPageSetupApply"
-      @update:section-index="pageSetup.selectSection($event)"
-      @close="pageSetupOpen = false"
-    />
+      <DocxPageSetupDialog
+        v-if="pageSetupOpen"
+        :section-index="pageSetup.activeSectionIndex.value"
+        :sections="pageSetupSectionOptions"
+        :page-size="pageSetup.pageSize.value"
+        :margins="pageSetup.margins.value"
+        :read-only="readOnly"
+        :is-dark="toolbarTheme === 'dark'"
+        @apply="onPageSetupApply"
+        @update:section-index="pageSetup.selectSection($event)"
+        @close="pageSetupOpen = false"
+      />
     </OfficeThemeProvider>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, ref, watch } from "vue"
+import { computed, ref, watch } from "vue"
 import { sanitizeOfficeLink } from "@arcships/office-runtime/link-policy"
-import type { DocxEditorController, DocxBorderPreset, HeadingLevel } from "@arcships/docx-core"
+import { compareTextRangeBoundaries } from "@arcships/docx-core"
+import type { DocxEditorController, DocxBorderPreset } from "@arcships/docx-core"
 import {
-  OfficeBadge,
   OfficeButton,
   OfficeDropdownMenu,
   OfficeIcon,
-  OfficeIconButton,
-  OfficePageControl,
   OfficePopover,
-  OfficeSelect,
-  OfficeToolbar,
-  OfficeToolbarGroup,
-  OfficeToolbarSeparator,
+  OfficeRibbon,
   OfficeThemeProvider,
   OfficeZoomControl,
 } from "@arcships/vue-ui"
-import {
-  ArrowExpandDiagonal01Icon,
-  ArrowExpandDiagonal02Icon,
-  BorderAll01Icon,
-  BorderBottom01Icon,
-  BorderLeft01Icon,
-  BorderNone01Icon,
-  BorderRight01Icon,
-  BorderTop01Icon,
-  ColumnsThreeCogIcon,
-  Comment01Icon,
-  Download01Icon,
-  EditOffIcon,
-  FileDiffIcon,
-  HighlighterIcon,
-  ImageAdd01Icon,
-  LeftToRightListBulletIcon,
-  LeftToRightListNumberIcon,
-  Link02Icon,
-  MinusSignCircleIcon,
-  MinusSignIcon,
-  Moon02Icon,
-  PlusSignCircleIcon,
-  PlusSignIcon,
-  SquarePlusIcon,
-  Sun03Icon,
-  Table01Icon,
-  TextAlignCenterIcon,
-  TextAlignJustifyLeftIcon,
-  TextAlignLeft01Icon,
-  TextAlignRight01Icon,
-  TextBoldIcon,
-  TextColorIcon,
-  TextItalicIcon,
-  TextStrikethroughIcon,
-  TextSubscriptIcon,
-  TextSuperscriptIcon,
-  TextUnderlineIcon,
-  Upload01Icon,
-} from "@hugeicons/core-free-icons"
-import type { OfficeMenuEntry, OfficeSelectOption } from "@arcships/vue-ui"
+import type {
+  OfficeIconName,
+  OfficeMenuEntry,
+  OfficeRibbonItem,
+  OfficeRibbonTab,
+  OfficeSelectOption,
+} from "@arcships/vue-ui"
 import { DOCX_FILE_ACCEPT } from "../composables/docx-file-types"
 import { formatOfficeMessage } from "@arcships/office-interaction"
 import { useDocxMessages } from "../i18n"
 import DocxPageSetupDialog from "./DocxPageSetupDialog.vue"
 import { useDocxPageSetup } from "../composables/useDocxPageSetup"
 import type { DocxPageSetupApplyPatch } from "./page-setup-dialog-types"
-import DocxStylePreviewPopover from "./DocxStylePreviewPopover.vue"
 import DocxTextColorPicker from "./DocxTextColorPicker.vue"
 
 const props = withDefaults(
@@ -895,11 +999,16 @@ const props = withDefaults(
     /** Host opted into switching read-only from the toolbar. */
     canToggleReadOnly?: boolean
     showThumbnails?: boolean
+    showRuler?: boolean
+    isMobile?: boolean
+    inspectorOpen?: boolean
+    showInspectorToggle?: boolean
+    activeTab?: string
     currentPage?: number
     totalPages?: number
     /** Toolbar appearance. Defaults to the controller document theme. */
     theme?: "light" | "dark"
-    /** Hovering the paragraph-style picker previews each style. */
+    /** Kept for host compatibility; paragraph style picker now lives in Inspector. */
     showStylePreview?: boolean
     /** True while the host renders the find & replace bar in the `find` slot. */
     findOpen?: boolean
@@ -911,10 +1020,15 @@ const props = withDefaults(
     showCommentTools?: boolean
     /** Host-owned list indentation commands; off by default. */
     showListDepth?: boolean
-    /** Host-owned section-columns select; off by default (reference shows a label). */
+    /** Host-owned section-columns select; off by default. */
     showColumnControls?: boolean
   }>(),
   {
+    showRuler: true,
+    isMobile: false,
+    inspectorOpen: false,
+    showInspectorToggle: false,
+    activeTab: undefined,
     showStylePreview: false,
     showFind: false,
     showPageSetup: false,
@@ -927,12 +1041,22 @@ const props = withDefaults(
 const emit = defineEmits<{
   (e: "update:zoom", value: number): void
   (e: "toggleThumbnails"): void
+  (e: "toggleRuler"): void
+  (e: "toggleInspector"): void
+  (e: "openReviewTab"): void
+  (e: "fitWidth"): void
   (e: "selectPage", page: number): void
   (e: "toggleFind"): void
   (e: "update:readOnly", value: boolean): void
+  (e: "update:activeTab", value: string): void
 }>()
 
+const m = useDocxMessages()
+const APP_BADGE = "DOCX"
 const toolbarTheme = computed(() => props.theme ?? props.controller.documentTheme)
+
+const labels = computed(() => m.value.docx.refine)
+
 // The DOM-free component renderer cannot mount Reka portals; keep native
 // fallbacks there while the browser always gets the page-rendered controls.
 const hasDocument = typeof document !== "undefined"
@@ -940,207 +1064,176 @@ const hasDocument = typeof document !== "undefined"
   && typeof document.querySelectorAll === "function"
   && typeof document.body?.querySelectorAll === "function"
 
-// ── Paragraph style picker + preview card ───────────────────────────
-const stylePickerEl = ref<InstanceType<typeof OfficeToolbarGroup> | undefined>()
+// ── Ribbon tabs ─────────────────────────────────────────────────────
+const internalRibbonTab = ref(props.activeTab ?? "home")
+watch(() => props.activeTab, (tab) => {
+  if (tab) internalRibbonTab.value = tab
+})
+const activeRibbonTab = computed(() => props.activeTab ?? internalRibbonTab.value)
+const ribbonCollapsed = ref(false)
 
-function stylePickerElement(): HTMLElement | undefined {
-  const instance = stylePickerEl.value as unknown
-  if (!instance) return undefined
-  const root = (instance as { $el?: unknown }).$el ?? instance
-  return typeof (root as HTMLElement).getBoundingClientRect === "function"
-    ? (root as HTMLElement)
-    : undefined
+function setActiveTab(tab: string): void {
+  internalRibbonTab.value = tab
+  emit("update:activeTab", tab)
 }
 
-function onStylePickerEnter(): void {
-  if (props.showStylePreview === false) return
-  const rect = stylePickerElement()?.getBoundingClientRect?.()
-  stylePreviewStyleId.value = props.controller.selectedParagraphStyleId
-  stylePreviewPosition.value = rect
-    ? { x: Math.round(rect.left), y: Math.round(rect.bottom + 6) }
-    : { x: 0, y: 0 }
-  stylePreviewOpen.value = true
-  cancelStylePreviewClose()
+// View and Review tabs keep read-safe controls enabled in read-only mode;
+// editable actions (like editor-add-comment) guard themselves explicitly.
+const ribbonReadOnly = computed(
+  () => Boolean(props.readOnly) && activeRibbonTab.value !== "view" && activeRibbonTab.value !== "review",
+)
+
+const mobileQuickActions = computed<OfficeRibbonItem[]>(() => {
+  const items: OfficeRibbonItem[] = [
+    { id: "paste", label: m.value.docx.contextMenu.paste, icon: "clipboard-paste", disabled: Boolean(props.readOnly) },
+    { id: "bold", label: m.value.docx.editor.bold, icon: "bold", active: Boolean(selectedRunStyle.value?.bold), pressed: Boolean(selectedRunStyle.value?.bold) },
+    { id: "italic", label: m.value.docx.editor.italic, icon: "italic", active: Boolean(selectedRunStyle.value?.italic), pressed: Boolean(selectedRunStyle.value?.italic) },
+    { id: "underline", label: m.value.docx.editor.underline, icon: "underline", active: Boolean(selectedRunStyle.value?.underline), pressed: Boolean(selectedRunStyle.value?.underline) },
+    { id: "heading", label: labels.value.heading1, icon: "heading-1", active: isHeadingActive(1) },
+    { id: "list", label: labels.value.bullets, icon: "list", active: props.controller.hasUnorderedList },
+    { id: "comment", label: labels.value.comment, icon: "message-square-plus", disabled: Boolean(props.readOnly) || !canAddComment.value },
+    { id: "find", label: m.value.docx.editor.find, icon: "search", disabled: false },
+  ]
+  return items
+})
+
+function onRibbonCommand(id: string): void {
+  if (id === "undo") props.controller.undo()
+  else if (id === "redo") props.controller.redo()
+  else if (id === "paste") void props.controller.paste()
+  else if (id === "bold") props.controller.toggleBold()
+  else if (id === "italic") props.controller.toggleItalic()
+  else if (id === "underline") props.controller.toggleUnderline()
+  else if (id === "heading") {
+    if (isHeadingActive(1)) applyStyleId(undefined)
+    else props.controller.setHeading(1)
+  } else if (id === "list") props.controller.toggleList("unordered")
+  else if (id === "comment") onQuickComment()
+  else if (id === "find") emit("toggleFind")
 }
 
-function onStylePickerLeave(): void {
-  scheduleStylePreviewClose()
+function isHeadingActive(level: number): boolean {
+  const para = props.controller.selectedParagraph
+  if (para?.style?.headingLevel === level) return true
+  const styleId = props.controller.selectedParagraphStyleId ?? ""
+  return styleId === `Heading${level}` || styleId === `Heading ${level}`
 }
 
-function onStyleNativeChange(event: Event): void {
-  onStyleSelect((event.target as HTMLSelectElement | null)?.value ?? "")
-}
-
-const stylePreviewOpen = ref(false)
-const stylePreviewStyleId = ref<string | undefined>()
-const stylePreviewPosition = ref({ x: 0, y: 0 })
-let stylePreviewHideTimer: ReturnType<typeof setTimeout> | undefined
-
-function cancelStylePreviewClose(): void {
-  if (stylePreviewHideTimer !== undefined) clearTimeout(stylePreviewHideTimer)
-  stylePreviewHideTimer = undefined
-}
-
-function closeStylePreview(): void {
-  cancelStylePreviewClose()
-  stylePreviewOpen.value = false
-  stylePreviewStyleId.value = undefined
-}
-
-function scheduleStylePreviewClose(): void {
-  cancelStylePreviewClose()
-  stylePreviewHideTimer = setTimeout(closeStylePreview, 120)
-}
-
-function styleSelectContent(): HTMLElement | null {
-  return document.querySelector<HTMLElement>(".docx-style-select-content")
-}
-
-function openStylePreviewFor(styleId: string | undefined, item?: Element | null): void {
-  if (!props.showStylePreview) return
-  const content = styleSelectContent()
-  if (!content) return
-  const contentRect = content.getBoundingClientRect()
-  const itemRect = item?.getBoundingClientRect?.()
-  stylePreviewStyleId.value = styleId
-  // Upstream flips the card below the item when the 262 px card no longer has
-  // room to the right (390 px capture); desktop aligns it to the item top.
-  stylePreviewPosition.value = window.innerWidth < 640
-    ? {
-        x: Math.round(contentRect.left - 67),
-        y: Math.round(itemRect ? itemRect.bottom + 6 : contentRect.top + 40),
-      }
-    : {
-        x: Math.round(contentRect.right - 11),
-        y: Math.round(itemRect ? itemRect.top : contentRect.top + 34),
-      }
-  stylePreviewOpen.value = true
-  cancelStylePreviewClose()
-}
-
-function bindStyleOptionHover(content: HTMLElement): void {
-  if (content.dataset.docxStyleHover === "true") return
-  content.dataset.docxStyleHover = "true"
-  content.addEventListener("pointerover", (event) => {
-    const target = event.target
-    if (!(target instanceof Element)) return
-    const item = target.closest('[data-slot="select-item"]')
-    if (!item) return
-    const label = item.textContent?.trim() ?? ""
-    const option = paragraphStyleOptions.value.find((entry) => entry.label === label)
-    openStylePreviewFor(option?.value || undefined, item)
-  })
-}
-
-async function onStyleSelectOpen(open: boolean): Promise<void> {
-  if (!open) {
-    closeStylePreview()
-    return
+const selectedTableCell = computed(() => {
+  const selection = props.controller.selection
+  if (selection.kind !== "table-cell" || selection.tableRuntimeKey) {
+    return undefined
   }
-  if (!props.showStylePreview) return
-  await nextTick()
-  requestAnimationFrame(() => {
-    const content = styleSelectContent()
-    if (content) bindStyleOptionHover(content)
-    const selected = content?.querySelector('[data-slot="select-item"][data-state="checked"]')
-      ?? content?.querySelector('[data-slot="select-item"]')
-    openStylePreviewFor(props.controller.selectedParagraphStyleId, selected ?? null)
-    if (window.innerWidth >= 640) {
-      stylePreviewPosition.value = {
-        x: stylePreviewPosition.value.x + 2,
-        y: stylePreviewPosition.value.y - 2,
-      }
-    }
-  })
-}
+  return selection
+})
 
-const paragraphStyleOptions = computed<OfficeSelectOption[]>(() => [
-  { value: "", label: m.value.docx.editor.normal },
-  ...props.controller.availableParagraphStyles.map((style) => ({ value: style.id, label: style.name })),
+const ribbonTabs = computed<OfficeRibbonTab[]>(() => [
+  {
+    id: "home",
+    label: m.value.common.chrome.tabHome,
+    groups: [
+      { id: "clipboard", label: m.value.common.chrome.groupClipboard },
+      { id: "font", label: m.value.common.chrome.groupFont },
+      { id: "paragraph", label: m.value.common.chrome.groupParagraph },
+      { id: "styles", label: m.value.common.chrome.groupStyles },
+      { id: "review-quick", label: m.value.common.chrome.groupReview },
+    ],
+  },
+  {
+    id: "insert",
+    label: m.value.common.chrome.tabInsert,
+    groups: selectedTableCell.value
+      ? [
+          { id: "insert", label: m.value.common.chrome.groupInsert },
+          { id: "table", label: m.value.common.chrome.groupTable },
+        ]
+      : [
+          { id: "insert", label: m.value.common.chrome.groupInsert },
+        ],
+  },
+  {
+    id: "layout",
+    label: m.value.common.chrome.tabLayout,
+    groups: [
+      { id: "page-setup", label: m.value.common.chrome.groupPageSetup },
+    ],
+  },
+  {
+    id: "review",
+    label: m.value.common.chrome.tabReview,
+    groups: [
+      { id: "review", label: m.value.common.chrome.groupReview },
+    ],
+  },
+  {
+    id: "view",
+    label: m.value.common.chrome.tabView,
+    groups: [
+      { id: "view", label: m.value.common.chrome.groupView },
+      { id: "zoom", label: m.value.common.chrome.groupZoom },
+    ],
+  },
 ])
-// Reka's SelectItem rejects an empty string. The page-rendered select starts
-// at "No Spacing" like the reference; the native fallback keeps the "Normal"
-// empty option for its HTML select.
-const pageParagraphStyleOptions = computed(() =>
-  paragraphStyleOptions.value.filter((option) => option.value !== ""),
-)
-const styleSelectValue = computed(() => props.controller.selectedParagraphStyleId ?? "")
-const styleDisplayValue = computed(() =>
-  props.controller.availableParagraphStyles.find((style) => style.id === styleSelectValue.value)?.name
-    ?? m.value.docx.editor.normal
-)
 
 function applyStyleId(value: string | undefined): void {
-  if (value && value.startsWith("Heading")) {
-    const level = Number.parseInt(value.replace("Heading ", ""))
-    if (level >= 1 && level <= 6) {
-      props.controller.setHeading(level as HeadingLevel)
-      return
-    }
-  }
   props.controller.setParagraphStyle(value)
 }
 
-function onStyleSelect(value: string): void {
-  applyStyleId(value || undefined)
-  closeStylePreview()
+async function onCut(): Promise<void> {
+  const range = props.controller.activeTextRange
+  if (range && compareTextRangeBoundaries(range.start, range.end) < 0) {
+    await props.controller.copy()
+    props.controller.deleteExpandedSelection(range)
+  } else if (selectedTableCell.value?.cellRange) {
+    await props.controller.copy()
+    props.controller.clearTableSelection()
+  }
 }
 
-function onStylePreviewSelect(styleId: string | undefined): void {
-  applyStyleId(styleId)
-  closeStylePreview()
+// ── Clear formatting ────────────────────────────────────────────────
+function onClearFormatting(): void {
+  const style = props.controller.selectedRunStyle
+  if (style?.bold) props.controller.toggleBold()
+  if (style?.italic) props.controller.toggleItalic()
+  if (style?.underline) props.controller.toggleUnderline()
+  if (style?.strike) props.controller.toggleStrike()
+  if (style?.verticalAlign === "superscript") props.controller.toggleSuperscript()
+  if (style?.verticalAlign === "subscript") props.controller.toggleSubscript()
+  if (style?.color !== undefined) props.controller.setTextColor(undefined)
+  if (style?.highlight !== undefined) props.controller.setHighlight(undefined)
 }
 
 // ── Comment authoring ───────────────────────────────────────────────
-// A new comment needs a selection (or a caret) in the document; the composer
-// itself is rendered in the annotation pane beside the anchored page.
 const canAddComment = computed(() => Boolean(props.controller.activeTextRange))
 
 function onAddComment(): void {
   props.controller.beginComment(props.controller.activeTextRange)
 }
 
-// ── Select options ──────────────────────────────────────────────────
-const FONT_FAMILIES = ["Calibri", "Arial", "Times New Roman", "Georgia", "Helvetica", "Courier New"] as const
-const fontSizes = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48]
-const LINE_SPACING_OPTIONS = [1, 1.15, 1.2, 1.5, 2, 2.5, 3] as const
-const m = useDocxMessages()
-
-const baseFontFamilyOptions: OfficeSelectOption[] = FONT_FAMILIES.map((value) => ({
-  value,
-  label: value,
-  fontFamily: value === "Calibri" ? undefined : value,
-}))
-const fontFamilySelectValue = computed(() => {
-  const raw = props.controller.selectedRunStyle?.fontFamily?.trim()
-  return raw && raw.length > 0 ? raw : "Calibri"
-})
-const fontFamilyOptions = computed<OfficeSelectOption[]>(() => {
-  const current = fontFamilySelectValue.value
-  if (baseFontFamilyOptions.some((option) => option.value.toLowerCase() === current.toLowerCase())) {
-    return baseFontFamilyOptions.find((option) => option.value.toLowerCase() === current.toLowerCase())?.value === current
-      ? baseFontFamilyOptions
-      : [{ value: current, label: current, fontFamily: current }, ...baseFontFamilyOptions]
+function onQuickComment(): void {
+  emit("openReviewTab")
+  if (!props.readOnly && props.controller.activeTextRange) {
+    props.controller.beginComment(props.controller.activeTextRange)
   }
-  return [{ value: current, label: current, fontFamily: current }, ...baseFontFamilyOptions]
-})
-const fontSizeOptions: OfficeSelectOption[] = fontSizes.map((size) => ({
-  value: String(size),
-  label: `${size} pt`,
-}))
-const fontSizeSelectValue = computed(() => {
-  const value = Number(props.controller.selectedRunStyle?.fontSizePt ?? 12)
-  return Number.isFinite(value) ? String(Math.round(value)) : "12"
-})
-const lineSpacingOptions: OfficeSelectOption[] = LINE_SPACING_OPTIONS.map((value) => ({
-  value: String(value),
-  label: `${value}x`,
-}))
+}
+
+function onQuickRevisions(): void {
+  emit("openReviewTab")
+  if (!props.controller.showTrackedChanges) {
+    props.controller.toggleShowTrackedChanges()
+  }
+}
+
+function onInsertBookmark(): void {
+  const name = typeof window !== "undefined"
+    ? window.prompt(labels.value.bookmark, "")
+    : null
+  if (!name?.trim()) return
+  const safeId = `#${name.trim().replace(/\s+/g, "-")}`
+  props.controller.setLink(safeId)
+}
 
 // ── Page setup ─────────────────────────────────────────────────────
-// Margins/paper size/orientation live on the section that holds the caret. The
-// dialog edits that section and offers a picker when the document has more
-// than one.
 const pageSetupOpen = ref(false)
 const pageSetup = useDocxPageSetup(props.controller)
 const pageSetupSectionOptions = computed(() =>
@@ -1165,6 +1258,16 @@ const columnOptions = computed(() => {
     .sort((left, right) => left - right)
     .map((count) => ({ count, label: columnsLabel(count) }))
 })
+
+const columnsMenuItems = computed<OfficeMenuEntry[]>(() =>
+  columnOptions.value.map((option) => ({
+    type: "checkbox" as const,
+    id: `columns-${option.count}`,
+    label: option.label,
+    checked: pageSetup.columns.value.count === option.count,
+    onSelect: () => pageSetup.applyColumns(option.count),
+  })),
+)
 
 function onColumnsNative(event: Event): void {
   const value = Number((event.target as HTMLSelectElement | null)?.value)
@@ -1196,45 +1299,9 @@ function onZoomValue(value: number): void {
   emit("update:zoom", value)
 }
 
-function stepZoom(direction: -1 | 1): void {
-  const current = Math.round(zoomPercent.value)
-  const index = zoomLevels.indexOf(current as (typeof zoomLevels)[number])
-  let nextIndex = index
-  if (index < 0) {
-    nextIndex = -1
-    if (direction < 0) {
-      for (let i = zoomLevels.length - 1; i >= 0; i -= 1) {
-        if (zoomLevels[i] < current) { nextIndex = i; break }
-      }
-    } else {
-      nextIndex = zoomLevels.findIndex((value) => value > current)
-    }
-  } else {
-    nextIndex = Math.min(zoomLevels.length - 1, Math.max(0, index + direction))
-  }
-  if (nextIndex >= 0) onZoomValue(zoomLevels[nextIndex])
-}
-
-function onZoomSelect(value: string): void {
-  const next = Number(value)
-  if (Number.isFinite(next)) onZoomValue(next)
-}
-
-function onRevisionDisplayChange(event: Event): void {
-  const value = (event.target as HTMLSelectElement).value
-  if (value === "inline" || value === "balloons" || value === "none") {
-    props.controller.setRevisionDisplay(value)
-  }
-}
-
 // ── Derived values ──────────────────────────────────────────────────
 const selectedRunStyle = computed(() => props.controller.selectedRunStyle)
 const paragraphAlignment = computed(() => props.controller.selectedParagraph?.style?.align ?? "left")
-
-// Revisions are only counted while they are visible, so `null` means "unknown"
-// rather than "none": the buttons stay enabled so a document whose edits are
-// currently hidden can still be cleaned up.
-const hasTrackedChanges = computed(() => props.controller.trackedChangeCount !== 0)
 
 const textColorValue = computed(() => {
   const color = selectedRunStyle.value?.color
@@ -1248,35 +1315,16 @@ const highlightColorValue = computed(() => {
   return "#ffff00"
 })
 
-const lineSpacingValue = computed(() => {
-  const ls = props.controller.selectedLineSpacing
-  const multiple = ls.multiple
-  const presets = [1, 1.15, 1.2, 1.5, 2, 2.5, 3]
-  const closest = presets.reduce((prev, curr) =>
-    Math.abs(curr - multiple) < Math.abs(prev - multiple) ? curr : prev
-  )
-  return String(closest)
-})
-
-const selectedListLevel = computed<number | undefined>(() => {
-  const numbering = props.controller.selectedParagraph?.style?.numbering
-  if (!numbering || numbering.numId <= 0) return undefined
-  return Math.max(0, numbering.ilvl ?? 0)
-})
-const canIncreaseListDepth = computed(
-  () => selectedListLevel.value !== undefined && selectedListLevel.value < 8
-)
-const canDecreaseListDepth = computed(() => (selectedListLevel.value ?? 0) > 0)
+const highlightPresetSwatches = computed(() => [
+  { value: "yellow", label: m.value.docx.colors.yellow, color: "#fff59d" },
+  { value: "green", label: m.value.docx.colors.green, color: "#bbf7d0" },
+  { value: "cyan", label: m.value.docx.colors.cyan, color: "#a5f3fc" },
+  { value: "magenta", label: m.value.docx.colors.magenta, color: "#f5d0fe" },
+  { value: "red", label: m.value.docx.colors.red, color: "#fecaca" },
+  { value: "blue", label: m.value.docx.colors.blue, color: "#bfdbfe" },
+])
 
 // ── Table commands ──────────────────────────────────────────────────
-const selectedTableCell = computed(() => {
-  const selection = props.controller.selection
-  if (selection.kind !== "table-cell" || selection.tableRuntimeKey) {
-    return undefined
-  }
-  return selection
-})
-
 const selectedTableRange = computed(() => selectedTableCell.value?.cellRange)
 
 const canMergeSelectedTableCells = computed(() => {
@@ -1410,20 +1458,20 @@ const activeBorderPresetValue = computed(() => {
   return ""
 })
 
-const borderIcons: Record<DocxBorderPreset, typeof BorderAll01Icon> = {
-  bottom: BorderBottom01Icon,
-  top: BorderTop01Icon,
-  left: BorderLeft01Icon,
-  right: BorderRight01Icon,
-  none: BorderNone01Icon,
-  all: BorderAll01Icon,
-  outside: BorderAll01Icon,
-  inside: SquarePlusIcon,
-  "inside-horizontal": MinusSignIcon,
-  "inside-vertical": ColumnsThreeCogIcon,
-  "diagonal-down": ArrowExpandDiagonal01Icon,
-  "diagonal-up": ArrowExpandDiagonal02Icon,
-  "horizontal-line": MinusSignIcon,
+const borderIcons: Record<DocxBorderPreset, OfficeIconName> = {
+  bottom: "border-bottom",
+  top: "border-top",
+  left: "border-left",
+  right: "border-right",
+  none: "border-none",
+  all: "border-all",
+  outside: "border-all",
+  inside: "plus-square",
+  "inside-horizontal": "minus",
+  "inside-vertical": "columns",
+  "diagonal-down": "move-diagonal-2",
+  "diagonal-up": "maximize",
+  "horizontal-line": "minus",
 }
 const borderTableOnly = new Set<DocxBorderPreset>([
   "inside", "inside-horizontal", "inside-vertical", "diagonal-down", "diagonal-up",
@@ -1438,7 +1486,7 @@ const borderMenuItems = computed<OfficeMenuEntry[]>(() => {
       type: "checkbox",
       id: `border-${preset.value}`,
       label: preset.label,
-      hugeicon: borderIcons[preset.value],
+      icon: borderIcons[preset.value],
       checked: Boolean(props.controller.activeBorderPresets[preset.value]),
       disabled: borderTableOnly.has(preset.value) && props.controller.selectedBorderContext !== "table",
       onSelect: () => props.controller.applyBorderPreset(preset.value),
@@ -1453,39 +1501,13 @@ const activeBorderPresets = computed(() =>
 const borderTriggerLabel = computed(() =>
   activeBorderPresets.value.length === 1 ? activeBorderPresets.value[0].label : m.value.docx.editor.borders,
 )
-const borderTriggerIcon = computed(() =>
+const borderTriggerIcon = computed<OfficeIconName>(() =>
   activeBorderPresets.value.length === 1
     ? borderIcons[activeBorderPresets.value[0].value]
-    : BorderAll01Icon,
+    : "border-all",
 )
 
 // ── Event handlers ──────────────────────────────────────────────────
-function onFontFamilySelect(value: string): void {
-  if (value) props.controller.setFontFamily(value)
-}
-
-function onFontSizeSelect(value: string): void {
-  const size = Number(value)
-  if (Number.isFinite(size) && size > 0) props.controller.setFontSize(size)
-}
-
-function onLineSpacingSelect(value: string): void {
-  const spacing = Number(value)
-  if (Number.isFinite(spacing)) props.controller.setLineSpacing(spacing)
-}
-
-function onFontFamilyNative(event: Event): void {
-  onFontFamilySelect((event.target as HTMLSelectElement | null)?.value ?? "")
-}
-
-function onFontSizeNative(event: Event): void {
-  onFontSizeSelect((event.target as HTMLSelectElement | null)?.value ?? "")
-}
-
-function onLineSpacingNative(event: Event): void {
-  onLineSpacingSelect((event.target as HTMLSelectElement | null)?.value ?? "")
-}
-
 function onTextColorNative(event: Event): void {
   onTextColorPicked((event.target as HTMLInputElement | null)?.value ?? "")
 }
@@ -1504,31 +1526,9 @@ function onTextColorPicked(value: string): void {
   props.controller.setTextColor(value || undefined)
 }
 
-const highlightItems = computed<OfficeMenuEntry[]>(() => [
-  ...([
-    ["yellow", m.value.docx.colors.yellow, "#fff59d"],
-    ["green", m.value.docx.colors.green, "#bbf7d0"],
-    ["cyan", m.value.docx.colors.cyan, "#a5f3fc"],
-    ["magenta", m.value.docx.colors.magenta, "#f5d0fe"],
-    ["red", m.value.docx.colors.red, "#fecaca"],
-    ["blue", m.value.docx.colors.blue, "#bfdbfe"],
-  ] as const).map(([value, label, color]) => ({
-    type: "checkbox" as const,
-    id: `highlight-${value}`,
-    label,
-    swatchColor: color,
-    checked: props.controller.selectedRunStyle?.highlight === value,
-    onSelect: () => props.controller.setHighlight(value),
-  })),
-  { type: "separator" as const },
-  {
-    type: "checkbox" as const,
-    id: "highlight-none",
-    label: m.value.docx.contextMenu.noHighlight,
-    checked: !props.controller.selectedRunStyle?.highlight,
-    onSelect: () => props.controller.setHighlight(undefined),
-  },
-])
+function onHighlightColorPicked(value: string): void {
+  props.controller.setHighlight(value || undefined)
+}
 
 function onLinkClick(): void {
   const existing = props.controller.selectedLink
@@ -1573,432 +1573,214 @@ function onImport(): void {
   }
   input.click()
 }
+
+defineExpose({
+  activeTab: activeRibbonTab,
+  setActiveTab,
+  openPageSetup(): void {
+    pageSetupOpen.value = true
+  },
+})
 </script>
 
 <style scoped>
 .docx-toolbar-shell {
-  background: var(--office-background, #fff);
+  background: var(--office-chrome-bg, var(--office-background));
   border-bottom: 0;
-  color: var(--office-foreground, #18181b);
+  color: var(--office-foreground);
   flex: 0 0 auto;
   min-width: 0;
 }
 
-/* Host pages may impose a global min-height on buttons/inputs. The editor
- * toolbar owns the 28/32px control contract and opts into 44px only for
- * coarse pointers. */
+.docx-toolbar-shell--dark {
+  background: var(--office-chrome-bg, var(--office-background));
+  color: var(--office-foreground);
+}
+
 .docx-toolbar-shell :deep(button),
 .docx-toolbar-shell :deep(input),
 .docx-toolbar-shell :deep(select) {
   min-height: 0;
   min-block-size: 0;
 }
-.docx-toolbar-shell--dark {
-  background: var(--office-background, #18181b);
-  border-bottom-color: var(--office-border, #3f3f46);
-  color: var(--office-foreground, #f4f4f5);
-}
-.docx-toolbar-topbar {
-  --office-ui-toolbar-min-height: 2.75rem;
-  --office-ui-toolbar-padding-block: 0;
-  --office-ui-toolbar-padding-inline: var(--office-ui-space-3);
-  block-size: 2.75rem;
-  border-bottom: 1px solid var(--office-border, #e4e4e7);
-}
-.docx-toolbar-topbar :deep(.office-toolbar__leading),
-.docx-toolbar-topbar :deep(.office-toolbar__trailing) {
-  min-inline-size: 0;
-}
-.docx-toolbar-topbar :deep(.office-toolbar__trailing) {
-  flex: 0 1 auto;
-}
-.docx-toolbar-page-label {
+
+.docx-ribbon-clipboard {
   display: flex;
   align-items: center;
-  /* Upstream `min-w-28` and `text-sm/5`: 112 x 20 CSS px. */
-  min-inline-size: 7rem;
-  block-size: 1.25rem;
-  white-space: nowrap;
-  font-size: var(--office-text-sm);
-  line-height: 1.25rem;
+  gap: 4px;
+  min-block-size: 48px;
+}
+
+.docx-ribbon-rows--1 {
+  grid-template-columns: auto;
+}
+
+.docx-ribbon-rows--3 {
+  grid-template-columns: repeat(3, auto);
+}
+
+.docx-ribbon-style-tiles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 48px;
+}
+
+.docx-ribbon-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.docx-ribbon-lg-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 48px;
+}
+
+.docx-ribbon-table-grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-block-size: 48px;
+}
+
+.docx-ribbon-zoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 48px;
+}
+
+.docx-ribbon-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-2xs);
+  padding-inline: 4px;
+}
+
+.docx-toolbar-btn {
+  color: var(--office-icon-ink, var(--office-muted-foreground));
+}
+
+.docx-toolbar-btn:hover:not(:disabled) {
   color: var(--office-foreground);
 }
 
-.docx-toolbar-topbar__leading {
-  flex: 0 0 auto;
-  min-inline-size: 0;
-  gap: var(--office-ui-space-2);
-}
-.docx-toolbar-topbar {
-  flex-wrap: nowrap;
-  overflow: hidden;
-}
-.docx-toolbar-topbar__actions {
-  flex: 0 1 auto;
-  flex-wrap: nowrap;
-  justify-content: flex-end;
-  max-inline-size: 100%;
-  gap: var(--office-ui-space-2);
-  overflow: hidden;
-}
-.docx-toolbar-filename {
-  font-size: 13px;
-  font-weight: 600;
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.docx-toolbar-page-control {
-  flex: 0 0 auto;
-}
-.docx-toolbar-shell__formatting {
-  border: 0;
-  margin: 0;
-  min-inline-size: 0;
-  padding: 0;
-}
-
-/* `display: contents` keeps the disabled fieldset a DOM-only wrapper: its
-   controls stay flex items of the row, while the zoom cluster sits outside it
-   and keeps working in read-only. */
-.docx-toolbar-fields {
-  display: contents;
-  border: 0;
-  margin: 0;
-  min-inline-size: 0;
-  padding: 0;
-}
-.docx-toolbar :deep(.office-toolbar__leading) {
-  gap: var(--office-ui-space-2);
-}
-.docx-toolbar {
-  /* Reference formatting row: min-h-12 + py-2, wrapping at the same 8 px gap. */
-  --office-ui-toolbar-min-height: 5.0625rem;
-  --office-ui-toolbar-padding-block: var(--office-ui-space-2);
-  --office-ui-toolbar-padding-inline: var(--office-ui-space-3);
-  --office-ui-toolbar-gap: var(--office-ui-space-2);
-  border-block-end: 1px solid var(--office-border, #e4e4e7);
-  background: var(--office-background, #fff);
-  row-gap: var(--office-ui-space-2);
-}
-.docx-toolbar-btn {
-  color: var(--office-muted-foreground, #374151);
-}
-.docx-toolbar-btn:hover:not(:disabled) {
-  color: var(--office-foreground, #18181b);
-}
-.docx-toolbar-btn[data-tooltip] {
-  position: relative;
-}
-.docx-toolbar-btn[data-tooltip]:focus-visible::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  inset-block-start: calc(100% + 6px);
-  inset-inline-start: 50%;
-  translate: -50% 0;
-  z-index: 5;
-  padding: 4px 8px;
-  border: 1px solid var(--office-border);
-  border-radius: var(--office-radius-md);
-  background: var(--office-popover);
-  color: var(--office-popover-foreground);
-  font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
-  white-space: nowrap;
-  box-shadow: var(--office-shadow-sm);
-}
 .docx-toolbar-btn.active,
 .docx-toolbar-btn[aria-pressed="true"] {
-  background: var(--office-accent, #e5e7eb);
-  color: var(--office-foreground, #2563eb);
+  background: var(--office-app-accent-soft, var(--office-accent));
+  color: var(--office-app-accent, var(--office-foreground));
 }
-.docx-toolbar-btn--text {
-  font-size: 13px;
+
+.docx-toolbar-btn--danger {
+  color: var(--office-destructive-foreground);
 }
-.docx-toolbar-action {
-  gap: var(--office-ui-space-1);
-  white-space: nowrap;
-}
-.docx-toolbar-action--primary {
-  background: var(--office-primary, #18181b);
-  border-color: var(--office-primary, #18181b);
-  color: var(--office-primary-foreground, #fff);
-}
-.docx-toolbar-action--primary:hover {
-  background: color-mix(in oklab, var(--office-primary, #18181b) 90%, transparent);
-}
-.docx-toolbar-readonly {
-  flex: 0 0 auto;
-}
-.docx-toolbar-select {
-  height: var(--office-ui-height-sm, 2rem);
-  padding: 0 var(--office-ui-space-2, 0.5rem);
-  border: 1px solid var(--office-input, #e5e7eb);
-  border-radius: var(--office-radius-md, 4px);
-  background: var(--office-background, #fff);
-  color: var(--office-foreground, #18181b);
-  font: inherit;
-  font-size: var(--office-text-sm, 13px);
-  cursor: pointer;
-}
-.docx-toolbar-select-sm {
-  width: 60px;
-  padding: 0 var(--office-ui-space-1, 0.25rem);
-}
-.docx-toolbar-select:focus-visible {
-  outline: var(--office-ring-width, 2px) solid var(--office-ring, #2563eb);
-  outline-offset: var(--office-ring-offset-width, 2px);
-}
-.docx-toolbar-revision {
-  align-items: center;
-  display: inline-flex;
-  min-inline-size: 0;
-}
-.docx-toolbar-color-picker {
+
+.docx-toolbar-color-row {
   position: relative;
-  width: var(--office-ui-height-sm, 2rem);
-  height: var(--office-ui-height-sm, 2rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--office-radius-md, 4px);
-  cursor: pointer;
+  overflow: hidden;
 }
-.docx-toolbar-color-picker:hover {
-  background: var(--office-accent, #f3f4f6);
-}
+
 .docx-toolbar-color-input {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  inline-size: 100%;
+  block-size: 100%;
   opacity: 0;
   cursor: pointer;
 }
-.docx-toolbar-color-label {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--office-foreground, #374151);
-  pointer-events: none;
+
+.docx-highlight-popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
-.docx-toolbar-highlight-label {
-  font-size: 12px;
+
+.docx-highlight-swatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-block-end: 8px;
+  border-block-end: var(--office-hairline) solid var(--office-border-subtle);
 }
-.docx-toolbar-style-picker {
-  position: relative;
-}
-.docx-toolbar-select-control {
-  flex: none;
-  block-size: var(--office-ui-height-sm, 2rem);
-}
-.docx-toolbar-select-control :deep(.office-select__trigger) {
-  block-size: 100%;
-  border-radius: var(--office-radius-lg);
-  font-size: var(--office-text-sm);
-}
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-style-select {
-  inline-size: 8.5rem;
-  min-inline-size: 8.5rem;
-}
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-font-select {
-  inline-size: 9.75rem;
-  min-inline-size: 9.75rem;
-}
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-size-select {
-  inline-size: 5.375rem;
-  min-inline-size: 5.375rem;
-}
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-spacing-select {
-  inline-size: 5.875rem;
-  min-inline-size: 5.875rem;
-}
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-zoom-select {
-  inline-size: 5.25rem;
-  min-inline-size: 5.25rem;
-}
-.docx-toolbar-zoom {
-  margin-inline-start: auto;
-}
-.docx-toolbar-border-trigger {
-  block-size: var(--office-ui-height-sm, 2rem);
-  inline-size: 5.4375rem;
-  padding: 0 var(--office-ui-space-2);
-  gap: var(--office-ui-space-1);
-  font-size: var(--office-text-sm);
-  justify-content: flex-start;
-  flex: none;
-}
-.docx-toolbar-columns-label {
+
+.docx-highlight-swatch-btn {
   display: inline-flex;
   align-items: center;
-  block-size: var(--office-ui-height-sm, 2rem);
-  gap: var(--office-ui-space-1);
-  color: var(--office-muted-foreground);
-  font-size: var(--office-text-xs);
-  white-space: nowrap;
+  justify-content: center;
+  inline-size: 22px;
+  block-size: 22px;
+  padding: 2px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xs);
+  background: var(--office-panel-surface);
+  cursor: pointer;
 }
-.docx-toolbar-color-trigger {
-  position: relative;
-  inline-size: var(--office-ui-height-sm, 2rem);
-  block-size: var(--office-ui-height-sm, 2rem);
-  padding: 0;
+
+.docx-highlight-swatch-btn--active {
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent-soft);
 }
-.docx-toolbar-color-bar {
-  position: absolute;
-  inset-inline: 6px;
-  inset-block-end: 3px;
-  block-size: 2px;
-  border-radius: var(--office-radius-full);
+
+.docx-highlight-swatch-dot {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: var(--office-radius-xs);
+}
+
+.docx-highlight-clear-btn {
+  margin-inline-start: auto;
+  block-size: 22px;
+  padding-inline: 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xs);
+  background: var(--office-chrome-card);
+  color: var(--office-foreground);
+  font-size: var(--office-text-2xs);
+  cursor: pointer;
 }
 
 @container docx-shell (max-width: 639px) {
-  .docx-toolbar-topbar__actions {
-    justify-content: flex-start;
-    margin-inline-start: 3.6875rem;
+  .docx-toolbar-shell :deep(.office-ribbon__card) {
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .docx-toolbar-select-control,
-  .docx-toolbar-border-trigger,
-  .docx-toolbar-columns-label {
-    block-size: var(--office-ui-height, 2rem);
-  }
-  .docx-toolbar-select-control :deep(.office-select__trigger) {
-    font-size: var(--office-text-base);
-  }
-  .docx-toolbar-border-trigger {
-    font-size: var(--office-text-base);
-  }
-  .docx-toolbar-columns-label {
-    font-size: var(--office-text-sm);
-  }
-  .docx-toolbar-color-trigger {
-    inline-size: var(--office-ui-height, 2rem);
-    block-size: var(--office-ui-height, 2rem);
+
+  .docx-toolbar-shell :deep(.office-ribbon__file-name) {
+    display: none;
   }
 }
 
-/* Upstream expands only the hit rectangle for coarse pointers; the visual
-   28/32 px control must not grow with it. */
 @media (pointer: coarse) {
   .docx-toolbar-shell :deep(button),
   .docx-toolbar-shell :deep(input),
-  .docx-toolbar-shell :deep(select),
-  .docx-toolbar-select-control {
+  .docx-toolbar-shell :deep(select) {
     position: relative;
   }
+
   .docx-toolbar-shell :deep(button)::after,
   .docx-toolbar-shell :deep(input)::after,
-  .docx-toolbar-shell :deep(select)::after,
-  .docx-toolbar-select-control :deep(.office-select__trigger)::after {
+  .docx-toolbar-shell :deep(select)::after {
     content: "";
     position: absolute;
     inset-block-start: 50%;
     inset-inline-start: 50%;
-    inline-size: max(100%, 2.75rem);
-    block-size: max(100%, 2.75rem);
+    inline-size: max(100%, 44px);
+    block-size: max(100%, 44px);
     translate: -50% -50%;
   }
 }
 </style>
 
 <style>
-.docx-toolbar .docx-toolbar-select-control {
-  block-size: var(--office-ui-height-sm);
-}
-
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-style-select {
-  inline-size: 8.5rem;
-  min-inline-size: 8.5rem;
-}
-
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-font-select {
-  inline-size: 9.75rem;
-  min-inline-size: 9.75rem;
-}
-
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-size-select {
-  inline-size: 5.375rem;
-  min-inline-size: 5.375rem;
-}
-
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-spacing-select {
-  inline-size: 5.875rem;
-  min-inline-size: 5.875rem;
-}
-
-.docx-toolbar .docx-toolbar-select-control.docx-toolbar-zoom-select {
-  inline-size: 5.25rem;
-  min-inline-size: 5.25rem;
-}
-
-.docx-toolbar-topbar.office-toolbar {
-  flex-wrap: nowrap;
-  overflow: hidden;
-}
-
-.docx-toolbar-topbar .office-toolbar__leading,
-.docx-toolbar-topbar .office-toolbar__trailing,
-.docx-toolbar-topbar .office-toolbar__group {
-  flex-wrap: nowrap;
-}
-
-.office-menu__item-swatch {
-  flex: none;
-  inline-size: var(--office-ui-space-3);
-  block-size: var(--office-ui-space-3);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-full);
-}
-
-.docx-select-content .office-select__item {
-  min-block-size: 1.75rem;
-  padding-block: 2px;
-}
-
-.docx-style-select-content {
-  inline-size: 13.25rem;
-  min-inline-size: 13.25rem;
-  max-block-size: 49.3125rem;
-}
-
-.docx-font-select-content {
-  inline-size: 10.375rem;
-  min-inline-size: 10.375rem;
-}
-
-.docx-font-select-content .office-select__viewport {
-  padding-block: 8px;
-}
-
-.docx-size-select-content {
-  inline-size: 5.8125rem;
-  min-inline-size: 5.8125rem;
-}
-
-.docx-spacing-select-content {
-  inline-size: 5.875rem;
-  min-inline-size: 5.875rem;
-}
-
-.docx-zoom-select-content {
-  inline-size: 6rem;
-  min-inline-size: 6rem;
-}
-
-.docx-highlight-menu {
-  inline-size: 11rem;
-  min-inline-size: 11rem;
-}
-
 .docx-border-menu {
   inline-size: 14rem;
   min-inline-size: 14rem;
-  max-block-size: 26.3125rem;
-}
-
-.docx-border-menu .office-menu__item {
-  min-block-size: 1.875rem;
-  padding-block: 3px;
 }
 
 .docx-text-color-popover {
@@ -2006,60 +1788,12 @@ function onImport(): void {
   padding: 12px;
 }
 
-@media (max-width: 639px) {
-  .docx-select-content .office-select__item {
-    min-block-size: 2rem;
-  }
-
-  .docx-style-select-content {
-    max-block-size: 45.5625rem;
-  }
-
-  .docx-font-select-content {
-    inline-size: 11.375rem;
-    min-inline-size: 11.375rem;
-  }
-
-  .docx-font-select-content .office-select__viewport {
-    padding-block: 7px;
-  }
-
-  .docx-size-select-content {
-    inline-size: 6.1875rem;
-    min-inline-size: 6.1875rem;
-  }
-
-  .docx-zoom-select-content {
-    inline-size: 6.4375rem;
-    min-inline-size: 6.4375rem;
-  }
-
-  .docx-border-menu {
-    block-size: 32.8125rem;
-    max-block-size: 32.8125rem;
-    translate: 0 -2px;
-  }
-
-  .docx-border-menu .office-menu__item {
-    min-block-size: 2.34375rem;
-    font-size: var(--office-text-base);
-  }
-
-  .docx-text-color-popover {
-    inline-size: 23.75rem;
-    max-inline-size: 23.75rem;
-    overflow: hidden;
-    translate: 5px 0;
-  }
-}
-
 @media (pointer: coarse) {
-  .docx-highlight-menu .office-menu__item {
-    min-block-size: 2rem;
-  }
-
-  .docx-border-menu .office-menu__item {
-    min-block-size: 2.34375rem;
+  .docx-toolbar-shell :deep(.office-ribbon__qa-btn),
+  .docx-toolbar-shell :deep(.office-ribbon__btn),
+  .docx-toolbar-shell :deep(button) {
+    min-block-size: 44px;
+    min-inline-size: 44px;
   }
 }
 </style>

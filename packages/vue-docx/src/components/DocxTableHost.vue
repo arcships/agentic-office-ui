@@ -209,7 +209,9 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick, onBeforeUnmount, onMounted, onUnmounted } from "vue"
 import {
+  compareTextRangeBoundaries,
   mergeTableSpacing,
+  normalizeTextRange,
   resolveTableCellBorderCss,
   resolveTableCellDiagonalOverlayCss,
   resolveTableFloatingDropPatch,
@@ -1138,6 +1140,24 @@ function onCellMouseDown(
     return
   }
   if (!props.editable || !props.controller || isReadOnly.value) return
+  if (event.button === 2) {
+    const activeRange = props.controller.activeTextRange
+    if (activeRange) {
+      const norm = normalizeTextRange(activeRange)
+      if (compareTextRangeBoundaries(norm.start, norm.end) < 0) {
+        const matchesCell = (loc: typeof norm.start.location): boolean =>
+          loc.kind === "table-cell" &&
+          (loc.tableIndex === props.tableIndex ||
+            String(loc.tableIndex) === String(domTableIndex.value)) &&
+          loc.rowIndex === rowIndex &&
+          loc.cellIndex === cellIndex
+        if (matchesCell(norm.start.location) || matchesCell(norm.end.location)) {
+          event.preventDefault()
+        }
+      }
+    }
+    return
+  }
   if (event.button !== 0) return
   // Nested cell mousedowns bubble to the host table; keep the range anchor in
   // the table whose cell the pointer is actually over.

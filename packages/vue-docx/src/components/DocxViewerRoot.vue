@@ -24,7 +24,7 @@
     @dragleave="onDragLeave"
     @drop="onDrop"
     @contextmenu.prevent="onContextMenu"
-    @mouseup="onMouseUp"
+    @mouseup="onMouseUp($event)"
     @copy="onCopy"
     @cut="onCut"
   >
@@ -931,7 +931,9 @@ const fitZoom = computed(() => {
   // when it is visible.
   const available = Math.max(
     200,
-    containerWidth.value - FIT_ZOOM_SIDE_PAD - gutterScreenWidthPx.value
+    containerWidth.value <= 640
+      ? containerWidth.value - gutterScreenWidthPx.value
+      : containerWidth.value - FIT_ZOOM_SIDE_PAD - gutterScreenWidthPx.value
   )
   return Math.min(FIT_ZOOM_MAX, Math.max(FIT_ZOOM_MIN, available / pageWidth))
 })
@@ -1594,7 +1596,7 @@ const rootStyle = computed<Record<string, string>>(() => {
     minWidth: "0",
     overflowY: "auto",
     overflowX: "auto",
-    background: `var(--docx-surface-bg, ${theme.value === "dark" ? "#111827" : "#f4f4f5"})`,
+    background: `var(--docx-surface-bg, var(--office-canvas, ${theme.value === "dark" ? "#111827" : "#f4f4f5"}))`,
     paddingBlock: `${props.surfacePaddingBlockPx ?? 24}px`,
     // The reference route keeps an inline inset: at 390 px the paper starts at
     // 17 px (16 px padding + border) instead of the container edge.
@@ -2436,7 +2438,8 @@ function onContextMenu(event: MouseEvent): void {
 }
 
 // ── Selection tracking ───────────────────────────────────────────────
-function onMouseUp(): void {
+function onMouseUp(event?: MouseEvent): void {
+  if (event && typeof event.button === "number" && event.button !== 0) return
   const sel = window.getSelection()
   if (!sel || sel.isCollapsed || !sel.toString().trim()) {
     emit("selectionChange", { kind: "none" })
@@ -2579,7 +2582,7 @@ defineExpose({
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  background: #f3f4f6;
+  background: var(--office-canvas, var(--office-muted));
   touch-action: pan-x pan-y;
 }
 

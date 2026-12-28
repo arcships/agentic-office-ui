@@ -145,9 +145,11 @@ export function createStructureDomain(ctx: XlsxControllerContext) {
           ? { col: secondary, row: targetIndex }
           : { col: targetIndex, row: secondary };
         const state = readCellState(worksheet, source);
-        // A truly empty source must erase its target: the target row/column has
-        // already been moved out of the way, so a stale value cannot survive.
-        if (change.kind === "delete" || !isEmptyCellState(state)) {
+        // An empty source must always erase its target: otherwise on insert
+        // the target keeps a stale value/formula/style and duplicates a row/col.
+        if (isEmptyCellState(state)) {
+          clearCell(worksheet, target, fallbackStyle);
+        } else {
           writeCellState(worksheet, target, state, fallbackStyle);
         }
       }
@@ -520,9 +522,8 @@ export function createStructureDomain(ctx: XlsxControllerContext) {
     shiftDefinedNames(workbook, change, sheet.name);
 
     remapSelection(change);
-    if (ctx.maybeRecalculateWorkbook(workbook)) {
-      ctx.refreshWorkbookState(workbook);
-    }
+    ctx.maybeRecalculateWorkbook(workbook);
+    ctx.refreshWorkbookState(workbook);
     return true;
   }
 

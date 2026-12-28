@@ -2264,6 +2264,9 @@ export interface XlsxViewerController extends XlsxViewerAuthoring {
    * the merge.
    */
   sortAutoFilter: (reference: string, columnIndex: number, direction: XlsxTableSortDirection) => boolean;
+  sortActiveColumn?: (direction: XlsxTableSortDirection) => boolean;
+  toggleSelectionAutoFilter?: () => boolean;
+  createPivotSummarySheet?: () => boolean;
   setChartSeriesFormula: (chartId: string, seriesIndex: number, formula: string) => boolean;
   selectImage: (id: string | null) => void;
   setChartRect: (id: string, rect: XlsxImageRect) => void;
@@ -2612,6 +2615,9 @@ export interface XlsxViewerTables {
   getAutoFilterColumnValues: (range: XlsxAutoFilterRange, columnIndex: number) => XlsxAutoFilterValueOption[];
   hiddenAutoFilterRows: number[];
   sortAutoFilter: (reference: string, columnIndex: number, direction: XlsxTableSortDirection) => boolean;
+  sortActiveColumn?: (direction: XlsxTableSortDirection) => boolean;
+  toggleSelectionAutoFilter?: () => boolean;
+  createPivotSummarySheet?: () => boolean;
   sortState: XlsxTableSortState | null;
   sortTable: (tableName: string, columnIndex: number, direction: XlsxTableSortDirection) => void;
   tables: XlsxTable[];

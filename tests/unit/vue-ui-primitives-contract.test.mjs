@@ -74,8 +74,9 @@ const PRIMITIVES = [
 test("reka-ui is a runtime dependency and stays external in the library build", () => {
   assert.equal(typeof packageJson.dependencies["reka-ui"], "string");
   assert.match(packageJson.dependencies["reka-ui"], /^\^2\.11/u);
-  assert.equal(typeof packageJson.dependencies["@lucide/vue"], "string");
+  assert.equal(typeof packageJson.dependencies["kubai-icons-vue"], "string");
   assert.match(viteConfig, /"reka-ui"/u);
+  assert.match(viteConfig, /"kubai-icons-vue"/u);
   assert.match(viteConfig, /external:\s*\[/u);
   for (const forbidden of ["tailwindcss", "tailwind-merge", "clsx", "prettier-plugin-tailwindcss"]) {
     assert.equal(
@@ -197,7 +198,7 @@ test("primitives use tokens instead of Tailwind utilities or literal visuals", (
     assert.doesNotMatch(source, /\brgba?\(/u, `${name} literal rgb colour`);
     assert.doesNotMatch(
       source,
-      /@lucide\/vue/u,
+      /@lucide\/vue|@hugeicons\/core-free-icons|kubai-icons-vue/u,
       `${name} must use OfficeIcon, not the icon pack directly`,
     );
   }
@@ -247,9 +248,12 @@ test("the new primitive layer stays inside the 35 KB gzip budget", () => {
   // former 60 KB guard, and #179 (FileSystem + SchemaBuilder, including the
   // tree index, JSON Schema contract and message wiring) raises it again. The
   // 53 KB delta gate above stays authoritative; #298 adds the pinned Glide stylesheet and #299 the schema table/drag CSS;
-  // this raises the whole-package gzip total to ~106 KB, still under the cap.
+  // this raises the whole-package gzip total to ~106 KB; Stage 3A adds
+  // OfficeRibbon/OfficeInspectorPane/OfficeSelectionOverlay, v2 OfficeStatusBar,
+  // 15 custom office icons, and the 189-key Kubai registry (~119.3 KB total,
+  // with kubai-icons-vue strictly external).
   assert.ok(
-    total < 110_000,
+    total < 125_000,
     `unexpectedly large vue-ui bundle (${total} gzip bytes)`,
   );
 

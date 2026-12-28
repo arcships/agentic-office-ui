@@ -51,6 +51,8 @@ const density = ref<"comfortable" | "compact">("comfortable")
 | `theme` | `"light" \| "dark" \| "system"` | `"system"` | `system` 跟随 `prefers-color-scheme`，运行时监听变化 |
 | `locale` | `string` | — | 写入 `lang`，并驱动共享消息目录；未提供时继承上层 Office locale |
 | `density` | `"comfortable" \| "compact"` | `"comfortable"` | 只切换控件尺寸 token，不改变颜色 |
+| `app` | `"docx" \| "xlsx" \| "pptx" \| "pdf" \| "ofd" \| "system"` | — | 写入 `data-office-app`，切换格式主强调色 |
+| `reduceMotion` | `boolean` | `false` | 写入 `data-office-reduce-motion="true"` 与 `data-kubai-still`，关闭动效 |
 | `messages` | `OfficeMessagesOverride` | — | 在 locale 目录上合并宿主文案 |
 | `as` | `string` | `"div"` | Provider 根元素标签；根元素使用 `display: contents`，不参与布局 |
 
@@ -155,14 +157,50 @@ WCAG AA 派生对：红-600 + 白字在 light/dark 下均为 **4.83:1**，而上
 | `--office-radius-2xl` | `calc(var(--office-radius) * 1.8)` | 18px |
 | `--office-radius-3xl` | `calc(var(--office-radius) * 2.2)` | 22px |
 | `--office-radius-4xl` | `calc(var(--office-radius) * 2.6)` | 26px |
+| `--office-radius-xs` | `0.25rem` | 4px（Design System v2） |
 | `--office-radius-full` | `9999px` | `rounded-full`（empty state glyph、skeleton caption） |
 | `--office-ring-width` | `2px` | 焦点环宽度 |
 | `--office-ring-offset-width` | `1px` | 焦点环偏移 |
 | `--office-border-width` | `1px` | 默认描边 |
+| `--office-hairline` | `0.5px` | 发丝线边框基准（Design System v2） |
 | `--office-shadow-xs` | `0 1px 2px 0 rgb(0 0 0 / 0.05)` | 与 Extend `shadow-xs` 一致 |
 | `--office-shadow-sm` | `0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)` | 与 Extend `shadow-sm` 一致 |
 | `--office-shadow-md` | `0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)` | 与 Extend `shadow-md` 一致 |
 | `--office-shadow-lg` | `0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)` | 与 Extend `shadow-lg` 一致（overlay sidebar 边缘） |
+
+### 3.2.1 Design System v2 中性层级、强调色与动效 token
+
+| Token | Light | Dark | 说明 |
+|---|---|---|---|
+| `--office-chrome-bg` | `#f5f5f5` | `#18191b` | 顶栏 / Ribbon 框架底色 |
+| `--office-chrome-card` | `#ffffff` | `#232528` | Ribbon 抬起卡片 / 激活态 |
+| `--office-chrome-card-hover` | `#f0f2f5` | `#2d3035` | 工具按钮悬停底 |
+| `--office-chrome-pressed` | `#e5e8ec` | `#363a40` | 按压态底 |
+| `--office-chrome-rule` | `#d0d4da` | `#30343a` | Ribbon 下沿规则线 |
+| `--office-chrome-divider` | `rgb(0 0 0 / 11%)` | `rgb(255 255 255 / 11%)` | 组间竖分割线 |
+| `--office-canvas` | `#e9ebee` | `#26282c` | 文档画布外框底色 |
+| `--office-panel-bg` | `#f8f9fa` | `#1c1e21` | 导航栏 / 检查器底色 |
+| `--office-panel-surface` | `#ffffff` | `#232528` | 侧栏卡片与 Tab 栏面 |
+| `--office-paper` | `#ffffff` | `#ffffff` | 纸张物理面 |
+| `--office-status-bg` | `#f3f4f6` | `#18191b` | 底部状态栏底色 |
+| `--office-status-rule` | `#c8cdd4` | `#32363c` | 状态栏上沿规则线 |
+| `--office-border-subtle` | `#ebedf0` | `#2b2e33` | 弱分割线 |
+| `--office-border-strong` | `#c5cbd3` | `#454b54` | 强描边 / 标尺边 |
+| `--office-field-bg` | `#f4f5f7` | `#2b2e33` | 表单输入 / 分段控件底 |
+| `--office-field-bg-hover` | `#eceef1` | `#33373e` | 表单控件悬停底 |
+| `--office-shadow-card` | `0 1px 4px rgb(0 0 0 / 5%), 0 0 0 0.5px rgb(0 0 0 / 9%)` | `0 1px 4px rgb(0 0 0 / 35%), 0 0 0 0.5px rgb(255 255 255 / 11%)` | 抬起卡片阴影环 |
+| `--office-shadow-paper` | `0 4px 20px rgb(0 0 0 / 10%), 0 0 0 0.5px rgb(0 0 0 / 9%)` | `0 8px 28px rgb(0 0 0 / 50%), 0 0 0 0.5px rgb(255 255 255 / 12%)` | 纸张阴影环 |
+| `--office-shadow-pop` | `0 12px 36px rgb(0 0 0 / 18%), 0 0 0 0.5px rgb(0 0 0 / 10%)` | `0 16px 44px rgb(0 0 0 / 60%), 0 0 0 0.5px rgb(255 255 255 / 13%)` | 非模态弹层 / 抽屉阴影 |
+| `--office-shadow-float` | `0 8px 24px rgb(0 0 0 / 14%), 0 0 0 0.5px rgb(0 0 0 / 10%)` | `0 10px 28px rgb(0 0 0 / 50%), 0 0 0 0.5px rgb(255 255 255 / 12%)` | 悬浮工具条阴影 |
+| `--office-transition-fast` | `150ms cubic-bezier(0.4, 0, 0.2, 1)` | 同左（`data-office-reduce-motion="true"` 归零） | 统一短过渡 |
+| `--office-icon-stroke` | `1.65` | `1.65` | Kubai Line 统一描边 |
+| `--office-icon-ink` | `#4b525a` | `#c1c7cf` | 默认图标前景色 |
+| `--office-app-accent` | 按 `[data-office-app]`（默认 `#2563eb`） | 按 `[data-office-app]`（AA 提亮） | 格式主强调色（docx/xlsx/pptx/pdf/ofd/system） |
+| `--office-app-accent-soft` | 按 `[data-office-app]`（默认 `#eff6ff`） | 按 `[data-office-app]`（22%–26%） | 格式强调软底 |
+| `--office-app-accent-ring` | `rgb(... / 24%)` | `rgb(... / 28%)` | 焦点 / 激活环 |
+| `--office-zoom-track` | `#adb3bc` | `#585f6a` | 缩放滑杆轨道 |
+| `--office-zoom-knob` | `#ffffff` | `#e6e8eb` | 缩放滑杆圆钮 |
+| `--office-zoom-knob-shadow` | `0 0 0 0.5px rgb(0 0 0 / 16%), 0 1px 3px rgb(0 0 0 / 24%)` | `0 1px 3px rgb(0 0 0 / 50%)` | 缩放圆钮阴影 |
 
 ### 3.3 字体与字号
 
@@ -170,6 +208,8 @@ WCAG AA 派生对：红-600 + 白字在 light/dark 下均为 **4.83:1**，而上
 |---|---|
 | `--office-font-sans` | `Geist, "Geist Sans", ui-sans-serif, system-ui, ... , sans-serif` |
 | `--office-font-mono` | `"Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, ... , monospace` |
+| `--office-text-micro` | `0.625rem` |
+| `--office-text-2xs` | `0.6875rem` |
 | `--office-text-xs` / `--office-leading-xs` | `0.75rem` / `1rem` |
 | `--office-text-sm` / `--office-leading-sm` | `0.875rem` / `1.25rem` |
 | `--office-text-base` / `--office-leading-base` | `1rem` / `1.5rem` |
