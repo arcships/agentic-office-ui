@@ -27,7 +27,7 @@ const emit = defineEmits<{
 }>()
 
 const router = useRouter()
-const { t } = useSiteLocale()
+const { locale, t } = useSiteLocale()
 const inputRef = ref<HTMLInputElement | null>(null)
 const query = ref("")
 const selectedIndex = ref(0)
@@ -37,7 +37,7 @@ const hits = computed<SearchHit[]>(() => {
   const out: SearchHit[] = []
 
   // 1. Docs
-  const docResults = searchDocs(query.value).slice(0, q ? 8 : 5)
+  const docResults = searchDocs(query.value, locale.value).slice(0, q ? 8 : 5)
   for (const doc of docResults) {
     out.push({
       id: `doc:${doc.slug}`,

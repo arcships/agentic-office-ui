@@ -33,7 +33,30 @@ function readInitialSiteTheme(): SiteTheme {
   return "dark"
 }
 
+function readUrlLocaleParam(): SiteLocale | null {
+  if (typeof window === "undefined") return null
+  const searchParams = new URLSearchParams(window.location.search)
+  const hash = window.location.hash
+  const hashQueryStart = hash.indexOf("?")
+  const hashParams =
+    hashQueryStart >= 0 ? new URLSearchParams(hash.slice(hashQueryStart + 1)) : null
+  const raw = (
+    hashParams?.get("lang") ??
+    hashParams?.get("locale") ??
+    searchParams.get("lang") ??
+    searchParams.get("locale") ??
+    ""
+  )
+    .trim()
+    .toLowerCase()
+  if (raw === "en" || raw.startsWith("en-")) return "en"
+  if (raw === "zh" || raw.startsWith("zh-")) return "zh"
+  return null
+}
+
 function readInitialLocale(): SiteLocale {
+  const fromUrl = readUrlLocaleParam()
+  if (fromUrl) return fromUrl
   if (typeof window !== "undefined") {
     try {
       const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY)
@@ -61,8 +84,11 @@ export function syncSiteTheme(portal: boolean): void {
   if (portal) {
     const urlTheme = readUrlThemeParam()
     if (urlTheme) siteThemeRef.value = urlTheme
+    const urlLocale = readUrlLocaleParam()
+    if (urlLocale) siteLocaleRef.value = urlLocale
     document.documentElement.dataset.siteTheme = siteThemeRef.value
     document.documentElement.style.colorScheme = siteThemeRef.value
+    document.documentElement.lang = siteLocaleRef.value === "zh" ? "zh-CN" : "en"
   } else {
     delete document.documentElement.dataset.siteTheme
   }
