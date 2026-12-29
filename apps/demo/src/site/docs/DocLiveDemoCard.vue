@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue"
 import { OfficeIcon } from "@arcships/vue-ui"
+import { useSiteLocale } from "../site-theme"
 import type { FormatAccent } from "./types"
 
 const props = withDefaults(
@@ -13,10 +14,13 @@ const props = withDefaults(
     badge?: string
   }>(),
   {
-    cta: "打开在线演示",
+    cta: undefined,
     badge: undefined,
   },
 )
+
+const { t } = useSiteLocale()
+const ctaLabel = computed(() => props.cta ?? t("打开在线演示", "Open Live Demo"))
 
 const iconName = computed(() => {
   switch (props.accent) {
@@ -54,7 +58,7 @@ const iconName = computed(() => {
       </div>
     </div>
     <router-link :to="to" class="demo-banner__cta">
-      <span>{{ cta }}</span>
+      <span>{{ ctaLabel }}</span>
       <OfficeIcon name="arrow-up-right" :size="14" />
     </router-link>
   </div>

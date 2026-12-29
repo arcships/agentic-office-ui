@@ -16,9 +16,17 @@ export interface DocSection {
   blocks: DocBlock[]
 }
 
+export type DocGroupKey =
+  | "开始"
+  | "格式指南"
+  | "Agent 与交互"
+  | "通用 UI 与定制"
+  | "API 参考"
+  | "标准与发布"
+
 export interface DocPageDef {
   slug: string
-  group: "开始" | "格式指南" | "Agent 与交互" | "通用 UI 与定制" | "API 参考" | "标准与发布"
+  group: DocGroupKey
   title: string
   enTitle?: string
   description: string

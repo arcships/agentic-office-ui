@@ -2,9 +2,14 @@ import { INTRO_AND_FORMAT_DOCS } from "./content/intro-formats"
 import { AGENT_UI_API_DOCS } from "./content/agent-ui-api"
 import { API_REFERENCE_DOCS } from "./content/api-reference"
 import { STANDARDS_AND_BENCHMARKS_DOCS } from "./content/standards-benchmarks"
-import type { DocBlock, DocPageDef, FormatAccent } from "./types"
+import { INTRO_AND_FORMAT_DOCS_EN } from "./content/en/intro-formats"
+import { AGENT_UI_API_DOCS_EN } from "./content/en/agent-ui-api"
+import { API_REFERENCE_DOCS_EN } from "./content/en/api-reference"
+import { STANDARDS_AND_BENCHMARKS_DOCS_EN } from "./content/en/standards-benchmarks"
+import type { SiteLocale } from "../site-theme"
+import type { DocBlock, DocGroupKey, DocPageDef, FormatAccent } from "./types"
 
-export const DOC_GROUP_ORDER = [
+export const DOC_GROUP_ORDER: readonly DocGroupKey[] = [
   "开始",
   "格式指南",
   "Agent 与交互",
@@ -13,6 +18,15 @@ export const DOC_GROUP_ORDER = [
   "标准与发布",
 ] as const
 
+export const DOC_GROUP_LABELS: Record<DocGroupKey, { zh: string; en: string }> = {
+  开始: { zh: "开始", en: "Getting Started" },
+  格式指南: { zh: "格式指南", en: "Format Guides" },
+  "Agent 与交互": { zh: "Agent 与交互", en: "Agent & Interaction" },
+  "通用 UI 与定制": { zh: "通用 UI 与定制", en: "UI & Customization" },
+  "API 参考": { zh: "API 参考", en: "API Reference" },
+  标准与发布: { zh: "标准与发布", en: "Standards & Releases" },
+}
+
 export const ALL_DOCS: DocPageDef[] = [
   ...INTRO_AND_FORMAT_DOCS,
   ...AGENT_UI_API_DOCS,
@@ -20,18 +34,45 @@ export const ALL_DOCS: DocPageDef[] = [
   ...STANDARDS_AND_BENCHMARKS_DOCS,
 ]
 
-export const DOC_GROUPS: Array<{ title: string; items: DocPageDef[] }> =
-  DOC_GROUP_ORDER.map((groupTitle) => ({
-    title: groupTitle,
-    items: ALL_DOCS.filter((doc) => doc.group === groupTitle),
-  })).filter((group) => group.items.length > 0)
+export const ALL_DOCS_EN: DocPageDef[] = [
+  ...INTRO_AND_FORMAT_DOCS_EN,
+  ...AGENT_UI_API_DOCS_EN,
+  ...API_REFERENCE_DOCS_EN,
+  ...STANDARDS_AND_BENCHMARKS_DOCS_EN,
+]
 
-export function findDocBySlug(slug: string): DocPageDef | undefined {
-  return ALL_DOCS.find((doc) => doc.slug === slug)
+export function getAllDocs(locale: SiteLocale = "zh"): DocPageDef[] {
+  return locale === "en" ? ALL_DOCS_EN : ALL_DOCS
 }
 
-export function adjacentDocs(slug: string): { prev?: DocPageDef; next?: DocPageDef } {
-  const ordered = DOC_GROUPS.flatMap((group) => group.items)
+export function getDocGroupLabel(group: DocGroupKey, locale: SiteLocale = "zh"): string {
+  const entry = DOC_GROUP_LABELS[group]
+  return locale === "en" ? entry.en : entry.zh
+}
+
+export function getDocGroups(
+  locale: SiteLocale = "zh",
+): Array<{ key: DocGroupKey; title: string; items: DocPageDef[] }> {
+  const docs = getAllDocs(locale)
+  return DOC_GROUP_ORDER.map((groupKey) => ({
+    key: groupKey,
+    title: getDocGroupLabel(groupKey, locale),
+    items: docs.filter((doc) => doc.group === groupKey),
+  })).filter((group) => group.items.length > 0)
+}
+
+export const DOC_GROUPS: Array<{ key: DocGroupKey; title: string; items: DocPageDef[] }> =
+  getDocGroups("zh")
+
+export function findDocBySlug(slug: string, locale: SiteLocale = "zh"): DocPageDef | undefined {
+  return getAllDocs(locale).find((doc) => doc.slug === slug)
+}
+
+export function adjacentDocs(
+  slug: string,
+  locale: SiteLocale = "zh",
+): { prev?: DocPageDef; next?: DocPageDef } {
+  const ordered = getDocGroups(locale).flatMap((group) => group.items)
   const index = ordered.findIndex((doc) => doc.slug === slug)
   if (index === -1) return {}
   return {
@@ -73,6 +114,7 @@ function buildSnippet(text: string, needle: string): string {
 
 export function searchDocs(
   query: string,
+  locale: SiteLocale = "zh",
 ): Array<{
   slug: string
   title: string
@@ -81,13 +123,17 @@ export function searchDocs(
   accent: FormatAccent
   snippet?: string
 }> {
+  const docs = getAllDocs(locale)
+  const peerDocs = getAllDocs(locale === "en" ? "zh" : "en")
+  const peerBySlug = new Map(peerDocs.map((doc) => [doc.slug, doc]))
+
   const needle = query.trim().toLowerCase()
   if (!needle) {
-    return ALL_DOCS.map((doc) => ({
+    return docs.map((doc) => ({
       slug: doc.slug,
       title: doc.title,
       description: doc.description,
-      group: doc.group,
+      group: getDocGroupLabel(doc.group, locale),
       accent: doc.accent,
     }))
   }
@@ -104,9 +150,13 @@ export function searchDocs(
     }
   }> = []
 
-  for (const doc of ALL_DOCS) {
+  for (const doc of docs) {
+    const peer = peerBySlug.get(doc.slug)
     const titleMatch = doc.title.toLowerCase().includes(needle)
     const enMatch = doc.enTitle?.toLowerCase().includes(needle) ?? false
+    const peerTitleMatch =
+      (peer?.title.toLowerCase().includes(needle) ?? false) ||
+      (peer?.enTitle?.toLowerCase().includes(needle) ?? false)
     const slugMatch = doc.slug.toLowerCase().includes(needle)
     const descMatch = doc.description.toLowerCase().includes(needle)
     const pkgMatch = doc.packages?.some((p) => p.toLowerCase().includes(needle)) ?? false
@@ -116,7 +166,7 @@ export function searchDocs(
     for (const section of doc.sections) {
       if (section.title.toLowerCase().includes(needle)) {
         bodyMatched = true
-        snippet = `章节：${section.title}`
+        snippet = locale === "en" ? `Section: ${section.title}` : `章节：${section.title}`
         break
       }
       for (const block of section.blocks) {
@@ -133,6 +183,7 @@ export function searchDocs(
     const score =
       (titleMatch ? 12 : 0) +
       (enMatch ? 10 : 0) +
+      (peerTitleMatch ? 9 : 0) +
       (slugMatch ? 8 : 0) +
       (pkgMatch ? 6 : 0) +
       (descMatch ? 5 : 0) +
@@ -145,7 +196,7 @@ export function searchDocs(
           slug: doc.slug,
           title: doc.title,
           description: doc.description,
-          group: doc.group,
+          group: getDocGroupLabel(doc.group, locale),
           accent: doc.accent,
           snippet: snippet ?? (descMatch ? buildSnippet(doc.description, needle) : undefined),
         },

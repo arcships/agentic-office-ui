@@ -6,40 +6,47 @@ import SiteFooter from "../site/SiteFooter.vue"
 import { useSiteLocale, useSiteTheme } from "../site/site-theme"
 import DocRenderer from "../site/docs/DocRenderer.vue"
 import {
-  ALL_DOCS,
-  DOC_GROUPS,
   adjacentDocs,
   findDocBySlug,
+  getAllDocs,
+  getDocGroupLabel,
+  getDocGroups,
 } from "../site/docs/registry"
 
 const route = useRoute()
 const router = useRouter()
 
 const { theme } = useSiteTheme()
-const { locale } = useSiteLocale()
+const { locale, t } = useSiteLocale()
 
-const isEn = computed(() => locale.value === "en")
 const themeMode = computed(() => theme.value)
+
+const docGroups = computed(() => getDocGroups(locale.value))
 
 const activeSlug = computed(() => {
   const raw = route.params.slug
   return typeof raw === "string" && raw.trim() ? raw.trim() : "getting-started"
 })
 
-const currentDoc = computed(() => findDocBySlug(activeSlug.value))
+const currentDoc = computed(() => findDocBySlug(activeSlug.value, locale.value))
+
+const currentGroupLabel = computed(() =>
+  currentDoc.value ? getDocGroupLabel(currentDoc.value.group, locale.value) : "",
+)
 
 // Redirect unknown slugs gracefully to the first doc
 watch(
   [activeSlug, currentDoc],
   ([slug, doc]) => {
-    if (!doc && ALL_DOCS.length > 0 && slug !== ALL_DOCS[0].slug) {
-      router.replace(`/docs/${ALL_DOCS[0].slug}`)
+    const all = getAllDocs(locale.value)
+    if (!doc && all.length > 0 && slug !== all[0].slug) {
+      router.replace(`/docs/${all[0].slug}`)
     }
   },
   { immediate: true },
 )
 
-const navLinks = computed(() => adjacentDocs(activeSlug.value))
+const navLinks = computed(() => adjacentDocs(activeSlug.value, locale.value))
 
 const mobileSidebarOpen = ref(false)
 const activeSectionId = ref("")
@@ -107,6 +114,14 @@ watch(
   },
 )
 
+watch(
+  locale,
+  async () => {
+    await nextTick()
+    setupScrollSpy()
+  },
+)
+
 onMounted(async () => {
   await nextTick()
   setupScrollSpy()
@@ -129,10 +144,10 @@ onBeforeUnmount(() => {
         @click="mobileSidebarOpen = !mobileSidebarOpen"
       >
         <OfficeIcon :name="mobileSidebarOpen ? 'x' : 'list'" :size="15" />
-        <span>文档目录</span>
+        <span>{{ t("文档目录", "Docs Menu") }}</span>
       </button>
       <span v-if="currentDoc" class="docs-mobile-bar__crumb">
-        {{ currentDoc.group }} / {{ currentDoc.title }}
+        {{ currentGroupLabel }} / {{ currentDoc.title }}
       </span>
     </div>
 
@@ -150,7 +165,7 @@ onBeforeUnmount(() => {
         id="docs-left-sidebar"
         class="docs-sidebar"
         :class="{ 'docs-sidebar--open': mobileSidebarOpen }"
-        aria-label="文档导航"
+        :aria-label="t('文档导航', 'Documentation navigation')"
       >
         <div class="docs-sidebar__inner">
           <div class="docs-sidebar__header">
@@ -158,7 +173,7 @@ onBeforeUnmount(() => {
             <button
               type="button"
               class="docs-sidebar__close"
-              aria-label="关闭目录"
+              :aria-label="t('关闭目录', 'Close menu')"
               @click="closeMobileSidebar"
             >
               <OfficeIcon name="x" :size="15" />
@@ -166,8 +181,8 @@ onBeforeUnmount(() => {
           </div>
 
           <nav
-            v-for="group in DOC_GROUPS"
-            :key="group.title"
+            v-for="group in docGroups"
+            :key="group.key"
             class="docs-nav-group"
           >
             <h3 class="docs-nav-group__title">{{ group.title }}</h3>
@@ -193,14 +208,6 @@ onBeforeUnmount(() => {
       <!-- Center Prose Column -->
       <main class="docs-main">
         <article v-if="currentDoc" class="docs-article" :class="`docs-article--${currentDoc.accent}`">
-          <!-- EN locale notice -->
-          <div v-if="isEn" class="docs-locale-notice" role="status">
-            <OfficeIcon name="info" :size="14" />
-            <span>
-              Documentation pages are authored in Simplified Chinese for v0.11.0; API symbols and code snippets remain in English.
-            </span>
-          </div>
-
           <!-- Article Header -->
           <header class="docs-header">
             <h1 class="docs-header__title">{{ currentDoc.title }}</h1>
@@ -217,7 +224,7 @@ onBeforeUnmount(() => {
           <nav
             v-if="navLinks.prev || navLinks.next"
             class="docs-pager"
-            aria-label="上下篇文档"
+            :aria-label="t('上下篇文档', 'Page navigation')"
           >
             <router-link
               v-if="navLinks.prev"
@@ -227,7 +234,7 @@ onBeforeUnmount(() => {
             >
               <span class="docs-pager__dir">
                 <OfficeIcon name="arrow-left" :size="13" />
-                <span>上一篇</span>
+                <span>{{ t("上一篇", "Previous") }}</span>
               </span>
               <span class="docs-pager__title">{{ navLinks.prev.title }}</span>
             </router-link>
@@ -240,7 +247,7 @@ onBeforeUnmount(() => {
               :class="`docs-pager__card--${navLinks.next.accent}`"
             >
               <span class="docs-pager__dir">
-                <span>下一篇</span>
+                <span>{{ t("下一篇", "Next") }}</span>
                 <OfficeIcon name="arrow-right" :size="13" />
               </span>
               <span class="docs-pager__title">{{ navLinks.next.title }}</span>
@@ -251,7 +258,7 @@ onBeforeUnmount(() => {
       </main>
 
       <!-- Right Outline Sidebar -->
-      <aside class="docs-outline" aria-label="本页目录">
+      <aside class="docs-outline" :aria-label="t('本页目录', 'On this page')">
         <div class="docs-outline__inner">
           <div v-if="currentDoc?.sections.length" class="docs-outline__group">
             <h4 class="docs-outline__title">
@@ -261,7 +268,7 @@ onBeforeUnmount(() => {
                 :stroke-width="1.8"
                 class="docs-outline__title-icon"
               />
-              <span>本页目录</span>
+              <span>{{ t("本页目录", "On this page") }}</span>
             </h4>
             <ul class="docs-outline__list">
               <li v-for="section in currentDoc.sections" :key="section.id">
@@ -286,7 +293,7 @@ onBeforeUnmount(() => {
             :class="`docs-demo-card--${currentDoc.accent}`"
           >
             <span class="docs-demo-card__text">
-              <span class="docs-demo-card__label">在线交互演示</span>
+              <span class="docs-demo-card__label">{{ t("在线交互演示", "Interactive Demo") }}</span>
               <span class="docs-demo-card__route">{{ currentDoc.demoRoute }}</span>
             </span>
             <OfficeIcon name="arrow-up-right" :size="14" class="docs-demo-card__icon" />
@@ -415,20 +422,6 @@ onBeforeUnmount(() => {
 .docs-article {
   max-width: 820px;
   margin: 0 auto;
-}
-
-.docs-locale-notice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  border: 1px solid var(--site-grid-line);
-  background: var(--site-surface-subtle);
-  font-size: 12.5px;
-  line-height: 1.55;
-  color: var(--site-text-secondary);
 }
 
 .docs-header {

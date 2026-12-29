@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defineComponent, h, type VNodeChild } from "vue"
 import { OfficeIcon } from "@arcships/vue-ui"
+import { useSiteLocale } from "../site-theme"
 import DocCodeBlock from "../components/DocCodeBlock.vue"
 import DocInstallTabs from "../components/DocInstallTabs.vue"
 import DocCallout from "./DocCallout.vue"
@@ -16,6 +17,8 @@ withDefaults(
     accent: "neutral",
   },
 )
+
+const { t } = useSiteLocale()
 
 type InlineToken =
   | { type: "text"; value: string }
@@ -142,7 +145,7 @@ function scrollToAnchor(id: string, event: MouseEvent): void {
         <a
           class="doc-section__anchor"
           :href="sectionAnchorHref(section.id)"
-          :aria-label="`定位到 ${section.title}`"
+          :aria-label="t(`定位到 ${section.title}`, `Jump to ${section.title}`)"
           @click="scrollToAnchor(section.id, $event)"
         >
           <OfficeIcon name="hash" :size="15" />

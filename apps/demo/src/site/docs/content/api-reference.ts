@@ -69,7 +69,7 @@ export const API_REFERENCE_DOCS: DocPageDef[] = [
               ["Prop", "`isDark`", "`boolean`", "`false`"],
               ["Prop", "`defaultShowTrackedChanges` / `defaultShowComments`", "`boolean`", "`true`"],
               ["Prop", "`showTrackedChanges` / `showComments`", "`boolean | null`", "`null`"],
-              ["Prop", "`defaultRevisionDisplay` / `revisionDisplay`", "`DocxRevisionDisplay` / `DocxRevisionDisplay | null`", "`\"balloons\"` / `null`"],
+              ["Prop", "`defaultRevisionDisplay` / `revisionDisplay`", "`DocxRevisionDisplay` / `DocxRevisionDisplay | null`", "`\"inline\"` / `null`"],
               ["Prop", "`defaultViewMode` / `viewMode`", "`DocxViewMode` / `DocxViewMode | null`", "`\"continuous\"` / `null`"],
               ["Prop", "`defaultFitMode` / `fitMode`", "`DocxFitMode | \"none\"` / `DocxFitMode | null`", "`\"none\"` / `null`"],
               ["Prop", "`locale` / `messages`", "`OfficeLocale` / `OfficeMessagesOverride`", "`\"en\"` / `undefined`"],
