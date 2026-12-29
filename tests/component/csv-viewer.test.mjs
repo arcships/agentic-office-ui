@@ -590,3 +590,167 @@ test("CSV product files are free of React and Glide runtime imports", () => {
   const vite = readFileSync(path.join(ROOT, "packages/vue-ui/vite.config.ts"), "utf8");
   assert.doesNotMatch(vite, /@glideapps/);
 });
+
+const LONG_SAMPLE = [
+  "Opportunity,Account,Amount,Stage,Owner,Notes",
+  '"Enterprise renewal","Acme, Inc.",48000,Closing,Ada Lovelace,"Follow-up in Q1; legal review pending and awaiting final sign-off."',
+  '"Data platform","上海远航科技有限公司",36000,Discovery,Grace Hopper,"Initial call complete; technical architecture follow-up scheduled."',
+  '"Support retainer",Initech,9000,Won,Ada Lovelace,"Multi-year renewal"',
+].join("\n");
+
+test("CsvViewer column drag-resize, double-click auto-fit and width clamping work", async () => {
+  const mounted = await mountDom(CsvViewer, { data: LONG_SAMPLE });
+  try {
+    const viewer = mounted.component.value;
+    const cols = () => [...mounted.host.querySelectorAll("colgroup col")];
+    const widthOf = (col) => Number.parseInt(cols()[col + 1].style.width, 10);
+
+    // Default widths preserved.
+    assert.equal(widthOf(0), 180);
+    assert.equal(widthOf(5), 160);
+
+    // Drag the Notes column resizer 120px wider.
+    const resizer = mounted.host.querySelector('[data-csv-col-resizer="5"]');
+    assert.ok(resizer, "column resizer handle renders on header cells");
+    assert.equal(resizer.textContent.trim(), "", "resizer stays empty so header textContent is clean");
+    resizer.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, clientX: 200, button: 0 }));
+    window.dispatchEvent(new MouseEvent("mousemove", { bubbles: true, clientX: 320 }));
+    window.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, clientX: 320 }));
+    await vue.nextTick();
+    assert.equal(widthOf(5), 280);
+
+    // Double-click auto-fits to long Notes content (> 280px).
+    resizer.dispatchEvent(new MouseEvent("dblclick", { bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.ok(widthOf(5) > 280, `expected auto-fit width > 280, got ${widthOf(5)}`);
+
+    // Clamping via exposed API.
+    viewer.setColumnWidth(5, 10);
+    await vue.nextTick();
+    assert.equal(widthOf(5), 64);
+    viewer.setColumnWidth(5, 5000);
+    await vue.nextTick();
+    assert.equal(widthOf(5), 960);
+  } finally {
+    mounted.cleanup();
+  }
+});
+
+test("CsvViewer shows the full-value bar only when a cell is selected", async () => {
+  const mounted = await mountDom(CsvViewer, { data: LONG_SAMPLE });
+  try {
+    assert.equal(byTestId(mounted.host, "csv-cell-bar"), null);
+
+    cellAt(mounted.host, 0, 5).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    await vue.nextTick();
+
+    const bar = byTestId(mounted.host, "csv-cell-bar");
+    assert.ok(bar, "cell value bar appears after selecting a cell");
+    assert.equal(byTestId(mounted.host, "csv-cell-bar-address")?.textContent.trim(), "F1 · Notes");
+    assert.equal(
+      byTestId(mounted.host, "csv-cell-bar-input")?.value,
+      "Follow-up in Q1; legal review pending and awaiting final sign-off.",
+    );
+  } finally {
+    mounted.cleanup();
+  }
+});
+
+test("CsvViewer supports ARIA grid keyboard navigation, roving tabindex and Shift range selection", async () => {
+  const mounted = await mountDom(CsvViewer, { data: LONG_SAMPLE });
+  try {
+    const grid = byTestId(mounted.host, "csv-grid");
+    assert.equal(grid.getAttribute("aria-multiselectable"), "true");
+    assert.equal(cellAt(mounted.host, 0, 0).getAttribute("tabindex"), "0");
+    assert.equal(cellAt(mounted.host, 0, 1).getAttribute("tabindex"), "-1");
+
+    const cell00 = cellAt(mounted.host, 0, 0);
+    cell00.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
+    cell00.dispatchEvent(new MouseEvent("click", { bubbles: true, button: 0 }));
+    await vue.nextTick();
+    assert.equal(grid.getAttribute("aria-activedescendant"), cell00.id);
+
+    // ArrowRight -> (0, 1)
+    cell00.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    const cell01 = cellAt(mounted.host, 0, 1);
+    assert.equal(cell01.getAttribute("aria-selected"), "true");
+    assert.equal(cell01.getAttribute("tabindex"), "0");
+    assert.equal(cell00.getAttribute("tabindex"), "-1");
+    assert.equal(grid.getAttribute("aria-activedescendant"), cell01.id);
+
+    // Shift+ArrowRight & Shift+ArrowDown -> range (0,1)..(1,2)
+    cell01.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    cellAt(mounted.host, 0, 2).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", shiftKey: true, bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.equal(cellAt(mounted.host, 0, 1).getAttribute("aria-selected"), "true");
+    assert.ok(cellAt(mounted.host, 0, 1).classList.contains("office-csv-viewer__cell--in-range"));
+    assert.equal(cellAt(mounted.host, 1, 1).getAttribute("aria-selected"), "true");
+    assert.equal(cellAt(mounted.host, 1, 2).getAttribute("aria-selected"), "true");
+    assert.ok(cellAt(mounted.host, 1, 2).classList.contains("office-csv-viewer__cell--selected"));
+
+    // End -> last column in current row; Home -> first column in current row
+    cellAt(mounted.host, 1, 2).dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.equal(cellAt(mounted.host, 1, 5).getAttribute("aria-selected"), "true");
+    cellAt(mounted.host, 1, 5).dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.equal(cellAt(mounted.host, 1, 0).getAttribute("aria-selected"), "true");
+
+    // Tab -> next cell
+    cellAt(mounted.host, 1, 0).dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.equal(cellAt(mounted.host, 1, 1).getAttribute("aria-selected"), "true");
+  } finally {
+    mounted.cleanup();
+  }
+});
+
+test("CsvViewer enters readonly inline caret mode on second click, dblclick, Enter/F2 and keeps ArrowLeft/ArrowRight inside text", async () => {
+  const mounted = await mountDom(CsvViewer, { data: LONG_SAMPLE });
+  try {
+    const cell05 = cellAt(mounted.host, 0, 5);
+    // First click selects; second click enters inline caret mode.
+    cell05.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
+    cell05.dispatchEvent(new MouseEvent("click", { bubbles: true, button: 0 }));
+    await vue.nextTick();
+    assert.equal(byTestId(mounted.host, "csv-cell-text-input"), null);
+
+    cell05.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 }));
+    cell05.dispatchEvent(new MouseEvent("click", { bubbles: true, button: 0 }));
+    await vue.nextTick();
+    const input = byTestId(mounted.host, "csv-cell-text-input");
+    assert.ok(input, "second click on selected cell mounts readonly inline text input");
+    assert.equal(input.readOnly, true);
+    assert.equal(input.value, "Follow-up in Q1; legal review pending and awaiting final sign-off.");
+
+    // ArrowLeft/ArrowRight stay inside caret mode (do NOT move selection to another cell).
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.ok(byTestId(mounted.host, "csv-cell-text-input"), "ArrowLeft stays in caret mode");
+    assert.equal(cellAt(mounted.host, 0, 5).getAttribute("aria-selected"), "true");
+
+    // Escape exits caret mode back to grid cell.
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.equal(byTestId(mounted.host, "csv-cell-text-input"), null);
+
+    // Enter re-enters caret mode; ArrowDown exits caret mode and moves down one row.
+    cellAt(mounted.host, 0, 5).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    const input2 = byTestId(mounted.host, "csv-cell-text-input");
+    assert.ok(input2, "Enter enters caret mode");
+    input2.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }));
+    await vue.nextTick();
+    assert.equal(byTestId(mounted.host, "csv-cell-text-input"), null);
+    assert.equal(cellAt(mounted.host, 1, 5).getAttribute("aria-selected"), "true");
+
+    // Double-click enters caret mode with text selected.
+    cellAt(mounted.host, 1, 5).dispatchEvent(new MouseEvent("dblclick", { bubbles: true }));
+    await vue.nextTick();
+    assert.ok(byTestId(mounted.host, "csv-cell-text-input"), "dblclick enters caret mode");
+  } finally {
+    mounted.cleanup();
+  }
+});
