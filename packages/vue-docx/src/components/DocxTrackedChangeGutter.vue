@@ -15,6 +15,7 @@
     :data-docx-gutter-card-count="positioned.length"
     :data-docx-gutter-zoom="zoomFactor"
     :style="paneStyle"
+    @scroll.passive="onGutterScroll"
   >
     <!--
       Narrow viewports have no room for a column beside the paper, so the pane
@@ -64,9 +65,17 @@
       />
       <template v-else>
         <div class="docx-gutter-card-header">
-          <div class="docx-gutter-card-meta">
-            <span class="docx-gutter-card-author">{{ authorOf(entry) || m.docx.gutter.unknownAuthor }}</span>
-            <span v-if="dateOf(entry)" class="docx-gutter-card-date">{{ formatDate(dateOf(entry)) }}</span>
+          <div class="docx-gutter-card-meta-wrap">
+            <span
+              v-if="entry.annotation.comment && entry.annotation.ordinal !== undefined"
+              class="docx-gutter-card-index"
+              :style="{ backgroundColor: accentColor(entry) }"
+              aria-hidden="true"
+            >{{ entry.annotation.ordinal }}</span>
+            <div class="docx-gutter-card-meta">
+              <span class="docx-gutter-card-author">{{ authorOf(entry) || m.docx.gutter.unknownAuthor }}</span>
+              <span v-if="dateOf(entry)" class="docx-gutter-card-date">{{ formatDate(dateOf(entry)) }}</span>
+            </div>
           </div>
           <span class="docx-gutter-card-badge" :class="badgeTone(entry)">{{ cardBadgeLabel(entry) }}</span>
         </div>
@@ -231,6 +240,12 @@
         </button>
       </div>
     </div>
+    <div
+      v-if="gutterScrollHeightPx > 0"
+      class="docx-gutter-scroll-spacer"
+      :style="{ height: `${gutterScrollHeightPx}px` }"
+      aria-hidden="true"
+    />
   </div>
 </template>
 
@@ -310,6 +325,7 @@ const props = withDefaults(
 const emit = defineEmits<{
   activate: [annotationId: string]
   cardHeight: [annotationId: string, heightPx: number]
+  scroll: [scrollTopPx: number]
   decide: [annotationId: string, decision: "accept" | "reject"]
   reply: [commentId: number]
   resolve: [commentId: number, resolved: boolean]
@@ -512,10 +528,33 @@ watch(
   }
 )
 
+function onGutterScroll(event: Event): void {
+  const target = event.target as HTMLElement | null
+  emit("scroll", target?.scrollTop ?? 0)
+}
+
+const gutterScrollHeightPx = computed(() => {
+  if (visibleCards.value.length === 0) return 0
+  let maxBottomPx = 0
+  for (const entry of visibleCards.value) {
+    const topPx = annotationGutterCardTopPx(entry.top, props.zoomFactor)
+    const heightPx = Math.round(entry.heightPx * props.zoomFactor)
+    const bottomPx = topPx + heightPx
+    if (bottomPx > maxBottomPx) {
+      maxBottomPx = bottomPx
+    }
+  }
+  return maxBottomPx > 0 ? maxBottomPx + 12 : 0
+})
+
 function cardStyle(entry: PositionedGutterAnnotation): Record<string, string> {
-  return {
+  const style: Record<string, string> = {
     top: `${annotationGutterCardTopPx(entry.top, props.zoomFactor)}px`,
   }
+  if (entry.annotation.comment && !entry.annotation.comment.resolved) {
+    style.borderLeftColor = accentColor(entry)
+  }
+  return style
 }
 
 // ── Card content ───────────────────────────────────────────────────
@@ -805,6 +844,7 @@ watch(
   left: calc(100% + 16px);
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: thin;
   padding: 0;
   /* Cards are absolutely positioned in screen px by
      `annotationGutterCardTopPx`; the pane only provides the scrolling frame. */
@@ -825,8 +865,8 @@ watch(
   font-size: 12px;
   left: 12px;
   line-height: 1.25;
-  margin-bottom: 4px;
-  overflow: hidden;
+  margin-bottom: 0;
+  overflow: visible;
   padding: 6px 8px;
   position: absolute;
   width: 276px;
@@ -834,23 +874,25 @@ watch(
 }
 .docx-gutter-card--comment,
 .docx-gutter-card--annotation {
-  height: 120px;
+  height: auto;
+  min-height: 54px;
 }
 .docx-gutter-card--insertion,
 .docx-gutter-card--deletion,
 .docx-gutter-card--format,
 .docx-gutter-card--move {
-  height: 72px;
+  height: auto;
+  min-height: 46px;
   padding-block: 5px;
 }
 .docx-gutter-card--host,
 .docx-gutter-card--with-composer {
   height: auto;
-  min-height: 72px;
+  min-height: 54px;
 }
 .docx-gutter-card :deep(.office-card__content) {
   display: flex;
-  height: 100%;
+  height: auto;
   flex-direction: column;
   gap: 3px;
   min-height: 0;
@@ -861,9 +903,33 @@ watch(
   outline-offset: 1px;
 }
 .docx-gutter-card--active {
-  /* The reference display cards have no active ring; activation only scrolls
-     the card into view. */
-  box-shadow: var(--office-shadow-sm);
+  border-color: var(--office-info);
+  box-shadow: var(--office-shadow-md);
+  z-index: 3;
+}
+.docx-gutter-scroll-spacer {
+  pointer-events: none;
+  width: 1px;
+}
+.docx-gutter-card-meta-wrap {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.docx-gutter-card-index {
+  align-items: center;
+  border-radius: var(--office-radius-full);
+  color: white;
+  display: inline-flex;
+  flex: none;
+  font-size: calc(var(--office-text-xs) * 0.78);
+  font-weight: 600;
+  height: 16px;
+  justify-content: center;
+  line-height: 1;
+  min-width: 16px;
+  padding: 0 4px;
 }
 .docx-gutter-card--insertion {
   border-left-color: var(--office-success);
@@ -989,10 +1055,10 @@ watch(
 .docx-gutter-card-text {
   min-height: 0;
   flex: 1 1 auto;
-  overflow: hidden;
   color: var(--office-card-foreground, var(--office-foreground));
   font-size: 12px;
   line-height: 1.35;
+  overflow-wrap: anywhere;
   white-space: pre-wrap;
   word-break: break-word;
 }

@@ -236,7 +236,7 @@ const showComments = ref(true)
 
 // Test hook: `?revisionDisplay=inline|balloons|none` pins the review display so a
 // capture can measure one mode at a time. Without it the viewer keeps its own
-// default (balloons), which moves deleted content out of the text flow.
+// default (inline), which keeps insertions and deletions in the text flow.
 const REVISION_DISPLAYS: readonly DocxRevisionDisplay[] = ["inline", "balloons", "none"]
 const route = useRoute()
 const revisionDisplayOverride = computed<DocxRevisionDisplay | null>(() => {

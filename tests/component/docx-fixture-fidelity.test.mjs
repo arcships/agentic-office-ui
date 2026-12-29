@@ -352,7 +352,9 @@ test("comment cards track their anchors within one line instead of a fixed list"
 
 // ── Table revisions ────────────────────────────────────────────────
 test("a deleted row is marked once and a row-height revision is listed against its own row", async (t) => {
-  const mounted = await mountViewer(t, "review-threads.docx");
+  const mounted = await mountViewer(t, "review-threads.docx", {
+    revisionDisplay: "balloons",
+  });
   const pages = pageWrappers(mounted.root);
 
   const deletedRows = pages.flatMap((page) =>

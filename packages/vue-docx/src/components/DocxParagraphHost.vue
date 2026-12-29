@@ -634,7 +634,7 @@ const displayHtml = computed(() => {
   // Keep view-mode line-box height aligned with `paragraphStyle`'s CSS
   // line-height (never apply docGrid snapping unless the host already does,
   // and skip negative-index header/footer/footnote paragraphs).
-  const lineHeightPx = estimateParagraphLineHeightPx(props.paragraph)
+  const lineHeightPx = estimateParagraphLineHeightPx(displayParagraph.value)
   // Wire single-source Pretext line boxes (`white-space:nowrap`, exact line
   // height, optional fallback micro scaleX clamp) for standard body paragraphs
   // whose inline HTML maps 1:1 to character offsets.
@@ -646,21 +646,22 @@ const displayHtml = computed(() => {
     !rawHtml.includes("<img") &&
     !rawHtml.includes("<br") &&
     !rawHtml.includes("data-docx-numbering-label") &&
-    !rawHtml.includes("data-docx-note-marker")
+    !rawHtml.includes("data-docx-note-marker") &&
+    !rawHtml.includes("data-docx-tracked-change")
   if (canUsePretextLines) {
     const budgetWidthPx = paragraphAvailableTextWidthPx(
-      props.paragraph,
+      displayParagraph.value,
       props.wrappedImageBodyWidthPx as number,
       props.numberingDefinitions
     )
-    const source = buildParagraphPretextLayoutSource(props.paragraph, {
+    const source = buildParagraphPretextLayoutSource(displayParagraph.value, {
       defaultTabStopPx: props.defaultTabStopPx ?? 48,
       maxLineWidthPx: budgetWidthPx,
     })
     const pretextLayout =
       source && !source.text.includes("\t") && !source.text.includes("\n")
         ? layoutParagraphPretextSource(
-            props.paragraph,
+            displayParagraph.value,
             source,
             budgetWidthPx,
             lineHeightPx,

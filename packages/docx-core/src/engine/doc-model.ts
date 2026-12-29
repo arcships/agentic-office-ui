@@ -17,7 +17,251 @@ import { parseNoteProperties } from "./note-properties";
 import { enrichDocModelFormFields } from "./form-field-enrichment";
 import { enrichDocModelDrawingObjects } from "./drawing-object-model";
 import { enrichDocModelTypography } from "./model-enrichment";
-import type { DocModel, DocumentNoteProperties } from "./types";
+import { parseParagraphCommentRanges } from "./comment-ranges";
+import type {
+  DocModel,
+  DocNode,
+  DocumentNoteProperties,
+  ParagraphNode,
+} from "./types";
+
+function collectModelParagraphsInOrder(
+  nodes: readonly DocNode[],
+  out: ParagraphNode[]
+): void {
+  for (const node of nodes) {
+    if (node.type === "paragraph") {
+      out.push(node);
+      continue;
+    }
+    for (const row of node.rows) {
+      for (const cell of row.cells) {
+        collectModelParagraphsInOrder(cell.nodes as DocNode[], out);
+      }
+    }
+  }
+}
+
+function paragraphPlainTextForCommentRange(node: ParagraphNode): string {
+  let text = "";
+  for (const child of node.children) {
+    if (child.type === "text") {
+      text += child.text;
+    }
+  }
+  return text;
+}
+
+/**
+ * Recovers block-level `<w:commentRangeStart>` / `<w:commentRangeEnd>` markers
+ * placed outside `<w:p>` (direct children of `<w:body>`, `<w:tc>`, or
+ * `<w:sdtContent>`). Per-paragraph `sourceXml` never contains those sibling
+ * markers, so without this pass those comments fall back to `nodeIndex: 0`
+ * with no inline highlight.
+ */
+function attachBlockLevelCommentRangesForNodes(
+  nodes: readonly DocNode[],
+  partXml: string | undefined
+): void {
+  if (!partXml || !/commentRange(?:Start|End)\b/i.test(partXml)) {
+    return;
+  }
+
+  const paragraphs: ParagraphNode[] = [];
+  collectModelParagraphsInOrder(nodes, paragraphs);
+  if (paragraphs.length === 0) {
+    return;
+  }
+
+  // Scan outermost `<w:p>` elements and comment range markers outside
+  // `<w:txbxContent>` and `<mc:Fallback>` in document order.
+  const tokenPattern =
+    /<(\/?)(?:w:txbxContent|mc:Fallback|w:p)\b[^>]*?(\/?)>|<w:commentRange(Start|End)\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi;
+  let skipDepth = 0;
+  let pDepth = 0;
+  let paragraphCursor = 0;
+  const openBlockIds = new Set<number>();
+  const pendingPointIds: number[] = [];
+  const blockIdsByParagraphIndex = new Map<number, Set<number>>();
+  const pointIdsByParagraphIndex = new Map<number, Set<number>>();
+
+  let match: RegExpExecArray | null;
+  while ((match = tokenPattern.exec(partXml)) !== null) {
+    const raw = match[0];
+    const isClose = match[1] === "/";
+    const isSelfClose = match[2] === "/";
+    const markerKind = match[3];
+
+    if (markerKind) {
+      if (skipDepth > 0 || pDepth > 0) {
+        continue;
+      }
+      const commentId = Number.parseInt(match[4] ?? "", 10);
+      if (!Number.isFinite(commentId)) continue;
+      if (markerKind.toLowerCase() === "start") {
+        openBlockIds.add(commentId);
+      } else {
+        if (openBlockIds.has(commentId)) {
+          openBlockIds.delete(commentId);
+          // Range opened and closed outside <w:p> without covering any paragraph:
+          // remember it so we attach a point anchor to the next paragraph.
+          let coveredAny = false;
+          for (const set of blockIdsByParagraphIndex.values()) {
+            if (set.has(commentId)) {
+              coveredAny = true;
+              break;
+            }
+          }
+          if (!coveredAny) {
+            pendingPointIds.push(commentId);
+          }
+        }
+      }
+      continue;
+    }
+
+    if (/^<\/?(?:w:txbxContent|mc:Fallback)\b/i.test(raw)) {
+      if (isClose) {
+        skipDepth = Math.max(0, skipDepth - 1);
+      } else if (!isSelfClose) {
+        skipDepth += 1;
+      }
+      continue;
+    }
+
+    if (skipDepth > 0) {
+      continue;
+    }
+
+    // <w:p> open / close / self-closing
+    if (isClose) {
+      pDepth = Math.max(0, pDepth - 1);
+      continue;
+    }
+
+    if (pDepth === 0) {
+      const pIdx = paragraphCursor;
+      paragraphCursor += 1;
+      if (openBlockIds.size > 0) {
+        const bucket = blockIdsByParagraphIndex.get(pIdx) ?? new Set<number>();
+        openBlockIds.forEach((id) => bucket.add(id));
+        blockIdsByParagraphIndex.set(pIdx, bucket);
+      }
+      if (pendingPointIds.length > 0) {
+        const bucket = pointIdsByParagraphIndex.get(pIdx) ?? new Set<number>();
+        pendingPointIds.forEach((id) => bucket.add(id));
+        pointIdsByParagraphIndex.set(pIdx, bucket);
+        pendingPointIds.length = 0;
+      }
+    }
+
+    if (!isSelfClose) {
+      pDepth += 1;
+    }
+  }
+
+  if (pendingPointIds.length > 0 && paragraphCursor > 0) {
+    const lastIdx = Math.min(paragraphCursor - 1, paragraphs.length - 1);
+    const bucket = pointIdsByParagraphIndex.get(lastIdx) ?? new Set<number>();
+    pendingPointIds.forEach((id) => bucket.add(id));
+    pointIdsByParagraphIndex.set(lastIdx, bucket);
+  }
+
+  if (blockIdsByParagraphIndex.size === 0 && pointIdsByParagraphIndex.size === 0) {
+    return;
+  }
+
+  const applyToParagraph = (
+    paragraph: ParagraphNode,
+    fullIds: ReadonlySet<number> | undefined,
+    pointIds: ReadonlySet<number> | undefined
+  ): void => {
+    const text = paragraphPlainTextForCommentRange(paragraph);
+    const existing = paragraph.commentRanges
+      ? [...paragraph.commentRanges]
+      : paragraph.sourceXml
+      ? parseParagraphCommentRanges(paragraph.sourceXml, text.length)
+      : [];
+    const existingIds = new Set(existing.map((range) => range.commentId));
+    let changed = false;
+
+    if (fullIds) {
+      for (const commentId of fullIds) {
+        if (existingIds.has(commentId)) continue;
+        existing.push({
+          commentId,
+          start: 0,
+          end: text.length,
+          anchorText: text.length > 0 ? text : undefined,
+        });
+        existingIds.add(commentId);
+        changed = true;
+      }
+    }
+    if (pointIds) {
+      for (const commentId of pointIds) {
+        if (existingIds.has(commentId)) continue;
+        existing.push({
+          commentId,
+          start: 0,
+          end: 0,
+          anchorText: undefined,
+        });
+        existingIds.add(commentId);
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      existing.sort(
+        (left, right) =>
+          left.start - right.start || left.commentId - right.commentId
+      );
+      paragraph.commentRanges = existing;
+    }
+  };
+
+  const touchedIndexes = new Set<number>([
+    ...blockIdsByParagraphIndex.keys(),
+    ...pointIdsByParagraphIndex.keys(),
+  ]);
+  for (const pIdx of touchedIndexes) {
+    const paragraph = paragraphs[pIdx];
+    if (!paragraph) continue;
+    applyToParagraph(
+      paragraph,
+      blockIdsByParagraphIndex.get(pIdx),
+      pointIdsByParagraphIndex.get(pIdx)
+    );
+  }
+}
+
+function attachBlockLevelCommentRanges(
+  model: DocModel,
+  pkg: OoxmlPackage
+): DocModel {
+  attachBlockLevelCommentRangesForNodes(
+    model.nodes,
+    pkg.parts.get(DOCUMENT_PART)?.content
+  );
+  for (const header of model.metadata.headerSections ?? []) {
+    if (header.partName) {
+      attachBlockLevelCommentRangesForNodes(
+        header.nodes,
+        pkg.parts.get(header.partName)?.content
+      );
+    }
+  }
+  for (const footer of model.metadata.footerSections ?? []) {
+    if (footer.partName) {
+      attachBlockLevelCommentRangesForNodes(
+        footer.nodes,
+        pkg.parts.get(footer.partName)?.content
+      );
+    }
+  }
+  return model;
+}
 
 export * from "./types";
 export {
@@ -113,11 +357,14 @@ export async function buildDocModel(pkg: OoxmlPackage): Promise<DocModel> {
   enrichDocModelFormFields(model);
   enrichDocModelTypography(model, pkg);
   return normalizeDocModel(
-    attachDocumentDefaults(
-      attachDocumentBackground(
-        attachSectionMarginsFromRawDocument(
-          attachDocumentNoteProperties(
-            enrichDocModelDrawingObjects(model, pkg),
+    attachBlockLevelCommentRanges(
+      attachDocumentDefaults(
+        attachDocumentBackground(
+          attachSectionMarginsFromRawDocument(
+            attachDocumentNoteProperties(
+              enrichDocModelDrawingObjects(model, pkg),
+              pkg,
+            ),
             pkg,
           ),
           pkg,

@@ -78,6 +78,7 @@ export interface ParagraphTrackedInlineChange {
   author?: string;
   date?: string;
   text?: string;
+  isParagraphMark?: boolean;
 }
 
 export interface ParagraphTrackedDeletionSegment {
@@ -216,17 +217,20 @@ function summarizeParagraphFormattingChange(changeXml: string): string {
 }
 
 /**
- * Deleted run text that has no model child (`w:delText`) — the renderer needs
- * a synthetic struck-through segment for these.
+ * Deleted run text that has no model child (`w:delText`) — preserves raw
+ * whitespace so multi-run inline deletions keep word spacing instead of
+ * trimming each run independently. Tabs and breaks inside `<w:del>` are
+ * already emitted as model children and styled via `inlineChangeByVisibleChildIndex`.
  */
 function deletedRunText(runXml: string): string | undefined {
-  const texts: string[] = [];
+  const pieces: string[] = [];
   for (const match of runXml.matchAll(
     /<w:delText\b[^>]*>([\s\S]*?)<\/w:delText>/gi
   )) {
-    texts.push(decodeXmlText(match[1] ?? ""));
+    pieces.push(decodeXmlText(match[1] ?? ""));
   }
-  return normalizeTrackedChangeSnippet(texts.join(""));
+  const combined = pieces.join("");
+  return combined.length > 0 ? combined : undefined;
 }
 
 // ---------------------------------------------------------------------------
@@ -394,14 +398,28 @@ export function resolveParagraphTrackedMarkup(
     }
   });
 
-  const runPattern = /<w:r\b[\s\S]*?<\/w:r>/gi;
-  for (const runMatch of sourceXml.matchAll(runPattern)) {
-    const runXml = runMatch[0] ?? "";
+  const textBoxRanges = extractBalancedTagRanges(sourceXml, "w:txbxContent");
+  const fallbackRanges = extractBalancedTagRanges(sourceXml, "mc:Fallback");
+  const offsetInsideRanges = (
+    ranges: ReadonlyArray<{ start: number; end: number }>,
+    offset: number
+  ): boolean =>
+    ranges.some((range) => offset >= range.start && offset < range.end);
+
+  const runRanges = extractBalancedTagRanges(sourceXml, "w:r");
+  for (const runRange of runRanges) {
+    const runStart = runRange.start;
+    if (
+      offsetInsideRanges(textBoxRanges, runStart) ||
+      offsetInsideRanges(fallbackRanges, runStart)
+    ) {
+      continue;
+    }
+    const runXml = sourceXml.slice(runRange.start, runRange.end);
     if (!runXml) {
       continue;
     }
 
-    const runStart = runMatch.index ?? 0;
     const enclosingRevision = innermostRevisionAt(runStart);
 
     const revisionKind = enclosingRevision?.kind;
@@ -417,18 +435,19 @@ export function resolveParagraphTrackedMarkup(
       // Deleted text with no model child (w:delText) is rendered as a synthetic
       // struck-through segment at the mapped cursor. Deleted content that does
       // have a model child (w:t) is styled inline via the revision pass above.
-      const deletedText = deletedRunText(
-        stripTextBoxContentFromRunXml(runXml)
-      );
+      const deletedText = deletedRunText(contentRunXml);
       if (!deletedText) {
         continue;
       }
+      const revisionSnippet = enclosingRevision
+        ? snippetByRevision.get(enclosingRevision)
+        : undefined;
       const change = getOrCreateChange(
         revisionKind,
         revisionId,
         revisionAuthor,
         revisionDate,
-        deletedText
+        revisionSnippet ?? deletedText
       );
       const cursor = paragraphVisibleCursorBefore(visibleUnits, runStart);
       const segments = deletedSegmentsByVisibleChildIndex.get(cursor) ?? [];
@@ -499,7 +518,20 @@ export function resolveParagraphTrackedMarkup(
       ) {
         continue;
       }
-      const rPrXml = pPrXml.slice(rPrRange.start, rPrRange.end);
+      const rPrRawXml = pPrXml.slice(rPrRange.start, rPrRange.end);
+      const rPrChangeRanges = extractBalancedTagRanges(rPrRawXml, "w:rPrChange");
+      let rPrXml = rPrRawXml;
+      if (rPrChangeRanges.length > 0) {
+        let stripped = "";
+        let cursor = 0;
+        for (const changeRange of rPrChangeRanges) {
+          if (changeRange.start > cursor) {
+            stripped += rPrRawXml.slice(cursor, changeRange.start);
+          }
+          cursor = Math.max(cursor, changeRange.end);
+        }
+        rPrXml = stripped + rPrRawXml.slice(cursor);
+      }
       const markMatch = rPrXml.match(/<w:(ins|del)\b[^>]*\/?>/i);
       if (!markMatch) {
         continue;
@@ -516,16 +548,8 @@ export function resolveParagraphTrackedMarkup(
         xmlAttribute(markTag, "w:date"),
         "Paragraph mark"
       );
+      paragraphMarkChange.isParagraphMark = true;
     }
-  }
-  if (!paragraphMarkChange && paragraph.paragraphMarkDeleted === true) {
-    paragraphMarkChange = getOrCreateChange(
-      "deletion",
-      undefined,
-      undefined,
-      undefined,
-      "Paragraph mark"
-    );
   }
 
   const hasInlineChanges = inlineChangeByVisibleChildIndex.some(Boolean);
@@ -774,6 +798,7 @@ export function collectTrackedChangesFromModel(
         author: change.author,
         date: change.date,
         text: change.text,
+        ...(change.isParagraphMark ? { isParagraphMark: true } : {}),
         nodeIndex,
         location:
           location.kind === "paragraph"
@@ -857,10 +882,10 @@ function resolveCommentAnchorText(
   commentId: number
 ): string | undefined {
   const startMatch = sourceXml.match(
-    new RegExp(`<w:commentRangeStart\\b[^>]*w:id="${commentId}"[^>]*/?>`, "i")
+    new RegExp(`<w:commentRangeStart\\b[^>]*\\bw:id=["']${commentId}["'][^>]*/?>`, "i")
   );
   const endMatch = sourceXml.match(
-    new RegExp(`<w:commentRangeEnd\\b[^>]*w:id="${commentId}"[^>]*/?>`, "i")
+    new RegExp(`<w:commentRangeEnd\\b[^>]*\\bw:id=["']${commentId}["'][^>]*/?>`, "i")
   );
   const startIndex =
     startMatch?.index !== undefined
@@ -997,7 +1022,7 @@ function scanCommentAnchorsInParagraph(
 
   const rangeStartById = new Map<number, number>();
   for (const match of sourceXml.matchAll(
-    /<w:commentRangeStart\b[^>]*w:id="(-?\d+)"[^>]*\/?>/gi
+    /<w:commentRangeStart\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi
   )) {
     const commentId = Number.parseInt(match[1] ?? "", 10);
     if (Number.isFinite(commentId) && match.index !== undefined) {
@@ -1007,7 +1032,7 @@ function scanCommentAnchorsInParagraph(
 
   const referenceById = new Map<number, number>();
   for (const match of sourceXml.matchAll(
-    /<w:commentReference\b[^>]*w:id="(-?\d+)"[^>]*\/?>/gi
+    /<w:commentReference\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi
   )) {
     const commentId = Number.parseInt(match[1] ?? "", 10);
     if (Number.isFinite(commentId) && match.index !== undefined) {

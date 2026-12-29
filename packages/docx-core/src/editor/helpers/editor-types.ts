@@ -352,6 +352,8 @@ export interface DocxTrackedChange {
   author?: string;
   date?: string;
   text?: string;
+  /** True when the change represents an inserted/deleted paragraph mark (`w:pPr/w:rPr/w:ins|del`). */
+  isParagraphMark?: boolean;
   nodeIndex: number;
   location: DocxTextRangeLocation;
 }
@@ -620,7 +622,7 @@ export interface UseDocxEditorOptions {
    * `inline` keeps insertions and deletions in the text flow, `balloons` moves
    * deleted content onto gutter cards, and `none` shows the final text only.
    *
-   * @defaultValue `"balloons"`
+   * @defaultValue `"inline"`
    */
   initialRevisionDisplay?: DocxRevisionDisplay;
   /**

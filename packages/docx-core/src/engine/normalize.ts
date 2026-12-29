@@ -11,6 +11,91 @@ import { parseFloatingAnchorProperties } from "./anchor-properties";
 import { parseParagraphCommentRanges } from "./comment-ranges";
 import { sectionBreakFromSourceXml } from "./section-break";
 
+function extractBalancedTagBlocks(
+  xml: string,
+  tagName: string
+): Array<{ start: number; end: number }> {
+  if (!xml || !xml.includes(`<${tagName}`)) {
+    return [];
+  }
+  const escaped = tagName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`<(\\/?)${escaped}\\b[^>]*?(\\/?)>`, "gi");
+  const stack: number[] = [];
+  const ranges: Array<{ start: number; end: number }> = [];
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(xml)) !== null) {
+    const isClosing = match[1] === "/";
+    const isSelfClosing = match[2] === "/";
+    if (isClosing) {
+      const start = stack.pop();
+      if (start !== undefined && stack.length === 0) {
+        ranges.push({ start, end: match.index + match[0].length });
+      }
+      continue;
+    }
+    if (isSelfClosing) {
+      if (stack.length === 0) {
+        ranges.push({ start: match.index, end: match.index + match[0].length });
+      }
+      continue;
+    }
+    stack.push(match.index);
+  }
+  return ranges;
+}
+
+function stripBalancedTagBlocks(xml: string, tagName: string): string {
+  const ranges = extractBalancedTagBlocks(xml, tagName);
+  if (ranges.length === 0) {
+    return xml;
+  }
+  let result = "";
+  let cursor = 0;
+  for (const range of ranges) {
+    if (range.start > cursor) {
+      result += xml.slice(cursor, range.start);
+    }
+    cursor = Math.max(cursor, range.end);
+  }
+  return result + xml.slice(cursor);
+}
+
+/**
+ * True only when the paragraph's own `<w:pPr>/<w:rPr>` contains a `<w:del>`
+ * paragraph-mark revision (excluding `<w:pPrChange>` / `<w:rPrChange>` history
+ * snapshots and body `<w:del>` content runs).
+ *
+ * The WASM importer currently sets `paragraphMarkDeleted: true` whenever a
+ * paragraph has `<w:pPr><w:rPr>` followed anywhere later in `<w:p>` by a body
+ * `<w:del>`. Checking the balanced `<w:pPr>/<w:rPr>` subtree eliminates those
+ * false positives.
+ */
+export function sourceXmlHasDeletedParagraphMark(
+  sourceXml: string | undefined
+): boolean {
+  if (!sourceXml || !/<w:pPr\b/i.test(sourceXml) || !/<w:del\b/i.test(sourceXml)) {
+    return false;
+  }
+  const innerParagraphXml = sourceXml.replace(/^<w:p\b[^>]*>/i, "");
+  for (const pPrRange of extractBalancedTagBlocks(innerParagraphXml, "w:pPr")) {
+    const pPrXml = stripBalancedTagBlocks(
+      innerParagraphXml.slice(pPrRange.start, pPrRange.end),
+      "w:pPrChange"
+    );
+    const innerPPr = pPrXml.replace(/^<w:pPr\b[^>]*>/i, "");
+    for (const rPrRange of extractBalancedTagBlocks(innerPPr, "w:rPr")) {
+      const rPrXml = stripBalancedTagBlocks(
+        innerPPr.slice(rPrRange.start, rPrRange.end),
+        "w:rPrChange"
+      );
+      if (/<w:del\b[^>]*\/?>/i.test(rPrXml)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function normalizeUint8Array(value: unknown): Uint8Array | undefined {
   if (value instanceof Uint8Array) {
     return value;
@@ -89,8 +174,15 @@ function normalizeParagraphCommentRanges(
 
 function normalizeDocNode(node: DocNode): DocNode {
   if (node.type === "paragraph") {
+    const paragraphMarkDeleted =
+      node.paragraphMarkDeleted === true &&
+      node.sourceXml &&
+      !sourceXmlHasDeletedParagraphMark(node.sourceXml)
+        ? undefined
+        : node.paragraphMarkDeleted;
     return {
       ...node,
+      paragraphMarkDeleted,
       sectionBreak:
         node.sectionBreak ?? sectionBreakFromSourceXml(node.sourceXml),
       commentRanges: normalizeParagraphCommentRanges(node),
@@ -99,6 +191,93 @@ function normalizeDocNode(node: DocNode): DocNode {
   }
 
   return rebuildTable(node);
+}
+
+const MULTI_PARA_COMMENT_MARKER_PATTERN =
+  /<w:commentRange(Start|End)\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi;
+
+function paragraphPlainText(node: ParagraphNode): string {
+  let text = "";
+  for (const child of node.children) {
+    if (child.type === "text") {
+      text += child.text;
+    }
+  }
+  return text;
+}
+
+function walkParagraphsInNodes(
+  nodes: DocNode[],
+  visit: (paragraph: ParagraphNode) => void
+): void {
+  for (const node of nodes) {
+    if (node.type === "paragraph") {
+      visit(node);
+      continue;
+    }
+    for (const row of node.rows) {
+      for (const cell of row.cells) {
+        walkParagraphsInNodes(cell.nodes as DocNode[], visit);
+      }
+    }
+  }
+}
+
+/**
+ * Propagates multi-paragraph comment ranges onto intermediate paragraphs that
+ * lie completely between `<w:commentRangeStart w:id="X"/>` (in an earlier
+ * paragraph) and `<w:commentRangeEnd w:id="X"/>` (in a later paragraph), so
+ * middle paragraphs also receive inline comment highlights.
+ */
+function propagateMultiParagraphCommentRanges(nodes: DocNode[]): void {
+  const openCommentIds = new Set<number>();
+
+  walkParagraphsInNodes(nodes, (paragraph) => {
+    const sourceXml = paragraph.sourceXml ?? "";
+    const entryOpenIds = openCommentIds.size > 0 ? [...openCommentIds] : [];
+    const ownCommentIds = new Set<number>();
+
+    if (sourceXml && /commentRange/i.test(sourceXml)) {
+      const scanXml = stripBalancedTagBlocks(sourceXml, "w:txbxContent");
+      for (const match of scanXml.matchAll(MULTI_PARA_COMMENT_MARKER_PATTERN)) {
+        const kind = (match[1] ?? "").toLowerCase();
+        const commentId = Number.parseInt(match[2] ?? "", 10);
+        if (!Number.isFinite(commentId)) continue;
+        ownCommentIds.add(commentId);
+        if (kind === "start") {
+          openCommentIds.add(commentId);
+        } else {
+          openCommentIds.delete(commentId);
+        }
+      }
+    }
+
+    if (entryOpenIds.length === 0) {
+      return;
+    }
+
+    const existingIds = new Set(
+      (paragraph.commentRanges ?? []).map((range) => range.commentId)
+    );
+    const missingIds = entryOpenIds.filter(
+      (id) => !ownCommentIds.has(id) && !existingIds.has(id)
+    );
+    if (missingIds.length === 0) {
+      return;
+    }
+
+    const text = paragraphPlainText(paragraph);
+    const additions = missingIds.map((commentId) => ({
+      commentId,
+      start: 0,
+      end: text.length,
+      anchorText: text.length > 0 ? text : undefined,
+    }));
+    const merged = [...(paragraph.commentRanges ?? []), ...additions].sort(
+      (left, right) => left.start - right.start || left.commentId - right.commentId
+    );
+    paragraph.commentRanges = merged;
+  });
 }
 
 /**
@@ -189,14 +368,23 @@ function rebuildTable(node: TableNode): TableNode {
 
 export function normalizeDocModel(model: DocModel): DocModel {
   const nodes = model.nodes.map(normalizeDocNode);
-  const headerSections = model.metadata.headerSections.map((section) => ({
-    ...section,
-    nodes: section.nodes.map(normalizeDocNode)
-  }));
-  const footerSections = model.metadata.footerSections.map((section) => ({
-    ...section,
-    nodes: section.nodes.map(normalizeDocNode)
-  }));
+  propagateMultiParagraphCommentRanges(nodes);
+  const headerSections = model.metadata.headerSections.map((section) => {
+    const sectionNodes = section.nodes.map(normalizeDocNode);
+    propagateMultiParagraphCommentRanges(sectionNodes);
+    return {
+      ...section,
+      nodes: sectionNodes
+    };
+  });
+  const footerSections = model.metadata.footerSections.map((section) => {
+    const sectionNodes = section.nodes.map(normalizeDocNode);
+    propagateMultiParagraphCommentRanges(sectionNodes);
+    return {
+      ...section,
+      nodes: sectionNodes
+    };
+  });
   const sections = normalizeDocumentSections(
     nodes,
     model.metadata,
@@ -237,14 +425,22 @@ function normalizeDocumentSections(
 ): DocModel["metadata"]["sections"] {
   const normalizedSections = metadata.sections?.map((section) => ({
     ...section,
-    headerSections: section.headerSections.map((header) => ({
-      ...header,
-      nodes: header.nodes.map(normalizeDocNode)
-    })),
-    footerSections: section.footerSections.map((footer) => ({
-      ...footer,
-      nodes: footer.nodes.map(normalizeDocNode)
-    }))
+    headerSections: section.headerSections.map((header) => {
+      const sectionNodes = header.nodes.map(normalizeDocNode);
+      propagateMultiParagraphCommentRanges(sectionNodes);
+      return {
+        ...header,
+        nodes: sectionNodes
+      };
+    }),
+    footerSections: section.footerSections.map((footer) => {
+      const sectionNodes = footer.nodes.map(normalizeDocNode);
+      propagateMultiParagraphCommentRanges(sectionNodes);
+      return {
+        ...footer,
+        nodes: sectionNodes
+      };
+    })
   }));
 
   if (normalizedSections && normalizedSections.length > 0) {

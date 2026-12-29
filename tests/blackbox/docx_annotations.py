@@ -332,7 +332,7 @@ def run_attempt(browser, base_url: str, evidence_dir: Path, attempt: int) -> dic
     error = None
     assertions: dict[str, object] = {}
     try:
-        page.goto(f"{base_url}/#/docx-viewer", wait_until="networkidle")
+        page.goto(f"{base_url}/#/docx-viewer?revisionDisplay=balloons", wait_until="networkidle")
         page.locator('[data-testid="docx-sample-select"]').select_option("review-comments.docx")
         page.wait_for_function(
             """() => document.querySelector('[data-testid="page-status"]')?.dataset.state === 'ready'

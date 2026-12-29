@@ -539,6 +539,7 @@ async function mountPageSurface(overrides = {}) {
     pageNumber: 1,
     totalPages: 1,
     trackedChangesEnabled: true,
+    revisionDisplay: "balloons",
     commentsEnabled: true,
     comments: [
       commentFixture({ id: "comment-node-2", commentId: 4, nodeIndex: 2, text: "Please confirm the summary." }),

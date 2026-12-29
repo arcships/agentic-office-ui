@@ -152,6 +152,9 @@ export function trackedChangeAccentColor(
 export function trackedChangeUsesGutterBalloon(
   change: DocxTrackedChange
 ): boolean {
+  if (change.isParagraphMark) {
+    return false;
+  }
   return change.kind !== "insertion" && change.kind !== "move-to";
 }
 
@@ -251,10 +254,61 @@ export function resolveGutterAnnotationPageIndexes(
   return pageIndexById;
 }
 
+function locationNodeIndex(location: DocxTextRangeLocation): number {
+  return location.kind === "paragraph"
+    ? location.nodeIndex
+    : location.tableIndex;
+}
+
+function pageSegmentNodeBounds(
+  pageSegments: readonly DocumentPageNodeSegment[]
+): { min: number; max: number } | undefined {
+  if (pageSegments.length === 0) {
+    return undefined;
+  }
+  let min = Number.POSITIVE_INFINITY;
+  let max = Number.NEGATIVE_INFINITY;
+  for (const segment of pageSegments) {
+    if (segment.nodeIndex < min) min = segment.nodeIndex;
+    if (segment.nodeIndex > max) max = segment.nodeIndex;
+  }
+  return Number.isFinite(min) && Number.isFinite(max) ? { min, max } : undefined;
+}
+
+function resolveFallbackGutterAnnotationPageIndex(
+  location: DocxTextRangeLocation,
+  pageNodeSegmentsByPage: DocumentPageNodeSegment[][]
+): number {
+  const targetNodeIndex = locationNodeIndex(location);
+  let fallbackPage = -1;
+  let firstNonEmptyPage = -1;
+
+  for (
+    let pageIndex = 0;
+    pageIndex < pageNodeSegmentsByPage.length;
+    pageIndex += 1
+  ) {
+    const bounds = pageSegmentNodeBounds(pageNodeSegmentsByPage[pageIndex] ?? []);
+    if (!bounds) continue;
+    if (firstNonEmptyPage < 0) {
+      firstNonEmptyPage = pageIndex;
+    }
+    if (targetNodeIndex >= bounds.min && targetNodeIndex <= bounds.max) {
+      return pageIndex;
+    }
+    if (bounds.min <= targetNodeIndex) {
+      fallbackPage = pageIndex;
+    }
+  }
+
+  return fallbackPage >= 0 ? fallbackPage : firstNonEmptyPage;
+}
+
 /**
  * Buckets annotations by their owning page (see
- * `resolveGutterAnnotationPageIndexes`). Annotations that no page covers are
- * dropped, so a page's gutter never repeats or invents entries.
+ * `resolveGutterAnnotationPageIndexes`). Annotations anchored to a paragraph
+ * skipped/collapsed by pagination fall back to the page spanning that node
+ * index so comments are never silently dropped.
  */
 export function groupGutterAnnotationsByPage<
   T extends { id: string; location: DocxTextRangeLocation }
@@ -268,7 +322,13 @@ export function groupGutterAnnotationsByPage<
     pageNodeSegmentsByPage
   );
   for (const annotation of annotations) {
-    const pageIndex = pageIndexById.get(annotation.id) ?? -1;
+    let pageIndex = pageIndexById.get(annotation.id) ?? -1;
+    if (pageIndex < 0) {
+      pageIndex = resolveFallbackGutterAnnotationPageIndex(
+        annotation.location,
+        pageNodeSegmentsByPage
+      );
+    }
     const bucket = pageIndex >= 0 ? grouped[pageIndex] : undefined;
     bucket?.push(annotation);
   }
@@ -304,6 +364,21 @@ export function findTrackedChangeAnchorElementInPage(
   return cellElement ?? undefined;
 }
 
+function firstMeaningfulClientRect(element: HTMLElement): DOMRect {
+  if (typeof element.getClientRects === "function") {
+    const rects = element.getClientRects();
+    if (rects && rects.length > 1) {
+      for (let index = 0; index < rects.length; index += 1) {
+        const candidate = rects[index];
+        if (candidate && (candidate.width > 0 || candidate.height > 0)) {
+          return candidate;
+        }
+      }
+    }
+  }
+  return element.getBoundingClientRect();
+}
+
 export function elementRectWithinContainer(
   element: HTMLElement,
   container: HTMLElement
@@ -317,7 +392,7 @@ export function elementRectWithinContainer(
     }
   | undefined {
   const containerRect = container.getBoundingClientRect();
-  const elementRect = element.getBoundingClientRect();
+  const elementRect = firstMeaningfulClientRect(element);
   if (containerRect.height <= 0 || containerRect.width <= 0) {
     return undefined;
   }
@@ -351,6 +426,15 @@ export function elementRectWithinContainer(
 export interface TrackedChangeAnchorPoint {
   x: number;
   y: number;
+}
+
+export interface TrackedChangeAnchorRect extends TrackedChangeAnchorPoint {
+  right: number;
+  bottom: number;
+  width: number;
+  height: number;
+  /** True when resolved to an inline highlight/revision anchor (not a block fallback). */
+  isInline: boolean;
 }
 
 /**
@@ -423,10 +507,19 @@ function commentBelongsToPage(
   if (comment.region === "footer") {
     return gutterPartNamesMatch(comment.partName, options.footerPartName);
   }
-  return trackedChangeBelongsToPageSegments(
-    resolveGutterAnnotationLocation(comment, -1),
-    options.pageSegments
-  );
+  const location = resolveGutterAnnotationLocation(comment, -1);
+  if (trackedChangeBelongsToPageSegments(location, options.pageSegments)) {
+    return true;
+  }
+  // If a paragraph was skipped/collapsed by pagination but falls strictly
+  // inside this page's node span, keep the comment anchored to this page.
+  if (location.kind === "paragraph") {
+    const bounds = pageSegmentNodeBounds(options.pageSegments);
+    if (bounds && location.nodeIndex > bounds.min && location.nodeIndex < bounds.max) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function commentsVisibleInGutter(
@@ -570,11 +663,11 @@ export function buildPageGutterAnnotations(
   return annotations;
 }
 
-function findFirstElementWithSpaceSeparatedDataValue(
+function findAllElementsWithSpaceSeparatedDataValue(
   rootElement: HTMLElement,
   attributeName: string,
   value: string
-): HTMLElement | undefined {
+): HTMLElement[] {
   const candidateElements: HTMLElement[] = [];
   if (rootElement.hasAttribute(attributeName)) {
     candidateElements.push(rootElement);
@@ -585,6 +678,7 @@ function findFirstElementWithSpaceSeparatedDataValue(
     )
   );
 
+  const matches: HTMLElement[] = [];
   for (const candidate of candidateElements) {
     const rawValue = candidate.getAttribute(attributeName);
     if (!rawValue) {
@@ -592,11 +686,23 @@ function findFirstElementWithSpaceSeparatedDataValue(
     }
 
     if (rawValue.split(/\s+/).includes(value)) {
-      return candidate;
+      matches.push(candidate);
     }
   }
 
-  return undefined;
+  return matches;
+}
+
+function findFirstElementWithSpaceSeparatedDataValue(
+  rootElement: HTMLElement,
+  attributeName: string,
+  value: string
+): HTMLElement | undefined {
+  return findAllElementsWithSpaceSeparatedDataValue(
+    rootElement,
+    attributeName,
+    value
+  )[0];
 }
 
 export function findGutterAnnotationScopeElementInPage(
@@ -708,6 +814,30 @@ export function findGutterAnnotationAnchorElementInPage(
         return inlineTrackedAnchor;
       }
     }
+
+    // In balloons mode deleted runs leave the body text, so the renderer emits
+    // a zero-width anchor marker (`data-docx-tracked-change-anchor`) at the
+    // deletion's exact line position.
+    const balloonAnchorById = findGutterAnnotationDataAnchorInPage(
+      pageElement,
+      annotation,
+      "data-docx-tracked-change-anchor",
+      annotation.trackedChange.id
+    );
+    if (balloonAnchorById) {
+      return balloonAnchorById;
+    }
+    if (inlineAnchorId && inlineAnchorId !== annotation.trackedChange.id) {
+      const balloonAnchorByInlineId = findGutterAnnotationDataAnchorInPage(
+        pageElement,
+        annotation,
+        "data-docx-tracked-change-anchor",
+        inlineAnchorId
+      );
+      if (balloonAnchorByInlineId) {
+        return balloonAnchorByInlineId;
+      }
+    }
   }
 
   if (annotation.comment) {
@@ -719,6 +849,22 @@ export function findGutterAnnotationAnchorElementInPage(
     );
     if (commentAnchor) {
       return commentAnchor;
+    }
+
+    // Replies inherit their thread root's anchor range and rarely have their
+    // own `w:commentRangeStart` span in the DOM. Anchor to the parent's inline
+    // span so replies share the exact same line (and y) as their thread root
+    // instead of falling back to the paragraph box top edge.
+    if (annotation.comment.parentId !== undefined) {
+      const parentAnchor = findGutterAnnotationDataAnchorInPage(
+        pageElement,
+        annotation,
+        "data-docx-comment-ids",
+        String(annotation.comment.parentId)
+      );
+      if (parentAnchor) {
+        return parentAnchor;
+      }
     }
   }
 
@@ -743,11 +889,87 @@ export function findGutterAnnotationAnchorElementInPage(
  * has a position when the paragraph has been edited and the inline markup is
  * gone.
  */
-export function resolveGutterAnnotationAnchorsInPage(
+function isInlineAnchorElement(element: HTMLElement): boolean {
+  if (
+    element.hasAttribute("data-docx-tracked-change-anchor") ||
+    element.hasAttribute("data-docx-comment-ids")
+  ) {
+    return true;
+  }
+  if (element.hasAttribute("data-docx-tracked-change-id")) {
+    const tag = element.tagName?.toUpperCase() ?? "";
+    return tag !== "TR" && tag !== "TD" && tag !== "TH" && tag !== "TABLE";
+  }
+  return false;
+}
+
+function findSameLineAnchorElementsInPage(
+  pageElement: HTMLElement,
+  annotation: DocxGutterAnnotation,
+  primaryElement: HTMLElement
+): HTMLElement[] {
+  // Comments spanning multiple styled runs on the same line emit consecutive
+  // spans carrying the same `data-docx-comment-ids`; combining their rects on
+  // the first line gives the true end of the highlighted phrase.
+  if (annotation.comment && primaryElement.hasAttribute("data-docx-comment-ids")) {
+    const scopedRoot =
+      findGutterAnnotationScopeElementInPage(pageElement, annotation) ??
+      pageElement;
+    const commentId = String(annotation.comment.commentId);
+    let matches = findAllElementsWithSpaceSeparatedDataValue(
+      scopedRoot,
+      "data-docx-comment-ids",
+      commentId
+    );
+    if (matches.length === 0 && annotation.comment.parentId !== undefined) {
+      matches = findAllElementsWithSpaceSeparatedDataValue(
+        scopedRoot,
+        "data-docx-comment-ids",
+        String(annotation.comment.parentId)
+      );
+    }
+    if (matches.length > 0) {
+      return matches;
+    }
+  }
+  return [primaryElement];
+}
+
+/**
+ * Resolves each annotation's page-space anchor bounding box (first line of its
+ * inline highlight/revision span, or paragraph/cell fallback). Used both to
+ * stack gutter cards and to route connectors directly from the exact inline
+ * change or highlighted range in the body.
+ */
+export function resolveGutterAnnotationAnchorRectsInPage(
   pageElement: HTMLElement,
   annotations: readonly DocxGutterAnnotation[]
-): Map<string, TrackedChangeAnchorPoint> {
-  const anchors = new Map<string, TrackedChangeAnchorPoint>();
+): Map<string, TrackedChangeAnchorRect> {
+  const anchorRects = new Map<string, TrackedChangeAnchorRect>();
+  const annotationByCommentId = new Map<number, DocxGutterAnnotation>();
+  for (const annotation of annotations) {
+    if (annotation.comment) {
+      annotationByCommentId.set(annotation.comment.commentId, annotation);
+    }
+  }
+
+  const resolveThreadRootAnnotation = (
+    annotation: DocxGutterAnnotation
+  ): DocxGutterAnnotation | undefined => {
+    let parentId = annotation.comment?.parentId;
+    if (parentId === undefined) return undefined;
+    const seen = new Set<number>([annotation.comment!.commentId]);
+    let root: DocxGutterAnnotation | undefined;
+    while (parentId !== undefined && !seen.has(parentId)) {
+      seen.add(parentId);
+      const parent = annotationByCommentId.get(parentId);
+      if (!parent) break;
+      root = parent;
+      parentId = parent.comment?.parentId;
+    }
+    return root;
+  };
+
   for (const annotation of annotations) {
     const anchorElement = findGutterAnnotationAnchorElementInPage(
       pageElement,
@@ -757,22 +979,78 @@ export function resolveGutterAnnotationAnchorsInPage(
       continue;
     }
 
-    const rect = elementRectWithinContainer(anchorElement, pageElement);
-    if (!rect) {
+    const firstRect = elementRectWithinContainer(anchorElement, pageElement);
+    if (!firstRect) {
       continue;
     }
 
-    // The left edge (not the right edge) identifies where the anchor starts on
-    // its line, so same-line anchors sort in document order.
-    const x = Math.round(rect.left);
-    const y = Math.round(rect.top);
+    let left = firstRect.left;
+    let top = firstRect.top;
+    let right = firstRect.right;
+    let bottom = firstRect.top + firstRect.height;
+
+    const sameLineElements = findSameLineAnchorElementsInPage(
+      pageElement,
+      annotation,
+      anchorElement
+    );
+    for (let index = 1; index < sameLineElements.length; index += 1) {
+      const candidate = sameLineElements[index]!;
+      const candidateRect = elementRectWithinContainer(candidate, pageElement);
+      if (!candidateRect) continue;
+      if (Math.abs(candidateRect.top - top) > 4) {
+        break;
+      }
+      left = Math.min(left, candidateRect.left);
+      right = Math.max(right, candidateRect.right);
+      bottom = Math.max(bottom, candidateRect.top + candidateRect.height);
+    }
+
+    const x = Math.round(left);
+    const y = Math.round(top);
+    const roundedRight = Math.round(Math.max(left, right));
+    const roundedBottom = Math.round(Math.max(top, bottom));
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
       continue;
     }
 
-    anchors.set(annotation.id, { x, y });
+    anchorRects.set(annotation.id, {
+      x,
+      y,
+      right: roundedRight,
+      bottom: roundedBottom,
+      width: Math.max(0, roundedRight - x),
+      height: Math.max(0, roundedBottom - y),
+      isInline: isInlineAnchorElement(anchorElement),
+    });
   }
 
+  // Ensure replies (including multi-level replies) share their thread root's
+  // exact resolved anchor coordinates so thread ordering never inverts.
+  for (const annotation of annotations) {
+    const root = resolveThreadRootAnnotation(annotation);
+    if (!root) continue;
+    const rootAnchor = anchorRects.get(root.id);
+    if (rootAnchor) {
+      anchorRects.set(annotation.id, { ...rootAnchor });
+    }
+  }
+
+  return anchorRects;
+}
+
+export function resolveGutterAnnotationAnchorsInPage(
+  pageElement: HTMLElement,
+  annotations: readonly DocxGutterAnnotation[]
+): Map<string, TrackedChangeAnchorPoint> {
+  const anchors = new Map<string, TrackedChangeAnchorPoint>();
+  const rects = resolveGutterAnnotationAnchorRectsInPage(
+    pageElement,
+    annotations
+  );
+  rects.forEach((rect, id) => {
+    anchors.set(id, { x: rect.x, y: rect.y });
+  });
   return anchors;
 }
 
@@ -984,19 +1262,11 @@ export function layoutTrackedChangesForPage(
       entry.top + entry.heightPx + TRACKED_CHANGE_GUTTER_CARD_GAP_PX;
   });
 
-  const maxBottom = Math.max(0, pageHeightPx - minTopPx);
-  const bottomAfterInitialPlacement =
-    cursorTopPx - TRACKED_CHANGE_GUTTER_CARD_GAP_PX;
-  const overflowPx = bottomAfterInitialPlacement - maxBottom;
-  if (overflowPx > 0) {
-    let shiftedCursorTopPx = minTopPx;
-    withAnchors.forEach((entry) => {
-      const desiredTop = entry.top - overflowPx;
-      entry.top = Math.max(desiredTop, shiftedCursorTopPx);
-      shiftedCursorTopPx =
-        entry.top + entry.heightPx + TRACKED_CHANGE_GUTTER_CARD_GAP_PX;
-    });
-  }
+  // Never pull cards above their own anchors when a dense page overflows the
+  // page height: pulling every card upward by `overflowPx` rips early cards
+  // far above their text lines and points leader lines into unrelated cards.
+  // The gutter pane scrolls vertically (`overflow-y: auto`) when cards extend
+  // past the page bottom.
 
   assignGutterConnectorLanes(withAnchors);
 

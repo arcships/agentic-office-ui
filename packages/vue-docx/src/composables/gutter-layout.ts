@@ -25,10 +25,11 @@ import {
 } from "vue"
 import {
   layoutTrackedChangesForPage,
-  resolveGutterAnnotationAnchorsInPage,
+  resolveGutterAnnotationAnchorRectsInPage,
   type DocxGutterAnnotation,
   type PositionedGutterAnnotation,
   type TrackedChangeAnchorPoint,
+  type TrackedChangeAnchorRect,
 } from "@arcships/docx-core"
 import { normalizeAnnotationGutterZoom } from "../components/gutter-metrics"
 
@@ -52,6 +53,8 @@ export interface DocxGutterLayoutOptions {
 export interface DocxGutterLayout {
   /** Cards with page-space `top`/`heightPx`, ordered by anchor position. */
   positioned: Ref<PositionedGutterAnnotation[]>
+  /** Page-space inline/block rects for each measured annotation anchor. */
+  anchorRects: Ref<Map<string, TrackedChangeAnchorRect>>
   zoomFactor: Ref<number>
   pageWidthPx: Ref<number>
   pageHeightPx: Ref<number>
@@ -61,14 +64,23 @@ export interface DocxGutterLayout {
   refresh: () => void
 }
 
-function anchorPointsEqual(
-  left: Map<string, TrackedChangeAnchorPoint>,
-  right: Map<string, TrackedChangeAnchorPoint>
+function anchorRectsEqual(
+  left: Map<string, TrackedChangeAnchorRect>,
+  right: Map<string, TrackedChangeAnchorRect>
 ): boolean {
   if (left.size !== right.size) return false
-  for (const [id, point] of left) {
+  for (const [id, rect] of left) {
     const other = right.get(id)
-    if (!other || other.x !== point.x || other.y !== point.y) return false
+    if (
+      !other ||
+      other.x !== rect.x ||
+      other.y !== rect.y ||
+      other.right !== rect.right ||
+      other.bottom !== rect.bottom ||
+      other.isInline !== rect.isInline
+    ) {
+      return false
+    }
   }
 
   return true
@@ -77,7 +89,7 @@ function anchorPointsEqual(
 export function useDocxGutterLayout(
   options: DocxGutterLayoutOptions
 ): DocxGutterLayout {
-  const anchorPoints = shallowRef<Map<string, TrackedChangeAnchorPoint>>(
+  const anchorRects = shallowRef<Map<string, TrackedChangeAnchorRect>>(
     new Map()
   )
   const cardHeightsScreenPx = shallowRef<Map<string, number>>(new Map())
@@ -94,10 +106,14 @@ export function useDocxGutterLayout(
     cardHeightsScreenPx.value.forEach((heightPx, id) => {
       pageSpaceHeights.set(id, heightPx / zoom)
     })
+    const anchorPoints = new Map<string, TrackedChangeAnchorPoint>()
+    anchorRects.value.forEach((rect, id) => {
+      anchorPoints.set(id, { x: rect.x, y: rect.y })
+    })
 
     return layoutTrackedChangesForPage(
       options.annotations(),
-      anchorPoints.value,
+      anchorPoints,
       pageSpaceHeights,
       pageWidthPx.value,
       pageHeightPx.value
@@ -120,15 +136,15 @@ export function useDocxGutterLayout(
       return
     }
 
-    const next = resolveGutterAnnotationAnchorsInPage(
+    const next = resolveGutterAnnotationAnchorRectsInPage(
       pageElement,
       options.annotations()
     )
-    if (anchorPointsEqual(anchorPoints.value, next)) {
+    if (anchorRectsEqual(anchorRects.value, next)) {
       return
     }
 
-    anchorPoints.value = next
+    anchorRects.value = next
   }
 
   function refresh(): void {
@@ -183,6 +199,7 @@ export function useDocxGutterLayout(
 
   return {
     positioned,
+    anchorRects,
     zoomFactor,
     pageWidthPx,
     pageHeightPx,

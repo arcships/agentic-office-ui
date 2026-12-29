@@ -955,6 +955,7 @@ test("DocxEditor forwards custom card renderers to the page gutter", async (t) =
       controller = useDocxEditor({
         starterModel: revisionModel(),
         initialShowTrackedChanges: true,
+        initialRevisionDisplay: "balloons",
       });
       return () =>
         vue.h(DocxEditor, {

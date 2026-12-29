@@ -177,7 +177,7 @@ const props = withDefaults(
     spreadAutoFit?: boolean
     /** `null` follows the controller flag; `false` always hides. */
     showTrackedChanges?: boolean | null
-    /** `null` follows the controller; defaults to `balloons`. */
+    /** `null` follows the controller; defaults to `inline`. */
     revisionDisplay?: DocxRevisionDisplay | null
     showComments?: boolean | null
     /** Body-paragraph input surface; `"cursor-agent"` mounts the hidden IME textarea + caret/selection layers. */
@@ -258,7 +258,7 @@ const effectiveRevisionDisplay = computed<DocxRevisionDisplay>(() => {
   const showTracked =
     props.showTrackedChanges ?? props.controller?.showTrackedChanges ?? false
   if (!showTracked) return "none"
-  return props.revisionDisplay ?? props.controller?.revisionDisplay ?? "balloons"
+  return props.revisionDisplay ?? props.controller?.revisionDisplay ?? "inline"
 })
 const effectiveZoomScale = computed(() =>
   props.zoom === undefined ? props.zoomScale : clampSurfaceZoom(props.zoom) * 100

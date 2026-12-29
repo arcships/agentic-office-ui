@@ -127,7 +127,7 @@
           :resolve-bookmark-field-value="fieldResolvers.resolveBookmarkFieldValue"
           :resolve-bookmark-page-number="fieldResolvers.resolveBookmarkPageNumber"
           :tracked-changes-enabled="trackedChangesEnabled"
-          :revision-display="revisionDisplay"
+          :revision-display="renderRevisionDisplay"
           :comments-enabled="commentsEnabled"
           :header-distance-px="pageLayout.headerDistancePx"
           :editable="headerEditing"
@@ -154,7 +154,7 @@
           :resolve-bookmark-field-value="fieldResolvers.resolveBookmarkFieldValue"
           :resolve-bookmark-page-number="fieldResolvers.resolveBookmarkPageNumber"
           :tracked-changes-enabled="trackedChangesEnabled"
-          :revision-display="revisionDisplay"
+          :revision-display="renderRevisionDisplay"
           :comments-enabled="commentsEnabled"
           :footer-distance-px="pageLayout.footerDistancePx"
           :editable="footerEditing"
@@ -250,9 +250,13 @@
     <DocxGutterAnchorMarkers
       v-if="showGutter"
       :positioned="positionedAnnotations"
+      :anchor-rects="annotationAnchorRects"
       :zoom-factor="annotationZoomFactor"
       :page-width-px="pageWidthPx"
+      :page-height-px="annotationPageHeightPx"
       :content-right-px="pageContentRightPx"
+      :gutter-scroll-top-px="gutterScrollTopPx"
+      :drawer-mode="annotationDrawerMode"
       :document-theme="theme"
       :active-annotation-id="activeAnnotationId"
       @activate="activateAnnotation($event, { scrollToAnchor: false })"
@@ -275,6 +279,7 @@
       :render-tracked-change-card="renderTrackedChangeCard"
       @activate="activateAnnotation($event, { scrollToAnchor: true })"
       @card-height="reportGutterCardHeight"
+      @scroll="gutterScrollTopPx = $event"
       @decide="onGutterDecide"
       @reply="onGutterCommentReply"
       @resolve="onGutterCommentResolve"
@@ -416,7 +421,7 @@ const props = withDefaults(
   {
     editable: true,
     trackedChangesEnabled: false,
-    revisionDisplay: "balloons" as DocxRevisionDisplay,
+    revisionDisplay: "inline" as DocxRevisionDisplay,
     commentsEnabled: false,
     footnotes: () => [],
     endnotes: () => [],
@@ -727,6 +732,7 @@ const pageAnnotations = computed(() =>
 )
 
 const pageMeasuredHeightPx = ref(0)
+const gutterScrollTopPx = ref(0)
 
 /**
  * The inline comment editor when its anchor lives on this page.
@@ -783,6 +789,7 @@ function onGutterComposerCancel(): void {
 
 const {
   positioned: positionedAnnotations,
+  anchorRects: annotationAnchorRects,
   zoomFactor: annotationZoomFactor,
   reportCardHeight: reportGutterCardHeight,
   refresh: refreshGutterLayout,
@@ -794,8 +801,13 @@ const {
       props.model,
       props.pageNodeSegments,
       props.pageWidthPx,
+      props.pageLayout.pageHeightPx,
       props.theme,
       props.revisionDisplay,
+      props.commentsEnabled,
+      props.trackedChangesEnabled,
+      props.comments,
+      props.trackedChanges,
     ] as const,
   pageWidthPx: () => props.pageWidthPx,
   pageHeightPx: () =>
@@ -1054,6 +1066,7 @@ function onSurfaceClick(event: MouseEvent): void {
 
 function onBodyParagraphMeasure(nodeIndex: number, heightPx: number): void {
   emit("paragraphMeasure", nodeIndex, heightPx)
+  refreshGutterLayout()
 }
 
 function onBodyTableRowMeasure(
@@ -1063,10 +1076,12 @@ function onBodyTableRowMeasure(
   occupiedSpans?: Record<number, [number, number][]>,
 ): void {
   emit("tableRowMeasure", nodeIndex, rowHeightsPx, completeRowIndexes, occupiedSpans)
+  refreshGutterLayout()
 }
 
 function onBodyContentMeasure(heightPx: number): void {
   emit("contentMeasure", heightPx)
+  refreshGutterLayout()
 }
 
 // ── Measure page height ────────────────────────────────────────────
@@ -1110,7 +1125,20 @@ onMounted(() => {
     })
     resizeObserver.observe(pageSurfaceRef.value)
   }
+  const fonts = (globalThis as { document?: { fonts?: { ready?: Promise<unknown> } } }).document?.fonts
+  if (fonts?.ready && typeof fonts.ready.then === "function") {
+    void fonts.ready.then(() => {
+      refreshGutterLayout()
+    })
+  }
 })
+
+watch(
+  () => [props.model, props.pageIndex] as const,
+  () => {
+    gutterScrollTopPx.value = 0
+  }
+)
 
 onUnmounted(() => {
   unpublishPageSurface()
