@@ -27,11 +27,11 @@ const docsByLocale = shallowReactive<Record<SiteLocale, DocPageDef[] | null>>({
 
 const inflight: Partial<Record<SiteLocale, Promise<DocPageDef[]>>> = {}
 
-export function isDocsLoaded(locale: SiteLocale = "zh"): boolean {
+export function isDocsLoaded(locale: SiteLocale = "en"): boolean {
   return docsByLocale[locale] !== null
 }
 
-export async function ensureDocsLoaded(locale: SiteLocale = "zh"): Promise<DocPageDef[]> {
+export async function ensureDocsLoaded(locale: SiteLocale = "en"): Promise<DocPageDef[]> {
   const cached = docsByLocale[locale]
   if (cached) return cached
 
@@ -52,17 +52,17 @@ export async function ensureDocsLoaded(locale: SiteLocale = "zh"): Promise<DocPa
   return loader
 }
 
-export function getAllDocs(locale: SiteLocale = "zh"): DocPageDef[] {
+export function getAllDocs(locale: SiteLocale = "en"): DocPageDef[] {
   return docsByLocale[locale] ?? []
 }
 
-export function getDocGroupLabel(group: DocGroupKey, locale: SiteLocale = "zh"): string {
+export function getDocGroupLabel(group: DocGroupKey, locale: SiteLocale = "en"): string {
   const entry = DOC_GROUP_LABELS[group]
   return locale === "en" ? entry.en : entry.zh
 }
 
 export function getDocGroups(
-  locale: SiteLocale = "zh",
+  locale: SiteLocale = "en",
 ): Array<{ key: DocGroupKey; title: string; items: DocPageDef[] }> {
   const docs = getAllDocs(locale)
   return DOC_GROUP_ORDER.map((groupKey) => ({
@@ -72,13 +72,13 @@ export function getDocGroups(
   })).filter((group) => group.items.length > 0)
 }
 
-export function findDocBySlug(slug: string, locale: SiteLocale = "zh"): DocPageDef | undefined {
+export function findDocBySlug(slug: string, locale: SiteLocale = "en"): DocPageDef | undefined {
   return getAllDocs(locale).find((doc) => doc.slug === slug)
 }
 
 export function adjacentDocs(
   slug: string,
-  locale: SiteLocale = "zh",
+  locale: SiteLocale = "en",
 ): { prev?: DocPageDef; next?: DocPageDef } {
   const ordered = getDocGroups(locale).flatMap((group) => group.items)
   const index = ordered.findIndex((doc) => doc.slug === slug)
@@ -122,7 +122,7 @@ function buildSnippet(text: string, needle: string): string {
 
 export function searchDocs(
   query: string,
-  locale: SiteLocale = "zh",
+  locale: SiteLocale = "en",
 ): Array<{
   slug: string
   title: string
