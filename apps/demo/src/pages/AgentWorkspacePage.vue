@@ -15,14 +15,16 @@
     </template>
 
     <template #actions>
-      <div class="ds-seg" role="tablist" :aria-label="t('文档格式', 'Document format')">
+      <div class="aw-fmt-seg" role="tablist" :aria-label="t('文档格式', 'Document format')">
+        <span class="aw-fmt-thumb" :style="fmtThumbStyle" aria-hidden="true" />
         <button
-          v-for="tab in formatTabs"
+          v-for="(tab, idx) in formatTabs"
           :key="tab.id"
+          :ref="(el) => setFmtBtnRef(el, idx)"
           type="button"
           role="tab"
           :aria-selected="activeFormat === tab.id"
-          :class="['ds-seg-btn', { 'is-active': activeFormat === tab.id }]"
+          :class="['aw-fmt-btn', { 'is-active': activeFormat === tab.id }]"
           :data-testid="`workspace-tab-${tab.id}`"
           @click="switchFormat(tab.id)"
         >
@@ -33,21 +35,26 @@
       <button
         v-if="activeFormat === 'ofd'"
         type="button"
-        class="ds-btn"
+        class="ds-btn aw-icon-action"
         :disabled="!ofdSource"
+        :aria-label="t('导出 PDF', 'Export PDF')"
+        :title="t('导出 PDF', 'Export PDF')"
         data-testid="workspace-export-ofd-pdf"
         @click="handleExportOfdAsPdf"
       >
-        <OfficeIcon name="download" :size="13" />
-        <span>{{ t("导出 PDF", "Export PDF") }}</span>
+        <OfficeIcon name="download" :size="14" />
       </button>
 
-      <label class="ds-upload">
-        <OfficeIcon name="upload" :size="13" />
-        <span>{{ t("打开文件", "Open File") }}</span>
+      <label
+        class="ds-upload aw-icon-action"
+        :aria-label="t('打开本地文件', 'Open local file')"
+        :title="t('打开文件', 'Open file')"
+      >
+        <OfficeIcon name="upload" :size="14" />
         <input
           type="file"
           :accept="ALL_FORMATS_ACCEPT"
+          :aria-label="t('打开本地文件', 'Open local file')"
           data-testid="workspace-file-input"
           @change="onLocalFileChange"
         />
@@ -55,16 +62,16 @@
 
       <button
         type="button"
-        class="ds-btn aw-devtools-toggle"
-        :class="{ 'is-open': bridgePanelOpen, 'has-dot': globalHandleEnabled }"
+        class="ds-btn aw-icon-action aw-devtools-toggle"
+        :class="{ 'is-open': bridgePanelOpen }"
         :aria-expanded="bridgePanelOpen"
         aria-controls="workspace-bridge-body"
+        :aria-label="t('开发工具', 'DevTools')"
+        :title="t('开发工具', 'DevTools')"
         data-testid="bridge-panel-toggle"
         @click="bridgePanelOpen = !bridgePanelOpen"
       >
-        <OfficeIcon name="sliders" :size="13" />
-        <span>{{ t("开发工具", "DevTools") }}</span>
-        <span v-if="globalHandleEnabled || bridgePanelOpen" class="aw-devtools-dot" aria-hidden="true" />
+        <OfficeIcon name="sliders" :size="14" />
       </button>
     </template>
 
@@ -106,125 +113,129 @@
         @mouseup="onCanvasPointerSelection"
         @keyup="onCanvasPointerSelection"
       >
-        <div v-if="formatLoadFailed" class="workspace__canvas-error" role="alert" data-testid="workspace-canvas-error">
-          <strong>{{ formatErrorBanner?.code ?? "LOAD_ERROR" }}</strong>
-          <p>{{ formatErrorBanner?.message ?? statusMessage }}</p>
-        </div>
+        <Transition name="aw-stage" mode="out-in">
+          <div v-if="formatLoadFailed" key="error" class="workspace__canvas-error" role="alert" data-testid="workspace-canvas-error">
+            <strong>{{ formatErrorBanner?.code ?? "LOAD_ERROR" }}</strong>
+            <p>{{ formatErrorBanner?.message ?? statusMessage }}</p>
+          </div>
 
-        <div v-else-if="isLoadingDocument" class="workspace__loading" data-testid="workspace-loading">
-          {{ t("正在加载文档…", "Loading document…") }}
-        </div>
+          <div v-else-if="isLoadingDocument" key="loading" class="workspace__skeleton" data-testid="workspace-loading" aria-busy="true">
+            <div class="aw-skel-sheet">
+              <div class="aw-skel-line aw-skel-line--title" />
+              <div class="aw-skel-line aw-skel-line--sub" />
+              <div class="aw-skel-gap" />
+              <div class="aw-skel-line" />
+              <div class="aw-skel-line aw-skel-line--med" />
+              <div class="aw-skel-line aw-skel-line--short" />
+              <div class="aw-skel-gap" />
+              <div class="aw-skel-block" />
+            </div>
+          </div>
 
-        <DocxEditorViewer
-          v-else-if="activeFormat === 'docx'"
-          :key="docxMountKey"
-          :editor="docxEditor"
-          :editable="true"
-          revision-display="inline"
-          :show-toolbar="true"
-          :show-find="true"
-          :show-comment-tools="true"
-          :is-dark="isDark"
-          style="height: 100%;"
-        />
+          <DocxEditorViewer
+            v-else-if="activeFormat === 'docx'"
+            :key="`docx-${docxMountKey}`"
+            :editor="docxEditor"
+            :editable="true"
+            revision-display="inline"
+            :show-toolbar="true"
+            :show-find="true"
+            :show-comment-tools="true"
+            :is-dark="isDark"
+            style="height: 100%;"
+          />
 
-        <XlsxViewer
-          v-else-if="activeFormat === 'xlsx' && xlsxController"
-          :key="xlsxMountKey"
-          :controller="xlsxController"
-          :agent-session="xlsxAgent"
-          :is-dark="isDark"
-          chrome-variant="editor"
-          :show-default-toolbar="true"
-          :show-ribbon="true"
-          :show-formula-bar="true"
-          :show-status-bar="true"
-          height="100%"
-        />
+          <XlsxViewer
+            v-else-if="activeFormat === 'xlsx' && xlsxController"
+            :key="`xlsx-${xlsxMountKey}`"
+            :controller="xlsxController"
+            :agent-session="xlsxAgent"
+            :is-dark="isDark"
+            chrome-variant="editor"
+            :show-default-toolbar="true"
+            :show-ribbon="true"
+            :show-formula-bar="true"
+            :show-status-bar="true"
+            height="100%"
+          />
 
-        <PptxEditor
-          v-else-if="activeFormat === 'pptx'"
-          ref="pptxEditorRef"
-          :key="pptxMountKey"
-          :source="pptxSource"
-          :file-name="pptxFileName"
-          :is-dark="isDark"
-          :default-inspector-open="false"
-          height="100%"
-          :initial-zoom="pptxInitialZoom"
-          @save="onPptxSave"
-          @error="onChildError"
-        />
+          <PptxEditor
+            v-else-if="activeFormat === 'pptx'"
+            ref="pptxEditorRef"
+            :key="`pptx-${pptxMountKey}`"
+            :source="pptxSource"
+            :file-name="pptxFileName"
+            :is-dark="isDark"
+            :default-inspector-open="false"
+            height="100%"
+            :initial-zoom="pptxInitialZoom"
+            @save="onPptxSave"
+            @error="onChildError"
+          />
 
-        <PdfEditor
-          v-else-if="activeFormat === 'pdf' && pdfSrc"
-          ref="pdfEditorRef"
-          :key="pdfMountKey"
-          :src="pdfSrc"
-          :url-policy="pdfUrlPolicy"
-          :file-name="pdfFileName"
-          default-zoom="fit-width"
-          default-mode="annotate"
-          annotation-author="Agent Workspace"
-          :locale="isZh ? 'zh-CN' : 'en'"
-          :is-dark="isDark"
-          class="workspace__pdf-editor"
-          @active-page-change="onPdfActivePageChange"
-          @document-load-success="onPdfLoaded"
-          @document-load-error="onPdfError"
-        />
+          <PdfEditor
+            v-else-if="activeFormat === 'pdf' && pdfSrc"
+            ref="pdfEditorRef"
+            :key="`pdf-${pdfMountKey}`"
+            :src="pdfSrc"
+            :url-policy="pdfUrlPolicy"
+            :file-name="pdfFileName"
+            default-zoom="fit-width"
+            default-mode="annotate"
+            annotation-author="Agent Workspace"
+            :locale="isZh ? 'zh-CN' : 'en'"
+            :is-dark="isDark"
+            class="workspace__pdf-editor"
+            @active-page-change="onPdfActivePageChange"
+            @document-load-success="onPdfLoaded"
+            @document-load-error="onPdfError"
+          />
 
-        <OfdEditor
-          v-else-if="activeFormat === 'ofd' && ofdSource"
-          ref="ofdEditorRef"
-          :key="ofdMountKey"
-          :source="ofdSource"
-          :file-name="ofdFileName"
-          :locale="isZh ? 'zh-CN' : 'en-US'"
-          :is-dark="isDark"
-          class="workspace__ofd-editor"
-          @loaded="onOfdLoaded"
-          @error="onChildError"
-          @session-change="onOfdSessionChange"
-        />
+          <OfdEditor
+            v-else-if="activeFormat === 'ofd' && ofdSource"
+            ref="ofdEditorRef"
+            :key="`ofd-${ofdMountKey}`"
+            :source="ofdSource"
+            :file-name="ofdFileName"
+            :locale="isZh ? 'zh-CN' : 'en-US'"
+            :is-dark="isDark"
+            class="workspace__ofd-editor"
+            @loaded="onOfdLoaded"
+            @error="onChildError"
+            @session-change="onOfdSessionChange"
+          />
 
-        <div v-else class="workspace__loading">
-          {{ t(`正在初始化 ${activeFormat.toUpperCase()} 编辑器…`, `Initializing ${activeFormat.toUpperCase()} editor…`) }}
-        </div>
+          <div v-else :key="`init-${activeFormat}`" class="workspace__skeleton" aria-busy="true">
+            <div class="aw-skel-sheet">
+              <div class="aw-skel-line aw-skel-line--title" />
+              <div class="aw-skel-line aw-skel-line--med" />
+            </div>
+          </div>
+        </Transition>
       </section>
 
-      <!-- Floating Inline Diff Review Bar (only mounted when pending proposals exist) -->
-      <AgentProposalOverlayBar
-        v-model:active-index="activeProposalIndex"
-        :proposals="activePendingProposals"
-        :format="activeFormat"
-        :drawer-open="bridgePanelOpen"
-        :is-dark="isDark"
-        :is-zh="isZh"
-        @locate="locateProposal"
-        @accept="handleAcceptProposal"
-        @reject="handleRejectProposal"
-        @accept-all="handleAcceptAll"
-        @reject-all="handleRejectAll"
-      />
-
-      <!-- Floating Human–Agent Command Dock -->
-      <AgentWorkspaceDock
+      <!-- Single Morphing Agent Island (Idle · Running · Inline Review · Feedback) -->
+      <AgentWorkspaceIsland
         v-if="!formatLoadFailed && !isLoadingDocument"
         v-model:apply-mode="applyMode"
+        v-model:active-proposal-index="activeProposalIndex"
         :format="activeFormat"
         :reference="liveReference"
         :actions="currentSceneActions"
+        :proposals="activePendingProposals"
         :is-running="isRunningTool"
-        :running-action-id="runningActionId"
+        :running-label="runningLabel"
         :toast="toast"
-        :has-pending-proposals="activePendingProposals.length > 0"
         :drawer-open="bridgePanelOpen"
         :is-dark="isDark"
         :is-zh="isZh"
         @run-action="runSceneAction"
         @locate-reference="locateCurrentReference"
-        @clear-reference="clearReference"
+        @locate-proposal="locateProposal"
+        @accept="handleAcceptProposal"
+        @reject="handleRejectProposal"
+        @accept-all="handleAcceptAll"
+        @reject-all="handleRejectAll"
         @dismiss-toast="dismissToast"
       />
 
@@ -272,7 +283,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue"
 import { useRoute } from "vue-router"
 import {
   formatOfficeMessage,
@@ -310,8 +321,7 @@ import {
 } from "@arcships/office-agent"
 import { OfficeIcon } from "@arcships/vue-ui"
 import DemoStageShell from "../site/components/DemoStageShell.vue"
-import AgentWorkspaceDock from "../site/components/AgentWorkspaceDock.vue"
-import AgentProposalOverlayBar from "../site/components/AgentProposalOverlayBar.vue"
+import AgentWorkspaceIsland from "../site/components/AgentWorkspaceIsland.vue"
 import AgentDevToolsDrawer from "../site/components/AgentDevToolsDrawer.vue"
 import {
   cellToA1,
@@ -395,6 +405,33 @@ const toolArgsJson = ref("{}")
 const lastToolOutput = ref("")
 const isRunningTool = ref(false)
 const runningActionId = ref<string | null>(null)
+const runningLabel = ref<string | null>(null)
+
+// Animated sliding thumb for top-bar format switcher
+const fmtBtnRefs = ref<(HTMLButtonElement | null)[]>([])
+const fmtThumbStyle = ref<{ transform: string; width: string }>({
+  transform: "translateX(0px)",
+  width: "0px",
+})
+
+function setFmtBtnRef(el: unknown, index: number): void {
+  fmtBtnRefs.value[index] = el instanceof HTMLButtonElement ? el : null
+}
+
+function syncFmtThumb(): void {
+  const idx = formatTabs.findIndex((tab) => tab.id === activeFormat.value)
+  const btn = fmtBtnRefs.value[idx]
+  if (!btn) return
+  fmtThumbStyle.value = {
+    transform: `translateX(${btn.offsetLeft}px)`,
+    width: `${btn.offsetWidth}px`,
+  }
+}
+
+watch(activeFormat, async () => {
+  await nextTick()
+  syncFmtThumb()
+})
 const lastSavedInfo = ref<{ byteLength: number; hash: string } | null>(null)
 const stateTick = ref(0)
 const formatErrorBanner = ref<{ code: string; message: string } | null>(null)
@@ -417,7 +454,7 @@ function showToast(tone: WorkspaceToast["tone"], title: string, detail?: string)
   toastTimer = setTimeout(() => {
     toast.value = null
     toastTimer = null
-  }, 4200)
+  }, 2200)
 }
 
 function dismissToast(): void {
@@ -916,7 +953,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
     return [
       {
         id: "polish-paragraph",
-        label: t("润色段落", "Polish paragraph"),
+        label: t("润色", "Polish"),
         icon: "pen",
         tool: "replace_paragraph_text",
         description: t(`润色第 ${nodeIndex + 1} 段文本`, `Refine paragraph #${nodeIndex + 1}`),
@@ -924,7 +961,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "add-comment",
-        label: t("添加批注", "Add review note"),
+        label: t("批注", "Note"),
         icon: "message-square",
         tool: "add_comment",
         description: t(`为第 ${nodeIndex + 1} 段添加审阅批注`, `Add a review note to paragraph #${nodeIndex + 1}`),
@@ -937,7 +974,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "insert-followup",
-        label: t("插入跟进段", "Insert follow-up"),
+        label: t("续写", "Follow-up"),
         icon: "plus",
         tool: "insert_paragraph",
         description: t(`在第 ${nodeIndex + 1} 段后插入跟进说明`, `Insert a follow-up paragraph after #${nodeIndex + 1}`),
@@ -994,7 +1031,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
     return [
       {
         id: "insert-total",
-        label: t("插入汇总公式", "Insert summary total"),
+        label: t("汇总", "Total"),
         icon: "sigma",
         tool: "write_cells",
         description: t(`写入汇总公式 (${rangeA1})`, `Insert summary total formula for ${rangeA1}`),
@@ -1002,7 +1039,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "highlight-range",
-        label: t("强调选区", "Emphasize range"),
+        label: t("高亮", "Highlight"),
         icon: "pen",
         tool: "format_range",
         description: t(`加粗强调单元格区域 ${rangeA1}`, `Bold and emphasize ${rangeA1}`),
@@ -1010,7 +1047,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "add-cell-note",
-        label: t("添加批注", "Add cell note"),
+        label: t("批注", "Note"),
         icon: "message-square",
         tool: "add_comment",
         description: t(`在 ${startCellA1} 添加审阅批注`, `Add review note to ${startCellA1}`),
@@ -1028,7 +1065,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
     return [
       {
         id: "add-takeaway",
-        label: t("添加要点框", "Add key takeaway"),
+        label: t("要点", "Callout"),
         icon: "plus",
         tool: "add_textbox",
         description: t(`在第 ${slideNum} 页添加核心要点文本框`, `Add a key takeaway callout to slide ${slideNum}`),
@@ -1042,7 +1079,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "add-summary-slide",
-        label: t("新增总结页", "Add summary slide"),
+        label: t("新页", "New slide"),
         icon: "layers",
         tool: "add_slide",
         description: t("插入一页浅色背景总结幻灯片", "Insert a new summary slide"),
@@ -1053,7 +1090,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "audit-layout",
-        label: t("版式审计", "Audit layout"),
+        label: t("审计", "Audit"),
         icon: "layout-grid",
         tool: "audit_layout",
         description: t("检查当前演示文稿的排版重叠与边界问题", "Check slides for overlaps and boundary issues"),
@@ -1074,7 +1111,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
     return [
       {
         id: "add-note",
-        label: t("添加审阅注记", "Add review note"),
+        label: t("注记", "Note"),
         icon: "message-square",
         tool: "add_review_comment",
         description: t(`在第 ${pageNum} 页添加审阅注记`, `Add a review note on page ${pageNum}`),
@@ -1082,7 +1119,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "stamp-approved",
-        label: t("插入审批注记", "Add approval note"),
+        label: t("审批", "Approve"),
         icon: "stamp",
         tool: "insert_free_text",
         description: t(`在第 ${pageNum} 页插入审批通过标注`, `Insert an approval note on page ${pageNum}`),
@@ -1094,7 +1131,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
       },
       {
         id: "mark-redaction",
-        label: t("标记脱敏区", "Mark redaction"),
+        label: t("脱敏", "Redact"),
         icon: "eye-off",
         tool: "mark_redaction",
         description: t(`在第 ${pageNum} 页标记待脱敏区域`, `Mark a redaction area on page ${pageNum}`),
@@ -1112,7 +1149,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
   return [
     {
       id: "highlight-region",
-      label: t("高亮标注", "Highlight region"),
+      label: t("高亮", "Highlight"),
       icon: "pen",
       tool: "highlight_ofd_region",
       description: t(`在第 ${pageNum} 页添加高亮标注`, `Highlight a region on page ${pageNum}`),
@@ -1127,7 +1164,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
     },
     {
       id: "add-note",
-      label: t("添加批注", "Add review note"),
+      label: t("批注", "Note"),
       icon: "message-square",
       tool: "add_ofd_comment",
       description: t(`在第 ${pageNum} 页添加审阅批注`, `Add a review note on page ${pageNum}`),
@@ -1140,7 +1177,7 @@ const currentSceneActions = computed<readonly WorkspaceSceneAction[]>(() => {
     },
     {
       id: "inspect-seals",
-      label: t("检查签章标引", "Inspect seals & tags"),
+      label: t("签章", "Seals"),
       icon: "shield-check",
       tool: "read_ofd_outline_and_tags",
       description: t("检查当前 OFD 文档的标引与电子签章", "Inspect OFD semantic tags and seals"),
@@ -1964,11 +2001,17 @@ async function executeTool(
   isRunningTool.value = true
   runningActionId.value = options?.actionId ?? null
   const label = options?.actionLabel ?? options?.description ?? tool
+  runningLabel.value = isZh.value ? `正在${label}…` : `${label}…`
+  const startedAt = Date.now()
   try {
     const result = await session.applyAgentTransaction(
       { calls: [{ tool, args }], description: options?.description ?? label },
       { mode: applyMode.value, author: "Agent" },
     )
+    const elapsed = Date.now() - startedAt
+    if (elapsed < 260) {
+      await new Promise((resolve) => setTimeout(resolve, 260 - elapsed))
+    }
     lastToolOutput.value = JSON.stringify(result, null, 2)
     const first = result.results[0]
     if (first?.ok) {
@@ -1982,8 +2025,8 @@ async function executeTool(
       } else {
         const detail = options?.readOnly ? summarizeReadOnlyResult(tool, first.data) : undefined
         const title = options?.readOnly
-          ? (isZh.value ? `${label}完成` : `${label} complete`)
-          : (isZh.value ? `已直接应用：${label}` : `Applied: ${label}`)
+          ? label
+          : (isZh.value ? `已应用 · ${label}` : `Applied · ${label}`)
         statusMessage.value = detail ? `${title} · ${detail}` : title
         showToast("success", title, detail)
       }
@@ -2001,6 +2044,7 @@ async function executeTool(
   } finally {
     isRunningTool.value = false
     runningActionId.value = null
+    runningLabel.value = null
   }
 }
 
@@ -2211,6 +2255,9 @@ onMounted(() => {
   if (typeof BroadcastChannel !== "undefined") {
     broadcastChannelBridgeDisposable = attachBroadcastChannelBridge(bridge)
   }
+  void nextTick(() => {
+    syncFmtThumb()
+  })
   void ensureFormatLoaded("docx")
 })
 
@@ -2243,9 +2290,73 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.aw-devtools-toggle {
-  gap: 5px;
+.aw-fmt-seg {
+  align-items: center;
+  background: var(--surface-subtle);
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  display: inline-flex;
+  height: 28px;
+  padding: 2px;
   position: relative;
+}
+
+.aw-fmt-thumb {
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  bottom: 2px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 2px;
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    width var(--dur-base) var(--ease-spring);
+  z-index: 0;
+}
+
+.aw-fmt-btn {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  height: 22px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  padding: 0 8px;
+  position: relative;
+  transition: color var(--dur-micro) var(--ease-swift);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.aw-fmt-btn:hover:not(.is-active) {
+  color: var(--foreground);
+}
+
+.aw-fmt-btn.is-active {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.aw-fmt-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 1px;
+}
+
+.aw-icon-action {
+  align-items: center;
+  height: 28px;
+  justify-content: center;
+  min-width: 28px;
+  padding: 0;
+  width: 28px;
 }
 
 .aw-devtools-toggle.is-open {
@@ -2258,15 +2369,6 @@ onBeforeUnmount(() => {
   background: var(--foreground);
   color: var(--background);
   opacity: 0.92;
-}
-
-.aw-devtools-dot {
-  background: #22c55e;
-  border-radius: 9999px;
-  display: inline-block;
-  flex-shrink: 0;
-  height: 6px;
-  width: 6px;
 }
 
 .aw-alert {
@@ -2393,12 +2495,112 @@ onBeforeUnmount(() => {
   max-width: 520px;
 }
 
-.workspace__loading {
-  align-items: center;
-  color: var(--muted-foreground);
+.workspace__skeleton {
+  align-items: flex-start;
   display: flex;
-  font-size: 13px;
   height: 100%;
   justify-content: center;
+  overflow: hidden;
+  padding: 48px 24px;
+  width: 100%;
+}
+
+.aw-skel-sheet {
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 680px;
+  padding: 44px 48px;
+  width: 100%;
+}
+
+.aw-skel-line,
+.aw-skel-block {
+  animation: aw-shimmer 1.6s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--foreground) 6%, transparent) 0%,
+    color-mix(in oklch, var(--foreground) 11%, transparent) 50%,
+    color-mix(in oklch, var(--foreground) 6%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  border-radius: 6px;
+  height: 12px;
+}
+
+.aw-skel-line--title {
+  height: 24px;
+  width: 58%;
+}
+
+.aw-skel-line--sub {
+  width: 42%;
+}
+
+.aw-skel-line--med {
+  width: 82%;
+}
+
+.aw-skel-line--short {
+  width: 64%;
+}
+
+.aw-skel-gap {
+  height: 10px;
+}
+
+.aw-skel-block {
+  border-radius: 8px;
+  height: 140px;
+  width: 100%;
+}
+
+.aw-stage-enter-active {
+  transition:
+    opacity 220ms var(--ease-out-expo),
+    transform 220ms var(--ease-spring);
+}
+
+.aw-stage-leave-active {
+  transition:
+    opacity 120ms var(--ease-swift),
+    transform 120ms var(--ease-swift);
+}
+
+.aw-stage-enter-from {
+  opacity: 0;
+  transform: translateY(4px) scale(0.996);
+}
+
+.aw-stage-leave-to {
+  opacity: 0;
+  transform: translateY(-2px);
+}
+
+@keyframes aw-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-fmt-thumb,
+  .aw-stage-enter-active,
+  .aw-stage-leave-active {
+    transition: none;
+  }
+
+  .aw-skel-line,
+  .aw-skel-block {
+    animation: none;
+  }
 }
 </style>

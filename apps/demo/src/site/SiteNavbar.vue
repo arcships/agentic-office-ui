@@ -1112,7 +1112,7 @@ onBeforeUnmount(() => {
 .sn-demo-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: safe flex-end;
   gap: 6px;
   flex: 1 1 auto;
   min-width: 0;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue"
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import type { OfficeAgentToolDefinition } from "@arcships/office-interaction"
 import { OfficeIcon } from "@arcships/vue-ui"
 import type {
@@ -52,6 +52,39 @@ const emit = defineEmits<{
 
 type DrawerTab = "rpc" | "tools" | "sessions"
 const activeTab = ref<DrawerTab>("rpc")
+const navBtnRefs = ref<(HTMLButtonElement | null)[]>([])
+const navThumbStyle = ref<{ transform: string; width: string }>({
+  transform: "translateX(0px)",
+  width: "0px",
+})
+
+const drawerTabs: Array<{ id: DrawerTab; zh: string; en: string; testId: string }> = [
+  { id: "rpc", zh: "协议 / RPC", en: "Protocol & RPC", testId: "devtools-tab-rpc" },
+  { id: "tools", zh: "工具与 Schema", en: "Tools & Schema", testId: "devtools-tab-tools" },
+  { id: "sessions", zh: "会话与字节", en: "Sessions & Bytes", testId: "devtools-tab-sessions" },
+]
+
+function setNavBtnRef(el: unknown, index: number): void {
+  navBtnRefs.value[index] = el instanceof HTMLButtonElement ? el : null
+}
+
+function syncNavThumb(): void {
+  const idx = drawerTabs.findIndex((t) => t.id === activeTab.value)
+  const btn = navBtnRefs.value[idx]
+  if (!btn) return
+  navThumbStyle.value = {
+    transform: `translateX(${btn.offsetLeft}px)`,
+    width: `${btn.offsetWidth}px`,
+  }
+}
+
+watch(
+  [activeTab, () => props.open],
+  async () => {
+    await nextTick()
+    syncNavThumb()
+  },
+)
 
 const bridgeSchemaTabs: Array<{ id: BridgeSchemaFormat; label: string }> = [
   { id: "native", label: "Native" },
@@ -103,6 +136,14 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <!-- Subtle backdrop scrim when open so click-outside dismisses smoothly -->
+  <div
+    class="aw-dt-scrim"
+    :class="{ 'is-open': open }"
+    aria-hidden="true"
+    @click="emit('close')"
+  />
+
   <!-- Keep outer drawer mounted with non-zero box (transform/opacity hidden when closed)
        so benchmark scripts calling waitForSelector('[data-testid="workspace-bridge-panel"]')
        succeed immediately, while #workspace-bridge-body mounts strictly when open. -->
@@ -144,38 +185,20 @@ onBeforeUnmount(() => {
         role="tablist"
         :aria-label="isZh ? '开发工具分页' : 'DevTools sections'"
       >
+        <span class="aw-dt__nav-thumb" :style="navThumbStyle" aria-hidden="true" />
         <button
+          v-for="(tab, idx) in drawerTabs"
+          :key="tab.id"
+          :ref="(el) => setNavBtnRef(el, idx)"
           type="button"
           role="tab"
-          :aria-selected="activeTab === 'rpc'"
+          :aria-selected="activeTab === tab.id"
           class="aw-dt__nav-btn"
-          :class="{ 'is-active': activeTab === 'rpc' }"
-          data-testid="devtools-tab-rpc"
-          @click="activeTab = 'rpc'"
+          :class="{ 'is-active': activeTab === tab.id }"
+          :data-testid="tab.testId"
+          @click="activeTab = tab.id"
         >
-          {{ isZh ? "协议 / RPC" : "Protocol & RPC" }}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="activeTab === 'tools'"
-          class="aw-dt__nav-btn"
-          :class="{ 'is-active': activeTab === 'tools' }"
-          data-testid="devtools-tab-tools"
-          @click="activeTab = 'tools'"
-        >
-          {{ isZh ? "工具与 Schema" : "Tools & Schema" }}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="activeTab === 'sessions'"
-          class="aw-dt__nav-btn"
-          :class="{ 'is-active': activeTab === 'sessions' }"
-          data-testid="devtools-tab-sessions"
-          @click="activeTab = 'sessions'"
-        >
-          {{ isZh ? "会话与字节" : "Sessions & Bytes" }}
+          {{ isZh ? tab.zh : tab.en }}
         </button>
       </div>
 
@@ -574,18 +597,51 @@ onBeforeUnmount(() => {
   overflow: hidden;
 }
 
+.aw-dt-scrim {
+  background: rgb(0 0 0 / 0.16);
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity var(--dur-base) var(--ease-out-expo);
+  z-index: 44;
+}
+
+.aw-dt-scrim.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .aw-dt__nav {
-  border-bottom: 0.5px solid var(--dt-border);
+  background: var(--dt-subtle);
+  border: 0.5px solid var(--dt-border);
+  border-radius: 9px;
   display: grid;
   flex-shrink: 0;
   gap: 2px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 8px 14px;
+  margin: 10px 14px 4px;
+  padding: 2px;
+  position: relative;
+}
+
+.aw-dt__nav-thumb {
+  background: var(--dt-primary-bg);
+  border-radius: 7px;
+  bottom: 2px;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 2px;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    width var(--dur-fast) var(--ease-spring);
+  z-index: 0;
 }
 
 .aw-dt__nav-btn {
   background: transparent;
-  border: 0.5px solid transparent;
+  border: 0;
   border-radius: 7px;
   color: var(--dt-muted);
   cursor: pointer;
@@ -593,20 +649,17 @@ onBeforeUnmount(() => {
   font-size: 11px;
   font-weight: 500;
   padding: 5px 6px;
-  transition:
-    background-color var(--dur-micro) var(--ease-swift),
-    color var(--dur-micro) var(--ease-swift);
+  position: relative;
+  transition: color var(--dur-micro) var(--ease-swift);
   white-space: nowrap;
+  z-index: 1;
 }
 
 .aw-dt__nav-btn:hover:not(.is-active) {
-  background: var(--dt-subtle);
   color: var(--dt-text);
 }
 
 .aw-dt__nav-btn.is-active {
-  background: var(--dt-primary-bg);
-  border-color: var(--dt-primary-bg);
   color: var(--dt-primary-text);
   font-weight: 600;
 }
