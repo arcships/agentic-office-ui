@@ -5,11 +5,13 @@ import { isBareBlockRoute } from "../lib/host-layout"
 import FileSystemPreviewHost from "../components/FileSystemPreviewHost.vue"
 import {
   FileSystem,
+  OfficeIcon,
   OfficeThemeProvider,
   type FileSystemItem,
   type FileSystemView,
   type OfficeTheme,
 } from "@arcships/vue-ui"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { FILE_SYSTEM_FIXTURE } from "../lib/file-system-fixture"
 import { FILE_SYSTEM_REFERENCE_FIXTURE } from "../lib/file-system-reference-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -89,45 +91,7 @@ function reset(): void {
 
 <template>
   <OfficeThemeProvider :theme="theme">
-    <section :class="['fs-page', { 'fs-page--bare': bare }]" data-testid="file-system-demo">
-      <header v-if="!bare" class="fs-page__header">
-        <div>
-          <p class="fs-page__eyebrow">@arcships/vue-ui</p>
-          <h1>FileSystem</h1>
-          <p class="fs-page__lead">
-            Finder-style four-view browser: icons, list tree, columns and gallery,
-            toolbar sort/filter/search, selection and open events. Resize to
-            390 / 768 / 1440 to inspect the responsive states.
-          </p>
-        </div>
-        <div class="fs-page__controls">
-          <label>
-            Theme
-            <select v-model="theme" data-testid="file-system-theme">
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-              <option value="system">System</option>
-            </select>
-          </label>
-          <label>
-            View
-            <select v-model="view" data-testid="file-system-view">
-              <option value="icons">Icons</option>
-              <option value="list">List</option>
-              <option value="columns">Columns</option>
-              <option value="gallery">Gallery</option>
-            </select>
-          </label>
-          <label class="fs-page__toggle">
-            <input v-model="readOnly" type="checkbox" data-testid="file-system-readonly">
-            Read only
-          </label>
-          <button type="button" class="fs-page__reset" data-testid="file-system-reset" @click="reset">
-            Reset data
-          </button>
-        </div>
-      </header>
-
+    <section v-if="bare" class="fs-page fs-page--bare" data-testid="file-system-demo">
       <div class="fs-page__layout">
         <div class="fs-page__stage">
           <FileSystem
@@ -136,7 +100,7 @@ function reset(): void {
           v-model:view="view"
           :items="items"
           :read-only="readOnly"
-          :title="bare ? 'Files' : 'Workspace'"
+          title="Files"
           data-testid="file-system-block"
           @open-folder="onOpenFolder"
           @open-file="onOpenFile"
@@ -148,27 +112,88 @@ function reset(): void {
           </template>
         </FileSystem>
         </div>
-
-        <aside v-if="!bare" class="fs-page__panel">
-          <h2>Events</h2>
-          <dl>
-            <dt>Last event</dt>
-            <dd data-testid="file-system-last-event">{{ lastEvent }}</dd>
-            <dt>Current folder</dt>
-            <dd data-testid="file-system-current-folder">{{ currentFolderId ?? "root" }}</dd>
-            <dt>Selection</dt>
-            <dd data-testid="file-system-selection">{{ selectionLabel }}</dd>
-            <dt>Opened file</dt>
-            <dd data-testid="file-system-opened">{{ openedFile?.name ?? "—" }}</dd>
-          </dl>
-          <p class="fs-page__hint">
-            Click selects, double click opens; the block resolves getFileUrl and
-            routes PDF, DOCX, PPTX and XLSX files through the host preview slot.
-            Arrow keys move the selection; Enter/Space opens the focused entry.
-          </p>
-        </aside>
       </div>
     </section>
+
+    <DemoStageShell
+      v-else
+      title="File System"
+      icon="folder-open"
+      accent="neutral"
+      page-test-id="file-system-demo"
+      stage-class="product-surface"
+      bar-label="File system controls"
+    >
+      <template #actions>
+        <label class="ds-select-wrap">
+          <span class="ds-sr-only">主题</span>
+          <select v-model="theme" class="ds-select" aria-label="主题" data-testid="file-system-theme">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="system">系统</option>
+          </select>
+        </label>
+        <label class="ds-select-wrap">
+          <span class="ds-sr-only">视图</span>
+          <select v-model="view" class="ds-select" aria-label="视图" data-testid="file-system-view">
+            <option value="icons">图标</option>
+            <option value="list">列表</option>
+            <option value="columns">分栏</option>
+            <option value="gallery">画廊</option>
+          </select>
+        </label>
+        <label class="ds-toggle">
+          <input v-model="readOnly" type="checkbox" data-testid="file-system-readonly">
+          <span>只读</span>
+        </label>
+        <button type="button" class="ds-btn" data-testid="file-system-reset" @click="reset">
+          <OfficeIcon name="rotate-ccw" :size="13" />
+          <span>重置</span>
+        </button>
+      </template>
+
+      <div class="fs-demo__stage">
+        <FileSystem
+          v-model:current-folder-id="currentFolderId"
+          v-model:selected-id="selectedId"
+          v-model:view="view"
+          :items="items"
+          :read-only="readOnly"
+          title="Workspace"
+          class="fs-demo__block"
+          data-testid="file-system-block"
+          @open-folder="onOpenFolder"
+          @open-file="onOpenFile"
+          @delete-item="onDeleteItem"
+          @selection-change="onSelectionChange"
+        >
+          <template #preview="{ item, url }">
+            <FileSystemPreviewHost :item="item" :url="url" />
+          </template>
+        </FileSystem>
+      </div>
+
+      <template #footer>
+        <div class="ds-dev-grid fs-demo__foot-grid">
+          <div class="fs-demo__stat">
+            <span class="fs-demo__label">Last event</span>
+            <span class="fs-demo__value" data-testid="file-system-last-event">{{ lastEvent }}</span>
+          </div>
+          <div class="fs-demo__stat">
+            <span class="fs-demo__label">Current folder</span>
+            <span class="fs-demo__value" data-testid="file-system-current-folder">{{ currentFolderId ?? "root" }}</span>
+          </div>
+          <div class="fs-demo__stat">
+            <span class="fs-demo__label">Selection</span>
+            <span class="fs-demo__value" data-testid="file-system-selection">{{ selectionLabel }}</span>
+          </div>
+          <div class="fs-demo__stat">
+            <span class="fs-demo__label">Opened file</span>
+            <span class="fs-demo__value" data-testid="file-system-opened">{{ openedFile?.name ?? "—" }}</span>
+          </div>
+        </div>
+      </template>
+    </DemoStageShell>
   </OfficeThemeProvider>
 </template>
 
@@ -265,6 +290,51 @@ function reset(): void {
 .fs-page--bare .fs-page__layout :deep(.file-system) {
   height: 100%;
   block-size: 100%;
+}
+.fs-demo__stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.fs-demo__block,
+.fs-demo__stage :deep(.file-system) {
+  flex: 1 1 auto;
+  height: 100%;
+  block-size: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fs-demo__foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 20px;
+}
+.fs-demo__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.fs-demo__label {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fs-demo__value {
+  color: var(--foreground);
+  font-size: 12px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 @media (max-width: 900px) {
   .fs-page__layout { grid-template-columns: minmax(0, 1fr); }

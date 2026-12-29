@@ -1,32 +1,67 @@
 <template>
-  <div class="page xlsx-demo-page" :class="{ 'xlsx-demo-page--editor': editor }" data-testid="xlsx-viewer-page">
-    <header class="demo-bar" aria-label="XLSX controls">
-      <div class="demo-bar__title">
-        <h1>{{ editor ? "XLSX Editor" : "XLSX Viewer" }}</h1>
-        <span class="demo-pill" :title="controller?.displayFileName || displayName || selectedSample">
-          {{ controller?.displayFileName || displayName || selectedSample }}
-        </span>
-      </div>
-      <div class="demo-bar__actions">
-        <label class="demo-field-inline">
-          <span>示例</span>
-          <select v-model="selectedSample" data-testid="xlsx-sample-select" @change="loadSelectedSample">
-            <option v-for="sample in samples" :key="sample.file" :value="sample.file">{{ sample.label }}</option>
-          </select>
-        </label>
-        <button data-testid="xlsx-load-sample" type="button" @click="loadSelectedSample">加载示例</button>
-        <label class="demo-field-inline"><input v-model="readOnly" data-testid="xlsx-read-only" type="checkbox" /> 只读</label>
-      </div>
-    </header>
-    <input ref="fileInputRef" class="visually-hidden" data-testid="xlsx-file-input" type="file" aria-label="上传 Excel 或 CSV 文件" accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv" @change="onFileChange" />
+  <DemoStageShell
+    :title="editor ? 'XLSX Editor' : 'XLSX Viewer'"
+    icon="file-spreadsheet"
+    accent="xlsx"
+    :file-name="controller?.displayFileName || displayName || selectedSample"
+    :full-viewport="editor"
+    page-test-id="xlsx-viewer-page"
+    stage-class="product-surface product-region"
+    bar-label="XLSX controls"
+  >
+    <template #actions>
+      <span class="ds-select-wrap">
+        <select
+          v-model="selectedSample"
+          class="ds-select xlsx-sample-select"
+          data-testid="xlsx-sample-select"
+          aria-label="选择示例"
+          @change="loadSelectedSample"
+        >
+          <option v-for="sample in samples" :key="sample.file" :value="sample.file">{{ sample.label }}</option>
+        </select>
+      </span>
+      <button
+        class="ds-btn ds-btn--icon"
+        data-testid="xlsx-load-sample"
+        type="button"
+        aria-label="重新加载示例"
+        title="重新加载示例"
+        @click="loadSelectedSample"
+      >
+        <OfficeIcon name="rotate-ccw" :size="13" />
+      </button>
+      <button class="ds-btn" type="button" @click="openFilePicker">
+        <OfficeIcon name="upload" :size="13" />
+        <span>本地文件</span>
+      </button>
+      <label class="ds-toggle">
+        <input v-model="readOnly" data-testid="xlsx-read-only" type="checkbox" />
+        <span>只读</span>
+      </label>
+      <input
+        ref="fileInputRef"
+        class="ds-sr-only"
+        data-testid="xlsx-file-input"
+        type="file"
+        aria-label="上传 Excel 或 CSV 文件"
+        accept=".xlsx,.xls,.xlsb,.xlsm,.xltx,.xltm,.csv,text/csv"
+        @change="onFileChange"
+      />
+    </template>
 
-    <div v-if="pageError" class="error" data-testid="load-error" :data-error-code="pageError.code">
-      {{ pageError.code }}: {{ pageError.message }}
-    </div>
+    <template #alert>
+      <div v-if="pageError" class="ds-error" data-testid="load-error" :data-error-code="pageError.code">
+        {{ pageError.code }}: {{ pageError.message }}
+      </div>
+    </template>
 
     <div
-      class="viewer-container product-surface product-region"
-      :class="{ 'viewer-container--drag-active': isDragActive }"
+      class="viewer-container"
+      :class="{
+        'viewer-container--editor': editor,
+        'viewer-container--drag-active': isDragActive,
+      }"
       @dragenter.prevent="onDragEnter"
       @dragover.prevent="onDragOver"
       @dragleave.prevent="onDragLeave"
@@ -55,50 +90,54 @@
       <div v-else class="empty"><p>请选择工作簿、拖入本地文件或输入地址。</p></div>
     </div>
 
-    <div class="status-grid info-grid verification-section">
-      <div><strong>状态：</strong><span data-testid="page-status" :data-state="pageState">{{ pageState }}</span></div>
-      <div><strong>文件：</strong><span data-testid="loaded-file">{{ controller?.displayFileName || displayName || "未打开" }}</span></div>
-      <div><strong>来源：</strong>{{ sourceKind }}</div>
-      <div><strong>模式：</strong>{{ readOnly ? "只读" : "可编辑" }}</div>
-      <div><strong>请求 Worker：</strong><span data-testid="xlsx-worker-requested" :data-worker-requested="String(useWorker)">{{ useWorker ? "开启" : "关闭" }}</span></div>
-      <div><strong>实际执行：</strong><span data-testid="xlsx-worker-actual" :data-worker-backed="String(Boolean(controller?.isWorkerBacked))">{{ actualWorkerMode }}</span></div>
-      <div v-if="workerModeNote" class="worker-note" data-testid="xlsx-worker-note">{{ workerModeNote }}</div>
-      <div data-testid="xlsx-hyperlink-count"><strong>超链接：</strong>{{ controller?.activeSheet?.hyperlinks.length ?? 0 }}</div>
-      <div data-testid="xlsx-comment-count"><strong>批注：</strong>{{ controller?.activeSheet?.comments.length ?? 0 }}</div>
-      <div data-testid="xlsx-conditional-format-count"><strong>条件格式：</strong>{{ controller?.activeSheet?.conditionalFormatRules.length ?? 0 }}</div>
-      <div data-testid="xlsx-sparkline-count"><strong>迷你图：</strong>{{ controller?.activeSheet?.sparklines.length ?? 0 }}</div>
-      <div data-testid="xlsx-shape-count"><strong>形状：</strong>{{ controller?.shapes.length ?? 0 }}</div>
-      <div data-testid="xlsx-form-control-count"><strong>控件：</strong>{{ controller?.formControls.length ?? 0 }}</div>
-      <div
-        data-testid="xlsx-page-setup-status"
-        :data-orientation="controller?.activeSheet?.pageSetup.orientation"
-        :data-paper-size="controller?.activeSheet?.pageSetup.paperSize"
-      ><strong>页面设置：</strong>{{ pageSetupSummary }}</div>
-    </div>
+    <template #footer>
+      <div class="ds-dev-grid">
+        <div><strong>状态：</strong><span data-testid="page-status" :data-state="pageState">{{ pageState }}</span></div>
+        <div><strong>文件：</strong><span data-testid="loaded-file">{{ controller?.displayFileName || displayName || "未打开" }}</span></div>
+        <div><strong>来源：</strong>{{ sourceKind }}</div>
+        <div><strong>模式：</strong>{{ readOnly ? "只读" : "可编辑" }}</div>
+        <div><strong>请求 Worker：</strong><span data-testid="xlsx-worker-requested" :data-worker-requested="String(useWorker)">{{ useWorker ? "开启" : "关闭" }}</span></div>
+        <div><strong>实际执行：</strong><span data-testid="xlsx-worker-actual" :data-worker-backed="String(Boolean(controller?.isWorkerBacked))">{{ actualWorkerMode }}</span></div>
+        <div v-if="workerModeNote" class="worker-note" data-testid="xlsx-worker-note">{{ workerModeNote }}</div>
+        <div data-testid="xlsx-hyperlink-count"><strong>超链接：</strong>{{ controller?.activeSheet?.hyperlinks.length ?? 0 }}</div>
+        <div data-testid="xlsx-comment-count"><strong>批注：</strong>{{ controller?.activeSheet?.comments.length ?? 0 }}</div>
+        <div data-testid="xlsx-conditional-format-count"><strong>条件格式：</strong>{{ controller?.activeSheet?.conditionalFormatRules.length ?? 0 }}</div>
+        <div data-testid="xlsx-sparkline-count"><strong>迷你图：</strong>{{ controller?.activeSheet?.sparklines.length ?? 0 }}</div>
+        <div data-testid="xlsx-shape-count"><strong>形状：</strong>{{ controller?.shapes.length ?? 0 }}</div>
+        <div data-testid="xlsx-form-control-count"><strong>控件：</strong>{{ controller?.formControls.length ?? 0 }}</div>
+        <div
+          data-testid="xlsx-page-setup-status"
+          :data-orientation="controller?.activeSheet?.pageSetup.orientation"
+          :data-paper-size="controller?.activeSheet?.pageSetup.paperSize"
+        ><strong>页面设置：</strong>{{ pageSetupSummary }}</div>
+      </div>
 
-    <details class="runtime-details" data-testid="xlsx-runtime-details">
-      <summary>地址规则与运行诊断</summary>
-      <div class="policy-panel" data-testid="xlsx-runtime-config">
-        <label class="checkbox-label"><input v-model="useWorker" data-testid="xlsx-use-worker" type="checkbox" />使用 Worker</label>
-        <label>XLSX 地址 <input v-model="remoteUrl" data-testid="xlsx-url-input" inputmode="url" @keydown.enter="loadUrl" /></label>
-        <label>baseUrl <input v-model="baseUrl" data-testid="xlsx-policy-base-url" inputmode="url" /></label>
-        <label>允许协议 <input v-model="allowedProtocolsText" data-testid="xlsx-allowed-protocols" /></label>
-        <label>允许来源 <input v-model="allowedOriginsText" data-testid="xlsx-allowed-origins" /></label>
-        <label class="checkbox-label"><input v-model="allowHttpOnLocalhost" data-testid="xlsx-allow-localhost-http" type="checkbox" />允许 localhost 的 HTTP</label>
-        <label>延迟解析阈值（字节）<input v-model.number="deferLoadingAboveBytes" data-testid="xlsx-defer-loading-above-bytes" min="0" type="number" /></label>
-        <button data-testid="xlsx-apply-url" :disabled="!remoteUrl.trim()" @click="loadUrl">应用地址和规则</button>
-        <button data-testid="xlsx-continue-deferred" :disabled="!controller?.canLoadDeferred" @click="continueDeferredLoad">继续解析</button>
-        <button data-testid="xlsx-download-source" :disabled="!controller?.canDownload" @click="downloadSource">下载源文件</button>
-      </div>
-      <div class="diagnostics" data-testid="xlsx-diagnostics" aria-live="polite">
-        <ol>
-          <li v-for="entry in diagnostics" :key="entry.id" :data-diagnostic-type="entry.type">
-            #{{ entry.requestId }} {{ entry.type }}<span v-if="entry.taskId"> · {{ entry.taskId }}</span><span v-if="entry.error?.code"> · {{ entry.error.code }}</span><span v-if="entry.bytes !== undefined"> · {{ entry.bytes }} bytes</span>
-          </li>
-        </ol>
-      </div>
-    </details>
-  </div>
+      <details class="ds-dev-details" data-testid="xlsx-runtime-details">
+        <summary>地址规则与运行诊断</summary>
+        <div class="dev-details-body">
+          <div class="policy-panel" data-testid="xlsx-runtime-config">
+            <label class="ds-toggle"><input v-model="useWorker" data-testid="xlsx-use-worker" type="checkbox" /><span>使用 Worker</span></label>
+            <label class="policy-field"><span>XLSX 地址</span><input v-model="remoteUrl" class="policy-input" data-testid="xlsx-url-input" inputmode="url" @keydown.enter="loadUrl" /></label>
+            <label class="policy-field"><span>baseUrl</span><input v-model="baseUrl" class="policy-input" data-testid="xlsx-policy-base-url" inputmode="url" /></label>
+            <label class="policy-field"><span>允许协议</span><input v-model="allowedProtocolsText" class="policy-input" data-testid="xlsx-allowed-protocols" /></label>
+            <label class="policy-field"><span>允许来源</span><input v-model="allowedOriginsText" class="policy-input" data-testid="xlsx-allowed-origins" /></label>
+            <label class="ds-toggle"><input v-model="allowHttpOnLocalhost" data-testid="xlsx-allow-localhost-http" type="checkbox" /><span>允许 localhost 的 HTTP</span></label>
+            <label class="policy-field"><span>延迟解析阈值（字节）</span><input v-model.number="deferLoadingAboveBytes" class="policy-input" data-testid="xlsx-defer-loading-above-bytes" min="0" type="number" /></label>
+            <button class="ds-btn ds-btn--xs" data-testid="xlsx-apply-url" type="button" :disabled="!remoteUrl.trim()" @click="loadUrl">应用地址和规则</button>
+            <button class="ds-btn ds-btn--xs" data-testid="xlsx-continue-deferred" type="button" :disabled="!controller?.canLoadDeferred" @click="continueDeferredLoad">继续解析</button>
+            <button class="ds-btn ds-btn--xs" data-testid="xlsx-download-source" type="button" :disabled="!controller?.canDownload" @click="downloadSource">下载源文件</button>
+          </div>
+          <div class="diagnostics" data-testid="xlsx-diagnostics" aria-live="polite">
+            <ol>
+              <li v-for="entry in diagnostics" :key="entry.id" :data-diagnostic-type="entry.type">
+                #{{ entry.requestId }} {{ entry.type }}<span v-if="entry.taskId"> · {{ entry.taskId }}</span><span v-if="entry.error?.code"> · {{ entry.error.code }}</span><span v-if="entry.bytes !== undefined"> · {{ entry.bytes }} bytes</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </template>
+  </DemoStageShell>
 </template>
 
 <script setup lang="ts">
@@ -111,7 +150,9 @@ import {
   type XlsxLoadError,
   type XlsxUrlPolicy,
 } from "@arcships/vue-xlsx"
+import { OfficeIcon } from "@arcships/vue-ui"
 import { resolvePaperSize, type XlsxViewerController } from "@arcships/xlsx-core"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 import { readRouteCapture } from "../lib/route-capture"
 import "@fontsource-variable/geist"
@@ -392,66 +433,36 @@ loadSelectedSample()
 </script>
 
 <style scoped>
-.page { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 4px 12px 12px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 32px; padding: 2px 10px; border: 0; border-bottom: 0.5px solid var(--border); border-radius: 0; background: transparent; }
-.demo-bar__title { display: flex; align-items: center; gap: 6px; min-width: 0; }
-h1 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted-foreground); white-space: nowrap; }
-.demo-pill { padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); border: 0.5px solid var(--border); color: var(--muted-foreground); font-size: 11px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.demo-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.demo-bar__actions button { min-height: 24px; padding: 2px 8px; font-size: 11.5px; }
-.demo-field-inline { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted-foreground); white-space: nowrap; cursor: pointer; }
-.demo-field-inline select { max-width: 240px; min-height: 24px; padding: 1px 6px; font-size: 11.5px; }
-.product-surface { box-shadow: var(--shadow-sm); }
-.verification-section { margin-top: 2px; }
-.runtime-details { border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; background: var(--surface-subtle); color: var(--muted-foreground); }
-.runtime-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--foreground); }
-.policy-panel { display: flex; gap: 10px 12px; align-items: flex-end; flex-wrap: wrap; margin: 10px 0; padding: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--background); }
-.policy-panel label { display: flex; gap: 4px; align-items: flex-start; flex-direction: column; font-size: 12px; color: var(--muted-foreground); }
-.policy-panel .checkbox-label { flex-direction: row; align-items: center; min-height: 30px; }
-.policy-panel input:not([type="checkbox"]) { min-width: 180px; }
-.error { margin: 0; padding: 6px 10px; border: 0.5px solid var(--destructive); border-radius: var(--radius-md); background: color-mix(in oklch, var(--destructive) 8%, var(--background)); color: color-mix(in oklch, var(--destructive) 78%, var(--foreground)); font-size: 12px; }
-.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 12px; padding: 8px 12px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); font-size: 12px; color: var(--muted-foreground); }
+.xlsx-sample-select { max-width: 190px; }
+.dev-details-body { padding: 10px 12px; }
+.policy-panel { display: flex; gap: 10px 12px; align-items: flex-end; flex-wrap: wrap; padding: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); }
+.policy-field { display: flex; gap: 4px; align-items: flex-start; flex-direction: column; font-size: 11.5px; color: var(--muted-foreground); }
+.policy-input { min-width: 180px; height: 26px; padding: 0 8px; border: 0.5px solid var(--border); border-radius: var(--radius-sm, 6px); background: var(--background); color: var(--foreground); font-size: 12px; }
 .worker-note { grid-column: 1 / -1; color: #92400e; }
 :global(:root[data-theme="dark"] .worker-note) { color: #fbbf24; }
 .viewer-container {
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: clip;
-  background: transparent;
   position: relative;
   /* L2 route parity: the upstream docs preview card is 702px tall for the
-   * viewer and 626px for the editor; the editor surface itself keeps its own
-   * 640px height and is clipped by the card, exactly like the reference. */
+   * viewer; the editor route fills the full viewport stage. */
   height: 704px;
+  overflow: clip;
+  background: transparent;
   transition: border-color 0.2s, background 0.2s;
-}
-
-.xlsx-demo-page--editor .viewer-container { height: calc(100dvh - 88px); min-height: 620px; }
-
-/* L2 route parity: the reference route inherits the docs host font (Geist).
- * The demo shell uses the system sans stack, so scope the same host font to the
- * product region instead of restyling every demo page. */
-.viewer-container {
+  /* L2 route parity: scope Geist host font to the product region. */
   font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --office-font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --office-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
-  border-color: light-dark(
-    color-mix(in oklab, black 8%, transparent),
-    color-mix(in oklab, white 10%, transparent)
-  );
 }
-
+.viewer-container--editor { height: 100%; min-height: 0; }
 .viewer-container :deep(.xlsx-viewer) { height: 702px; min-height: 0; }
-.xlsx-demo-page--editor .viewer-container :deep(.xlsx-viewer) { height: 100%; min-height: 0; }
-.viewer-container--drag-active { border-color: #3b82f6; border-width: 2px; background: rgba(59, 130, 246, 0.04); }
+.viewer-container--editor :deep(.xlsx-viewer) { height: 100%; min-height: 0; }
+.viewer-container--drag-active { outline: 2px solid #3b82f6; outline-offset: -2px; background: rgba(59, 130, 246, 0.04); }
 .drag-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(59, 130, 246, 0.08); z-index: 100; pointer-events: none; }
 .drag-overlay span { color: #3b82f6; font-size: 16px; font-weight: 600; }
 .empty { display: flex; align-items: center; justify-content: center; height: 240px; color: var(--muted-foreground); }
 .diagnostics { margin-top: 12px; border-top: 0.5px solid var(--border); padding-top: 10px; font-size: 12px; }
 .diagnostics ol { margin: 0; padding-left: 20px; }
-.visually-hidden { position: fixed; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
-  .page { padding: 6px 8px 10px; }
-  .demo-field-inline select { max-width: 180px; }
+  .xlsx-sample-select { max-width: 150px; }
 }
 </style>

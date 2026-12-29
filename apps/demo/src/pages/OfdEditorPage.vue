@@ -1,28 +1,42 @@
 <template>
   <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'">
-  <div class="page" data-testid="ofd-editor-page">
-    <header class="demo-bar" aria-label="OFD editor controls">
-      <div class="demo-bar__title">
-        <h1>OFD Editor</h1>
-        <span class="demo-pill" data-testid="ofd-editor-file">{{ fileName }}</span>
-        <span class="demo-pill" data-testid="ofd-editor-status" :data-state="pageState">{{ statusText }}</span>
-        <span class="demo-pill"><span data-testid="ofd-editor-pages">{{ pageCount }}</span> 页</span>
-      </div>
-      <div class="controls__row">
-        <button type="button" data-testid="ofd-editor-load-demo" @click="loadDemo">加载内置示例</button>
-        <label class="file-label">
-          <span>选择本地 OFD</span>
+    <DemoStageShell
+      title="OFD Editor"
+      icon="stamp"
+      accent="ofd"
+      :file-name="fileName"
+      file-name-test-id="ofd-editor-file"
+      page-test-id="ofd-editor-page"
+      stage-class="product-surface"
+      bar-label="OFD editor controls"
+    >
+      <template #meta>
+        <span class="ds-sr-only" data-testid="ofd-editor-status" :data-state="pageState">{{ statusText }}</span>
+        <span class="ds-sr-only" data-testid="ofd-editor-pages">{{ pageCount }}</span>
+      </template>
+
+      <template #actions>
+        <button type="button" class="ds-btn" data-testid="ofd-editor-load-demo" @click="loadDemo">
+          <OfficeIcon name="stamp" :size="13" />
+          <span>示例</span>
+        </button>
+        <label class="ds-upload">
+          <OfficeIcon name="upload" :size="13" />
+          <span>本地文件</span>
           <input data-testid="ofd-editor-file-input" type="file" accept=".ofd,application/ofd,application/vnd.ofd" @change="onFileChange" />
         </label>
-        <button type="button" data-testid="ofd-editor-export-pdf" :disabled="!source" @click="handleExportPdf">导出为 PDF</button>
-      </div>
-    </header>
+        <button type="button" class="ds-btn" data-testid="ofd-editor-export-pdf" :disabled="!source" @click="handleExportPdf">
+          <OfficeIcon name="download" :size="13" />
+          <span>导出 PDF</span>
+        </button>
+      </template>
 
-    <div v-if="errorMessage" class="error" role="alert" data-testid="ofd-editor-error">
-      {{ errorMessage }}
-    </div>
+      <template #alert>
+        <div v-if="errorMessage" class="ds-error" role="alert" data-testid="ofd-editor-error">
+          {{ errorMessage }}
+        </div>
+      </template>
 
-    <section class="viewer-container product-surface" aria-label="OFD editor canvas">
       <div class="viewer-frame">
         <OfdEditor
           ref="editorRef"
@@ -33,15 +47,15 @@
           @error="onError"
         />
       </div>
-    </section>
-  </div>
+    </DemoStageShell>
   </OfficeThemeProvider>
 </template>
 
 <script setup lang="ts">
 import { defineAsyncComponent, ref, shallowRef, watch } from "vue"
 import { useRoute } from "vue-router"
-import { OfficeThemeProvider } from "@arcships/vue-ui"
+import { OfficeIcon, OfficeThemeProvider } from "@arcships/vue-ui"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { createDemoOfdSampleBytes } from "../lib/demo-ofd-sample"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 import { readRouteCapture } from "../lib/route-capture"
@@ -118,26 +132,6 @@ function handleExportPdf(): void {
 </script>
 
 <style scoped>
-.page { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 4px 12px 10px; width: 100%; min-width: 0; min-height: 0; color: var(--foreground); }
-.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 32px; padding: 2px 10px; border: 0; border-bottom: 0.5px solid var(--border); border-radius: 0; background: transparent; }
-.demo-bar__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
-h1 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted-foreground); }
-.demo-pill { padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); border: 0.5px solid var(--border); color: var(--muted-foreground); font-size: 11px; white-space: nowrap; }
-.controls__row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.controls__row button, .file-label {
-  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px;
-  border: 0.5px solid var(--border); border-radius: var(--radius-md);
-  background: var(--background); color: var(--foreground); font-size: 11.5px; font-weight: 500; cursor: pointer;
-  box-shadow: var(--shadow-sm);
-}
-.controls__row button:hover:not(:disabled), .file-label:hover { background: var(--accent); }
-.controls__row button:disabled { opacity: 0.5; cursor: not-allowed; }
-.file-label input { display: none; }
-.error {
-  padding: 6px 10px; border: 0.5px solid var(--destructive);
-  border-radius: var(--radius-md); background: color-mix(in oklch, var(--destructive) 8%, var(--background)); color: color-mix(in oklch, var(--destructive) 78%, var(--foreground)); font-size: 12px;
-}
-.viewer-container { flex: 0 0 auto; display: flex; flex-direction: column; height: calc(100dvh - 88px); min-height: 640px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--background); box-shadow: var(--shadow-sm); }
 .viewer-frame { flex: 1 1 auto; height: 100%; min-height: 0; overflow: hidden; }
 .viewer-frame :deep(> *) { height: 100%; min-height: 0; }
 </style>

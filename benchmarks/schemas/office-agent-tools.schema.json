@@ -1,0 +1,4518 @@
+{
+  "schemaVersion": "2.0.0",
+  "packageName": "@arcships/office-agent",
+  "releaseLine": "0.11.0",
+  "mcpProtocolVersion": "2025-03-26",
+  "license": "Apache-2.0",
+  "summary": {
+    "rpcMethodCount": 42,
+    "builtInMcpToolCount": 27,
+    "formatToolCount": 91,
+    "byFormat": {
+      "docx": 23,
+      "xlsx": 21,
+      "pptx": 22,
+      "ofd": 10,
+      "pdf": 15
+    },
+    "errorCodeCount": 21,
+    "distinctErrorCodeCount": 20
+  },
+  "canonicalHandleGrammar": {
+    "docx": [
+      {
+        "kind": "node",
+        "pattern": "^docx:n(\\d+)$",
+        "template": "docx:n{nodeIndex}",
+        "example": "docx:n3"
+      },
+      {
+        "kind": "tableCellParagraph",
+        "pattern": "^docx:t(\\d+):r(\\d+):c(\\d+):p(\\d+)$",
+        "template": "docx:t{tableIndex}:r{rowIndex}:c{colIndex}:p{paragraphIndex}",
+        "example": "docx:t0:r1:c2:p0"
+      }
+    ],
+    "xlsx": [
+      {
+        "kind": "sheetRange",
+        "pattern": "^(xlsx|xlsm):(?:'((?:[^']|'')+)'|([^'!]+))!([A-Za-z0-9:$]+)$",
+        "template": "{xlsx|xlsm}:{sheet}!{a1Range}",
+        "example": "xlsx:Summary!B2:B5"
+      }
+    ],
+    "pptx": [
+      {
+        "kind": "slideElement",
+        "pattern": "^pptx:s(\\d+):el([A-Za-z0-9_-]+)$",
+        "template": "pptx:s{slideIndex}:el{elementId}",
+        "example": "pptx:s0:el3"
+      },
+      {
+        "kind": "slideMedia",
+        "pattern": "^pptx:s(\\d+):media:([A-Za-z0-9_.-]+)$",
+        "template": "pptx:s{slideIndex}:media:{mediaId}",
+        "example": "pptx:s0:media:m1"
+      }
+    ],
+    "ofd": [
+      {
+        "kind": "pageObject",
+        "pattern": "^ofd:p(\\d+):obj([A-Za-z0-9_-]+)$",
+        "template": "ofd:p{pageIndex}:obj{objectId}",
+        "example": "ofd:p0:obj3"
+      }
+    ],
+    "pdf": [
+      {
+        "kind": "pageAnnotation",
+        "pattern": "^pdf:p(\\d+):annot(\\d+)$",
+        "template": "pdf:p{pageIndex}:annot{annotIndex}",
+        "example": "pdf:p0:annot2"
+      }
+    ]
+  },
+  "dualCoordinatesSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "DualCoordinates",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "pxBox",
+      "normBox",
+      "nativeBox"
+    ],
+    "properties": {
+      "pxBox": {
+        "description": "Rendered canvas pixel coordinates matching the returned PNG width/height.",
+        "$ref": "#/$defs/boxRect"
+      },
+      "normBox": {
+        "description": "Normalized coordinates strictly within [0, 1].",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "nativeBox": {
+        "description": "Document format native coordinates (PPTX=emu, OFD=mm, PDF=pt, DOCX=twips/pt).",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height",
+          "unit"
+        ],
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "emu",
+              "mm",
+              "pt",
+              "twips"
+            ]
+          }
+        }
+      }
+    },
+    "$defs": {
+      "boxRect": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "x",
+          "y",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number",
+            "minimum": 0
+          },
+          "height": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "multimodalContract": {
+    "maxInlineTextBase64Chars": 4096,
+    "nativeBlocks": [
+      "image",
+      "audio"
+    ],
+    "adapters": [
+      "openai",
+      "anthropic",
+      "gemini"
+    ],
+    "transports": [
+      "mcp",
+      "webmcp",
+      "websocket",
+      "postMessage/MessagePort",
+      "broadcastChannel",
+      "globalHandle"
+    ],
+    "sessionResources": [
+      "office://sessions/{id}/summary",
+      "office://sessions/{id}/state",
+      "office://sessions/{id}/tools"
+    ]
+  },
+  "rpcMethods": [
+    {
+      "method": "office/listSessions",
+      "category": "session",
+      "mcpBuiltInTool": null,
+      "summary": "List active and disposed Office Agent sessions."
+    },
+    {
+      "method": "office/openSession",
+      "category": "session",
+      "mcpBuiltInTool": null,
+      "summary": "Open a document session with magic-byte format detection."
+    },
+    {
+      "method": "office/closeSession",
+      "category": "session",
+      "mcpBuiltInTool": null,
+      "summary": "Close and dispose an Office Agent session."
+    },
+    {
+      "method": "office/getState",
+      "category": "session",
+      "mcpBuiltInTool": null,
+      "summary": "Return current session metadata, revision, dirty flag, and undo/redo state."
+    },
+    {
+      "method": "office/listTools",
+      "category": "tool",
+      "mcpBuiltInTool": null,
+      "summary": "List format-specific agent tools available for a session."
+    },
+    {
+      "method": "office/callTool",
+      "category": "tool",
+      "mcpBuiltInTool": null,
+      "summary": "Invoke a single format-specific agent tool on a session."
+    },
+    {
+      "method": "office/applyTransaction",
+      "category": "transaction",
+      "mcpBuiltInTool": null,
+      "summary": "Apply one or more tool calls as an atomic review or immediate transaction."
+    },
+    {
+      "method": "office/acceptProposal",
+      "category": "proposal",
+      "mcpBuiltInTool": null,
+      "summary": "Accept a single pending review proposal."
+    },
+    {
+      "method": "office/rejectProposal",
+      "category": "proposal",
+      "mcpBuiltInTool": null,
+      "summary": "Reject and roll back a single pending review proposal."
+    },
+    {
+      "method": "office/acceptAllProposals",
+      "category": "proposal",
+      "mcpBuiltInTool": null,
+      "summary": "Accept all pending review proposals in a session."
+    },
+    {
+      "method": "office/rejectAllProposals",
+      "category": "proposal",
+      "mcpBuiltInTool": null,
+      "summary": "Reject and roll back all pending review proposals in a session."
+    },
+    {
+      "method": "office/undo",
+      "category": "history",
+      "mcpBuiltInTool": null,
+      "summary": "Undo the most recent operation in the session history stack."
+    },
+    {
+      "method": "office/redo",
+      "category": "history",
+      "mcpBuiltInTool": null,
+      "summary": "Redo the most recently undone operation in the session history stack."
+    },
+    {
+      "method": "office/exportBytes",
+      "category": "export",
+      "mcpBuiltInTool": null,
+      "summary": "Export the session document bytes in its target standard format."
+    },
+    {
+      "method": "office/exportOfdAsPdf",
+      "category": "export",
+      "mcpBuiltInTool": null,
+      "summary": "Convert and export an OFD session to standard PDF bytes."
+    },
+    {
+      "method": "office/createDocument",
+      "category": "lifecycle",
+      "mcpBuiltInTool": "office_createDocument",
+      "summary": "Create a new DOCX, XLSX, or PPTX document from structured spec or Markdown."
+    },
+    {
+      "method": "office/mergeTemplate",
+      "category": "lifecycle",
+      "mcpBuiltInTool": "office_mergeTemplate",
+      "summary": "Merge template placeholders and repeat blocks with split-run safety."
+    },
+    {
+      "method": "office/extractContent",
+      "category": "lifecycle",
+      "mcpBuiltInTool": "office_extractContent",
+      "summary": "Extract structured document content as Markdown, JSON, or plain text."
+    },
+    {
+      "method": "office/query",
+      "category": "canonical-editing",
+      "mcpBuiltInTool": "office_query",
+      "summary": "Query document elements using canonical handles, paths, or locators."
+    },
+    {
+      "method": "office/get",
+      "category": "canonical-editing",
+      "mcpBuiltInTool": "office_get",
+      "summary": "Read a single element, range, or object by canonical handle with dual coordinates."
+    },
+    {
+      "method": "office/mutate",
+      "category": "canonical-editing",
+      "mcpBuiltInTool": "office_mutate",
+      "summary": "Mutate a single document target addressed by canonical handle."
+    },
+    {
+      "method": "office/batch",
+      "category": "canonical-editing",
+      "mcpBuiltInTool": "office_batch",
+      "summary": "Apply a batched list of canonical-handle mutations atomically."
+    },
+    {
+      "method": "office/rawGet",
+      "category": "raw-xml",
+      "mcpBuiltInTool": "office_rawGet",
+      "summary": "Read a raw ZIP/XML package part inside the session container."
+    },
+    {
+      "method": "office/rawSet",
+      "category": "raw-xml",
+      "mcpBuiltInTool": "office_rawSet",
+      "summary": "Write a raw ZIP/XML package part with validation and blast-radius checks."
+    },
+    {
+      "method": "office/rawListParts",
+      "category": "raw-xml",
+      "mcpBuiltInTool": "office_rawListParts",
+      "summary": "List all package part paths in the session container."
+    },
+    {
+      "method": "office/validate",
+      "category": "introspection",
+      "mcpBuiltInTool": "office_validate",
+      "summary": "Validate container integrity, relationships, formulas, layout, and OFD seals."
+    },
+    {
+      "method": "office/capturePreview",
+      "category": "introspection",
+      "mcpBuiltInTool": "office_capturePreview",
+      "summary": "Render a page/slide preview PNG with Set-of-Marks and dual coordinates."
+    },
+    {
+      "method": "office/describe",
+      "category": "introspection",
+      "mcpBuiltInTool": "office_describe",
+      "summary": "Return a structured summary describing the active document and its parts."
+    },
+    {
+      "method": "office/getCapabilities",
+      "category": "introspection",
+      "mcpBuiltInTool": "office_getCapabilities",
+      "summary": "Return explicit format capabilities and preservation manifest for a session."
+    },
+    {
+      "method": "office/listMedia",
+      "category": "media",
+      "mcpBuiltInTool": "office_listMedia",
+      "summary": "List embedded image, video, and audio media assets in the session."
+    },
+    {
+      "method": "office/inspectMedia",
+      "category": "media",
+      "mcpBuiltInTool": "office_inspectMedia",
+      "summary": "Inspect metadata, dimensions, MIME type, and references for a media asset."
+    },
+    {
+      "method": "office/extractMedia",
+      "category": "media",
+      "mcpBuiltInTool": "office_extractMedia",
+      "summary": "Extract raw embedded media bytes or base64 out-of-band."
+    },
+    {
+      "method": "office/replaceMedia",
+      "category": "media",
+      "mcpBuiltInTool": "office_replaceMedia",
+      "summary": "Replace an embedded media asset losslessly while preserving untouched parts."
+    },
+    {
+      "method": "office/updateMediaPlayback",
+      "category": "media",
+      "mcpBuiltInTool": "office_updateMediaPlayback",
+      "summary": "Update non-destructive media playback attributes (loop, volume, trim, autoplay)."
+    },
+    {
+      "method": "office/sampleMedia",
+      "category": "media",
+      "mcpBuiltInTool": "office_sampleMedia",
+      "summary": "Sample keyframes or audio metadata from embedded video/audio media."
+    },
+    {
+      "method": "office/readMedia",
+      "category": "media",
+      "mcpBuiltInTool": "office_readMedia",
+      "summary": "Read embedded media as native MCP image/audio content blocks."
+    },
+    {
+      "method": "office/listScripts",
+      "category": "scripts",
+      "mcpBuiltInTool": "office_listScripts",
+      "summary": "List embedded scripts, VBA macros, Power Query, and PDF AcroForm JS."
+    },
+    {
+      "method": "office/readScript",
+      "category": "scripts",
+      "mcpBuiltInTool": "office_readScript",
+      "summary": "Read extracted script/macro source code (including MS-OVBA decompression)."
+    },
+    {
+      "method": "office/stripScripts",
+      "category": "scripts",
+      "mcpBuiltInTool": "office_stripScripts",
+      "summary": "Safely strip embedded scripts/macros while preserving clean Office validity."
+    },
+    {
+      "method": "office/inspectTimeline",
+      "category": "timeline",
+      "mcpBuiltInTool": "office_inspectTimeline",
+      "summary": "Inspect PPTX animation timing tree, triggers, and transitions."
+    },
+    {
+      "method": "office/updateTimeline",
+      "category": "timeline",
+      "mcpBuiltInTool": "office_updateTimeline",
+      "summary": "Update PPTX animation timing nodes or transitions non-destructively."
+    },
+    {
+      "method": "office/runBatchScript",
+      "category": "batch-dsl",
+      "mcpBuiltInTool": "office_runBatchScript",
+      "summary": "Execute a declarative zero-eval batch DSL script with atomic rollback."
+    }
+  ],
+  "builtInMcpTools": [
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/createDocument"
+      },
+      "description": "Built-in Office Agent RPC: office/createDocument",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_createDocument"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/mergeTemplate"
+      },
+      "description": "Built-in Office Agent RPC: office/mergeTemplate",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_mergeTemplate"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/extractContent"
+      },
+      "description": "Built-in Office Agent RPC: office/extractContent",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_extractContent"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/query"
+      },
+      "description": "Built-in Office Agent RPC: office/query",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_query"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/get"
+      },
+      "description": "Built-in Office Agent RPC: office/get",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_get"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/mutate"
+      },
+      "description": "Built-in Office Agent RPC: office/mutate",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_mutate"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/batch"
+      },
+      "description": "Built-in Office Agent RPC: office/batch",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_batch"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/rawGet"
+      },
+      "description": "Built-in Office Agent RPC: office/rawGet",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_rawGet"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/rawSet"
+      },
+      "description": "Built-in Office Agent RPC: office/rawSet",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_rawSet"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/rawListParts"
+      },
+      "description": "Built-in Office Agent RPC: office/rawListParts",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_rawListParts"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/validate"
+      },
+      "description": "Built-in Office Agent RPC: office/validate",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_validate"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/capturePreview"
+      },
+      "description": "Built-in Office Agent RPC: office/capturePreview",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_capturePreview"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/describe"
+      },
+      "description": "Built-in Office Agent RPC: office/describe",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_describe"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/getCapabilities"
+      },
+      "description": "Built-in Office Agent RPC: office/getCapabilities",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_getCapabilities"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/listMedia"
+      },
+      "description": "Built-in Office Agent RPC: office/listMedia",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_listMedia"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/inspectMedia"
+      },
+      "description": "Built-in Office Agent RPC: office/inspectMedia",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_inspectMedia"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/extractMedia"
+      },
+      "description": "Built-in Office Agent RPC: office/extractMedia",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_extractMedia"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/replaceMedia"
+      },
+      "description": "Built-in Office Agent RPC: office/replaceMedia",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_replaceMedia"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/updateMediaPlayback"
+      },
+      "description": "Built-in Office Agent RPC: office/updateMediaPlayback",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_updateMediaPlayback"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/sampleMedia"
+      },
+      "description": "Built-in Office Agent RPC: office/sampleMedia",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_sampleMedia"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/readMedia"
+      },
+      "description": "Built-in Office Agent RPC: office/readMedia",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_readMedia"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/listScripts"
+      },
+      "description": "Built-in Office Agent RPC: office/listScripts",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_listScripts"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/readScript"
+      },
+      "description": "Built-in Office Agent RPC: office/readScript",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_readScript"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/stripScripts"
+      },
+      "description": "Built-in Office Agent RPC: office/stripScripts",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_stripScripts"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/inspectTimeline"
+      },
+      "description": "Built-in Office Agent RPC: office/inspectTimeline",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_inspectTimeline"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/updateTimeline"
+      },
+      "description": "Built-in Office Agent RPC: office/updateTimeline",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_updateTimeline"
+    },
+    {
+      "annotations": {
+        "builtIn": true,
+        "rpcMethod": "office/runBatchScript"
+      },
+      "description": "Built-in Office Agent RPC: office/runBatchScript",
+      "inputSchema": {
+        "additionalProperties": true,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "office_runBatchScript"
+    }
+  ],
+  "errorCodes": {
+    "jsonRpc": {
+      "INTERNAL_ERROR": -32603,
+      "INVALID_PARAMS": -32602,
+      "INVALID_REQUEST": -32600,
+      "METHOD_NOT_FOUND": -32601,
+      "PARSE_ERROR": -32700
+    },
+    "officeAgent": {
+      "ABORTED": -32007,
+      "BATCH_BUDGET_EXCEEDED": -32015,
+      "FORMAT_UNSUPPORTED": -32005,
+      "INVALID_PARAMS": -32602,
+      "MEDIA_NOT_FOUND": -32011,
+      "MEDIA_TOO_LARGE": -32012,
+      "POLICY_DENIED": -32004,
+      "REVISION_CONFLICT": -32001,
+      "SCRIPT_NOT_FOUND": -32013,
+      "SESSION_DISPOSED": -32003,
+      "SESSION_LIMIT_EXCEEDED": -32009,
+      "SESSION_NOT_FOUND": -32002,
+      "TOOL_FAILED": -32006,
+      "UNAUTHORIZED": -32008,
+      "VALIDATION_FAILED": -32010,
+      "ZERO_EVAL_VIOLATION": -32014
+    }
+  },
+  "formatTools": {
+    "docx": [
+      {
+        "description": "Return a concise outline of the DOCX document: headings, paragraph summaries, tables, sections, comments, form fields, and tracked changes.",
+        "format": "docx",
+        "name": "read_document_outline",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "includeComments": {
+              "description": "Include comment summaries (defaults to true).",
+              "type": "boolean"
+            },
+            "includeFormFields": {
+              "description": "Include form field inventory (defaults to true).",
+              "type": "boolean"
+            },
+            "includeTables": {
+              "description": "Include table summaries (defaults to true).",
+              "type": "boolean"
+            },
+            "includeTrackedChanges": {
+              "description": "Include tracked change summaries (defaults to true).",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Read paragraph text, styles, runs, tracked changes, and comments for selected paragraphs or a range.",
+        "format": "docx",
+        "name": "read_paragraphs",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "description": "Maximum number of paragraphs to return (defaults to 20).",
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "includeComments": {
+              "description": "Include comments anchored to each paragraph (defaults to true).",
+              "type": "boolean"
+            },
+            "includeRuns": {
+              "description": "Include individual text/form-field/drawing runs (defaults to false).",
+              "type": "boolean"
+            },
+            "includeStyles": {
+              "description": "Include paragraph style objects (defaults to true).",
+              "type": "boolean"
+            },
+            "includeTrackedChanges": {
+              "description": "Include tracked changes anchored to each paragraph (defaults to true).",
+              "type": "boolean"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "nodeIndexes": {
+              "description": "Explicit body node indexes to read.",
+              "type": "array"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "startIndex": {
+              "description": "Start body node index (or paragraph index when rangeByParagraph=true).",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Read rows and cell contents of a body table addressed by tableIndex, nodeIndex, sourceId, or DocxObjectLocator.",
+        "format": "docx",
+        "name": "read_table",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "includeCellStyles": {
+              "description": "Include cell style metadata (defaults to false).",
+              "type": "boolean"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "maxRows": {
+              "description": "Maximum rows to return (defaults to 100).",
+              "maximum": 500,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "startRow": {
+              "description": "First row index to return (defaults to 0).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tableIndex": {
+              "description": "Zero-based index among top-level body tables.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Replace full paragraph text or matching substrings. In \"review\" mode emits live OOXML w:del/w:ins tracked changes in memory.",
+        "format": "docx",
+        "name": "replace_paragraph_text",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "find": {
+              "description": "Alias for searchText.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "matchAll": {
+              "description": "Replace all occurrences of searchText (defaults to false).",
+              "type": "boolean"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paragraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "replacement": {
+              "description": "Alias for text.",
+              "type": "string"
+            },
+            "searchText": {
+              "description": "Optional substring to replace inside the paragraph instead of the whole paragraph.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "text": {
+              "description": "Replacement text.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a new paragraph at a specified body position. In \"review\" mode marks the inserted content with OOXML w:ins.",
+        "format": "docx",
+        "name": "insert_paragraph",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "afterNodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "afterParagraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "align": {
+              "description": "Optional paragraph alignment.",
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify",
+                "both",
+                "distribute",
+                "start",
+                "end"
+              ],
+              "type": "string"
+            },
+            "beforeNodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "beforeParagraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "headingLevel": {
+              "description": "Optional heading level (1-6).",
+              "maximum": 6,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "index": {
+              "description": "Exact insertion index into model.nodes.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "italic": {
+              "type": "boolean"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "styleId": {
+              "description": "Optional OOXML paragraph styleId.",
+              "type": "string"
+            },
+            "text": {
+              "description": "Plain text of the inserted paragraph.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Delete a top-level paragraph. In \"review\" mode wraps content in OOXML w:del and marks the paragraph mark deleted.",
+        "format": "docx",
+        "name": "delete_paragraph",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paragraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Apply run and/or paragraph formatting to a character range in a paragraph. In \"review\" mode emits w:rPrChange / w:pPrChange.",
+        "format": "docx",
+        "name": "format_text_range",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify",
+                "both",
+                "distribute",
+                "start",
+                "end"
+              ],
+              "type": "string"
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "color": {
+              "type": "string"
+            },
+            "end": {
+              "description": "Exclusive UTF-16 end offset (defaults to paragraph length).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "endOffset": {
+              "description": "Alias for end.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "fontFamily": {
+              "type": "string"
+            },
+            "fontSizePt": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "headingLevel": {
+              "maximum": 6,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "highlight": {
+              "type": "string"
+            },
+            "italic": {
+              "type": "boolean"
+            },
+            "link": {
+              "type": "string"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paragraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "start": {
+              "description": "Inclusive UTF-16 start offset (defaults to 0).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "startOffset": {
+              "description": "Alias for start.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "strike": {
+              "type": "boolean"
+            },
+            "underline": {
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Edit one or more table cell texts. In \"review\" mode emits OOXML w:del/w:ins inside each edited cell paragraph.",
+        "format": "docx",
+        "name": "edit_table_cells",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cells": {
+              "description": "Array of { rowIndex, cellIndex, text, paragraphIndex? } edits.",
+              "minItems": 1,
+              "type": "array"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "tableIndex": {
+              "description": "Zero-based index among top-level body tables.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cells"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a row into a body table with optional initial cell values. In \"review\" mode wraps inserted cell text in OOXML w:ins.",
+        "format": "docx",
+        "name": "insert_table_row",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "position": {
+              "description": "Insert \"above\" or \"below\" rowIndex (defaults to \"below\").",
+              "enum": [
+                "above",
+                "below"
+              ],
+              "type": "string"
+            },
+            "rowIndex": {
+              "description": "Reference row index (defaults to last row).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "tableIndex": {
+              "description": "Zero-based index among top-level body tables.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "values": {
+              "description": "Optional plain-text values for each cell of the inserted row.",
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a comment anchored to a paragraph or table cell text range (or reply to an existing comment via parentId).",
+        "format": "docx",
+        "name": "add_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "cellIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "date": {
+              "type": "string"
+            },
+            "end": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "initials": {
+              "type": "string"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paragraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parentId": {
+              "description": "If set, append a reply to the specified comment id.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rowIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "start": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "tableIndex": {
+              "description": "Zero-based index among top-level body tables.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "text": {
+              "description": "Comment body text.",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Set value or checked state of a DOCX form field (text, date, dropdown, or checkbox), addressed by fieldTag/fieldName/fieldTitle/fieldId or location.",
+        "format": "docx",
+        "name": "set_form_field",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cellIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "checked": {
+              "type": "boolean"
+            },
+            "childIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "fieldId": {
+              "type": "integer"
+            },
+            "fieldName": {
+              "type": "string"
+            },
+            "fieldTag": {
+              "type": "string"
+            },
+            "fieldTitle": {
+              "type": "string"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paragraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rowIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "tableIndex": {
+              "description": "Zero-based index among top-level body tables.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Substitute {{key}} placeholders (including split-run placeholders) and expand {{#items}}...{{/items}} table repeat rows while preserving untouched package parts byte-for-byte.",
+        "format": "docx",
+        "name": "merge_template",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "description": "Key-value template merge context; array values expand matching {{#key}}...{{/key}} table rows.",
+              "type": "object"
+            },
+            "includeHeadersFooters": {
+              "description": "Also merge placeholders inside headers/footers/notes (defaults to true).",
+              "type": "boolean"
+            },
+            "missingPolicy": {
+              "description": "Behavior for keys absent from data (\"preserve\" or \"empty\"; defaults to \"preserve\").",
+              "enum": [
+                "preserve",
+                "empty"
+              ],
+              "type": "string"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "removeEmptyRows": {
+              "description": "Remove repeat template rows when bound array is empty (defaults to true).",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update page margins (twips), page size (twips), and/or orientation for a document section.",
+        "format": "docx",
+        "name": "set_page_setup",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "footerTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "gutterTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "headerTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "marginBottomTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "marginLeftTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "marginRightTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "marginTopTwips": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "orientation": {
+              "enum": [
+                "portrait",
+                "landscape"
+              ],
+              "type": "string"
+            },
+            "pageHeightTwips": {
+              "minimum": 720,
+              "type": "number"
+            },
+            "pageWidthTwips": {
+              "minimum": 720,
+              "type": "number"
+            },
+            "sectionIndex": {
+              "description": "Zero-based section index (defaults to 0).",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Create or update a section header or footer part (default, first, or even variant).",
+        "format": "docx",
+        "name": "set_header_footer",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "sectionIndex": {
+              "description": "Zero-based section index (defaults to 0).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "slot": {
+              "description": "Target slot: \"header\" or \"footer\".",
+              "enum": [
+                "header",
+                "footer"
+              ],
+              "type": "string"
+            },
+            "text": {
+              "description": "Plain text placed in the header or footer.",
+              "type": "string"
+            },
+            "variant": {
+              "description": "Header/footer variant (defaults to \"default\").",
+              "enum": [
+                "default",
+                "first",
+                "even"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "slot",
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a section break after the specified top-level paragraph node index.",
+        "format": "docx",
+        "name": "insert_section_break",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "afterNodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "breakType": {
+              "description": "Section break type (defaults to \"nextPage\").",
+              "enum": [
+                "nextPage",
+                "continuous",
+                "evenPage",
+                "oddPage"
+              ],
+              "type": "string"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "afterNodeIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Reply to an existing comment thread identified by parentId.",
+        "format": "docx",
+        "name": "reply_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "initials": {
+              "type": "string"
+            },
+            "parentId": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "text": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "parentId",
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Resolve or reopen a comment thread identified by commentId.",
+        "format": "docx",
+        "name": "resolve_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "commentId": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "resolved": {
+              "description": "True to resolve, false to reopen (defaults to true).",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "commentId"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Delete a comment (and its replies, if it is a thread root) along with its anchors.",
+        "format": "docx",
+        "name": "delete_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "commentId": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "commentId"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Find and replace text across body paragraphs and table cells while preserving run formatting.",
+        "format": "docx",
+        "name": "search_replace",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "find": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matchCase": {
+              "type": "boolean"
+            },
+            "maxReplacements": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "replacement": {
+              "type": "string"
+            },
+            "wholeWord": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "find",
+            "replacement"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update paragraph heading level, styleId, alignment, spacing before/after (pt), or line spacing multiplier.",
+        "format": "docx",
+        "name": "set_paragraph_style",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify",
+                "both",
+                "distribute",
+                "start",
+                "end"
+              ],
+              "type": "string"
+            },
+            "headingLevel": {
+              "maximum": 6,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "lineSpacing": {
+              "maximum": 10,
+              "minimum": 0.5,
+              "type": "number"
+            },
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "paragraphIndex": {
+              "description": "Zero-based index among top-level body paragraphs.",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "spaceAfterPt": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "spaceBeforePt": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "styleId": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a new table into the document body at the specified position.",
+        "format": "docx",
+        "name": "insert_table",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "afterNodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "beforeNodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "columnWidthsTwips": {
+              "type": "array"
+            },
+            "headerRow": {
+              "type": "boolean"
+            },
+            "index": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "rows": {
+              "description": "2D array of string cell values.",
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Delete a row from a body table addressed by tableIndex, nodeIndex, sourceId, or locator.",
+        "format": "docx",
+        "name": "delete_table_row",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "locator": {
+              "description": "Optional DocxObjectLocator addressing a paragraph, table, or range.",
+              "type": "object"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "nodeIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rowIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "sourceId": {
+              "description": "Optional DocumentSourceGraph / object-index source node ID.",
+              "type": "string"
+            },
+            "tableIndex": {
+              "description": "Zero-based index among top-level body tables.",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "rowIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Move a top-level body node (paragraph or table) from fromIndex to toIndex.",
+        "format": "docx",
+        "name": "move_node",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "fromIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "mode": {
+              "description": "Apply mode: \"review\" emits OOXML tracked changes; \"immediate\" edits directly.",
+              "enum": [
+                "review",
+                "immediate"
+              ],
+              "type": "string"
+            },
+            "toIndex": {
+              "description": "Zero-based index into document body nodes (model.nodes).",
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "fromIndex",
+            "toIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      }
+    ],
+    "xlsx": [
+      {
+        "description": "Return a token-efficient summary of the workbook: sheet list, used dimensions, chart count/list, table list, named ranges, and pivot/slicer presence.",
+        "format": "xlsx",
+        "name": "read_workbook_summary",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "includeCharts": {
+              "description": "Include chart metadata entries per sheet (defaults to true).",
+              "type": "boolean"
+            },
+            "includeNamedRanges": {
+              "description": "Include workbook defined names (defaults to true).",
+              "type": "boolean"
+            },
+            "includeTables": {
+              "description": "Include table metadata entries per sheet (defaults to true).",
+              "type": "boolean"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Read values, formulas, formatted display text, and number formats for a cell range.",
+        "format": "xlsx",
+        "name": "read_range",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "includeFormulas": {
+              "description": "Include raw formula strings (defaults to true).",
+              "type": "boolean"
+            },
+            "includeNumberFormats": {
+              "description": "Include cell number format strings (defaults to true).",
+              "type": "boolean"
+            },
+            "maxCells": {
+              "description": "Maximum number of cells to return (defaults to 2000).",
+              "type": "integer"
+            },
+            "range": {
+              "description": "A1 cell or range reference (e.g. 'A1:D10' or 'Sheet1!B2:E5').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Write values and/or formulas to specific cells or a 2D range matrix, immediately recalculating dependent formulas in memory.",
+        "format": "xlsx",
+        "name": "write_cells",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cells": {
+              "description": "List of cell writes with { cell: 'A1', value?, formula? }.",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "cell": {
+                    "type": "string"
+                  },
+                  "formula": {
+                    "type": "string"
+                  },
+                  "value": {}
+                },
+                "required": [
+                  "cell"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "range": {
+              "description": "Top-left or full range when writing a 2D matrix via 'values'.",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "values": {
+              "description": "2D array of rows; strings starting with '=' are written as formulas.",
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Apply font, color, fill, border, alignment, wrapText, and number format styling to a cell range.",
+        "format": "xlsx",
+        "name": "format_range",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "bold": {
+              "type": "boolean"
+            },
+            "borderColor": {
+              "type": "string"
+            },
+            "borderPreset": {
+              "enum": [
+                "all",
+                "outside",
+                "left",
+                "right",
+                "top",
+                "bottom",
+                "none"
+              ],
+              "type": "string"
+            },
+            "borderStyle": {
+              "enum": [
+                "none",
+                "thin",
+                "medium",
+                "thick",
+                "dashed",
+                "dotted",
+                "double"
+              ],
+              "type": "string"
+            },
+            "fillColor": {
+              "type": "string"
+            },
+            "fontColor": {
+              "type": "string"
+            },
+            "fontName": {
+              "type": "string"
+            },
+            "fontSize": {
+              "type": "number"
+            },
+            "horizontalAlign": {
+              "enum": [
+                "general",
+                "left",
+                "center",
+                "right",
+                "fill",
+                "justify",
+                "centerContinuous",
+                "distributed"
+              ],
+              "type": "string"
+            },
+            "italic": {
+              "type": "boolean"
+            },
+            "numberFormat": {
+              "type": "string"
+            },
+            "range": {
+              "description": "A1 cell or range reference (e.g. 'A1:D10' or 'Sheet1!B2:E5').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "strikethrough": {
+              "type": "boolean"
+            },
+            "underline": {
+              "enum": [
+                "none",
+                "single",
+                "double",
+                "singleAccounting",
+                "doubleAccounting"
+              ],
+              "type": "string"
+            },
+            "verticalAlign": {
+              "enum": [
+                "top",
+                "center",
+                "bottom",
+                "justify",
+                "distributed"
+              ],
+              "type": "string"
+            },
+            "wrapText": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a conditional formatting rule (colorScale heatmap, dataBar, or iconSet) to a range.",
+        "format": "xlsx",
+        "name": "apply_conditional_heatmap",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "colors": {
+              "description": "Optional hex color stops (2-3 for colorScale, 1 for dataBar).",
+              "type": "array"
+            },
+            "iconSet": {
+              "description": "Built-in OOXML icon set name (e.g. '3TrafficLights1').",
+              "type": "string"
+            },
+            "kind": {
+              "description": "Rule kind (defaults to 'colorScale').",
+              "enum": [
+                "colorScale",
+                "dataBar",
+                "iconSet"
+              ],
+              "type": "string"
+            },
+            "range": {
+              "description": "A1 cell or range reference (e.g. 'A1:D10' or 'Sheet1!B2:E5').",
+              "type": "string"
+            },
+            "reverse": {
+              "type": "boolean"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "showValue": {
+              "type": "boolean"
+            },
+            "thresholds": {
+              "description": "Optional threshold stops [{ type: 'min'|'percentile'|'max'|'num', value? }].",
+              "type": "array"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a new chart from a cell range or update an existing chart's type (including modern chartEx types), title, or anchor bounds.",
+        "format": "xlsx",
+        "name": "insert_or_update_chart",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "bounds": {
+              "additionalProperties": false,
+              "description": "Optional pixel rect { left, top, width, height } to move/resize an existing chart.",
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "left": {
+                  "type": "number"
+                },
+                "top": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "chartId": {
+              "description": "Existing chart id to update. Omit to insert a new chart.",
+              "type": "string"
+            },
+            "chartType": {
+              "description": "Target chart type id when updating an existing chart (supports classic and chartEx types such as ColumnClustered, Line, Pie, Waterfall, Funnel, Treemap, BoxWhisker, Histogram, Sunburst, Pareto).",
+              "type": "string"
+            },
+            "family": {
+              "description": "Chart family when inserting a new chart (defaults to 'bar').",
+              "enum": [
+                "bar",
+                "line",
+                "pie"
+              ],
+              "type": "string"
+            },
+            "hasHeaderColumn": {
+              "type": "boolean"
+            },
+            "hasHeaderRow": {
+              "type": "boolean"
+            },
+            "range": {
+              "description": "Source data range for inserting a chart.",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Create a structured Excel table (ListObject) over a cell range.",
+        "format": "xlsx",
+        "name": "create_table",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "hasHeaders": {
+              "type": "boolean"
+            },
+            "name": {
+              "type": "string"
+            },
+            "range": {
+              "description": "A1 cell or range reference (e.g. 'A1:D10' or 'Sheet1!B2:E5').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "styleName": {
+              "description": "Built-in Excel table style name (e.g. 'TableStyleMedium2').",
+              "type": "string"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Apply or clear a data validation rule on a cell range.",
+        "format": "xlsx",
+        "name": "set_data_validation",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "allowBlank": {
+              "type": "boolean"
+            },
+            "errorMessage": {
+              "type": "string"
+            },
+            "inputMessage": {
+              "type": "string"
+            },
+            "listSource": {
+              "description": "Comma-separated list or range formula for 'list' validations.",
+              "type": "string"
+            },
+            "operator": {
+              "type": "string"
+            },
+            "range": {
+              "description": "A1 cell or range reference (e.g. 'A1:D10' or 'Sheet1!B2:E5').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "showDropdown": {
+              "type": "boolean"
+            },
+            "validationType": {
+              "enum": [
+                "list",
+                "whole",
+                "decimal",
+                "date",
+                "textLength",
+                "none"
+              ],
+              "type": "string"
+            },
+            "value1": {
+              "type": "string"
+            },
+            "value2": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "range",
+            "validationType"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Set or clear frozen rows and columns on a worksheet.",
+        "format": "xlsx",
+        "name": "set_freeze_panes",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "col": {
+              "description": "Number of left columns to freeze (0 to unfreeze columns).",
+              "type": "integer"
+            },
+            "row": {
+              "description": "Number of top rows to freeze (0 to unfreeze rows).",
+              "type": "integer"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add, update, or remove a comment on a worksheet cell.",
+        "format": "xlsx",
+        "name": "add_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "cell": {
+              "description": "A1 cell reference (e.g. 'B3').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "text": {
+              "description": "Comment text. Pass an empty string to remove an existing comment.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cell",
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert or replace a WPS DISPIMG cell image.",
+        "format": "xlsx",
+        "name": "set_cell_image",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "description": "A1 cell reference (e.g. 'B3').",
+              "type": "string"
+            },
+            "dataUrl": {
+              "description": "Base64 data URL of the image (e.g. 'data:image/png;base64,...').",
+              "type": "string"
+            },
+            "description": {
+              "description": "Embedded cell image",
+              "type": "string"
+            },
+            "imageId": {
+              "description": "Optional DISPIMG identifier (auto-generated when omitted).",
+              "type": "string"
+            },
+            "mimeType": {
+              "description": "Image MIME type (defaults to 'image/png').",
+              "type": "string"
+            },
+            "mode": {
+              "description": "1 = Fit proportionally, 0 = Stretch to cell.",
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cell",
+            "dataUrl"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add, remove, rename, reorder, or change visibility of worksheets in the workbook.",
+        "format": "xlsx",
+        "name": "manage_sheets",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "description": "Target worksheet name (or new sheet name when op='add').",
+              "type": "string"
+            },
+            "newName": {
+              "description": "New worksheet name when op='rename'.",
+              "type": "string"
+            },
+            "op": {
+              "description": "Sheet management operation to perform.",
+              "enum": [
+                "add",
+                "remove",
+                "rename",
+                "reorder",
+                "set_visibility"
+              ],
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "toIndex": {
+              "description": "Zero-based destination slot index when op='reorder'.",
+              "type": "integer"
+            },
+            "visibility": {
+              "description": "Target visibility state when op='set_visibility'.",
+              "enum": [
+                "visible",
+                "hidden",
+                "veryHidden"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert or delete rows or columns on a worksheet, shifting cells, authored objects, and cross-sheet formula references (expanding adjacent range ends like SUM(B2:B4) -> SUM(B2:B5) on insert).",
+        "format": "xlsx",
+        "name": "insert_delete_rows_cols",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "axis": {
+              "description": "Axis to modify ('row' or 'col').",
+              "enum": [
+                "row",
+                "col"
+              ],
+              "type": "string"
+            },
+            "count": {
+              "description": "Number of rows or columns to insert or delete (defaults to 1).",
+              "type": "integer"
+            },
+            "index": {
+              "description": "Zero-based first affected row or column index.",
+              "type": "integer"
+            },
+            "op": {
+              "description": "Whether to insert or delete.",
+              "enum": [
+                "insert",
+                "delete"
+              ],
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "axis",
+            "op",
+            "index"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Merge or unmerge a rectangular cell range on a worksheet.",
+        "format": "xlsx",
+        "name": "merge_cells",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "range": {
+              "description": "A1 cell or range reference (e.g. 'A1:D10' or 'Sheet1!B2:E5').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "unmerge": {
+              "description": "Set true to unmerge the range instead of merging (defaults to false).",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "range"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Create, update, or remove a workbook or sheet-scoped defined name (named range).",
+        "format": "xlsx",
+        "name": "set_named_range",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "localSheetId": {
+              "description": "Optional zero-based worksheet index for a sheet-scoped defined name.",
+              "type": "integer"
+            },
+            "name": {
+              "description": "Defined name identifier (e.g. 'BaseTotal').",
+              "type": "string"
+            },
+            "ref": {
+              "description": "Formula reference string (e.g. 'Summary!$B$2'). Required unless remove=true.",
+              "type": "string"
+            },
+            "remove": {
+              "description": "Set true to delete the defined name (defaults to false).",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "List, refresh all, create, or delete pivot tables in the workbook.",
+        "format": "xlsx",
+        "name": "manage_pivot_table",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "destCell": {
+              "description": "Destination top-left cell (e.g. 'F1') when op='create'.",
+              "type": "string"
+            },
+            "name": {
+              "description": "Pivot table name or id (for 'create' or 'delete').",
+              "type": "string"
+            },
+            "op": {
+              "description": "Pivot table operation to perform.",
+              "enum": [
+                "list",
+                "refresh_all",
+                "create",
+                "delete"
+              ],
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "sourceRange": {
+              "description": "Source data range (e.g. 'Data!A1:D20') when op='create'.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "op"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Create, update, or remove an external or internal ('#Sheet!A1') hyperlink on a cell.",
+        "format": "xlsx",
+        "name": "set_hyperlink",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "description": "A1 cell reference (e.g. 'A1').",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "target": {
+              "description": "URL or '#Sheet!A1' internal target. Pass an empty string to remove.",
+              "type": "string"
+            },
+            "tooltip": {
+              "description": "Optional screen-tip text shown on hover.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "cell",
+            "target"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Apply or clear a worksheet AutoFilter range.",
+        "format": "xlsx",
+        "name": "set_auto_filter",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "clear": {
+              "description": "Set true to clear the worksheet AutoFilter.",
+              "type": "boolean"
+            },
+            "range": {
+              "description": "A1 range to filter (e.g. 'A1:D20'). Omit when clear=true.",
+              "type": "string"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Set row height (points) or column width (characters) and/or hidden flag on a worksheet row or column.",
+        "format": "xlsx",
+        "name": "set_column_row_size",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "axis": {
+              "description": "Axis to resize or hide ('row' or 'col').",
+              "enum": [
+                "row",
+                "col"
+              ],
+              "type": "string"
+            },
+            "hidden": {
+              "description": "Whether to hide (true) or unhide (false) the row or column.",
+              "type": "boolean"
+            },
+            "index": {
+              "description": "Zero-based row or column index.",
+              "type": "integer"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            },
+            "size": {
+              "description": "Row height in points or column width in Excel character units.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "axis",
+            "index"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Enable or disable worksheet protection with optional password and selection flags.",
+        "format": "xlsx",
+        "name": "set_sheet_protection",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "allowSelectLockedCells": {
+              "type": "boolean"
+            },
+            "allowSelectUnlockedCells": {
+              "type": "boolean"
+            },
+            "password": {
+              "description": "Optional protection password.",
+              "type": "string"
+            },
+            "protected": {
+              "description": "True to protect the worksheet, false to unprotect it.",
+              "type": "boolean"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "protected"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Configure worksheet page orientation, paper size, scaling/fit-to-page, margins, and print areas.",
+        "format": "xlsx",
+        "name": "set_page_setup",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "fitToHeight": {
+              "type": "integer"
+            },
+            "fitToPage": {
+              "type": "boolean"
+            },
+            "fitToWidth": {
+              "type": "integer"
+            },
+            "orientation": {
+              "enum": [
+                "portrait",
+                "landscape"
+              ],
+              "type": "string"
+            },
+            "pageMargins": {
+              "description": "Margins in inches: { left?, right?, top?, bottom?, header?, footer? }.",
+              "type": "object"
+            },
+            "paperSize": {
+              "description": "OOXML paper size code (e.g. 1=Letter, 9=A4).",
+              "type": "integer"
+            },
+            "printAreas": {
+              "description": "List of A1 ranges (e.g. ['A1:D20']) or cell range objects. Empty array clears print areas.",
+              "type": "array"
+            },
+            "scale": {
+              "type": "integer"
+            },
+            "sheet": {
+              "description": "Target worksheet name. Defaults to the active worksheet.",
+              "type": "string"
+            },
+            "sheetIndex": {
+              "description": "Zero-based visible worksheet index. Overrides sheet name when provided.",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      }
+    ],
+    "pptx": [
+      {
+        "description": "Read a compact outline of all slides, dimensions, and element summaries.",
+        "format": "pptx",
+        "name": "read_deck_outline",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Read full details of one slide by slideId or zero-based slideIndex.",
+        "format": "pptx",
+        "name": "read_slide",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Run typography and geometry layout checks (overflow, overlap, out-of-bounds, tiny font, empty title) with suggested fix boxes.",
+        "format": "pptx",
+        "name": "audit_layout",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "slideId": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Insert a new blank slide at the given index (or append to the end).",
+        "format": "pptx",
+        "name": "add_slide",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "backgroundColor": {
+              "type": "string"
+            },
+            "index": {
+              "type": "number"
+            },
+            "speakerNotes": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Delete a slide by slideId.",
+        "format": "pptx",
+        "name": "delete_slide",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "slideId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "slideId"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Move a slide from fromIndex to toIndex.",
+        "format": "pptx",
+        "name": "reorder_slides",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "fromIndex": {
+              "type": "number"
+            },
+            "toIndex": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "fromIndex",
+            "toIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a textbox element to a slide (accepts slideId or slideIndex, and box or flat x/y/cx/cy/width/height).",
+        "format": "pptx",
+        "name": "add_textbox",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "align": {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify"
+              ],
+              "type": "string"
+            },
+            "bold": {
+              "type": "boolean"
+            },
+            "box": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "type": "object"
+            },
+            "color": {
+              "type": "string"
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "fontSize": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a geometric shape or connector to a slide (accepts slideId or slideIndex, and box or flat x/y/cx/cy/width/height).",
+        "format": "pptx",
+        "name": "add_shape",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "box": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "type": "object"
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "preset": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "style": {
+              "type": "object"
+            },
+            "text": {
+              "type": "string"
+            },
+            "width": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a table element with rows and columns to a slide.",
+        "format": "pptx",
+        "name": "add_table",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "box": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "type": "object"
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "headerRow": {
+              "type": "boolean"
+            },
+            "height": {
+              "type": "number"
+            },
+            "rows": {
+              "type": "array"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update the text content of a textbox or shape.",
+        "format": "pptx",
+        "name": "update_element_text",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "elementId": {
+              "type": "string"
+            },
+            "shapeId": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update position, size, or rotation of an element (accepts elementId or shapeId, and box or flat x/y/cx/cy/width/height).",
+        "format": "pptx",
+        "name": "update_element_geometry",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "box": {
+              "type": "object"
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "elementId": {
+              "type": "string"
+            },
+            "height": {
+              "type": "number"
+            },
+            "rotation": {
+              "type": "number"
+            },
+            "shapeId": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update fill, stroke, typography, or alignment styles of an element.",
+        "format": "pptx",
+        "name": "update_element_style",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "elementId": {
+              "type": "string"
+            },
+            "shapeId": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "style": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "style"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update text or style of a single table cell (auto-selects first table on slideIndex when elementId is omitted).",
+        "format": "pptx",
+        "name": "update_table_cell",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "cell": {
+              "type": "object"
+            },
+            "col": {
+              "type": "number"
+            },
+            "elementId": {
+              "type": "string"
+            },
+            "row": {
+              "type": "number"
+            },
+            "shapeId": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "row",
+            "col"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update categories, series, title, or chart kind on a chart element.",
+        "format": "pptx",
+        "name": "update_chart_data",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object"
+            },
+            "elementId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "elementId",
+            "data"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Delete an element from its slide.",
+        "format": "pptx",
+        "name": "delete_element",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "elementId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "elementId"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Run a safe, sandboxed (zero-eval) layout script against one slide using layout primitives.",
+        "format": "pptx",
+        "name": "run_layout_script",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "script": {
+              "type": "string"
+            },
+            "slideId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "slideId",
+            "script"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Create one or more complete slides from structured page specs (streaming page-by-page generation).",
+        "format": "pptx",
+        "name": "land_generated_pages",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "insertIndex": {
+              "type": "number"
+            },
+            "pages": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "pages"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Update or create speaker notes for a slide without modifying slide XML bytes.",
+        "format": "pptx",
+        "name": "update_speaker_notes",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "notes": {
+              "type": "string"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Embed an image (dataUrl or base64) onto a slide at EMU coordinates.",
+        "format": "pptx",
+        "name": "add_image",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "altText": {
+              "type": "string"
+            },
+            "base64": {
+              "type": "string"
+            },
+            "box": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "rotation": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "type": "object"
+            },
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "dataUrl": {
+              "type": "string"
+            },
+            "height": {
+              "type": "number"
+            },
+            "mimeType": {
+              "type": "string"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Duplicate an existing slide and insert the copy at insertAtIndex (defaults right after the source slide).",
+        "format": "pptx",
+        "name": "duplicate_slide",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "insertAtIndex": {
+              "type": "number"
+            },
+            "insertIndex": {
+              "type": "number"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Replace {{key}} placeholders (including split across text runs) in slide shapes, tables, and speaker notes, leaving untouched slides byte-identical.",
+        "format": "pptx",
+        "name": "merge_template",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Find and replace text across shapes, tables, and speaker notes (split-run safe), optionally scoped to one slide.",
+        "format": "pptx",
+        "name": "search_replace_deck",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "find": {
+              "type": "string"
+            },
+            "matchCase": {
+              "type": "boolean"
+            },
+            "replacement": {
+              "type": "string"
+            },
+            "slideId": {
+              "type": "string"
+            },
+            "slideIndex": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "find",
+            "replacement"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      }
+    ],
+    "ofd": [
+      {
+        "description": "Read document outlines, custom XML tags (e.g. e-invoice fields), attachments, and electronic seals metadata.",
+        "format": "ofd",
+        "name": "read_ofd_outline_and_tags",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Read extracted text lines and TextObject IDs/boundaries from an OFD page.",
+        "format": "ofd",
+        "name": "read_ofd_page_text",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Inspect and structurally verify all electronic seals in the OFD document, reporting seal count, statuses/levels, and signed page references.",
+        "format": "ofd",
+        "name": "verify_ofd_seals",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Add a non-destructive Highlight annotation over a millimeter region (flat x/y/width/height or nested rectMm) without modifying signed pages.",
+        "format": "ofd",
+        "name": "highlight_ofd_region",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "height": {
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rectMm": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "remark": {
+              "type": "string"
+            },
+            "width": {
+              "minimum": 0.1,
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a Comment annotation note on an OFD page without modifying signed pages (accepts flat x/y/width/height + remark OR rectMm + content).",
+        "format": "ofd",
+        "name": "add_ofd_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "content": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "creator": {
+              "type": "string"
+            },
+            "height": {
+              "type": "number"
+            },
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rectMm": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "remark": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "width": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a FreeText annotation box on an OFD page.",
+        "format": "ofd",
+        "name": "insert_ofd_freetext",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "type": "string"
+            },
+            "height": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rectMm": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "text": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "width": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex",
+            "text"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Place a raster stamp annotation image (data URL) on an OFD page.",
+        "format": "ofd",
+        "name": "place_ofd_stamp",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "dataUrl": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "height": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rectMm": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "remark": {
+              "type": "string"
+            },
+            "width": {
+              "minimum": 1,
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex",
+            "dataUrl"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Mark a region for opaque black redaction (flat x/y/width/height or nested rectMm). Blocked with POLICY_DENIED on sealed documents.",
+        "format": "ofd",
+        "name": "redact_ofd_region",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "height": {
+              "minimum": 0.5,
+              "type": "number"
+            },
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rectMm": {
+              "properties": {
+                "height": {
+                  "type": "number"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "remark": {
+              "type": "string"
+            },
+            "width": {
+              "minimum": 0.5,
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Replace text inside a TextObject by ID (objectId / textObjectId + newText) or find/replacement on a page. Blocked with POLICY_DENIED when electronic seals are present (signs.length > 0).",
+        "format": "ofd",
+        "name": "replace_ofd_text_object",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "find": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "newText": {
+              "type": "string"
+            },
+            "objectId": {
+              "type": [
+                "string",
+                "number"
+              ]
+            },
+            "pageIndex": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "replacement": {
+              "type": "string"
+            },
+            "textObjectId": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Replace {{key}} placeholders inside unsigned OFD TextObjects while preserving OFD.xml and PublicRes.xml SHA-256. Blocked with POLICY_DENIED on sealed documents.",
+        "format": "ofd",
+        "name": "merge_ofd_template",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "data": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "data"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      }
+    ],
+    "pdf": [
+      {
+        "description": "Read the document bookmark/outline tree.",
+        "format": "pdf",
+        "name": "read_pdf_outline",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Extract positioned text content for a single 0-based page index.",
+        "format": "pdf",
+        "name": "read_page_text",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndex": {
+              "description": "0-based page index.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "List annotations (excluding form widgets) on one page or across the entire document.",
+        "format": "pdf",
+        "name": "list_annotations",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndex": {
+              "description": "Optional 0-based page index.",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "List AcroForm fields (widgets) on one page or across the entire document.",
+        "format": "pdf",
+        "name": "list_form_fields",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndex": {
+              "description": "Optional 0-based page index.",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Highlight a text character range or explicit canonical rectangles on a page.",
+        "format": "pdf",
+        "name": "highlight_text_range",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "charCount": {
+              "description": "Number of characters to highlight.",
+              "type": "number"
+            },
+            "charIndex": {
+              "description": "0-based starting character index.",
+              "type": "number"
+            },
+            "color": {
+              "description": "Hex color such as #FFE066.",
+              "type": "string"
+            },
+            "contents": {
+              "description": "Optional review note attached to the highlight.",
+              "type": "string"
+            },
+            "opacity": {
+              "description": "Opacity between 0 and 1.",
+              "type": "number"
+            },
+            "pageIndex": {
+              "description": "0-based page index.",
+              "type": "number"
+            },
+            "rects": {
+              "description": "Optional explicit canonical rectangles {x,y,width,height}.",
+              "type": "array"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Place a sticky note / review comment annotation at a canonical point (x, y) or rectangle (rect) on a page. Accepts contents or content.",
+        "format": "pdf",
+        "name": "add_review_comment",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "color": {
+              "description": "Hex color such as #FCC419.",
+              "type": "string"
+            },
+            "content": {
+              "description": "Alias for contents.",
+              "type": "string"
+            },
+            "contents": {
+              "description": "Comment text.",
+              "type": "string"
+            },
+            "pageIndex": {
+              "description": "0-based page index.",
+              "type": "number"
+            },
+            "rect": {
+              "description": "Optional canonical bounding box {x,y,width,height}.",
+              "type": "object"
+            },
+            "x": {
+              "description": "Canonical X coordinate.",
+              "type": "number"
+            },
+            "y": {
+              "description": "Canonical Y coordinate.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Insert a visible FreeText annotation box onto a page.",
+        "format": "pdf",
+        "name": "insert_free_text",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "backgroundColor": {
+              "description": "Optional background hex color.",
+              "type": "string"
+            },
+            "contents": {
+              "description": "Text to insert.",
+              "type": "string"
+            },
+            "fontColor": {
+              "description": "Text hex color.",
+              "type": "string"
+            },
+            "fontSize": {
+              "description": "Font size in points.",
+              "type": "number"
+            },
+            "pageIndex": {
+              "description": "0-based page index.",
+              "type": "number"
+            },
+            "rect": {
+              "description": "Canonical bounding box {x,y,width,height}.",
+              "type": "object"
+            }
+          },
+          "required": [
+            "pageIndex",
+            "rect",
+            "contents"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Add a square, circle, line, or arrow shape annotation onto a page.",
+        "format": "pdf",
+        "name": "add_shape_annotation",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "contents": {
+              "description": "Optional shape note.",
+              "type": "string"
+            },
+            "end": {
+              "description": "Line end point {x,y} for line/lineArrow.",
+              "type": "object"
+            },
+            "fillColor": {
+              "description": "Optional interior hex color.",
+              "type": "string"
+            },
+            "pageIndex": {
+              "description": "0-based page index.",
+              "type": "number"
+            },
+            "rect": {
+              "description": "Canonical bounding box {x,y,width,height}.",
+              "type": "object"
+            },
+            "shape": {
+              "description": "square | circle | line | lineArrow",
+              "type": "string"
+            },
+            "start": {
+              "description": "Line start point {x,y} for line/lineArrow.",
+              "type": "object"
+            },
+            "strokeColor": {
+              "description": "Stroke hex color.",
+              "type": "string"
+            },
+            "strokeWidth": {
+              "description": "Stroke width in points.",
+              "type": "number"
+            }
+          },
+          "required": [
+            "pageIndex",
+            "shape"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Fill one or more AcroForm fields by field name or annotation ID.",
+        "format": "pdf",
+        "name": "fill_form_fields",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "fields": {
+              "description": "Array of { fieldName?, annotationId?, pageIndex?, value } entries.",
+              "type": "array"
+            }
+          },
+          "required": [
+            "fields"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Mark a text range or rectangle for redaction (reversible until apply_redactions runs).",
+        "format": "pdf",
+        "name": "mark_redaction",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "charCount": {
+              "description": "Optional character count.",
+              "type": "number"
+            },
+            "charIndex": {
+              "description": "Optional starting character index.",
+              "type": "number"
+            },
+            "color": {
+              "description": "Fill color after redaction (defaults to #000000).",
+              "type": "string"
+            },
+            "content": {
+              "description": "Optional alias for overlayText.",
+              "type": "string"
+            },
+            "contents": {
+              "description": "Optional alias for overlayText.",
+              "type": "string"
+            },
+            "overlayText": {
+              "description": "Optional overlay text displayed after redaction.",
+              "type": "string"
+            },
+            "pageIndex": {
+              "description": "0-based page index.",
+              "type": "number"
+            },
+            "rect": {
+              "description": "Optional canonical rectangle {x,y,width,height}.",
+              "type": "object"
+            },
+            "rects": {
+              "description": "Optional array of canonical rectangles.",
+              "type": "array"
+            }
+          },
+          "required": [
+            "pageIndex"
+          ],
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Permanently apply pending redaction annotations on one page or across the document.",
+        "format": "pdf",
+        "name": "apply_redactions",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndex": {
+              "description": "Optional 0-based page index. Omit to apply on all pages.",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": false
+      },
+      {
+        "description": "Read the PDF /PageLabels display labels for every page in the document.",
+        "format": "pdf",
+        "name": "read_page_labels",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Inspect digital signature presence (/ByteRange), signature form fields, and page content signatures.",
+        "format": "pdf",
+        "name": "check_pdf_signatures",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {},
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Extract link annotations (URI and internal destination links) and outline/bookmark links across one page or the whole document.",
+        "format": "pdf",
+        "name": "list_links",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndex": {
+              "description": "Optional 0-based page index.",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "readOnly": true
+      },
+      {
+        "description": "Extract a subset of 0-based pageIndexes into a new standalone PDF byte array and base64 payload.",
+        "format": "pdf",
+        "name": "extract_pages",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "pageIndexes": {
+              "description": "Ordered array of 0-based page indexes to extract.",
+              "type": "array"
+            }
+          },
+          "required": [
+            "pageIndexes"
+          ],
+          "type": "object"
+        },
+        "readOnly": true
+      }
+    ]
+  }
+}

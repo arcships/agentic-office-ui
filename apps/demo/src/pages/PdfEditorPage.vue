@@ -1,25 +1,52 @@
 <template>
-  <div class="page" data-testid="pdf-editor-page">
-    <header class="demo-bar">
-      <div class="demo-bar__title">
-        <h1>PDF Editor</h1>
-        <span class="demo-pill" data-testid="pdf-editor-sample">{{ selectedSample }}</span>
-        <span class="demo-pill" data-testid="pdf-editor-state" :data-state="pageState">{{ pageState }}</span>
-        <span class="demo-pill">{{ numPages || "…" }} · #{{ activePage }}</span>
-      </div>
-    </header>
+  <DemoStageShell
+    title="PDF Editor"
+    icon="file-pdf"
+    accent="pdf"
+    :file-name="displayFileName"
+    file-name-test-id="pdf-editor-sample"
+    page-test-id="pdf-editor-page"
+    :full-viewport="false"
+    stage-class="product-surface"
+    bar-label="PDF editor controls"
+  >
+    <template #meta>
+      <span class="ds-sr-only" data-testid="pdf-editor-state" :data-state="pageState">{{ pageState }}</span>
+    </template>
+
+    <template #actions>
+      <span class="ds-select-wrap">
+        <select
+          v-model="selectedSample"
+          class="ds-select pdf-sample-select"
+          aria-label="选择 PDF 示例"
+          @change="onSampleChange"
+        >
+          <option v-for="sample in sampleOptions" :key="sample.file" :value="sample.file">{{ sample.label }}</option>
+        </select>
+      </span>
+      <label class="ds-upload">
+        <OfficeIcon name="upload" :size="13" />
+        <span>本地文件</span>
+        <input
+          type="file"
+          accept=".pdf,application/pdf"
+          @change="onFileChange"
+        />
+      </label>
+    </template>
 
     <div
-      class="viewer-container product-surface"
       data-route-region="editor"
       data-testid="pdf-editor-region"
+      class="pdf-editor-region-wrap"
     >
       <PdfEditor
         v-if="source"
         ref="editor"
-        :key="selectedSample"
+        :key="editorKey"
         :src="source"
-        :file-name="selectedSample"
+        :file-name="displayFileName"
         default-zoom="fit-width"
         default-mode="annotate"
         annotation-author="Extend"
@@ -31,34 +58,88 @@
         @active-page-change="activePage = $event"
       />
     </div>
-  </div>
+  </DemoStageShell>
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from "vue"
+import { computed, onBeforeUnmount, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { PdfEditor } from "@arcships/vue-pdf"
+import { OfficeIcon } from "@arcships/vue-ui"
 import "@fontsource-variable/geist"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 import { readRouteCapture } from "../lib/route-capture"
 
+const DEFAULT_SAMPLES = [
+  { file: "sample.pdf", label: "sample.pdf" },
+  { file: "cjk-report.pdf", label: "cjk-report.pdf" },
+  { file: "pdf-acroform-annotations.pdf", label: "pdf-acroform-annotations.pdf" },
+  { file: "rotated-pages.pdf", label: "rotated-pages.pdf" },
+]
+
 const route = useRoute()
 const routeCapture = ref(readRouteCapture())
-const selectedSample = computed(() => routeCapture.value.sample ?? "sample.pdf")
+const selectedSample = ref(routeCapture.value.sample ?? "sample.pdf")
+const localObjectUrl = ref<string | null>(null)
+const localFileName = ref<string | null>(null)
+
+const sampleOptions = computed(() => {
+  const current = selectedSample.value
+  if (DEFAULT_SAMPLES.some((item) => item.file === current)) return DEFAULT_SAMPLES
+  return [{ file: current, label: current }, ...DEFAULT_SAMPLES]
+})
+
 const viewerLocale = computed(() => routeCapture.value.locale ?? "zh-CN")
-const source = computed(() => `/samples/${selectedSample.value}`)
+const displayFileName = computed(() => localFileName.value ?? selectedSample.value)
+const source = computed(() => localObjectUrl.value ?? `/samples/${selectedSample.value}`)
+const editorKey = computed(() => localObjectUrl.value ?? selectedSample.value)
 const isDark = ref(readDemoTheme() === "dark")
 const pageState = ref<"loading" | "ready" | "error">("loading")
 const numPages = ref(0)
 const activePage = ref(1)
 const editor = ref<InstanceType<typeof PdfEditor> | null>(null)
 
-watch(() => route.fullPath, () => {
-  routeCapture.value = readRouteCapture()
-  isDark.value = readDemoTheme() === "dark"
+function revokeLocalObjectUrl(): void {
+  if (localObjectUrl.value) {
+    URL.revokeObjectURL(localObjectUrl.value)
+    localObjectUrl.value = null
+  }
+  localFileName.value = null
+}
+
+function resetLoadState(): void {
   pageState.value = "loading"
   numPages.value = 0
   activePage.value = 1
+}
+
+function onSampleChange(): void {
+  revokeLocalObjectUrl()
+  resetLoadState()
+}
+
+function onFileChange(event: Event): void {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  revokeLocalObjectUrl()
+  localObjectUrl.value = URL.createObjectURL(file)
+  localFileName.value = file.name
+  resetLoadState()
+  input.value = ""
+}
+
+watch(() => route.fullPath, () => {
+  routeCapture.value = readRouteCapture()
+  revokeLocalObjectUrl()
+  selectedSample.value = routeCapture.value.sample ?? "sample.pdf"
+  isDark.value = readDemoTheme() === "dark"
+  resetLoadState()
+})
+
+onBeforeUnmount(() => {
+  revokeLocalObjectUrl()
 })
 
 function onLoadSuccess(info: { numPages: number }): void {
@@ -72,18 +153,11 @@ function onLoadError(): void {
 </script>
 
 <style scoped>
-.page { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 4px 12px 10px; width: 100%; min-width: 0; }
-.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 32px; padding: 2px 10px; border: 0; border-bottom: 0.5px solid var(--border); border-radius: 0; background: transparent; }
-.demo-bar__title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-h1 { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--muted-foreground); }
-.demo-pill { padding: 1px 7px; border-radius: 999px; background: var(--surface-subtle); border: 0.5px solid var(--border); color: var(--muted-foreground); font-size: 11px; }
-.viewer-container { border: 0.5px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: hidden; flex: 0 0 auto; }
-[data-testid="pdf-editor-page"] .viewer-container {
+.pdf-sample-select { max-width: 190px; }
+.pdf-editor-region-wrap { height: 720px; min-height: 0; }
+.pdf-editor-region {
   font-family: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  border-color: light-dark(
-    color-mix(in oklab, black 8%, transparent),
-    color-mix(in oklab, white 10%, transparent)
-  );
+  height: 720px;
+  min-height: 0;
 }
-.viewer-container :deep(.pdf-editor-region) { height: 720px; }
 </style>
