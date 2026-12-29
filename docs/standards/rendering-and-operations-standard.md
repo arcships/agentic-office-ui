@@ -1,6 +1,6 @@
-# Office 文档渲染、视觉与协作操作规范（v0.11.0）
+# Office 文档渲染、视觉与协作操作规范（v1.0.0-rc.1）
 
-> **版本**：`v0.11.0`（2026-12-28）
+> **版本**：`v1.0.0-rc.1`（2026-12-29）
 > **适用范围**：全部 12 个公开包（`@arcships/office-interaction`、`@arcships/docx-core`、`@arcships/vue-docx`、`@arcships/xlsx-core`、`@arcships/vue-xlsx`、`@arcships/pptx-core`、`@arcships/vue-pptx`、`@arcships/vue-pdf`、`@arcships/ofd-core`、`@arcships/vue-ofd`、`@arcships/vue-ui`、`@arcships/office-agent`）
 > **关联基线**：[Design System v2 定稿方案](../design/ui-refine-genoffice-kubai-plan.md)、[图标策略](../design/icon-policy.md)、[DOCX 保真验收规则](../../tests/fidelity-corpus/ACCEPTANCE.md)、[WPS/OFD 量化评价规范](../testing/wps-ofd-evaluation-spec.md)、[系统化编辑基准方案](../testing/systematic-office-editing-benchmark-plan.md)、[Office Agent 工具 Schema](../api/office-agent-tool-schema.md)
 

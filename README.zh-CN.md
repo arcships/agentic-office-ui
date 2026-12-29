@@ -13,14 +13,16 @@
 
 [English](README.md) · 简体中文
 
+[![Docs & Demo](https://img.shields.io/badge/Docs%20%26%20Demo-pages.dev-09090b?logo=cloudflarepages&logoColor=F38020)](https://agentic-office-ui.pages.dev)
+[![npm rc](https://img.shields.io/npm/v/@arcships/vue-docx/rc?label=npm%20rc&color=2563eb)](https://www.npmjs.com/org/arcships)
 [![npm stable](https://img.shields.io/npm/v/@arcships/vue-docx?label=npm%20stable&color=cb3837)](https://www.npmjs.com/org/arcships)
-[![CI](https://github.com/arcships/agentic-office-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/arcships/agentic-office-ui/actions/workflows/ci.yml)
-[![Release](https://github.com/arcships/agentic-office-ui/actions/workflows/release.yml/badge.svg)](https://github.com/arcships/agentic-office-ui/actions/workflows/release.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/arcships/agentic-office-ui/ci.yml?branch=master&event=push&label=CI)](https://github.com/arcships/agentic-office-ui/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/arcships/agentic-office-ui/release.yml?event=push&label=Release)](https://github.com/arcships/agentic-office-ui/actions/workflows/release.yml)
 [![Vue](https://img.shields.io/badge/Vue-%3E%3D3.2.25%20%3C4-42b883)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/arcships/agentic-office-ui?style=flat)](https://github.com/arcships/agentic-office-ui/stargazers)
 
-[开始使用](docs/guide/getting-started.md) · [引用选择](docs/guide/reference-selection.md) · [Agent 工具与 MCP](docs/api/office-agent-tool-schema.md) · [评测基准](benchmarks/README.zh-CN.md) · [组件手册](docs/components/README.md) · [完整文档](docs/INDEX.md)
+[在线演示与文档](https://agentic-office-ui.pages.dev) · [开始使用](docs/guide/getting-started.md) · [引用选择](docs/guide/reference-selection.md) · [Agent 工具与 MCP](docs/api/office-agent-tool-schema.md) · [评测基准](benchmarks/README.zh-CN.md) · [组件手册](docs/components/README.md) · [完整文档](docs/INDEX.md)
 
 <br/>
 
@@ -191,7 +193,7 @@ const tools = await mcp.listTools()
 console.log(session.sessionId, tools.length)
 ```
 
-完整协议与工具定义见 [Office Agent 工具与协议 Schema（`v0.11.0`）](docs/api/office-agent-tool-schema.md)。
+完整协议与工具定义见 [Office Agent 工具与协议 Schema（`v1.0.0-rc.1`）](docs/api/office-agent-tool-schema.md)。
 
 ## 能力边界
 
@@ -257,8 +259,8 @@ console.log(session.sessionId, tools.length)
 ## 开源评测基准与标准
 
 - **[`benchmarks/`](benchmarks/README.zh-CN.md)** — 7 个评测赛道和体验评分项，运行 `node benchmarks/run.mjs` 即可复测；总索引见 [`benchmarks/catalog.json`](benchmarks/catalog.json)，机器可读工具 Schema 见 [`benchmarks/schemas/office-agent-tools.schema.json`](benchmarks/schemas/office-agent-tools.schema.json)。
-- **[渲染与协作操作规范（`v0.11.0`）](docs/standards/rendering-and-operations-standard.md)** — 五种格式的渲染要求、51 种格式识别、Design System v2 与 Kubai Icons 规范、人机双模编辑、保留未编辑字节以及发布检查项。
-- **[Office Agent 工具与协议 Schema（`v0.11.0`）](docs/api/office-agent-tool-schema.md)** — 直接从构建产物提取的 42 个 JSON-RPC 2.0 方法、27 个内置 MCP `office_*` 工具、91 个分格式工具、Batch DSL v2.0 与 20 个错误码。
+- **[渲染与协作操作规范（`v1.0.0-rc.1`）](docs/standards/rendering-and-operations-standard.md)** — 五种格式的渲染要求、51 种格式识别、Design System v2 与 Kubai Icons 规范、人机双模编辑、保留未编辑字节以及发布检查项。
+- **[Office Agent 工具与协议 Schema（`v1.0.0-rc.1`）](docs/api/office-agent-tool-schema.md)** — 直接从构建产物提取的 42 个 JSON-RPC 2.0 方法、27 个内置 MCP `office_*` 工具、91 个分格式工具、Batch DSL v2.0 与 20 个错误码。
 
 ## 文档导航
 
