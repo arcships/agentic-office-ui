@@ -9,19 +9,25 @@
     :is-dark="isDark"
     @close="emit('close')"
   />
-  <OfficeThemeProvider v-else :theme="isDark ? 'dark' : 'light'">
+  <OfficeThemeProvider v-else :theme="isDark ? 'dark' : 'light'" app="xlsx">
     <OfficeDialog
       :open="true"
       :title="dialogTitle"
       :close-label="m.xlsx.authoring.close"
       :close-test-id="'xlsx-authoring-close'"
       :content-test-id="'xlsx-authoring-dialog'"
-      :content-data="{ 'data-kind': kind }"
+      :content-data="{ 'data-kind': kind, 'data-office-app': 'xlsx' }"
       :class="dialogClasses"
       @update:open="onDialogOpenChange"
     >
       <p class="xlsx-authoring__range" data-testid="xlsx-authoring-range">{{ rangeLabel }}</p>
-      <p v-if="statusMessage" class="xlsx-authoring__status" data-testid="xlsx-authoring-status" role="status">
+      <p
+        v-if="statusMessage"
+        class="xlsx-authoring__status"
+        :class="{ 'xlsx-authoring__status--error': statusIsError }"
+        data-testid="xlsx-authoring-status"
+        role="status"
+      >
         {{ statusMessage }}
       </p>
 
@@ -301,6 +307,13 @@
             data-testid="xlsx-conditional-cancel"
             @click="resetConditionalForm"
           >{{ m.xlsx.authoring.close }}</button>
+          <button
+            v-else
+            type="button"
+            class="office-button office-button--outline office-button--size-sm xlsx-authoring__button"
+            data-testid="xlsx-authoring-done"
+            @click="emit('close')"
+          >{{ m.xlsx.authoring.close }}</button>
         </div>
       </section>
 
@@ -386,10 +399,17 @@
       />
 
       <!-- Name manager -->
-      <XlsxNameManagerSection
-        v-else-if="kind === 'names'"
-        :controller="controller"
-      />
+      <template v-else-if="kind === 'names'">
+        <XlsxNameManagerSection :controller="controller" />
+        <div class="xlsx-authoring__actions">
+          <button
+            type="button"
+            class="office-button office-button--outline office-button--size-sm xlsx-authoring__button"
+            data-testid="xlsx-authoring-done"
+            @click="emit('close')"
+          >{{ m.xlsx.authoring.close }}</button>
+        </div>
+      </template>
     </OfficeDialog>
   </OfficeThemeProvider>
 </template>
@@ -416,6 +436,8 @@ const props = defineProps<{
   controller: XlsxViewerController;
   kind: XlsxAuthoringDialogKind;
   isDark?: boolean;
+  initialChartFamily?: XlsxChartFamily;
+  initialChartMode?: "insert" | "edit";
 }>();
 
 const emit = defineEmits<{ close: [] }>();
@@ -423,6 +445,7 @@ const emit = defineEmits<{ close: [] }>();
 const m = useXlsxMessages();
 
 const statusMessage = ref("");
+const statusIsError = ref(false);
 const activeCell = computed<XlsxCellAddress | null>(() => props.controller.activeCell ?? null);
 const selectionRange = computed<XlsxCellRange | null>(() => {
   if (props.controller.selection) {
@@ -431,10 +454,26 @@ const selectionRange = computed<XlsxCellRange | null>(() => {
   const cell = activeCell.value;
   return cell ? { end: cell, start: cell } : null;
 });
+const targetCell = computed<XlsxCellAddress | null>(
+  () => activeCell.value ?? selectionRange.value?.start ?? null,
+);
 const singleCellSelection = computed(() => {
   const range = selectionRange.value;
   return Boolean(range && range.start.row === range.end.row && range.start.col === range.end.col);
 });
+const selectionRowCount = computed(() => {
+  const range = selectionRange.value;
+  return range ? Math.abs(range.end.row - range.start.row) + 1 : 0;
+});
+const selectionColCount = computed(() => {
+  const range = selectionRange.value;
+  return range ? Math.abs(range.end.col - range.start.col) + 1 : 0;
+});
+
+function setStatus(message: string, isError = false): void {
+  statusMessage.value = message;
+  statusIsError.value = isError;
+}
 const rangeLabel = computed(() => {
   const address = props.controller.selection
     ? props.controller.selectedRangeAddress
@@ -479,18 +518,39 @@ const selectedChart = computed(() => {
   props.controller.revision;
   return props.controller.selectedChartId ? props.controller.getChartById?.(props.controller.selectedChartId) ?? null : null;
 });
-const chartMode = ref<"edit" | "insert">(selectedChart.value ? "edit" : "insert");
-const chartFamily = ref<XlsxChartFamily>("bar");
+const chartMode = ref<"edit" | "insert">(
+  props.initialChartMode === "edit" && selectedChart.value
+    ? "edit"
+    : props.initialChartMode === "insert"
+      ? "insert"
+      : selectedChart.value
+        ? "edit"
+        : "insert",
+);
+const chartFamily = ref<XlsxChartFamily>(props.initialChartFamily ?? "bar");
 const chartTitle = ref(selectedChart.value?.title ?? "");
-const chartHeaderRow = ref(true);
-const chartHeaderColumn = ref(true);
+const chartHeaderRow = ref(singleCellSelection.value || selectionRowCount.value !== 1);
+const chartHeaderColumn = ref(singleCellSelection.value || selectionColCount.value !== 1);
 const chartShowDataLabels = ref(false);
+
+watch(() => [props.initialChartFamily, props.initialChartMode, props.kind] as const, ([family, mode]) => {
+  if (family) {
+    chartFamily.value = family;
+  }
+  if (mode === "insert") {
+    chartMode.value = "insert";
+  } else if (mode === "edit" && selectedChart.value) {
+    chartMode.value = "edit";
+  }
+});
 
 watch(selectedChart, (chart) => {
   if (!chart) {
     return;
   }
-  chartMode.value = "edit";
+  if (props.initialChartMode !== "insert") {
+    chartMode.value = "edit";
+  }
   chartTitle.value = chart.title ?? "";
   chartShowDataLabels.value = chart.dataLabels?.showValue === true;
 }, { immediate: true });
@@ -498,6 +558,7 @@ watch(selectedChart, (chart) => {
 function insertChart() {
   const insert = props.controller.insertChart;
   if (typeof insert !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   const chart = insert({
@@ -510,37 +571,44 @@ function insertChart() {
     title: chartTitle.value.trim() || undefined
   }) as { id?: string } | null;
   if (!chart) {
-    statusMessage.value = m.value.xlsx.authoring.status.actionFailed;
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   if (chart.id) {
     props.controller.selectChart?.(chart.id);
   }
-  statusMessage.value = m.value.xlsx.authoring.status.chartInserted;
+  setStatus(m.value.xlsx.authoring.status.chartInserted, false);
+  emit("close");
 }
 
 function updateChart() {
   const chart = selectedChart.value;
   const update = props.controller.updateChart;
   if (!chart || typeof update !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   update(chart.id, {
     dataLabels: { ...(chart.dataLabels ?? {}), showValue: chartShowDataLabels.value },
     title: chartTitle.value.trim() || undefined
   });
-  statusMessage.value = m.value.xlsx.authoring.status.chartUpdated;
+  setStatus(m.value.xlsx.authoring.status.chartUpdated, false);
+  emit("close");
 }
 
 function deleteChart() {
   const chart = selectedChart.value;
   const remove = props.controller.deleteChart;
   if (!chart || typeof remove !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   if (remove(chart.id)) {
-    statusMessage.value = m.value.xlsx.authoring.status.chartDeleted;
+    setStatus(m.value.xlsx.authoring.status.chartDeleted, false);
+    emit("close");
+    return;
   }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 // ── Comment ──────────────────────────────────────────────────────────
@@ -557,26 +625,34 @@ watch(existingComment, (comment) => {
 }, { immediate: true });
 
 function saveComment() {
-  const cell = activeCell.value;
+  const cell = targetCell.value;
   const save = props.controller.setCellComment;
   if (!cell || typeof save !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   const changed = save(cell, { author: commentAuthor.value.trim() || undefined, text: commentText.value });
-  statusMessage.value = changed
-    ? m.value.xlsx.authoring.status.commentSaved
-    : m.value.xlsx.authoring.status.actionFailed;
+  if (changed) {
+    setStatus(m.value.xlsx.authoring.status.commentSaved, false);
+    emit("close");
+    return;
+  }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 function deleteComment() {
-  const cell = activeCell.value;
+  const cell = targetCell.value;
   const save = props.controller.setCellComment;
   if (!cell || typeof save !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   if (save(cell, null)) {
-    statusMessage.value = m.value.xlsx.authoring.status.commentDeleted;
+    setStatus(m.value.xlsx.authoring.status.commentDeleted, false);
+    emit("close");
+    return;
   }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 // ── Hyperlink ────────────────────────────────────────────────────────
@@ -593,35 +669,43 @@ watch(existingHyperlink, (hyperlink) => {
 }, { immediate: true });
 
 function saveHyperlink() {
-  const cell = activeCell.value;
+  const cell = targetCell.value;
   const save = props.controller.setCellHyperlink;
   if (!cell || typeof save !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   const changed = save(cell, {
     target: hyperlinkTarget.value.trim(),
     tooltip: hyperlinkTooltip.value.trim() || undefined
   });
-  statusMessage.value = changed
-    ? m.value.xlsx.authoring.status.hyperlinkSaved
-    : m.value.xlsx.authoring.status.actionFailed;
+  if (changed) {
+    setStatus(m.value.xlsx.authoring.status.hyperlinkSaved, false);
+    emit("close");
+    return;
+  }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 function removeHyperlink() {
-  const cell = activeCell.value;
+  const cell = targetCell.value;
   const save = props.controller.setCellHyperlink;
   if (!cell || typeof save !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   if (save(cell, null)) {
-    statusMessage.value = m.value.xlsx.authoring.status.hyperlinkRemoved;
+    setStatus(m.value.xlsx.authoring.status.hyperlinkRemoved, false);
+    emit("close");
+    return;
   }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 // ── Table ────────────────────────────────────────────────────────────
 const tableAtCell = computed(() => {
   props.controller.revision;
-  return (props.controller.getTableAtCell?.(activeCell.value) ?? null) as { name: string; reference: string } | null;
+  return (props.controller.getTableAtCell?.(targetCell.value) ?? null) as { name: string; reference: string } | null;
 });
 const tableName = ref("");
 const tableHasHeaders = ref(true);
@@ -633,6 +717,7 @@ watch(tableAtCell, (table) => {
 function createTable() {
   const create = props.controller.createTable;
   if (typeof create !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   const table = create({
@@ -640,20 +725,27 @@ function createTable() {
     name: tableName.value.trim() || undefined,
     range: selectionRange.value ?? undefined
   }) as { name?: string } | null;
-  statusMessage.value = table
-    ? m.value.xlsx.authoring.status.tableCreated
-    : m.value.xlsx.authoring.status.actionFailed;
+  if (table) {
+    setStatus(m.value.xlsx.authoring.status.tableCreated, false);
+    emit("close");
+    return;
+  }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 function removeTable() {
   const table = tableAtCell.value;
   const remove = props.controller.removeTable;
   if (!table || typeof remove !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   if (remove(table.name)) {
-    statusMessage.value = m.value.xlsx.authoring.status.tableRemoved;
+    setStatus(m.value.xlsx.authoring.status.tableRemoved, false);
+    emit("close");
+    return;
   }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 // ── Conditional formatting ───────────────────────────────────────────
@@ -793,22 +885,24 @@ function resetConditionalForm() {
 function submitConditionalRule() {
   const draft = buildConditionalDraft();
   if (editingConditionalIndex.value === null) {
-    statusMessage.value = props.controller.addConditionalFormatRule?.(draft)
-      ? m.value.xlsx.authoring.status.ruleAdded
-      : m.value.xlsx.authoring.status.actionFailed;
+    if (props.controller.addConditionalFormatRule?.(draft)) {
+      setStatus(m.value.xlsx.authoring.status.ruleAdded, false);
+    } else {
+      setStatus(m.value.xlsx.authoring.status.actionFailed, true);
+    }
     return;
   }
   if (props.controller.updateConditionalFormatRule?.(editingConditionalIndex.value, draft)) {
-    statusMessage.value = m.value.xlsx.authoring.status.ruleUpdated;
+    setStatus(m.value.xlsx.authoring.status.ruleUpdated, false);
     resetConditionalForm();
   } else {
-    statusMessage.value = m.value.xlsx.authoring.status.actionFailed;
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
   }
 }
 
 function deleteConditionalRule(index: number) {
   if (props.controller.deleteConditionalFormatRule?.(index)) {
-    statusMessage.value = m.value.xlsx.authoring.status.ruleRemoved;
+    setStatus(m.value.xlsx.authoring.status.ruleRemoved, false);
     if (editingConditionalIndex.value === index) {
       resetConditionalForm();
     }
@@ -818,7 +912,7 @@ function deleteConditionalRule(index: number) {
 // ── Data validation ──────────────────────────────────────────────────
 const existingValidation = computed(() => {
   props.controller.revision;
-  return (props.controller.getCellDataValidation?.(activeCell.value) ?? null) as
+  return (props.controller.getCellDataValidation?.(targetCell.value) ?? null) as
     | { listSource?: string; validationType: string; value1?: string }
     | null;
 });
@@ -834,6 +928,7 @@ const validationErrorMessage = ref("");
 function applyValidation() {
   const apply = props.controller.setSelectionDataValidation;
   if (typeof apply !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   const changed = apply({
@@ -847,142 +942,134 @@ function applyValidation() {
     value1: validationValue1.value.trim() || undefined,
     value2: validationValue2.value.trim() || undefined
   });
-  statusMessage.value = changed
-    ? m.value.xlsx.authoring.status.validationSet
-    : m.value.xlsx.authoring.status.actionFailed;
+  if (changed) {
+    setStatus(m.value.xlsx.authoring.status.validationSet, false);
+    emit("close");
+    return;
+  }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 
 function removeValidation() {
   const apply = props.controller.setSelectionDataValidation;
   if (typeof apply !== "function") {
+    setStatus(m.value.xlsx.authoring.status.actionFailed, true);
     return;
   }
   if (apply(null)) {
-    statusMessage.value = m.value.xlsx.authoring.status.validationRemoved;
+    setStatus(m.value.xlsx.authoring.status.validationRemoved, false);
+    emit("close");
+    return;
   }
+  setStatus(m.value.xlsx.authoring.status.actionFailed, true);
 }
 </script>
-
-/* Shared section controls. The paste-special, number-format and Name Manager
-   sections are child components, so they need these rules unscoped. */
-/* The authoring surface keeps its compact width on top of the shared dialog. */
-.xlsx-authoring.office-dialog__content {
-  gap: var(--office-ui-space-2, 0.5rem);
-  max-block-size: min(82vh, 720px);
-  max-inline-size: min(92vw, 520px);
-}
-.xlsx-authoring .office-dialog__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--office-ui-space-2, 0.5rem);
-  padding-block-start: 0;
-}
-
-.xlsx-authoring__field { display: flex; flex-direction: column; font-size: var(--office-text-xs, 0.75rem); gap: 4px; }
-.xlsx-authoring__field select,
-.xlsx-authoring__field input,
-.xlsx-authoring__field textarea {
-  background: var(--office-background, #fff);
-  border: var(--office-border-width, 1px) solid var(--office-input, #d4d4d8);
-  border-radius: var(--office-radius-md, 0.5rem);
-  color: var(--office-foreground, #18181b);
-  font: inherit;
-  font-size: var(--office-text-sm, 0.875rem);
-  padding: 6px 8px;
-}
-.xlsx-authoring__field select:focus-visible,
-.xlsx-authoring__field input:focus-visible,
-.xlsx-authoring__field textarea:focus-visible {
-  border-color: var(--office-ring, #a1a1aa);
-  outline: 2px solid color-mix(in oklab, var(--office-ring, #a1a1aa) 40%, transparent);
-  outline-offset: var(--office-ring-offset-width, 1px);
-}
-.xlsx-authoring__check { align-items: center; display: flex; font-size: var(--office-text-xs, 0.75rem); gap: 6px; }
-.xlsx-authoring__check input { accent-color: var(--office-primary, #2563eb); }
-.xlsx-authoring__actions { display: flex; flex-wrap: wrap; gap: var(--office-ui-space-2, 0.5rem); }
-.xlsx-authoring__hint { color: var(--office-muted-foreground, #71717a); font-size: var(--office-text-xs, 0.75rem); margin: 0; }
-.xlsx-authoring__rules { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.xlsx-authoring__rule { align-items: center; display: flex; font-size: var(--office-text-xs, 0.75rem); gap: var(--office-ui-space-2, 0.5rem); justify-content: space-between; }
-.xlsx-authoring__link {
-  background: transparent;
-  border: 0;
-  color: var(--office-info-foreground, #2563eb);
-  cursor: pointer;
-  font: inherit;
-  font-size: var(--office-text-xs, 0.75rem);
-  padding: 0;
-}
 
 <style>
 /* Shared section controls. The paste-special, number-format and Name Manager
    sections are child components, so they need these rules unscoped. */
 /* The authoring surface keeps its compact width on top of the shared dialog. */
 .xlsx-authoring.office-dialog__content {
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
   max-block-size: min(82vh, 720px);
   max-inline-size: min(92vw, 520px);
+  border: var(--office-hairline) solid var(--office-border);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-pop);
 }
 .xlsx-authoring .office-dialog__body {
   display: flex;
   flex-direction: column;
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
   padding-block-start: 0;
 }
 .xlsx-authoring__field {
   display: flex;
   flex-direction: column;
-  font-size: var(--office-text-xs, 0.75rem);
+  font-size: var(--office-text-xs);
+  font-weight: 500;
+  color: var(--office-foreground);
   gap: 4px;
 }
 .xlsx-authoring__field select,
 .xlsx-authoring__field input,
 .xlsx-authoring__field textarea {
-  background: var(--office-background, #fff);
-  border: var(--office-border-width, 1px) solid var(--office-input, #d4d4d8);
-  border-radius: var(--office-radius-md, 0.5rem);
-  color: var(--office-foreground, #18181b);
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-sm, 0.875rem);
+  font-size: var(--office-text-sm);
   padding: 6px 8px;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
+}
+.xlsx-authoring__field select:hover:not(:disabled),
+.xlsx-authoring__field input:hover:not(:disabled),
+.xlsx-authoring__field textarea:hover:not(:disabled) {
+  background: var(--office-field-bg-hover);
+  border-color: var(--office-border-strong);
 }
 .xlsx-authoring__field select:focus-visible,
 .xlsx-authoring__field input:focus-visible,
 .xlsx-authoring__field textarea:focus-visible {
-  border-color: var(--office-ring, #a1a1aa);
-  outline: 2px solid color-mix(in oklab, var(--office-ring, #a1a1aa) 40%, transparent);
-  outline-offset: var(--office-ring-offset-width, 1px);
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .xlsx-authoring__check {
   align-items: center;
   display: flex;
-  font-size: var(--office-text-xs, 0.75rem);
+  font-size: var(--office-text-xs);
   gap: 6px;
 }
-.xlsx-authoring__check input { accent-color: var(--office-primary, #2563eb); }
+.xlsx-authoring__check input {
+  accent-color: var(--office-app-accent);
+}
 .xlsx-authoring__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
 }
 .xlsx-authoring__button {
-  background: transparent;
-  border: var(--office-border-width, 1px) solid var(--office-border, #d4d4d8);
-  border-radius: var(--office-radius-md, 0.5rem);
-  color: inherit;
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   cursor: pointer;
   font: inherit;
-  font-size: var(--office-text-xs, 0.75rem);
+  font-size: var(--office-text-xs);
+  font-weight: 500;
   padding: 6px 12px;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    color var(--office-transition-fast);
 }
-.xlsx-authoring__button--primary {
-  background: var(--office-primary, #2563eb);
-  border-color: var(--office-primary, #2563eb);
-  color: var(--office-primary-foreground, #ffffff);
+.xlsx-authoring__button:hover:not(:disabled) {
+  background: var(--office-chrome-card-hover);
+  border-color: var(--office-border-strong);
 }
-.xlsx-authoring__button:disabled { cursor: default; opacity: 0.5; }
+.xlsx-authoring .xlsx-authoring__button--primary {
+  background: var(--office-app-accent);
+  border-color: var(--office-app-accent);
+  color: var(--office-paper);
+  box-shadow: var(--office-shadow-xs);
+}
+.xlsx-authoring .xlsx-authoring__button--primary:hover:not(:disabled),
+.xlsx-authoring .xlsx-authoring__button--primary:active:not(:disabled) {
+  background: var(--office-app-accent);
+  border-color: var(--office-app-accent);
+  filter: brightness(0.95);
+}
+.xlsx-authoring__button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
 .xlsx-authoring__hint {
-  color: var(--office-muted-foreground, #71717a);
-  font-size: var(--office-text-xs, 0.75rem);
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
   margin: 0;
 }
 .xlsx-authoring__rules {
@@ -996,18 +1083,26 @@ function removeValidation() {
 .xlsx-authoring__rule {
   align-items: center;
   display: flex;
-  font-size: var(--office-text-xs, 0.75rem);
-  gap: var(--office-ui-space-2, 0.5rem);
+  font-size: var(--office-text-xs);
+  gap: var(--office-ui-space-2);
   justify-content: space-between;
+  padding: 6px 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
 }
 .xlsx-authoring__link {
   background: transparent;
   border: 0;
-  color: var(--office-info-foreground, #2563eb);
+  color: var(--office-app-accent);
   cursor: pointer;
   font: inherit;
-  font-size: var(--office-text-xs, 0.75rem);
+  font-size: var(--office-text-xs);
+  font-weight: 500;
   padding: 0;
+}
+.xlsx-authoring__link:hover {
+  text-decoration: underline;
 }
 </style>
 
@@ -1018,53 +1113,67 @@ function removeValidation() {
  * and the conditional-format controls.
  */
 .xlsx-authoring__range {
-  color: var(--office-muted-foreground, #71717a);
-  font-size: var(--office-text-xs, 0.75rem);
+  color: var(--office-muted-foreground);
+  font-family: var(--office-font-mono);
+  font-size: var(--office-text-xs);
   margin: 0;
 }
 
 .xlsx-authoring__status {
-  color: var(--office-success-foreground, #15803d);
-  font-size: var(--office-text-xs, 0.75rem);
+  color: var(--office-success-foreground);
+  font-size: var(--office-text-xs);
   margin: 0;
+}
+
+.xlsx-authoring__status--error {
+  color: var(--office-destructive-foreground);
 }
 
 .xlsx-authoring__section {
   display: flex;
   flex-direction: column;
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
 }
 
 .xlsx-authoring__tabs {
   display: flex;
-  gap: var(--office-ui-space-1, 0.25rem);
+  gap: var(--office-ui-space-1);
+  padding: 2px;
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
 }
 
 .xlsx-authoring__tab {
   background: transparent;
-  border: var(--office-border-width, 1px) solid var(--office-border, #e4e4e7);
-  border-radius: var(--office-radius-md, 0.5rem);
-  color: inherit;
+  border: var(--office-hairline) solid transparent;
+  border-radius: var(--office-radius-sm);
+  color: var(--office-muted-foreground);
   cursor: pointer;
   font: inherit;
-  font-size: var(--office-text-xs, 0.75rem);
+  font-size: var(--office-text-xs);
+  font-weight: 500;
   padding: 5px 10px;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast),
+    color var(--office-transition-fast);
 }
 
 .xlsx-authoring__tab--active {
-  background: var(--office-accent, rgba(37, 99, 235, 0.14));
-  border-color: var(--office-primary, #2563eb);
-  color: var(--office-accent-foreground, #18181b);
+  background: var(--office-app-accent-soft);
+  border-color: var(--office-app-accent-ring);
+  color: var(--office-app-accent);
+  font-weight: 600;
 }
 
 .xlsx-authoring__rule-actions {
   display: flex;
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
 }
 
 .xlsx-authoring__thresholds {
-  border: var(--office-border-width, 1px) solid var(--office-border, #e4e4e7);
-  border-radius: var(--office-radius-md, 0.5rem);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1073,14 +1182,14 @@ function removeValidation() {
 }
 
 .xlsx-authoring__thresholds legend {
-  color: var(--office-muted-foreground, #71717a);
-  font-size: var(--office-text-xs, 0.75rem);
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-xs);
   padding: 0 4px;
 }
 
 .xlsx-authoring__threshold {
   display: flex;
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
 }
 
 .xlsx-authoring__threshold select {
@@ -1095,19 +1204,20 @@ function removeValidation() {
 .xlsx-authoring__colors {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--office-ui-space-2, 0.5rem);
+  gap: var(--office-ui-space-2);
 }
 
 .xlsx-authoring__color {
   align-items: center;
   display: flex;
-  font-size: var(--office-text-xs, 0.75rem);
+  font-size: var(--office-text-xs);
   gap: 6px;
 }
 
 .xlsx-authoring__color input {
   block-size: 24px;
-  border: none;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xs);
   cursor: pointer;
   inline-size: 32px;
   padding: 0;
@@ -1117,8 +1227,8 @@ function removeValidation() {
 .xlsx-authoring input:focus-visible,
 .xlsx-authoring select:focus-visible,
 .xlsx-authoring textarea:focus-visible {
-  outline: 2px solid var(--office-ring, #2563eb);
-  outline-offset: var(--office-ring-offset-width, 2px);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 @media (pointer: coarse) {

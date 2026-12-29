@@ -15,10 +15,15 @@ export type OfficeResolvedTheme = "light" | "dark"
 /** Optional density of Office control chrome. */
 export type OfficeDensity = "comfortable" | "compact"
 
+/** Format semantic accent scope for Design System v2. */
+export type OfficeApp = "docx" | "xlsx" | "pptx" | "pdf" | "ofd" | "system"
+
 /** Attributes written by `OfficeThemeProvider`; CSS is scoped to these. */
 export const OFFICE_THEME_ATTRIBUTE = "data-office-theme"
 export const OFFICE_THEME_RESOLVED_ATTRIBUTE = "data-office-theme-resolved"
 export const OFFICE_DENSITY_ATTRIBUTE = "data-office-density"
+export const OFFICE_APP_ATTRIBUTE = "data-office-app"
+export const OFFICE_REDUCE_MOTION_ATTRIBUTE = "data-office-reduce-motion"
 
 /** The media query behind `theme="system"`. */
 export const OFFICE_DARK_MEDIA_QUERY = "(prefers-color-scheme: dark)"
@@ -33,6 +38,8 @@ export interface OfficeThemeContext {
   readonly theme: ComputedRef<OfficeTheme>
   readonly resolvedTheme: ComputedRef<OfficeResolvedTheme>
   readonly density: ComputedRef<OfficeDensity>
+  readonly app?: ComputedRef<OfficeApp | undefined>
+  readonly reduceMotion?: ComputedRef<boolean>
   readonly locale: ComputedRef<string | undefined>
   readonly isDark: ComputedRef<boolean>
 }
@@ -71,6 +78,8 @@ const fallbackContext: OfficeThemeContext = Object.freeze({
   theme: computed<OfficeTheme>(() => "system"),
   resolvedTheme: computed<OfficeResolvedTheme>(() => "light"),
   density: computed<OfficeDensity>(() => "comfortable"),
+  app: computed<OfficeApp | undefined>(() => undefined),
+  reduceMotion: computed<boolean>(() => false),
   locale: computed(() => undefined),
   isDark: computed(() => false),
 })

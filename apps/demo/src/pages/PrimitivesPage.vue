@@ -453,9 +453,10 @@ h1 {
   flex-direction: column;
   gap: 14px;
   padding: 20px;
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-2xl);
   background: var(--office-card);
+  box-shadow: var(--office-shadow-card);
 }
 
 .demo-section h2 {
@@ -524,7 +525,7 @@ h1 {
 
 .scroll-demo {
   block-size: 180px;
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-lg);
 }
 

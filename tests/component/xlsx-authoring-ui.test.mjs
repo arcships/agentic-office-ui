@@ -416,14 +416,28 @@ test("XlsxRibbon exposes authoring entry points and toggles freeze panes", async
     onAuthoring: (kind) => authoring.push(kind),
   });
   try {
+    const switchTab = async (id) => {
+      const tab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === id);
+      assert.ok(tab, `${id} tab is rendered`);
+      tab.props.onClick();
+      await vue.nextTick();
+    };
+    await switchTab("insert");
     for (const [testId, kind] of [
       ["xlsx-ribbon-comment", "comment"],
       ["xlsx-ribbon-hyperlink", "hyperlink"],
       ["xlsx-ribbon-table", "table"],
-      ["xlsx-ribbon-conditional", "conditional"],
       ["xlsx-ribbon-chart", "chart"],
+    ]) {
+      const button = findByTestId(mounted.root, testId);
+      assert.ok(button, `${testId} is rendered`);
+      button.props.onClick();
+      assert.equal(authoring.at(-1), kind);
+    }
+    await switchTab("data");
+    for (const [testId, kind] of [
+      ["xlsx-ribbon-conditional", "conditional"],
       ["xlsx-ribbon-validation", "validation"],
-      ["xlsx-ribbon-page-setup", "pageSetup"],
     ]) {
       const button = findByTestId(mounted.root, testId);
       assert.ok(button, `${testId} is rendered`);
@@ -434,9 +448,165 @@ test("XlsxRibbon exposes authoring entry points and toggles freeze panes", async
     assert.ok(freeze);
     freeze.props.onClick();
     assert.deepEqual(calls, ["freeze"]);
+    await switchTab("view");
+    const pageSetup = findByTestId(mounted.root, "xlsx-ribbon-page-setup");
+    assert.ok(pageSetup, "xlsx-ribbon-page-setup is rendered");
+    pageSetup.props.onClick();
+    assert.equal(authoring.at(-1), "pageSetup");
     assert.deepEqual(mounted.warnings, []);
   } finally {
     mounted.app.unmount();
   }
+});
+
+test("single-row and single-column chart insertions succeed and selectChart preserves activeCell", async (t) => {
+  const { app, controller } = await mountController({
+    file: sampleBuffer("financial-model.xlsx"),
+    fileName: "financial-model.xlsx",
+  });
+  t.after(() => app.unmount());
+  await waitForReady(controller);
+
+  controller.setCellValue({ row: 10, col: 0 }, "10");
+  controller.setCellValue({ row: 10, col: 1 }, "25");
+  controller.setCellValue({ row: 11, col: 0 }, "40");
+
+  // 1x2 numeric range
+  const rowChart = controller.insertChart({
+    family: "bar",
+    range: { start: { row: 10, col: 0 }, end: { row: 10, col: 1 } },
+    title: "Single Row Chart",
+  });
+  assert.ok(rowChart, "1x2 numeric range inserts a valid chart");
+  assert.ok(rowChart.series.length > 0);
+
+  // 2x1 numeric range
+  const colChart = controller.insertChart({
+    family: "line",
+    range: { start: { row: 10, col: 0 }, end: { row: 11, col: 0 } },
+    title: "Single Column Chart",
+  });
+  assert.ok(colChart, "2x1 numeric range inserts a valid chart");
+  assert.ok(colChart.series.length > 0);
+
+  // selectChart must keep activeCell intact for Comment/Hyperlink dialogs
+  controller.selectCell({ row: 1, col: 0 });
+  controller.selectChart(rowChart.id);
+  assert.equal(controller.selectedChartId, rowChart.id);
+  assert.deepEqual(controller.activeCell, { row: 1, col: 0 });
+  assert.equal(
+    controller.setCellComment(controller.activeCell, { text: "After chart select" }),
+    true,
+  );
+  assert.equal(controller.getCellComment({ row: 1, col: 0 })?.text, "After chart select");
+});
+
+test("sortActiveColumn sorts contiguous range with header detection and undo", async (t) => {
+  const { app, controller } = await mountController({
+    file: sampleBuffer("financial-model.xlsx"),
+    fileName: "financial-model.xlsx",
+  });
+  t.after(() => app.unmount());
+  await waitForReady(controller);
+
+  controller.setCellValue({ row: 15, col: 0 }, "Product");
+  controller.setCellValue({ row: 15, col: 1 }, "Amount");
+  controller.setCellValue({ row: 16, col: 0 }, "Beta");
+  controller.setCellValue({ row: 16, col: 1 }, "30");
+  controller.setCellValue({ row: 17, col: 0 }, "Alpha");
+  controller.setCellValue({ row: 17, col: 1 }, "10");
+  controller.setCellValue({ row: 18, col: 0 }, "Gamma");
+  controller.setCellValue({ row: 18, col: 1 }, "20");
+
+  controller.selectCell({ row: 16, col: 1 });
+  assert.equal(controller.sortActiveColumn("ascending"), true);
+  assert.equal(controller.getCellDisplayValue({ row: 15, col: 0 }), "Product");
+  assert.equal(controller.getCellDisplayValue({ row: 16, col: 0 }), "Alpha");
+  assert.equal(controller.getCellDisplayValue({ row: 17, col: 0 }), "Gamma");
+  assert.equal(controller.getCellDisplayValue({ row: 18, col: 0 }), "Beta");
+
+  assert.equal(controller.sortActiveColumn("descending"), true);
+  assert.equal(controller.getCellDisplayValue({ row: 16, col: 0 }), "Beta");
+  assert.equal(controller.getCellDisplayValue({ row: 18, col: 0 }), "Alpha");
+
+  controller.undo();
+  await waitFor(
+    () => controller.getCellDisplayValue({ row: 16, col: 0 }) === "Alpha",
+    "undo restores ascending sort order",
+  );
+});
+
+test("toggleSelectionAutoFilter attaches and removes worksheet autoFilter and survives export", async (t) => {
+  const downloads = installDownloadCapture(t);
+  const { app, controller } = await mountController({
+    file: sampleBuffer("financial-model.xlsx"),
+    fileName: "financial-model.xlsx",
+  });
+  t.after(() => app.unmount());
+  await waitForReady(controller);
+
+  controller.selectCell({ row: 1, col: 0 });
+  assert.equal(controller.toggleSelectionAutoFilter(), true);
+  assert.equal(controller.autoFilterRanges.length, 1);
+  assert.equal(controller.autoFilterRanges[0].source, "worksheet");
+  assert.equal(controller.autoFilterRanges[0].reference, "A1:D5");
+
+  controller.exportXlsx();
+  await vue.nextTick();
+  assert.equal(downloads.length, 1);
+  const exported = new Uint8Array(await downloads[0].blob.arrayBuffer());
+  assert.match(sheetPart(unzipSync(exported)), /<autoFilter ref="A1:D5"/);
+
+  // Toggle off
+  assert.equal(controller.toggleSelectionAutoFilter(), true);
+  assert.equal(controller.autoFilterRanges.length, 0);
+});
+
+test("createPivotSummarySheet builds grouped summary with SUM formulas and addSheet uses numbered names", async (t) => {
+  const { app, controller } = await mountController({
+    file: sampleBuffer("financial-model.xlsx"),
+    fileName: "financial-model.xlsx",
+  });
+  t.after(() => app.unmount());
+  await waitForReady(controller);
+
+  const initialCount = controller.sheets.length;
+  controller.addSheet();
+  assert.equal(controller.sheets.length, initialCount + 1);
+  assert.equal(controller.activeSheet?.name, `Sheet ${initialCount + 1}`);
+
+  controller.setActiveSheetIndex(0);
+  controller.setCellValue({ row: 20, col: 0 }, "Region");
+  controller.setCellValue({ row: 20, col: 1 }, "Sales");
+  controller.setCellValue({ row: 21, col: 0 }, "East");
+  controller.setCellValue({ row: 21, col: 1 }, "100");
+  controller.setCellValue({ row: 22, col: 0 }, "West");
+  controller.setCellValue({ row: 22, col: 1 }, "250");
+  controller.setCellValue({ row: 23, col: 0 }, "East");
+  controller.setCellValue({ row: 23, col: 1 }, "50");
+
+  controller.selectRange({ start: { row: 20, col: 0 }, end: { row: 23, col: 1 } });
+  assert.equal(controller.createPivotSummarySheet(), true);
+  assert.equal(controller.activeSheet?.name, "Pivot Summary");
+  assert.equal(controller.getCellDisplayValue({ row: 0, col: 0 }), "Region");
+  assert.equal(controller.getCellDisplayValue({ row: 0, col: 1 }), "Count");
+  assert.equal(controller.getCellDisplayValue({ row: 0, col: 2 }), "Sum of Sales");
+  assert.equal(controller.getCellDisplayValue({ row: 1, col: 0 }), "East");
+  assert.equal(controller.getCellDisplayValue({ row: 1, col: 1 }), "2");
+  assert.equal(controller.getCellDisplayValue({ row: 1, col: 2 }), "150");
+  assert.equal(controller.getCellDisplayValue({ row: 2, col: 0 }), "West");
+  assert.equal(controller.getCellDisplayValue({ row: 2, col: 1 }), "1");
+  assert.equal(controller.getCellDisplayValue({ row: 2, col: 2 }), "250");
+  assert.equal(controller.getCellDisplayValue({ row: 3, col: 0 }), "Grand Total");
+  assert.equal(controller.getCellFormula({ row: 3, col: 1 }), "=SUM(B2:B3)");
+  assert.equal(controller.getCellFormula({ row: 3, col: 2 }), "=SUM(C2:C3)");
+  assert.equal(controller.getCellDisplayValue({ row: 3, col: 1 }), "3");
+  assert.equal(controller.getCellDisplayValue({ row: 3, col: 2 }), "400");
+
+  controller.undo();
+  await waitFor(
+    () => !controller.sheets.some((s) => s.name === "Pivot Summary"),
+    "undo removes Pivot Summary sheet",
+  );
 });
 

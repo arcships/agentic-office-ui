@@ -421,8 +421,9 @@ test("[P1-2, P1-16, P1-17, P1-19, P1-20, P2] vue-docx SFC guards", () => {
     resolve(rootDir, "packages/vue-docx/src/components/DocxThumbnailPanel.vue"),
     "utf8",
   );
-  assert.match(thumbs, /\.docx-thumbnail-panel--dark\s+:deep\(\.docx-thumbnail-preview\)/, "dark mode thumbnail preview background");
-  assert.match(thumbs, /\.docx-thumbnail-panel--dark\s+\.docx-thumbnail-canvas/, "dark mode thumbnail canvas filter");
+  assert.match(thumbs, /\.docx-thumbnail-panel\s+:deep\(\.docx-thumbnail-preview\)\s*\{[^}]*background:\s*var\(--office-paper\);/, "paper thumbnail preview stays white via --office-paper");
+  assert.doesNotMatch(thumbs, /\.docx-thumbnail-panel--dark\s+:deep\(\.docx-thumbnail-preview\)/, "dark mode keeps white paper thumbnail preview (Extend & pdf-sidebar #199 parity)");
+  assert.doesNotMatch(thumbs, /\.docx-thumbnail-panel--dark\s+\.docx-thumbnail-canvas/, "dark mode does not invert thumbnail canvas (Extend & pdf-sidebar #199 parity)");
 
   const tableHost = readFileSync(
     resolve(rootDir, "packages/vue-docx/src/components/DocxTableHost.vue"),
@@ -431,12 +432,12 @@ test("[P1-2, P1-16, P1-17, P1-19, P1-20, P2] vue-docx SFC guards", () => {
   assert.match(tableHost, /isBidiVisual/, "table host checks bidiVisual");
   assert.match(tableHost, /:dir="isBidiVisual \? 'rtl' : undefined"/, "table host mirrors RTL columns");
 
-  const toolbar = readFileSync(
-    resolve(rootDir, "packages/vue-docx/src/components/DocxToolbar.vue"),
+  const editor = readFileSync(
+    resolve(rootDir, "packages/vue-docx/src/components/DocxEditor.vue"),
     "utf8",
   );
-  assert.match(toolbar, /fontFamilySelectValue/, "toolbar normalizes empty font family");
-  assert.match(toolbar, /baseFontFamilyOptions\.some/, "toolbar preserves custom font family option");
+  assert.match(editor, /inspectorFontFamilyValue/, "inspector normalizes empty font family");
+  assert.match(editor, /list\.some\(\(font\) => font\.toLowerCase\(\) === current\.toLowerCase\(\)\)/, "inspector preserves custom font family option");
 
   const imgRender = readFileSync(
     resolve(rootDir, "packages/vue-docx/src/render/paragraph-runs-image.ts"),

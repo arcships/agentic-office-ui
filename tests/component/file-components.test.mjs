@@ -282,14 +282,14 @@ test("FileUpload truncates long file names without breaking the row layout", asy
   mounted.app.unmount();
 });
 
-test("Hugeicons stays a runtime dependency and is external in the library build", () => {
+test("kubai-icons-vue stays a runtime dependency and is external in the library build", () => {
   const packageJson = JSON.parse(
     source("packages/vue-ui/package.json"),
   );
-  assert.equal(packageJson.dependencies["@hugeicons/core-free-icons"], "4.4.0");
+  assert.equal(packageJson.dependencies["kubai-icons-vue"], "0.35.2");
   const viteConfig = source("packages/vue-ui/vite.config.ts");
-  assert.match(viteConfig, /"@hugeicons\/core-free-icons"/u);
-  assert.match(source("packages/vue-ui/src/components/FileUpload.vue"), /HugeIcon/u);
+  assert.match(viteConfig, /"kubai-icons-vue"/u);
+  assert.match(source("packages/vue-ui/src/components/FileUpload.vue"), /OfficeIcon/u);
 });
 
 test("FileUpload reserves a 44px coarse-pointer target for the zone and rows", () => {

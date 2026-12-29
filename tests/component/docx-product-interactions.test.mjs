@@ -1140,14 +1140,20 @@ test("read-only toolbar keeps zoom outside the disabled fieldset", async () => {
     },
   });
   const toolbar = await mount(Harness);
-  const fieldset = walk(toolbar.root).find((node) => node.type === "fieldset");
+  const homeFieldset = walk(toolbar.root).find((node) => node.type === "fieldset");
+  assert.ok(homeFieldset);
+  assert.equal(homeFieldset.props.disabled, true);
+  const viewTab = walk(toolbar.root).find((node) => node.props?.["data-ribbon-tab"] === "view");
+  assert.ok(viewTab, "view tab should render");
+  viewTab.props.onClick();
+  await vue.nextTick();
   const zoom = findByTestId(toolbar.root, "editor-zoom");
-  assert.ok(fieldset);
-  assert.equal(fieldset.props.disabled, true);
   assert.ok(zoom, "zoom select should render");
   let ancestor = zoom.parent;
   while (ancestor) {
-    assert.notEqual(ancestor.type, "fieldset", "zoom must not be inside the read-only fieldset");
+    if (ancestor.type === "fieldset") {
+      assert.equal(Boolean(ancestor.props.disabled), false, "zoom must not be inside a disabled read-only fieldset");
+    }
     ancestor = ancestor.parent;
   }
   assert.equal(zoom.props.disabled, undefined);
@@ -1155,7 +1161,8 @@ test("read-only toolbar keeps zoom outside the disabled fieldset", async () => {
   toolbar.app.unmount();
 });
 
-test("toolbar indent buttons change list depth and disable outside lists", async () => {
+test("inspector indent buttons change list depth and disable outside lists", async () => {
+  const { DocxEditor } = await importFromDemo("@arcships/vue-docx");
   const listModel = modelWithNodes([
     {
       type: "paragraph",
@@ -1171,10 +1178,12 @@ test("toolbar indent buttons change list depth and disable outside lists", async
   const Harness = vue.defineComponent({
     setup() {
       controller = useDocxEditor({ starterModel: listModel });
-      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1, showListDepth: true });
+      return () => vue.h(DocxEditor, { editor: controller, editable: true, showToolbar: true, showListDepth: true });
     },
   });
   const mounted = await mount(Harness);
+  findByTestId(mounted.root, "office-ribbon-inspector-toggle").props.onClick();
+  await vue.nextTick();
 
   let indent = findByTestId(mounted.root, "editor-indent");
   let outdent = findByTestId(mounted.root, "editor-outdent");

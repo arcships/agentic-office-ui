@@ -100,6 +100,88 @@ export interface OfficeChromeMessages {
   errorDescription: string
   loadingTitle: string
   loadingDescription: string
+  navigation: string
+  inspector: string
+  closeInspector: string
+  ribbonToolbar: string
+  save: string
+  undo: string
+  redo: string
+  collapseRibbon: string
+  expandRibbon: string
+  viewMode: string
+  zoomSlider: string
+  resetZoom: string
+  selectionTextActions: string
+  selectionObjectActions: string
+  selectionRegionActions: string
+  selBold: string
+  selItalic: string
+  selUnderline: string
+  selHighlight: string
+  selComment: string
+  selLink: string
+  selBringToFront: string
+  selAlign: string
+  selLock: string
+  selDelete: string
+  selRedact: string
+  selCopyRef: string
+  selDuplicate: string
+  selCancel: string
+  tabHome: string
+  tabInsert: string
+  tabLayout: string
+  tabReview: string
+  tabView: string
+  tabDesign: string
+  tabData: string
+  tabAnnotate: string
+  tabSign: string
+  tabForms: string
+  tabRedact: string
+  tabPage: string
+  tabSlideShow: string
+  groupClipboard: string
+  groupFont: string
+  groupParagraph: string
+  groupStyles: string
+  groupTable: string
+  groupCells: string
+  groupNumber: string
+  groupInsert: string
+  groupPageSetup: string
+  groupReview: string
+  groupView: string
+  groupTools: string
+  groupSlides: string
+  groupArrange: string
+  groupAlignment: string
+  groupData: string
+  groupNavigation: string
+  groupZoom: string
+  navOutline: string
+  navPages: string
+  navSlides: string
+  navSearch: string
+  navAnnotations: string
+  noOutline: string
+  inspectorProperties: string
+  inspectorReview: string
+  inspectorFormat: string
+  inspectorObjects: string
+  inspectorComments: string
+  inspectorStamps: string
+  inspectorForms: string
+  readingHeader: string
+  closeNavigation: string
+  moreActions: string
+  clearFormatting: string
+  fitWidth: string
+  ruler: string
+  presenterView: string
+  notes: string
+  guides: string
 }
 
 export interface OfficeCommonMessages {
@@ -829,6 +911,30 @@ export interface OfficeDocxMessages {
     /** Template with a `{count}` placeholder. */
     chartSeries: string
   }
+  refine: {
+    fontAndParagraph: string
+    quickStyles: string
+    quote: string
+    deterministicLayout: string
+    wordsUnit: string
+    blocksUnit: string
+    highlight: string
+    textColor: string
+    clear: string
+    bullets: string
+    numbered: string
+    alignLeft: string
+    alignCenter: string
+    alignRight: string
+    alignJustify: string
+    heading1: string
+    heading2: string
+    comment: string
+    revisions: string
+    table: string
+    image: string
+    bookmark: string
+  }
 }
 
 export interface OfficeXlsxMessages {
@@ -1066,6 +1172,9 @@ export interface OfficeXlsxMessages {
     /** Accessible label of the defined-name list. */
     definedNames: string
     placeholder: string
+    expand: string
+    collapse: string
+    zoomCycle: string
   }
   chart: {
     unsupported: string
@@ -1406,6 +1515,51 @@ export interface OfficeXlsxMessages {
     toolGetCellImage: string
     toolRemoveCellImage: string
   }
+  refine: {
+    paste: string
+    copy: string
+    cut: string
+    borders: string
+    merge: string
+    split: string
+    insertRow: string
+    insertCol: string
+    deleteRow: string
+    insertRowAbove: string
+    insertColLeft: string
+    deleteCol: string
+    wrap: string
+    filter: string
+    sort: string
+    colChart: string
+    lineChart: string
+    pieChart: string
+    functions: string
+    insertFunction: string
+    autoSum: string
+    freeze: string
+    gridlines: string
+    theme: string
+    groupChartsFormulas: string
+    groupViewPanel: string
+    groupCellsBorders: string
+    groupNumberLayout: string
+    groupStructure: string
+    groupFile: string
+    tabFormulas: string
+    inspectorFormatTab: string
+    inspectorObjectsTab: string
+    fontAndAlign: string
+    cellStructure: string
+    more: string
+    addRule: string
+    scopeRange: string
+    scopeCell: string
+    engineSynced: string
+    viewNormal: string
+    viewBreak: string
+    viewPage: string
+  }
 }
 
 export interface OfficePptxMessages {
@@ -1556,6 +1710,56 @@ export interface OfficePptxMessages {
   stage: {
     region: string
   }
+  presentHud: {
+    formatBadge: string
+    presenterTab: string
+    shortcutsTab: string
+    closePresenter: string
+    nextSlideNumber: string
+    endSlide: string
+    elapsed: string
+    clock: string
+    pauseTimer: string
+    resumeTimer: string
+    resetTimer: string
+    decNotesFont: string
+    incNotesFont: string
+    playback: string
+    status: string
+    ready: string
+    inkStrokes: string
+    keyboardShortcuts: string
+    shortcutNav: string
+    shortcutAdvance: string
+    shortcutLaser: string
+    shortcutPen: string
+    shortcutCurtain: string
+    shortcutGrid: string
+    shortcutEsc: string
+    blackoutAria: string
+    whiteoutAria: string
+    black: string
+    white: string
+    penColorAria: string
+    clearInk: string
+    blackScreenTitle: string
+    whiteScreenTitle: string
+    blackScreenHint: string
+    whiteScreenHint: string
+    gridHeading: string
+    closeGrid: string
+    hiddenSlide: string
+    slideNumberLabel: string
+    progressAria: string
+    goToSlideAria: string
+    laserAria: string
+    laser: string
+    penAria: string
+    pen: string
+    gridAria: string
+    grid: string
+    annotating: string
+  }
   shapes: {
     rect: string
     roundRect: string
@@ -1585,6 +1789,83 @@ export interface OfficePptxMessages {
     proposalsCount: string
     audit: string
     auditCount: string
+    toolbarAria: string
+    undo: string
+    redo: string
+    shape: string
+    insertTable: string
+    insertImage: string
+    bold: string
+    italic: string
+    underline: string
+    alignLeft: string
+    alignCenter: string
+    alignRight: string
+    accept: string
+    reject: string
+    acceptProposal: string
+    rejectProposal: string
+    rotateElement: string
+    zoomOut: string
+    zoomIn: string
+    fitShort: string
+    zoomCycleTitle: string
+    toggleInspector: string
+    slidesAria: string
+    addSlide: string
+    pendingProposal: string
+    auditIssuesTitle: string
+    duplicateSlide: string
+    deleteSlide: string
+    inspectorAria: string
+    inspectorSectionsAria: string
+    slideBgColorAria: string
+    notesPlaceholder: string
+  }
+  refine: {
+    newSlide: string
+    layout: string
+    layoutTitle: string
+    layoutTwoCol: string
+    layoutBlank: string
+    groupDrawAlign: string
+    groupInsertDesign: string
+    groupPresentation: string
+    groupMedia: string
+    groupObjects: string
+    groupTheme: string
+    textbox: string
+    chart: string
+    insertChart: string
+    background: string
+    variants: string
+    grid: string
+    playFromStart: string
+    sendBack: string
+    inspectorLayoutTab: string
+    inspectorObjectsTab: string
+    slideBackground: string
+    textStyle: string
+    alignDistribute: string
+    geometryRotation: string
+    widthHeight: string
+    rotation: string
+    layerBadge: string
+    selectedHint: string
+    visibleHint: string
+    lockedHint: string
+    hiddenHint: string
+    noObjects: string
+    alignTop: string
+    alignMiddle: string
+    alignBottom: string
+    viewNormal: string
+    viewSorter: string
+    viewPresent: string
+    widescreenRatio: string
+    guidesOn: string
+    guidesOff: string
+    quarterlyMetrics: string
   }
 }
 
@@ -1867,6 +2148,46 @@ export interface OfficePdfMessages {
     outline: string
     documentClose: string
     runtimeDestroy: string
+  }
+  refine: {
+    pageIndicator: string
+    pdfiumNative: string
+    ready: string
+    error: string
+    loading: string
+    incrementalSave: string
+    groupMarkup: string
+    note: string
+    stamp: string
+    sign: string
+    groupSecurityForms: string
+    redact: string
+    regionSelect: string
+    groupPageExport: string
+    rotate: string
+    print: string
+    export: string
+    tabEdit: string
+    rotateLeft: string
+    rotateRight: string
+    flatten: string
+    groupFileOutput: string
+    open: string
+    shortcuts: string
+    rotatedCw: string
+    rotatedCcw: string
+    markerColor: string
+    colorLabel: string
+    customColor: string
+    selectionDimensions: string
+    size: string
+    page: string
+    pageBadge: string
+    type: string
+    securityExport: string
+    incrementalHint: string
+    acceptAll: string
+    rejectAll: string
   }
 }
 
@@ -2455,6 +2776,88 @@ export const officeMessagesEn: OfficeMessages = {
       errorDescription: "Check the file and try again.",
       loadingTitle: "Opening document",
       loadingDescription: "Preparing the document…",
+      navigation: "Navigation",
+      inspector: "Inspector",
+      closeInspector: "Close inspector",
+      ribbonToolbar: "Ribbon toolbar",
+      save: "Save",
+      undo: "Undo",
+      redo: "Redo",
+      collapseRibbon: "Collapse ribbon",
+      expandRibbon: "Expand ribbon",
+      viewMode: "View mode",
+      zoomSlider: "Zoom slider",
+      resetZoom: "Reset zoom",
+      selectionTextActions: "Text selection actions",
+      selectionObjectActions: "Object selection actions",
+      selectionRegionActions: "Region selection actions",
+      selBold: "Bold",
+      selItalic: "Italic",
+      selUnderline: "Underline",
+      selHighlight: "Highlight",
+      selComment: "Comment",
+      selLink: "Link",
+      selBringToFront: "Bring to front",
+      selAlign: "Align",
+      selLock: "Lock",
+      selDelete: "Delete",
+      selRedact: "Redact",
+      selCopyRef: "Copy reference",
+      selDuplicate: "Duplicate",
+      selCancel: "Cancel",
+      tabHome: "Home",
+      tabInsert: "Insert",
+      tabLayout: "Layout",
+      tabReview: "Review",
+      tabView: "View",
+      tabDesign: "Design",
+      tabData: "Data",
+      tabAnnotate: "Annotate",
+      tabSign: "Sign",
+      tabForms: "Forms",
+      tabRedact: "Redact",
+      tabPage: "Page",
+      tabSlideShow: "Slide Show",
+      groupClipboard: "Clipboard",
+      groupFont: "Font",
+      groupParagraph: "Paragraph",
+      groupStyles: "Styles",
+      groupTable: "Table",
+      groupCells: "Cells",
+      groupNumber: "Number",
+      groupInsert: "Insert",
+      groupPageSetup: "Page Setup",
+      groupReview: "Review",
+      groupView: "View",
+      groupTools: "Tools",
+      groupSlides: "Slides",
+      groupArrange: "Arrange",
+      groupAlignment: "Alignment",
+      groupData: "Data",
+      groupNavigation: "Navigation",
+      groupZoom: "Zoom",
+      navOutline: "Outline",
+      navPages: "Pages",
+      navSlides: "Slides",
+      navSearch: "Search",
+      navAnnotations: "Annotations",
+      noOutline: "No headings in this document",
+      inspectorProperties: "Properties",
+      inspectorReview: "Review",
+      inspectorFormat: "Format",
+      inspectorObjects: "Objects",
+      inspectorComments: "Comments",
+      inspectorStamps: "Stamps",
+      inspectorForms: "Forms",
+      readingHeader: "Reading header",
+      closeNavigation: "Close navigation",
+      moreActions: "More actions",
+      clearFormatting: "Clear formatting",
+      fitWidth: "Fit width",
+      ruler: "Ruler",
+      presenterView: "Presenter view",
+      notes: "Notes",
+      guides: "Guides",
     },
     legacyConversion: {
       convertedFromLegacy: "Imported from {format} — saves as standard .{target}",
@@ -2990,6 +3393,30 @@ export const officeMessagesEn: OfficeMessages = {
       embeddedObject: "Embedded object ({progId})",
       chartSeries: "{count} series",
     },
+    refine: {
+      fontAndParagraph: "Font & Paragraph",
+      quickStyles: "Quick Styles",
+      quote: "Quote",
+      deterministicLayout: "Deterministic Layout",
+      wordsUnit: "words",
+      blocksUnit: "blocks",
+      highlight: "Highlight",
+      textColor: "Text color",
+      clear: "Clear",
+      bullets: "Bullets",
+      numbered: "Numbered",
+      alignLeft: "Left",
+      alignCenter: "Center",
+      alignRight: "Right",
+      alignJustify: "Justify",
+      heading1: "Heading 1",
+      heading2: "Heading 2",
+      comment: "Comment",
+      revisions: "Revisions",
+      table: "Table",
+      image: "Image",
+      bookmark: "Bookmark",
+    },
   },
   xlsx: {
     viewer: {
@@ -3198,6 +3625,9 @@ export const officeMessagesEn: OfficeMessages = {
       goToName: "Go to a cell, range or defined name",
       definedNames: "Defined names",
       placeholder: "Select a cell, then enter a value or formula",
+      expand: "Expand formula bar",
+      collapse: "Collapse formula bar",
+      zoomCycle: "Zoom: {value}% (click to cycle Fit width / 100% / 200%)",
     },
     chart: {
       unsupported: "Unsupported chart type",
@@ -3515,6 +3945,51 @@ export const officeMessagesEn: OfficeMessages = {
       toolGetCellImage: "Inspect metadata for a cell image.",
       toolRemoveCellImage: "Remove the DISPIMG image from a cell.",
     },
+    refine: {
+      paste: "Paste",
+      copy: "Copy",
+      cut: "Cut",
+      borders: "Borders",
+      merge: "Merge",
+      split: "Split",
+      insertRow: "Ins Row",
+      insertCol: "Ins Col",
+      deleteRow: "Del Row",
+      insertRowAbove: "Row Above",
+      insertColLeft: "Col Left",
+      deleteCol: "Del Col",
+      wrap: "Wrap",
+      filter: "Filter",
+      sort: "Sort",
+      colChart: "Column Chart",
+      lineChart: "Line Chart",
+      pieChart: "Pie Chart",
+      functions: "Functions",
+      insertFunction: "Insert Function",
+      autoSum: "AutoSum",
+      freeze: "Freeze",
+      gridlines: "Gridlines",
+      theme: "Theme",
+      groupChartsFormulas: "Charts & Formulas",
+      groupViewPanel: "View & Panel",
+      groupCellsBorders: "Cells & Borders",
+      groupNumberLayout: "Number & Layout",
+      groupStructure: "Structure",
+      groupFile: "File & Sheets",
+      tabFormulas: "Formulas",
+      inspectorFormatTab: "Format & Rules",
+      inspectorObjectsTab: "Objects & Comments",
+      fontAndAlign: "Font & Alignment",
+      cellStructure: "Cell Structure",
+      more: "More…",
+      addRule: "Add rule",
+      scopeRange: "Range {range}",
+      scopeCell: "Cell {range}",
+      engineSynced: "Formula Engine Synced",
+      viewNormal: "Normal",
+      viewBreak: "Page Break",
+      viewPage: "Page Layout",
+    },
   },
   pptx: {
     viewer: {
@@ -3632,6 +4107,56 @@ export const officeMessagesEn: OfficeMessages = {
     stage: {
       region: "Choose slide area",
     },
+    presentHud: {
+      formatBadge: "PPTX",
+      presenterTab: "Presenter",
+      shortcutsTab: "Shortcuts",
+      closePresenter: "Close presenter view",
+      nextSlideNumber: "#{number}",
+      endSlide: "End",
+      elapsed: "Elapsed",
+      clock: "Clock",
+      pauseTimer: "Pause timer",
+      resumeTimer: "Resume timer",
+      resetTimer: "Reset",
+      decNotesFont: "Decrease notes font size",
+      incNotesFont: "Increase notes font size",
+      playback: "Playback",
+      status: "Status",
+      ready: "Ready",
+      inkStrokes: "Ink strokes",
+      keyboardShortcuts: "Keyboard shortcuts",
+      shortcutNav: "Previous / Next slide",
+      shortcutAdvance: "Advance step",
+      shortcutLaser: "Toggle laser pointer",
+      shortcutPen: "Toggle ink pen",
+      shortcutCurtain: "Blackout / Whiteout",
+      shortcutGrid: "Slide grid overview",
+      shortcutEsc: "Dismiss / Exit fullscreen",
+      blackoutAria: "Blackout screen (B)",
+      whiteoutAria: "Whiteout screen (W)",
+      black: "Black",
+      white: "White",
+      penColorAria: "Pen color {color}",
+      clearInk: "Clear",
+      blackScreenTitle: "Black screen",
+      whiteScreenTitle: "White screen",
+      blackScreenHint: "Click or press B to resume",
+      whiteScreenHint: "Click or press W to resume",
+      gridHeading: "Slides · {count}",
+      closeGrid: "Close grid",
+      hiddenSlide: "Hidden",
+      slideNumberLabel: "Slide {number}",
+      progressAria: "Slide progress",
+      goToSlideAria: "Go to slide {number}",
+      laserAria: "Laser pointer (L)",
+      laser: "Laser",
+      penAria: "Ink pen (P)",
+      pen: "Pen",
+      gridAria: "Slide grid (G)",
+      grid: "Grid",
+      annotating: "Annotating",
+    },
     shapes: {
       rect: "Rectangle",
       roundRect: "Rounded Rectangle",
@@ -3661,6 +4186,83 @@ export const officeMessagesEn: OfficeMessages = {
       proposalsCount: "Proposals ({count})",
       audit: "Audit",
       auditCount: "Audit ({count})",
+      toolbarAria: "PPTX Editor Toolbar",
+      undo: "Undo",
+      redo: "Redo",
+      shape: "Shape",
+      insertTable: "Insert Table",
+      insertImage: "Insert Image",
+      bold: "Bold",
+      italic: "Italic",
+      underline: "Underline",
+      alignLeft: "Align left",
+      alignCenter: "Align center",
+      alignRight: "Align right",
+      accept: "Accept",
+      reject: "Reject",
+      acceptProposal: "Accept proposal",
+      rejectProposal: "Reject proposal",
+      rotateElement: "Rotate element",
+      zoomOut: "Zoom out",
+      zoomIn: "Zoom in",
+      fitShort: "Fit",
+      zoomCycleTitle: "Cycle: Fit width / 100% / 200%",
+      toggleInspector: "Toggle inspector",
+      slidesAria: "Slides",
+      addSlide: "Add slide",
+      pendingProposal: "Pending Agent proposal",
+      auditIssuesTitle: "{count} layout audit issue(s)",
+      duplicateSlide: "Duplicate slide",
+      deleteSlide: "Delete slide",
+      inspectorAria: "Inspector",
+      inspectorSectionsAria: "Inspector sections",
+      slideBgColorAria: "Slide background color",
+      notesPlaceholder: "Add presenter notes for this slide…",
+    },
+    refine: {
+      newSlide: "New Slide",
+      layout: "Layout",
+      layoutTitle: "Title Slide",
+      layoutTwoCol: "Two Columns",
+      layoutBlank: "Blank Slide",
+      groupDrawAlign: "Draw & Align",
+      groupInsertDesign: "Insert & Design",
+      groupPresentation: "Presentation",
+      groupMedia: "Media",
+      groupObjects: "Objects",
+      groupTheme: "Theme",
+      textbox: "Text Box",
+      chart: "Chart",
+      insertChart: "Insert Chart",
+      background: "Background",
+      variants: "Variants",
+      grid: "Grid",
+      playFromStart: "Play from Start",
+      sendBack: "Send Back",
+      inspectorLayoutTab: "Layout & Style",
+      inspectorObjectsTab: "Objects & Layers",
+      slideBackground: "Slide Background",
+      textStyle: "Text Style",
+      alignDistribute: "Align & Distribute",
+      geometryRotation: "Geometry & Rotation",
+      widthHeight: "Width × Height",
+      rotation: "Rotation",
+      layerBadge: "Layer {n}",
+      selectedHint: "Selected · Drag to move, resize, or rotate",
+      visibleHint: "Visible · Unlocked",
+      lockedHint: "Locked",
+      hiddenHint: "Hidden",
+      noObjects: "No objects on this slide",
+      alignTop: "Align top",
+      alignMiddle: "Align middle",
+      alignBottom: "Align bottom",
+      viewNormal: "Normal",
+      viewSorter: "Slide Sorter",
+      viewPresent: "Present",
+      widescreenRatio: "16:9 Widescreen",
+      guidesOn: "Snap Guides On",
+      guidesOff: "Snap Guides Off",
+      quarterlyMetrics: "Quarterly Metrics",
     },
   },
   pdf: {
@@ -3919,6 +4521,46 @@ export const officeMessagesEn: OfficeMessages = {
       outline: "PDF outline",
       documentClose: "PDF document close",
       runtimeDestroy: "PDF runtime destroy",
+    },
+    refine: {
+      pageIndicator: "Page {current} / {total}",
+      pdfiumNative: "PDFium Native",
+      ready: "Ready",
+      error: "Error",
+      loading: "Loading",
+      incrementalSave: "Incremental save",
+      groupMarkup: "Markup Tools",
+      note: "Note",
+      stamp: "Stamp",
+      sign: "Sign",
+      groupSecurityForms: "Security & Forms",
+      redact: "Redact",
+      regionSelect: "Region Select",
+      groupPageExport: "Page & Export",
+      rotate: "Rotate",
+      print: "Print",
+      export: "Export",
+      tabEdit: "Edit",
+      rotateLeft: "Rotate Left",
+      rotateRight: "Rotate Right",
+      flatten: "Flatten",
+      groupFileOutput: "File & Output",
+      open: "Open",
+      shortcuts: "Shortcuts",
+      rotatedCw: "Rotated clockwise 90°",
+      rotatedCcw: "Rotated counterclockwise 90°",
+      markerColor: "Marker & Selection Color",
+      colorLabel: "Color",
+      customColor: "Custom color",
+      selectionDimensions: "Selection Dimensions (pt)",
+      size: "Size",
+      page: "Page",
+      pageBadge: "Page {page}",
+      type: "Type",
+      securityExport: "Security & Export",
+      incrementalHint: "All annotations and redactions preserve the original byte prefix via incremental updates.",
+      acceptAll: "Accept all",
+      rejectAll: "Reject all",
     },
   },
   ofd: {
@@ -4451,6 +5093,88 @@ export const officeMessagesZhCN: OfficeMessages = {
       errorDescription: "请检查文件后重试。",
       loadingTitle: "正在打开文档",
       loadingDescription: "正在准备文档…",
+      navigation: "导航",
+      inspector: "检查器",
+      closeInspector: "关闭检查器",
+      ribbonToolbar: "功能区工具栏",
+      save: "保存",
+      undo: "撤销",
+      redo: "重做",
+      collapseRibbon: "折叠功能区",
+      expandRibbon: "展开功能区",
+      viewMode: "视图模式",
+      zoomSlider: "缩放滑杆",
+      resetZoom: "重置缩放",
+      selectionTextActions: "文本选区操作",
+      selectionObjectActions: "对象选区操作",
+      selectionRegionActions: "区域选区操作",
+      selBold: "加粗",
+      selItalic: "斜体",
+      selUnderline: "下划线",
+      selHighlight: "高亮",
+      selComment: "批注",
+      selLink: "链接",
+      selBringToFront: "置顶",
+      selAlign: "对齐",
+      selLock: "锁定",
+      selDelete: "删除",
+      selRedact: "脱敏",
+      selCopyRef: "复制引用",
+      selDuplicate: "复制副本",
+      selCancel: "取消",
+      tabHome: "开始",
+      tabInsert: "插入",
+      tabLayout: "布局",
+      tabReview: "审阅",
+      tabView: "视图",
+      tabDesign: "设计",
+      tabData: "数据",
+      tabAnnotate: "批注",
+      tabSign: "签章",
+      tabForms: "表单",
+      tabRedact: "脱敏",
+      tabPage: "页面",
+      tabSlideShow: "幻灯片放映",
+      groupClipboard: "剪贴板",
+      groupFont: "字体",
+      groupParagraph: "段落",
+      groupStyles: "样式",
+      groupTable: "表格",
+      groupCells: "单元格",
+      groupNumber: "数字",
+      groupInsert: "插入",
+      groupPageSetup: "页面设置",
+      groupReview: "审阅",
+      groupView: "视图",
+      groupTools: "工具",
+      groupSlides: "幻灯片",
+      groupArrange: "排列",
+      groupAlignment: "对齐",
+      groupData: "数据",
+      groupNavigation: "导航",
+      groupZoom: "缩放",
+      navOutline: "大纲",
+      navPages: "页面",
+      navSlides: "幻灯片",
+      navSearch: "搜索",
+      navAnnotations: "批注",
+      noOutline: "暂无文档大纲",
+      inspectorProperties: "属性",
+      inspectorReview: "审阅",
+      inspectorFormat: "格式",
+      inspectorObjects: "对象",
+      inspectorComments: "批注",
+      inspectorStamps: "签章",
+      inspectorForms: "表单",
+      readingHeader: "阅读顶栏",
+      closeNavigation: "关闭导航",
+      moreActions: "更多操作",
+      clearFormatting: "清除格式",
+      fitWidth: "适应宽度",
+      ruler: "标尺",
+      presenterView: "演讲者视图",
+      notes: "备注",
+      guides: "参考线",
     },
     legacyConversion: {
       convertedFromLegacy: "兼容导入自 {format} — 保存将按标准 .{target} 输出",
@@ -4985,6 +5709,30 @@ export const officeMessagesZhCN: OfficeMessages = {
       embeddedObject: "嵌入对象（{progId}）",
       chartSeries: "{count} 个系列",
     },
+    refine: {
+      fontAndParagraph: "字体与段落",
+      quickStyles: "快速样式",
+      quote: "引用",
+      deterministicLayout: "确定性行盒排版",
+      wordsUnit: "字",
+      blocksUnit: "块",
+      highlight: "高亮",
+      textColor: "文字色",
+      clear: "清除",
+      bullets: "项目",
+      numbered: "编号",
+      alignLeft: "左对齐",
+      alignCenter: "居中",
+      alignRight: "右对齐",
+      alignJustify: "两端",
+      heading1: "标题 1",
+      heading2: "标题 2",
+      comment: "批注",
+      revisions: "修订",
+      table: "表格",
+      image: "图片",
+      bookmark: "书签",
+    },
   },
   xlsx: {
     viewer: {
@@ -5193,6 +5941,9 @@ export const officeMessagesZhCN: OfficeMessages = {
       goToName: "跳转到单元格、区域或定义名称",
       definedNames: "定义名称",
       placeholder: "输入公式或值",
+      expand: "展开编辑栏",
+      collapse: "收起编辑栏",
+      zoomCycle: "缩放：{value}%（点击切换 适应宽度 / 100% / 200%）",
     },
     chart: {
       unsupported: "不支持的图表类型",
@@ -5510,6 +6261,51 @@ export const officeMessagesZhCN: OfficeMessages = {
       toolGetCellImage: "读取单元格图片元数据。",
       toolRemoveCellImage: "移除单元格中的 DISPIMG 图片。",
     },
+    refine: {
+      paste: "粘贴",
+      copy: "复制",
+      cut: "剪切",
+      borders: "边框",
+      merge: "合并",
+      split: "拆分",
+      insertRow: "插行",
+      insertCol: "插列",
+      deleteRow: "删行",
+      insertRowAbove: "上方插行",
+      insertColLeft: "左方插列",
+      deleteCol: "删列",
+      wrap: "换行",
+      filter: "筛选",
+      sort: "排序",
+      colChart: "柱状图",
+      lineChart: "折线图",
+      pieChart: "饼图",
+      functions: "函数",
+      insertFunction: "插入函数",
+      autoSum: "求和",
+      freeze: "冻结",
+      gridlines: "网格线",
+      theme: "外观",
+      groupChartsFormulas: "图表与计算",
+      groupViewPanel: "视图与面板",
+      groupCellsBorders: "单元格与框线",
+      groupNumberLayout: "数字与排版",
+      groupStructure: "行列结构",
+      groupFile: "文件与工作表",
+      tabFormulas: "公式",
+      inspectorFormatTab: "格式与规则",
+      inspectorObjectsTab: "对象与批注",
+      fontAndAlign: "字体与对齐",
+      cellStructure: "单元格结构",
+      more: "更多…",
+      addRule: "添加规则",
+      scopeRange: "选区 {range}",
+      scopeCell: "单元格 {range}",
+      engineSynced: "公式引擎已同步",
+      viewNormal: "普通视图",
+      viewBreak: "分页预览",
+      viewPage: "页面布局",
+    },
   },
   pptx: {
     viewer: {
@@ -5627,6 +6423,56 @@ export const officeMessagesZhCN: OfficeMessages = {
     stage: {
       region: "选择幻灯片区域",
     },
+    presentHud: {
+      formatBadge: "PPTX",
+      presenterTab: "演讲者视图",
+      shortcutsTab: "快捷键",
+      closePresenter: "关闭演讲者视图",
+      nextSlideNumber: "第 {number} 页",
+      endSlide: "末页",
+      elapsed: "已用时",
+      clock: "当前时间",
+      pauseTimer: "暂停计时",
+      resumeTimer: "继续计时",
+      resetTimer: "归零",
+      decNotesFont: "缩小备注字号",
+      incNotesFont: "放大备注字号",
+      playback: "播放状态",
+      status: "当前状态",
+      ready: "放映就绪",
+      inkStrokes: "本页墨迹",
+      keyboardShortcuts: "键盘快捷键",
+      shortcutNav: "上一页 / 下一页",
+      shortcutAdvance: "播放 / 下一步",
+      shortcutLaser: "激光笔开关",
+      shortcutPen: "画笔标注开关",
+      shortcutCurtain: "黑屏 / 白屏暂停",
+      shortcutGrid: "幻灯片目录",
+      shortcutEsc: "关闭弹层 / 退出全屏",
+      blackoutAria: "黑屏暂停 (B)",
+      whiteoutAria: "白屏暂停 (W)",
+      black: "黑屏",
+      white: "白屏",
+      penColorAria: "画笔颜色 {color}",
+      clearInk: "清除",
+      blackScreenTitle: "黑屏暂停中",
+      whiteScreenTitle: "白屏暂停中",
+      blackScreenHint: "点击画面或按 B 恢复放映",
+      whiteScreenHint: "点击画面或按 W 恢复放映",
+      gridHeading: "幻灯片目录 · 共 {count} 页",
+      closeGrid: "关闭目录",
+      hiddenSlide: "隐藏页",
+      slideNumberLabel: "第 {number} 页",
+      progressAria: "幻灯片进度条",
+      goToSlideAria: "跳转至第 {number} 页",
+      laserAria: "激光笔 (L)",
+      laser: "激光笔",
+      penAria: "画笔标注 (P)",
+      pen: "画笔",
+      gridAria: "幻灯片目录 (G)",
+      grid: "目录",
+      annotating: "标注中",
+    },
     shapes: {
       rect: "矩形",
       roundRect: "圆角矩形",
@@ -5656,6 +6502,83 @@ export const officeMessagesZhCN: OfficeMessages = {
       proposalsCount: "提案 ({count})",
       audit: "检查",
       auditCount: "检查 ({count})",
+      toolbarAria: "PPTX 编辑工具栏",
+      undo: "撤销",
+      redo: "重做",
+      shape: "形状",
+      insertTable: "插入表格",
+      insertImage: "插入图片",
+      bold: "加粗",
+      italic: "斜体",
+      underline: "下划线",
+      alignLeft: "左对齐",
+      alignCenter: "居中对齐",
+      alignRight: "右对齐",
+      accept: "接受",
+      reject: "拒绝",
+      acceptProposal: "接受提案",
+      rejectProposal: "拒绝提案",
+      rotateElement: "旋转元素",
+      zoomOut: "缩小",
+      zoomIn: "放大",
+      fitShort: "适宽",
+      zoomCycleTitle: "切换：适宽 / 100% / 200%",
+      toggleInspector: "切换检查器",
+      slidesAria: "幻灯片",
+      addSlide: "新建幻灯片",
+      pendingProposal: "待处理提案",
+      auditIssuesTitle: "{count} 个版式检查问题",
+      duplicateSlide: "复制幻灯片",
+      deleteSlide: "删除幻灯片",
+      inspectorAria: "检查器",
+      inspectorSectionsAria: "检查器分页",
+      slideBgColorAria: "幻灯片背景色",
+      notesPlaceholder: "添加本页演讲者备注…",
+    },
+    refine: {
+      newSlide: "新建页",
+      layout: "版式",
+      layoutTitle: "标题页",
+      layoutTwoCol: "双栏布局",
+      layoutBlank: "空白页",
+      groupDrawAlign: "绘图与对齐",
+      groupInsertDesign: "插入与设计",
+      groupPresentation: "演示",
+      groupMedia: "媒体",
+      groupObjects: "对象",
+      groupTheme: "主题配色",
+      textbox: "文本框",
+      chart: "图表",
+      insertChart: "插入图表",
+      background: "背景",
+      variants: "变体",
+      grid: "网格",
+      playFromStart: "从头放映",
+      sendBack: "置于底层",
+      inspectorLayoutTab: "版式与对齐",
+      inspectorObjectsTab: "图层与对象",
+      slideBackground: "幻灯片背景",
+      textStyle: "文本样式",
+      alignDistribute: "对齐与分布",
+      geometryRotation: "几何与旋转",
+      widthHeight: "宽度 × 高度",
+      rotation: "旋转角度",
+      layerBadge: "层 {n}",
+      selectedHint: "当前已选中 · 可拖动缩放与旋转",
+      visibleHint: "可见 · 未锁定",
+      lockedHint: "已锁定",
+      hiddenHint: "已隐藏",
+      noObjects: "当前幻灯片暂无对象",
+      alignTop: "顶对齐",
+      alignMiddle: "垂直居中",
+      alignBottom: "底对齐",
+      viewNormal: "普通视图",
+      viewSorter: "幻灯片浏览",
+      viewPresent: "全屏放映",
+      widescreenRatio: "16:9 宽屏",
+      guidesOn: "吸附参考线开",
+      guidesOff: "参考线关",
+      quarterlyMetrics: "季度指标",
     },
   },
   pdf: {
@@ -5914,6 +6837,46 @@ export const officeMessagesZhCN: OfficeMessages = {
       outline: "PDF 大纲",
       documentClose: "PDF 文档关闭",
       runtimeDestroy: "PDF 运行时销毁",
+    },
+    refine: {
+      pageIndicator: "第 {current} / {total} 页",
+      pdfiumNative: "PDFium 原生渲染",
+      ready: "就绪",
+      error: "操作异常",
+      loading: "加载中",
+      incrementalSave: "增量保存就绪",
+      groupMarkup: "标记工具",
+      note: "便签",
+      stamp: "图章",
+      sign: "签名",
+      groupSecurityForms: "安全与表单",
+      redact: "脱敏",
+      regionSelect: "区域选区",
+      groupPageExport: "页面与输出",
+      rotate: "旋转",
+      print: "打印",
+      export: "导出",
+      tabEdit: "编辑",
+      rotateLeft: "逆时针旋转",
+      rotateRight: "顺时针旋转",
+      flatten: "扁平化",
+      groupFileOutput: "文件与输出",
+      open: "打开",
+      shortcuts: "快捷键",
+      rotatedCw: "页面已顺时针旋转 90°",
+      rotatedCcw: "页面已逆时针旋转 90°",
+      markerColor: "标记与选区颜色",
+      colorLabel: "颜色",
+      customColor: "自定义颜色",
+      selectionDimensions: "选区尺寸（pt）",
+      size: "宽高",
+      page: "页码",
+      pageBadge: "第 {page} 页",
+      type: "类型",
+      securityExport: "安全与导出",
+      incrementalHint: "所有批注与脱敏均通过增量更新保留原始字节前缀。",
+      acceptAll: "全部接受",
+      rejectAll: "全部拒绝",
     },
   },
   ofd: {

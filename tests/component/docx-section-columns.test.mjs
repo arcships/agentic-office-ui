@@ -307,9 +307,14 @@ test("the editor renders columns and clips split paragraph fragments", async () 
       [0, 1],
       "the continuation slice starts column two",
     );
-    assert.notEqual(
-      hosts[0].props.style.marginTop,
-      hosts[1].props.style.marginTop,
+    assert.equal(hosts[1].props.style.marginTop, "0px");
+    assert.doesNotMatch(
+      String(hosts[0].props.innerHTML ?? ""),
+      /data-docx-line-slice/,
+    );
+    assert.match(
+      String(hosts[1].props.innerHTML ?? ""),
+      /^<div data-docx-line-slice="true" style="margin-top:-\d+px">/,
     );
   } finally {
     mounted.app.unmount();
@@ -350,6 +355,10 @@ test("the toolbar columns control updates the caret's section and the layout", a
   );
   try {
     const { controller } = mounted;
+    const layoutTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "layout");
+    assert.ok(layoutTab, "the ribbon renders the layout tab");
+    layoutTab.props.onClick();
+    await vue.nextTick();
     const select = findByTestId(mounted.root, "editor-columns");
     assert.ok(select, "the toolbar exposes the columns control");
     assert.equal(select.props["aria-label"], "Columns");
@@ -449,6 +458,10 @@ test("the columns control keeps an imported count above three selectable", async
   );
   const mounted = await mountEditor(modelWith("Four column paragraph", fourColumns));
   try {
+    const layoutTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "layout");
+    assert.ok(layoutTab, "the ribbon renders the layout tab");
+    layoutTab.props.onClick();
+    await vue.nextTick();
     const select = findByTestId(mounted.root, "editor-columns");
     assert.equal(String(select.props.value), "4");
     const options = walk(select).filter((node) => node.type === "option");
@@ -488,6 +501,10 @@ test("the columns control follows the caret's section in a multi-section documen
   );
   try {
     const { controller } = mounted;
+    const layoutTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "layout");
+    assert.ok(layoutTab, "the ribbon renders the layout tab");
+    layoutTab.props.onClick();
+    await vue.nextTick();
     controller.selectParagraph(5);
     await vue.nextTick();
     assert.equal(

@@ -1,5 +1,22 @@
 # 文档索引
 
+## 开源基准、评测集与标准规范
+
+| 文档 | 用途 |
+|---|---|
+| [../benchmarks/README.md](../benchmarks/README.md) | Open-source benchmark suite overview (7 tracks + UX rubric, `node benchmarks/run.mjs`) |
+| [../benchmarks/README.zh-CN.md](../benchmarks/README.zh-CN.md) | 开源评测基准套件总览（7 大赛道 + UX 评分标准与运行入口） |
+| [../benchmarks/METHODOLOGY.md](../benchmarks/METHODOLOGY.md) | 评测方法论、分层阈值、可复现纪律与防退化准则 |
+| [../benchmarks/catalog.json](../benchmarks/catalog.json) | 机器可读的基准语料、赛道与 Oracle 清单 |
+| [../benchmarks/schemas/office-agent-tools.schema.json](../benchmarks/schemas/office-agent-tools.schema.json) | 机器可读的 Office Agent 91 工具、42 RPC 与 20 错误码 JSON Schema |
+| [standards/rendering-and-operations-standard.md](standards/rendering-and-operations-standard.md) | 五格式渲染、Design System v2 视觉 Chrome、人机双模编辑与质量门禁统一规范（v0.11.0） |
+| [api/office-agent-tool-schema.md](api/office-agent-tool-schema.md) | `@arcships/office-agent` 完整工具、JSON-RPC、MCP、Batch DSL 与错误码参考（v0.11.0） |
+| [testing/systematic-office-editing-benchmark-plan.md](testing/systematic-office-editing-benchmark-plan.md) | 系统化 Office 编辑基准方案（`C × M × P` 三维量化与冻结语料） |
+| [testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md](testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md) | Agentic Office UI v2 技术 RFC：CanonicalHandle、双坐标、多模态、四类脚本治理 |
+| [testing/wps-ofd-evaluation-spec.md](testing/wps-ofd-evaluation-spec.md) | 全景 Office、WPS 与国标 `.ofd` 量化评价标准（`G0–G5`） |
+| [testing/full-ux-graphical-verification-plan.md](testing/full-ux-graphical-verification-plan.md) | 全量图形化体验与长链路用户操作验证方案 |
+| [../eval.md](../eval.md) | DOCX 预览保真评价工具与语料采集设计 |
+
 ## 产品设计
 
 | 文档 | 用途 |
@@ -12,6 +29,8 @@
 | 文档 | 用途 |
 |---|---|
 | [design/office-theme.md](design/office-theme.md) | Office 设计 token、light/dark/system 主题、Geist 字体与 Lucide 图标适配（0.8） |
+| [design/ui-refine-genoffice-kubai-plan.md](design/ui-refine-genoffice-kubai-plan.md) | Design System v2 定稿规范：纯控件库边界、0.5px 发丝线、4 类选区、PPTX 放映 HUD、三端缩放契约、Token 映射与 Stage 3 落地手册 |
+| [design/portal-and-demo-craft-spec.md](design/portal-and-demo-craft-spec.md) | 官网 Portal 与 Demo Studio 精工规范：Obsidian Silk / Warm Alabaster 材质、Mineral Editorial 五格式色、内容预算、46px 统一顶栏与编排动效 |
 | [design/vue-package-framework-boundary.md](design/vue-package-framework-boundary.md) | `packages/vue-*` 的 React/ReactDOM 边界：导入、依赖、build external 与 `pnpm vue:purity` 门禁（#311） |
 | [design/icon-policy.md](design/icon-policy.md) | 图标策略：`OfficeIcon` 默认 Lucide、Hugeicons viewer-chrome 例外清单、新增图标规则与 `pnpm icons:check` 门禁（#180） |
 | [design/extend-parity-harness.md](design/extend-parity-harness.md) | Extend UI 对照 harness：矩阵、阈值、DOM 协议、产物与各 issue 的 delta（#155） |
@@ -41,6 +60,7 @@
 | [testing/visual-audit.md](testing/visual-audit.md) | L3 视觉差异审计：vision 盲评、tile/coverage、DOM/组件确认、证据上传与修复后视觉验收（#212） |
 | [testing/visual-audit-calibration.md](testing/visual-audit-calibration.md) | L3 校准：PDF 旧 pair 的 text-only vs vision 结果、幻觉/漏报、locale 混淆与生产审计前置条件（#212） |
 | [testing/route-references-215.md](testing/route-references-215.md) | DOCX/PPTX/XLSX viewer 的 #215 reference route、fixture、URL、region 与已知组合差异 |
+| [testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md](testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md) | Agentic Office UI v2 技术 RFC：CanonicalHandle 同构寻址、双坐标、原生多模态块、音视频生命周期、四类脚本治理与 `C2 × M2 × P2` 基准 |
 
 
 
@@ -66,7 +86,7 @@
 ## 当前执行入口
 
 > [!IMPORTANT]
-> npm 稳定版仍为 `0.5.4`；九个公开包的当前源码候选版本为 `0.6.0`。跨格式引用合同、通用选择状态、基础选择控件、四格式阶段一适配器和统一 Surface 选择事件已经落地；确认后的引用集合、意图界面和 Agent 工作流由宿主负责。
+> 十二个公开包的当前源码与发布版本线统一为 `0.11.0`（在 `0.10.0` 纳入 OFD 两包、`0.11.0` 新增 `@arcships/office-agent`）。Design System v2（Kubai Icons 单轨）、跨格式引用合同、统一 Surface 选择事件、五格式人机双模编辑、WPS/OFD 全格式路由与多模态 Office Agent 运行时均已落地；开源基准与规范位于 `benchmarks/`、`docs/standards/` 与 `docs/api/`。
 
 | 文档 | 用途 |
 |---|---|
@@ -112,23 +132,26 @@
 
 ## 当前包状态
 
-以下状态更新于 2026-07-14。九个公开包当前源码候选版本统一为 `0.6.0`，尚未替代 npm 稳定版 `0.5.4`。
+以下状态更新于 2026-12-28。十二个公开包当前源码与发布版本线统一为 `0.11.0`。
 
 | 包 | 当前能力 | 源码状态 |
 |---|---|---|
-| `@arcships/office-interaction` | 提供跨格式引用、确认/取消事件、运行时校验、稳定序列化、候选导航、键盘解释器、几何与临时选择 reducer | `0.6.0` 候选 |
-| `@arcships/docx-core` | 提供模型、布局、编辑命令、实例 Runtime、DOCX 基础引用适配，以及公开 Worker/WASM 入口 | `0.6.0` 候选 |
-| `@arcships/vue-docx` | 提供 `DocxViewer`、`DocxEditor`、组合函数和公开样式入口 | `0.6.0` 候选 |
-| `@arcships/xlsx-core` | 提供工作簿、公式、图表/图片数据、基础引用适配、实例 Runtime，以及公开 Worker/WASM 入口 | `0.6.0` 候选 |
-| `@arcships/vue-xlsx` | 提供 `XlsxViewer`、控制器、公开样式，以及按需图表/地图/WebGL 入口 | `0.6.0` 候选 |
-| `@arcships/vue-pdf` | 提供 PDF 查看、翻页、缩放、旋转、缩略图、搜索、glyph 文字选择和基础引用适配 | `0.6.0` 候选 |
-| `@arcships/vue-ui` | 提供对象轮廓与区域框选择原语，以及上传、签名、缩略图、Find Bar 和版面等通用组件 | `0.6.0` 候选 |
-| `@arcships/pptx-core` | 提供 PPTX 列表/单页预览、对象身份与基础引用适配、播放模型、文档会话和浏览器控制器 | `0.6.0` 候选 |
-| `@arcships/vue-pptx` | 提供纵向 `PptxViewer`、`PptxStage` Surface 事件、最小组合接口和公开样式 | `0.6.0` 候选 |
+| `@arcships/office-interaction` | 提供跨格式引用、确认/取消事件、运行时校验、稳定序列化、候选导航、键盘解释器、几何与临时选择 reducer | `0.11.0` 发布线 |
+| `@arcships/docx-core` | 提供模型、布局、编辑命令、23 个 Agent 工具、实例 Runtime、DOCX 基础引用适配，以及公开 Worker/WASM 入口 | `0.11.0` 发布线 |
+| `@arcships/vue-docx` | 提供 `DocxViewer`、`DocxEditor`、Design System v2 Ribbon/检查器/状态栏、组合函数和公开样式入口 | `0.11.0` 发布线 |
+| `@arcships/xlsx-core` | 提供工作簿、WASM 公式引擎（内置 patched duke-sheets 0.1.24）、DISPIMG、21 个 Agent 工具、引用适配与实例 Runtime | `0.11.0` 发布线 |
+| `@arcships/vue-xlsx` | 提供 `XlsxViewer`、控制器、Design System v2 chrome、公开样式，以及按需图表/地图/WebGL 入口 | `0.11.0` 发布线 |
+| `@arcships/vue-pdf` | 提供 PDFium 查看、翻页、缩放、旋转、缩略图、搜索、CJK 缺字恢复、AcroForm、15 个 Agent 工具与引用适配 | `0.11.0` 发布线 |
+| `@arcships/vue-ui` | 提供 Kubai Icons 单轨 `<OfficeIcon>`（含 15 枚自绘办公图标）、4 类选区原语、Design System v2 共享 Chrome 与通用业务块 | `0.11.0` 发布线 |
+| `@arcships/pptx-core` | 提供 PPTX 列表/单页预览、对象身份与引用适配、播放模型、22 个 Agent 工具、文档会话和浏览器控制器 | `0.11.0` 发布线 |
+| `@arcships/vue-pptx` | 提供纵向 `PptxViewer`、`PptxStage` Surface、影院放映 HUD、最小组合接口和公开样式 | `0.11.0` 发布线 |
+| `@arcships/ofd-core` | 提供 GB/T 33190-2016 解析、`CGTransform`、GB/T 38540-2020 电子签章元数据与校验、10 个 Agent 工具、增量保存与导出 PDF | `0.11.0` 发布线 |
+| `@arcships/vue-ofd` | 提供 Vue 3 OFD 查看器、编辑器、印章红外壳、验签侧栏与 Agent 会话组合函数 | `0.11.0` 发布线 |
+| `@arcships/office-agent` | 提供无头 Office Agent 运行时、42 个 JSON-RPC 2.0 方法、MCP（27 内置工具）、6 大浏览器传输层、双坐标/多模态与 Batch DSL v2.0 | `0.11.0` 发布线 |
 
-`@arcships/office-runtime` 仍是私有工作区包，不属于公开安装清单。
+`@arcships/office-runtime`（含 51 格式 magic-first 容器嗅探）与 `@arcships/duke-sheets-wasm` 均为私有工作区包，不属于公开安装清单。
 
-当前发布流程从同一提交生成九个真实压缩包。所有公开包都会在工作区外安装并验证公开入口；PPTX 压缩包还会用浏览器实际打开文件和执行第一次单击动画。
+当前发布流程从同一提交生成十二个真实压缩包。所有公开包都会在工作区外安装并验证公开入口；PPTX 压缩包还会用浏览器实际打开文件和执行第一次单击动画。
 
 ## 测试与发布资料
 
@@ -163,15 +186,20 @@
 
 ```text
 packages/office-interaction/ 跨格式对象引用、选择事件与纯函数
-packages/docx-core/      DOCX 核心与 Runtime
-packages/vue-docx/       DOCX Vue 组件
-packages/xlsx-core/      XLSX 核心与 Runtime
-packages/vue-xlsx/       XLSX Vue 组件与按需渲染
-packages/vue-pdf/        PDF Vue 组件
-packages/vue-ui/         通用 Vue 组件
-packages/pptx-core/      PPTX 模型、静态预览和正式播放核心
-packages/vue-pptx/       PPTX Vue 浏览与演示组件
-apps/demo/               正式黑盒消费页
-tests/                   单元、组件、黑盒和外部消费测试
-scripts/ci/              固定检查入口和证据编排
+packages/office-runtime/     私有工作区运行时与 51 格式 magic-first 嗅探
+packages/docx-core/          DOCX 核心、23 个 Agent 工具与 Runtime
+packages/vue-docx/           DOCX Vue 组件
+packages/xlsx-core/          XLSX 核心、21 个 Agent 工具与 Runtime
+packages/vue-xlsx/           XLSX Vue 组件与按需渲染
+packages/vue-pdf/            PDF Vue 组件与 15 个 Agent 工具
+packages/vue-ui/             Design System v2、Kubai Icons 单轨与通用 Vue 组件
+packages/pptx-core/          PPTX 模型、播放核心与 22 个 Agent 工具
+packages/vue-pptx/           PPTX Vue 浏览、影院放映与演示组件
+packages/ofd-core/           OFD GB/T 33190/38540 核心、10 个 Agent 工具与导出 PDF
+packages/vue-ofd/            OFD Vue 查看器与编辑器组件
+packages/office-agent/       无头 Office Agent 运行时、RPC/MCP 与 6 大传输层
+benchmarks/                  开源评测基准套件（7 赛道、UX 标准、catalog 与 JSON Schema）
+apps/demo/                   正式黑盒消费页
+tests/                       单元、组件、保真语料、黑盒和外部消费测试
+scripts/ci/                  固定检查入口和证据编排
 ```

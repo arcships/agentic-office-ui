@@ -51,6 +51,18 @@ export const JSON_RPC_ERROR_CODES = Object.freeze({
   INTERNAL_ERROR: -32603,
 } as const)
 
+export type OfficeAgentV2ErrorCode =
+  | "MEDIA_NOT_FOUND"
+  | "MEDIA_TOO_LARGE"
+  | "SCRIPT_NOT_FOUND"
+  | "ZERO_EVAL_VIOLATION"
+  | "BATCH_BUDGET_EXCEEDED"
+  | "FORMAT_UNSUPPORTED"
+  | "INVALID_PARAMS"
+  | "POLICY_DENIED"
+
+export type OfficeAgentAnyErrorCode = OfficeAgentErrorCode | OfficeAgentV2ErrorCode
+
 export const OFFICE_AGENT_RPC_ERROR_CODES = Object.freeze({
   REVISION_CONFLICT: -32001,
   SESSION_NOT_FOUND: -32002,
@@ -62,7 +74,15 @@ export const OFFICE_AGENT_RPC_ERROR_CODES = Object.freeze({
   ABORTED: -32007,
   UNAUTHORIZED: -32008,
   SESSION_LIMIT_EXCEEDED: -32009,
-} as const satisfies Readonly<Record<OfficeAgentErrorCode | "UNAUTHORIZED" | "SESSION_LIMIT_EXCEEDED", number>>)
+  VALIDATION_FAILED: -32010,
+  MEDIA_NOT_FOUND: -32011,
+  MEDIA_TOO_LARGE: -32012,
+  SCRIPT_NOT_FOUND: -32013,
+  ZERO_EVAL_VIOLATION: -32014,
+  BATCH_BUDGET_EXCEEDED: -32015,
+} as const satisfies Readonly<Record<OfficeAgentErrorCode | OfficeAgentV2ErrorCode | "UNAUTHORIZED" | "SESSION_LIMIT_EXCEEDED" | "VALIDATION_FAILED", number>>)
+
+export const MAX_INLINE_TEXT_BASE64_CHARS = 4096
 
 export function officeErrorCodeToRpcCode(code: OfficeAgentErrorCode): number {
   return OFFICE_AGENT_RPC_ERROR_CODES[code] ?? JSON_RPC_ERROR_CODES.INTERNAL_ERROR
@@ -77,9 +97,12 @@ export function rpcCodeToOfficeErrorCode(code: number): OfficeAgentErrorCode | u
     case OFFICE_AGENT_RPC_ERROR_CODES.SESSION_DISPOSED:
       return "SESSION_DISPOSED"
     case OFFICE_AGENT_RPC_ERROR_CODES.POLICY_DENIED:
-    case OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED:
     case OFFICE_AGENT_RPC_ERROR_CODES.SESSION_LIMIT_EXCEEDED:
       return "POLICY_DENIED"
+    case OFFICE_AGENT_RPC_ERROR_CODES.UNAUTHORIZED:
+      return "UNAUTHORIZED"
+    case OFFICE_AGENT_RPC_ERROR_CODES.VALIDATION_FAILED:
+      return "VALIDATION_FAILED"
     case OFFICE_AGENT_RPC_ERROR_CODES.FORMAT_UNSUPPORTED:
       return "FORMAT_UNSUPPORTED"
     case OFFICE_AGENT_RPC_ERROR_CODES.INVALID_PARAMS:
@@ -127,6 +150,33 @@ export type OfficeAgentRpcMethod =
   | "office/redo"
   | "office/exportBytes"
   | "office/exportOfdAsPdf"
+  | "office/createDocument"
+  | "office/mergeTemplate"
+  | "office/extractContent"
+  | "office/query"
+  | "office/get"
+  | "office/mutate"
+  | "office/batch"
+  | "office/rawGet"
+  | "office/rawSet"
+  | "office/rawListParts"
+  | "office/validate"
+  | "office/capturePreview"
+  | "office/describe"
+  | "office/getCapabilities"
+  | "office/listMedia"
+  | "office/inspectMedia"
+  | "office/extractMedia"
+  | "office/replaceMedia"
+  | "office/updateMediaPlayback"
+  | "office/sampleMedia"
+  | "office/readMedia"
+  | "office/listScripts"
+  | "office/readScript"
+  | "office/stripScripts"
+  | "office/inspectTimeline"
+  | "office/updateTimeline"
+  | "office/runBatchScript"
 
 export const OFFICE_AGENT_RPC_METHODS: readonly OfficeAgentRpcMethod[] = Object.freeze([
   "office/listSessions",
@@ -144,6 +194,33 @@ export const OFFICE_AGENT_RPC_METHODS: readonly OfficeAgentRpcMethod[] = Object.
   "office/redo",
   "office/exportBytes",
   "office/exportOfdAsPdf",
+  "office/createDocument",
+  "office/mergeTemplate",
+  "office/extractContent",
+  "office/query",
+  "office/get",
+  "office/mutate",
+  "office/batch",
+  "office/rawGet",
+  "office/rawSet",
+  "office/rawListParts",
+  "office/validate",
+  "office/capturePreview",
+  "office/describe",
+  "office/getCapabilities",
+  "office/listMedia",
+  "office/inspectMedia",
+  "office/extractMedia",
+  "office/replaceMedia",
+  "office/updateMediaPlayback",
+  "office/sampleMedia",
+  "office/readMedia",
+  "office/listScripts",
+  "office/readScript",
+  "office/stripScripts",
+  "office/inspectTimeline",
+  "office/updateTimeline",
+  "office/runBatchScript",
 ])
 
 export interface OfficeAgentMutationContext {
@@ -158,6 +235,11 @@ export interface OfficeAgentMutationContext {
     | "rejectAllProposals"
     | "undo"
     | "redo"
+    | "rawSet"
+    | "mutate"
+    | "batch"
+    | "createDocument"
+    | "mergeTemplate"
   call?: OfficeAgentToolCall
   mode?: OfficeEditApplyMode
   author?: string
@@ -249,8 +331,84 @@ export interface McpToolDefinition {
   annotations?: Readonly<Record<string, unknown>>
 }
 
+export interface McpTextBlock {
+  type: "text"
+  text: string
+}
+
+export interface McpImageBlock {
+  type: "image"
+  data: string
+  mimeType: string
+}
+
+export interface McpAudioBlock {
+  type: "audio"
+  data: string
+  mimeType: string
+}
+
+export type McpContentBlock = McpTextBlock | McpImageBlock | McpAudioBlock
+
+export interface BoxRect {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+export type NativeCoordinateUnit = "emu" | "mm" | "pt" | "twips"
+
+export interface NativeBox extends BoxRect {
+  unit: NativeCoordinateUnit
+}
+
+export interface DualCoordinates {
+  /** Rendered canvas pixel coordinates matching the returned PNG width/height */
+  pxBox: BoxRect
+  /** Normalized coordinates strictly within [0, 1] */
+  normBox: BoxRect
+  /** Document format native coordinates (PPTX=emu, OFD=mm, PDF=pt, DOCX=twips/pt) */
+  nativeBox: NativeBox
+}
+
+export interface MarkEntry {
+  markId: number
+  handle: string
+  label?: string
+  dualCoordinates: DualCoordinates
+}
+
+export interface PreviewRegion {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+export interface MediaBlock {
+  type: "image" | "audio"
+  data: string
+  mimeType: string
+}
+
+export interface MultimodalToolResult {
+  mediaBlock?: MediaBlock
+  bytes?: Uint8Array
+  base64?: string
+  mimeType?: string
+  part?: string
+  handle?: string
+  byteLength?: number
+  width?: number
+  height?: number
+  encoding?: "bytes" | "base64"
+  source?: string
+  [key: string]: unknown
+}
+
 export interface McpToolCallResult {
-  content: readonly { type: "text"; text: string }[]
+  content: readonly McpContentBlock[]
   isError?: boolean
   structuredContent?: unknown
 }

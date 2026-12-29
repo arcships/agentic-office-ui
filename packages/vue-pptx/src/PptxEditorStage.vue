@@ -25,6 +25,12 @@
         aria-hidden="true"
       />
 
+      <!-- Subtle persistent center guides when snap-to-guides is enabled -->
+      <template v-if="editor.snapToGuides.value">
+        <div class="pptx-editor-canvas__guide pptx-editor-canvas__guide--v" aria-hidden="true" />
+        <div class="pptx-editor-canvas__guide pptx-editor-canvas__guide--h" aria-hidden="true" />
+      </template>
+
       <!-- Elements rendered bottom -> top z-order -->
       <div
         v-for="el in slideElements"
@@ -414,7 +420,7 @@
             <button
               type="button"
               class="pptx-editor-proposal-btn pptx-editor-proposal-btn--accept"
-              title="Accept proposal"
+              :title="m.pptx.editor.acceptProposal"
               :data-testid="`pptx-editor-proposal-accept-${elementProposals(el.id)[0]!.id}`"
               @click.stop="emit('acceptProposal', elementProposals(el.id)[0]!.id)"
             >
@@ -423,7 +429,7 @@
             <button
               type="button"
               class="pptx-editor-proposal-btn pptx-editor-proposal-btn--reject"
-              title="Reject proposal"
+              :title="m.pptx.editor.rejectProposal"
               :data-testid="`pptx-editor-proposal-reject-${elementProposals(el.id)[0]!.id}`"
               @click.stop="emit('rejectProposal', elementProposals(el.id)[0]!.id)"
             >
@@ -456,7 +462,7 @@
           <button
             type="button"
             class="pptx-editor-handle pptx-editor-handle--rotate"
-            aria-label="Rotate element"
+            :aria-label="m.pptx.editor.rotateElement"
             data-handle="rotate"
             @pointerdown.stop="onRotatePointerDown(el, $event)"
           />
@@ -528,6 +534,7 @@ import {
   type PptxTextRunStyle,
 } from "@arcships/pptx-core/editor"
 import { OfficeIcon } from "@arcships/vue-ui"
+import { usePptxMessages } from "./i18n"
 import type { UsePptxEditorReturn } from "./composables/usePptxEditor"
 import {
   buildPieSlicePath,
@@ -544,6 +551,7 @@ import {
 
 type ResizeHandle = "nw" | "n" | "ne" | "e" | "se" | "s" | "sw" | "w"
 const RESIZE_HANDLES: readonly ResizeHandle[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"]
+const m = usePptxMessages()
 
 const props = withDefaults(defineProps<{
   editor: UsePptxEditorReturn

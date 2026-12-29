@@ -1,23 +1,15 @@
 #!/usr/bin/env node
 
 /**
- * Icon policy guard (#180).
+ * Icon policy guard — Kubai Icons single-track (#180 / #366).
  *
- * The project runs a controlled dual icon track (docs/design/icon-policy.md):
- *
- * 1. `OfficeIcon` + `@lucide/vue` is the default. Components ask for a registry
- *    name; only `packages/vue-ui/src/icons.ts` imports Lucide directly.
- * 2. `HugeIcon` + `@hugeicons/core-free-icons` is allowed only in the exact
- *    files listed in `tests/icons/allowlist.json`, because those files mirror a
- *    pinned upstream glyph set for pixel parity.
- *
- * The guard fails when a scanned source file imports `@hugeicons/*` outside the
- * ledger, mixes Lucide and Hugeicons without `mixed: true`, imports any third
- * icon library, or when a ledger entry no longer matches the code (stale,
- * unused, expired, or not backed by the vendored upstream snapshot). It also
- * guards `package.json`: a third icon library in any dependency block fails, a
- * declared icon dependency must be used by an allowlisted file, and an
- * allowlisted file must declare the package it imports.
+ * `docs/design/icon-policy.md`:
+ * - Only `packages/vue-ui/src/icons.ts` (registered in `tests/icons/allowlist.json`
+ *   under `track: "default-adapter"`) may import `kubai-icons-vue` directly.
+ * - All components across `packages/*\/src` and `apps/*\/src` consume
+ *   `<OfficeIcon name="...">`.
+ * - `@lucide/vue`, `@hugeicons/core-free-icons`, and every third-party icon
+ *   library fail closed in both source imports and `package.json` dependencies.
  *
  * Environment overrides (used by the unit tests):
  *   ICON_GUARD_ROOT          repository (or fixture) root
@@ -31,7 +23,7 @@ import process from "node:process";
 
 import {
   KNOWN_ICON_PACKAGES,
-  PARITY_ICON_PACKAGE,
+  KUBAI_ICON_PACKAGE,
   collectImports,
   isThirdPartyIconLibrary,
   validateIconAllowlist,
@@ -156,7 +148,7 @@ for (const directory of workspaceRoots) {
       addViolation(
         "ICON_THIRD_PARTY_LIBRARY",
         relative,
-        `${entry.specifier} is a third icon system; use <OfficeIcon name="..."> (Lucide) or the HugeIcon parity exception`,
+        `${entry.specifier} is disallowed under the Kubai single-track icon policy; use <OfficeIcon name="..."> backed by ${KUBAI_ICON_PACKAGE}`,
         entry.line,
       );
     }
@@ -172,7 +164,7 @@ for (const directory of workspaceRoots) {
       addViolation(
         "ICON_IMPORT_NOT_ALLOWLISTED",
         relative,
-        `${first.specifier} is imported outside tests/icons/allowlist.json; use <OfficeIcon name="...">, or add an exact ledger row with a parity surface and an upstream snapshot`,
+        `${first.specifier} is imported outside tests/icons/allowlist.json; only packages/vue-ui/src/icons.ts may import ${KUBAI_ICON_PACKAGE} directly — use <OfficeIcon name="...">`,
         first.line,
       );
       continue;
@@ -190,11 +182,11 @@ for (const directory of workspaceRoots) {
       }
     }
 
-    if (packages.includes(PARITY_ICON_PACKAGE) && packages.length > 1 && entry.mixed !== true) {
+    if (packages.length > 1 && entry.mixed !== true) {
       addViolation(
         "ICON_MIXED_ICON_SYSTEMS",
         relative,
-        `this file imports both ${KNOWN_ICON_PACKAGES.join(" and ")}; split the file or declare mixed: true with a mixedReason`,
+        `this file imports multiple icon packages (${packages.join(" and ")}); split the file or declare mixed: true with a mixedReason`,
       );
     }
 
@@ -236,7 +228,8 @@ if (policyDoc === null) {
       `the allowlist row for ${entry.file} has no matching row in the policy doc`,
     );
   }
-  for (const token of [PARITY_ICON_PACKAGE, KNOWN_ICON_PACKAGES[0], "OfficeIcon", "HugeIcon"]) {
+  const requiredTokens = [KUBAI_ICON_PACKAGE, "OfficeIcon"];
+  for (const token of requiredTokens) {
     if (policyDoc.includes(token)) continue;
     addViolation("ICON_POLICY_DOC_DRIFT", policyDocRelative, `the policy must name ${token}`);
   }
@@ -255,7 +248,7 @@ for (const directory of workspaceRoots) {
         addViolation(
           "ICON_THIRD_PARTY_DEPENDENCY",
           relative,
-          `${field} declares ${name}, a third icon system`,
+          `${field} declares ${name}, which is disallowed under the Kubai single-track icon policy`,
         );
       }
     }

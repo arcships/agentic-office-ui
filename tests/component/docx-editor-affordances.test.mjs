@@ -490,25 +490,22 @@ test("docxStylePreviewCss maps a style's run and paragraph properties", () => {
   assert.equal(indented.paragraph.marginLeft, "48px");
 });
 
-test("hovering a style in the toolbar previews it and clicking applies it", async (t) => {
-  let controller;
-  const Harness = vue.defineComponent({
-    setup() {
-      controller = useDocxEditor({
-        starterModel: modelWithNodes([paragraph("styled paragraph")]),
-      });
-      return () => vue.h(DocxToolbar, { controller, currentPage: 1, totalPages: 1, showStylePreview: true });
-    },
+test("hovering a style in the inspector previews it and clicking applies it", async (t) => {
+  const mounted = await mountEditor(modelWithNodes([paragraph("styled paragraph")]), {
+    showToolbar: true,
+    showStylePreview: true,
   });
-  const mounted = await mount(Harness);
   t.after(() => mounted.app.unmount());
+  const { controller } = mounted;
+  findByTestId(mounted.root, "office-ribbon-inspector-toggle").props.onClick();
+  await vue.nextTick();
   controller.selectParagraph(0);
   await vue.nextTick();
 
   assert.equal(findByTestId(mounted.root, "docx-style-preview"), undefined);
 
   const picker = findByTestId(mounted.root, "editor-paragraph-style-picker");
-  assert.ok(picker, "the style picker wrapper renders");
+  assert.ok(picker, "the style picker wrapper renders in the inspector");
   picker.props.onPointerenter();
   await waitFor(
     () => findByTestId(mounted.root, "docx-style-preview"),
@@ -567,28 +564,20 @@ test("DocxStylePreviewPopover can be rendered on its own", async (t) => {
   assert.deepEqual(selects, [undefined]);
 });
 
-test("the toolbar hides the style preview when disabled", async (t) => {
-  let controller;
-  const Harness = vue.defineComponent({
-    setup() {
-      controller = useDocxEditor({ starterModel: modelWithNodes([paragraph("plain")]) });
-      return () =>
-        vue.h(DocxToolbar, {
-          controller,
-          currentPage: 1,
-          totalPages: 1,
-          showStylePreview: false,
-        });
-    },
+test("the editor hides the style preview when disabled", async (t) => {
+  const mounted = await mountEditor(modelWithNodes([paragraph("plain")]), {
+    showToolbar: true,
+    showStylePreview: false,
   });
-  const mounted = await mount(Harness);
   t.after(() => mounted.app.unmount());
+  findByTestId(mounted.root, "office-ribbon-inspector-toggle").props.onClick();
+  await vue.nextTick();
   findByTestId(mounted.root, "editor-paragraph-style-picker").props.onPointerenter();
   await vue.nextTick();
   assert.equal(findByTestId(mounted.root, "docx-style-preview"), undefined);
 });
 
-test("host-owned DOCX chrome stays out of the default toolbar", async (t) => {
+test("host-owned DOCX chrome and inspector controls stay out of the default Home ribbon", async (t) => {
   let controller;
   const Harness = vue.defineComponent({
     setup() {
@@ -598,10 +587,9 @@ test("host-owned DOCX chrome stays out of the default toolbar", async (t) => {
   });
   const mounted = await mount(Harness);
   t.after(() => mounted.app.unmount());
-  for (const testId of ["editor-page-setup", "editor-add-comment", "editor-indent", "editor-outdent", "editor-columns"]) {
-    assert.equal(findByTestId(mounted.root, testId), undefined, `${testId} is host opt-in`);
+  for (const testId of ["editor-page-setup", "editor-add-comment", "editor-indent", "editor-outdent", "editor-columns", "editor-paragraph-style-picker"]) {
+    assert.equal(findByTestId(mounted.root, testId), undefined, `${testId} stays out of the Home ribbon`);
   }
-  assert.ok(findByTestId(mounted.root, "editor-paragraph-style-picker"), "the default style picker renders");
   assert.deepEqual(mounted.warnings, []);
 });
 

@@ -663,7 +663,7 @@ function onPrint() {
 
 <style scoped>
 .xlsx-print-preview {
-  background: #525659;
+  background: var(--office-canvas);
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -672,36 +672,49 @@ function onPrint() {
   position: absolute;
   z-index: 60;
 }
-.xlsx-print-preview--dark { background: #27272a; }
 .xlsx-print-preview__toolbar {
   align-items: center;
-  background: #ffffff;
-  border-bottom: 1px solid #d4d4d8;
-  color: #18181b;
+  background: var(--office-chrome-card);
+  border-bottom: var(--office-hairline) solid var(--office-border);
+  color: var(--office-foreground);
   display: flex;
   flex: 0 0 auto;
   gap: 12px;
   justify-content: space-between;
   padding: 8px 12px;
+  box-shadow: var(--office-shadow-card);
 }
-.xlsx-print-preview--dark .xlsx-print-preview__toolbar { background: #18181b; border-color: #3f3f46; color: #f4f4f5; }
 .xlsx-print-preview__identity { align-items: baseline; display: flex; gap: 10px; min-width: 0; }
-.xlsx-print-preview__identity strong { font-size: 13px; }
-.xlsx-print-preview__identity span { color: #71717a; font-size: 12px; }
+.xlsx-print-preview__identity strong { font-size: var(--office-text-sm); font-weight: 600; }
+.xlsx-print-preview__identity span { color: var(--office-muted-foreground); font-size: var(--office-text-xs); }
 .xlsx-print-preview__actions { display: flex; gap: 8px; }
 .xlsx-print-preview__button {
-  background: #f4f4f5;
-  border: 1px solid #d4d4d8;
-  border-radius: 6px;
-  color: inherit;
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  color: var(--office-foreground);
   cursor: pointer;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
+  font-weight: 500;
   padding: 5px 10px;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
 }
-.xlsx-print-preview__button:hover { background: #e4e4e7; }
-.xlsx-print-preview__button--primary { background: #2563eb; border-color: #2563eb; color: #ffffff; }
-.xlsx-print-preview__button--primary:hover { background: #1d4ed8; }
+.xlsx-print-preview__button:hover {
+  background: var(--office-chrome-card-hover);
+  border-color: var(--office-border-strong);
+}
+.xlsx-print-preview__button--primary {
+  background: var(--office-app-accent);
+  border-color: var(--office-app-accent);
+  color: var(--office-paper);
+  box-shadow: var(--office-shadow-xs);
+}
+.xlsx-print-preview__button--primary:hover {
+  filter: brightness(0.95);
+}
 .xlsx-print-preview__pages {
   align-items: flex-start;
   display: flex;
@@ -712,10 +725,14 @@ function onPrint() {
   overflow: auto;
   padding: 24px;
 }
-.xlsx-print-preview__empty { color: #e4e4e7; font-size: 13px; margin: 24px auto; }
+.xlsx-print-preview__empty {
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-sm);
+  margin: 24px auto;
+}
 .xlsx-print-page {
-  background: #ffffff;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+  background: var(--office-paper);
+  box-shadow: var(--office-shadow-paper);
   flex: 0 0 auto;
   height: calc(var(--xlsx-page-height) * var(--xlsx-print-preview-scale, .8));
   overflow: hidden;
@@ -723,17 +740,27 @@ function onPrint() {
   width: calc(var(--xlsx-page-width) * var(--xlsx-print-preview-scale, .8));
 }
 .xlsx-print-page__sheet {
-  background: #ffffff;
-  color: #18181b;
+  background: var(--office-paper);
+  color: var(--office-foreground);
   transform: scale(var(--xlsx-print-preview-scale, .8));
   transform-origin: top left;
 }
 .xlsx-print-page__table { table-layout: fixed; }
 .xlsx-print-page__table td { overflow: hidden; }
-.xlsx-print-page__table th { background: #f4f4f5; border: 1px solid #d4d4d8; color: #52525b; font-size: 9px; font-weight: 400; overflow: hidden; padding: 0; text-align: center; vertical-align: middle; }
+.xlsx-print-page__table th {
+  background: var(--office-chrome-bg);
+  border: var(--office-hairline) solid var(--office-border);
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-micro);
+  font-weight: 400;
+  overflow: hidden;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
 
 @media print {
-  .xlsx-print-preview { background: #ffffff; display: block; inset: auto; overflow: visible; position: static; }
+  .xlsx-print-preview { background: var(--office-paper); display: block; inset: auto; overflow: visible; position: static; }
   .xlsx-print-preview__toolbar { display: none !important; }
   .xlsx-print-preview__pages { display: block; overflow: visible; padding: 0; }
   .xlsx-print-page {

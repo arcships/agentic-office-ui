@@ -3,6 +3,7 @@ import { createRequire } from "node:module"
 import path from "path"
 import { defineConfig, type Plugin } from "vite"
 import vue from "@vitejs/plugin-vue"
+import vueJsx from "@vitejs/plugin-vue-jsx"
 
 const workspaceRoot = path.resolve(__dirname, "../..")
 const pdfRequire = createRequire(path.resolve(workspaceRoot, "packages/vue-pdf/package.json"))
@@ -203,7 +204,7 @@ export default defineConfig(({ command }) => {
   const serve = command === "serve"
 
   return {
-    plugins: [prepareDevWasmAssets(), vue(), omitLegacyPublicWasmCopies()],
+    plugins: [prepareDevWasmAssets(), vue(), vueJsx(), omitLegacyPublicWasmCopies()],
     server: { port: 5173 },
     worker: {
       format: "es",

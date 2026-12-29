@@ -5,9 +5,11 @@
     :class="{
       'pptx-viewer--dark': isDark,
       'pptx-viewer--present': isPresent,
+      'pptx-viewer--present-hud': isPresent && showPlaybackControls,
       'pptx-viewer--presenter': presenterVisible,
     }"
     :style="rootStyle"
+    data-office-app="pptx"
     :data-state="displayedState"
     :data-office-theme="isDark || isPresent ? 'dark' : 'light'"
     :data-encrypted="isEncryptedError ? 'true' : undefined"
@@ -24,6 +26,81 @@
     @dragleave="onDragLeave"
     @drop="onDrop"
   >
+    <header
+      v-if="isPresent && showPlaybackControls"
+      class="pptx-present-topbar"
+      data-testid="pptx-present-topbar"
+    >
+      <div class="pptx-present-topbar__left">
+        <span class="pptx-present-badge">{{ m.pptx.presentHud.formatBadge }}</span>
+        <span class="pptx-present-title" :title="presentTitle">{{ presentTitle }}</span>
+        <button
+          type="button"
+          class="pptx-present-timer-pill"
+          :title="presenterTimer.running.value ? m.pptx.presentHud.pauseTimer : m.pptx.presentHud.resumeTimer"
+          data-testid="pptx-present-timer"
+          @click="presenterTimer.toggle()"
+        >
+          <span
+            class="pptx-present-live-dot"
+            :class="{ 'pptx-present-live-dot--paused': !presenterTimer.running.value || curtain !== 'none' }"
+          />
+          <OfficeIcon :name="presenterTimer.running.value ? 'clock' : 'pause'" :size="12" />
+          <span>{{ presentElapsedText }}</span>
+        </button>
+      </div>
+
+      <div class="pptx-present-topbar__right">
+        <button
+          type="button"
+          class="pptx-present-top-btn"
+          :class="{ 'pptx-present-top-btn--active': notesOpen }"
+          data-testid="pptx-present-toggle-notes"
+          :aria-pressed="notesOpen"
+          :aria-label="m.pptx.viewer.notes.presenter"
+          @click="toggleNotes"
+        >
+          <OfficeIcon name="sticky-note" :size="13" />
+          <span class="pptx-present-top-btn__label">{{ m.pptx.presentHud.presenterTab }}</span>
+        </button>
+        <button
+          type="button"
+          class="pptx-present-top-btn pptx-present-top-btn--desktop-only"
+          :class="{ 'pptx-present-top-btn--active': curtain === 'black' }"
+          data-testid="pptx-present-blackout"
+          :aria-pressed="curtain === 'black'"
+          :aria-label="m.pptx.presentHud.blackoutAria"
+          @click="toggleCurtain('black')"
+        >
+          <OfficeIcon name="eye-off" :size="13" />
+          <span class="pptx-present-top-btn__label">{{ m.pptx.presentHud.black }}</span>
+        </button>
+        <button
+          type="button"
+          class="pptx-present-top-btn pptx-present-top-btn--desktop-only"
+          :class="{ 'pptx-present-top-btn--active': curtain === 'white' }"
+          data-testid="pptx-present-whiteout"
+          :aria-pressed="curtain === 'white'"
+          :aria-label="m.pptx.presentHud.whiteoutAria"
+          @click="toggleCurtain('white')"
+        >
+          <OfficeIcon name="sun" :size="13" />
+          <span class="pptx-present-top-btn__label">{{ m.pptx.presentHud.white }}</span>
+        </button>
+        <button
+          v-if="showPresentToggle"
+          type="button"
+          class="pptx-present-top-btn pptx-present-top-btn--exit"
+          data-testid="pptx-exit-present"
+          :aria-label="m.pptx.viewer.viewModeBrowse"
+          @click="exitPresent"
+        >
+          <OfficeIcon name="x" :size="13" />
+          <span class="pptx-present-top-btn__label">{{ m.pptx.viewer.viewModeBrowse }}</span>
+        </button>
+      </div>
+    </header>
+
     <PptxViewerToolbar
       v-if="showToolbar && !isPresent"
       class="pptx-viewer__toolbar"
@@ -51,6 +128,7 @@
       :search-open="searchOpen"
       :show-focus-tooltip="showFocusTooltip"
       :theme="isDark || isPresent ? 'dark' : 'light'"
+      :file-name="sourceFileName(effectiveSource)"
       :label="m.pptx.viewer.toolbar"
       @toggle-sidebar="toggleSidebar"
       @select-slide="run(() => goTo($event))"
@@ -111,37 +189,46 @@
         :message="liveStatusMessage"
         :busy="displayedState === 'loading'"
       />
-      <aside
+      <OfficeNavPane
         v-if="sidebarVisible && !isPresent && !isSorter && document"
-        ref="sidebarRef"
-        class="pptx-viewer__sidebar"
-        :aria-label="m.pptx.viewer.sidebar"
-        data-testid="pptx-sidebar"
-        :style="{ '--pptx-thumbnail-item-height': `${thumbnailItemHeight}px`, '--pptx-thumbnail-aspect': slideAspectRatio }"
-        @scroll.passive="onSidebarScroll"
+        class="pptx-viewer__nav-pane"
+        :open="sidebarVisible"
+        :presentation="navPresentation"
+        :title="m.common.chrome.navSlides"
+        :width="navPaneWidth"
+        @close="sidebarVisible = false"
       >
         <div
-          v-if="sidebarWindow.start > 0"
-          class="pptx-viewer__sidebar-spacer"
-          :style="{ height: `${sidebarWindow.start * thumbnailItemHeight}px` }"
-          aria-hidden="true"
-        />
-        <PptxThumbnail
-          v-for="slide in visibleSlides"
-          :key="`${loadGeneration}:${thumbnailFontEpoch}:${slide.index}`"
-          :session="requireSession()"
-          :slide="slide"
-          :active="slide.index === activeIndex"
-          :width="thumbnailWidth"
-          @select="run(() => goTo($event))"
-        />
-        <div
-          v-if="document.slides.length > sidebarWindow.end"
-          class="pptx-viewer__sidebar-spacer"
-          :style="{ height: `${(document.slides.length - sidebarWindow.end) * thumbnailItemHeight}px` }"
-          aria-hidden="true"
-        />
-      </aside>
+          ref="sidebarRef"
+          class="pptx-viewer__sidebar"
+          :aria-label="m.pptx.viewer.sidebar"
+          data-testid="pptx-sidebar"
+          :style="{ '--pptx-thumbnail-item-height': `${thumbnailItemHeight}px`, '--pptx-thumbnail-aspect': slideAspectRatio }"
+          @scroll.passive="onSidebarScroll"
+        >
+          <div
+            v-if="sidebarWindow.start > 0"
+            class="pptx-viewer__sidebar-spacer"
+            :style="{ height: `${sidebarWindow.start * thumbnailItemHeight}px` }"
+            aria-hidden="true"
+          />
+          <PptxThumbnail
+            v-for="slide in visibleSlides"
+            :key="`${loadGeneration}:${thumbnailFontEpoch}:${slide.index}`"
+            :session="requireSession()"
+            :slide="slide"
+            :active="slide.index === activeIndex"
+            :width="thumbnailWidth"
+            @select="run(() => goTo($event))"
+          />
+          <div
+            v-if="document.slides.length > sidebarWindow.end"
+            class="pptx-viewer__sidebar-spacer"
+            :style="{ height: `${(document.slides.length - sidebarWindow.end) * thumbnailItemHeight}px` }"
+            aria-hidden="true"
+          />
+        </div>
+      </OfficeNavPane>
 
       <!-- Audience surface: fullscreen targets this node (never the viewer root),
            so the presenter notes rail, toolbar, sidebar and playback controls can
@@ -154,7 +241,16 @@
         data-testid="pptx-audience-surface"
         tabindex="-1"
       >
-        <main ref="stageScrollRef" class="pptx-viewer__stage-wrap">
+        <main
+          ref="stageScrollRef"
+          class="pptx-viewer__stage-wrap"
+          :class="{
+            'pptx-viewer__stage-wrap--laser': isPresent && laserOn && !penOn && curtain === 'none',
+            'pptx-viewer__stage-wrap--pen': isPresent && penOn && curtain === 'none',
+          }"
+          @pointermove="onStagePointerMove"
+          @pointerleave="onStagePointerLeave"
+        >
           <div v-if="displayedState === 'empty'" class="pptx-viewer__message">
             <OfficeEmptyState
               icon="file-text"
@@ -239,6 +335,129 @@
             @context-menu="onStageContextMenu"
             @link-activate="run(() => onLinkActivate($event))"
           />
+
+          <svg
+            v-if="isPresent && (penOn || currentSlideStrokes.length > 0)"
+            ref="inkSvgRef"
+            class="pptx-present-ink-layer"
+            :class="{ 'pptx-present-ink-layer--active': penOn && curtain === 'none' }"
+            viewBox="0 0 1000 562.5"
+            preserveAspectRatio="none"
+            data-testid="pptx-ink-layer"
+            @pointerdown="onInkDown"
+            @pointermove="onInkMove"
+            @pointerup="onInkUp"
+            @pointercancel="onInkUp"
+          >
+            <polyline
+              v-for="(stroke, idx) in currentSlideStrokes"
+              :key="idx"
+              :points="stroke.points"
+              fill="none"
+              :stroke="stroke.color"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+          <div
+            v-if="isPresent && penOn && curtain === 'none'"
+            class="pptx-present-ink-palette"
+            data-testid="pptx-ink-palette"
+          >
+            <button
+              v-for="color in INK_COLORS"
+              :key="color"
+              type="button"
+              class="pptx-present-ink-swatch"
+              :class="{ 'pptx-present-ink-swatch--active': penColor === color }"
+              :style="{ backgroundColor: color }"
+              :aria-label="formatOfficeMessage(m.pptx.presentHud.penColorAria, { color })"
+              @click="penColor = color"
+            />
+            <span class="pptx-present-hud-sep" aria-hidden="true" />
+            <button
+              type="button"
+              class="pptx-present-ink-clear"
+              :disabled="currentSlideStrokes.length === 0"
+              data-testid="pptx-ink-clear"
+              @click="clearInk"
+            >
+              <OfficeIcon name="eraser" :size="12" />
+              <span>{{ m.pptx.presentHud.clearInk }}</span>
+            </button>
+          </div>
+
+          <div
+            v-if="isPresent && laserOn && !penOn && laserPos.visible && curtain === 'none'"
+            class="pptx-present-laser"
+            :style="{ left: `${laserPos.x}%`, top: `${laserPos.y}%` }"
+            aria-hidden="true"
+            data-testid="pptx-laser-dot"
+          />
+
+          <button
+            v-if="isPresent && curtain !== 'none'"
+            type="button"
+            class="pptx-present-curtain"
+            :class="`pptx-present-curtain--${curtain}`"
+            data-testid="pptx-present-curtain"
+            @click="curtain = 'none'"
+          >
+            <OfficeIcon :name="curtain === 'black' ? 'eye-off' : 'sun'" :size="28" />
+            <strong>{{ curtain === "black" ? m.pptx.presentHud.blackScreenTitle : m.pptx.presentHud.whiteScreenTitle }}</strong>
+            <span>{{ curtain === "black" ? m.pptx.presentHud.blackScreenHint : m.pptx.presentHud.whiteScreenHint }}</span>
+          </button>
+
+          <div
+            v-if="isPresent && gridOpen && document"
+            class="pptx-present-grid-scrim"
+            data-testid="pptx-slide-grid"
+            @click.self="gridOpen = false"
+          >
+            <div class="pptx-present-grid-card">
+              <div class="pptx-present-grid-card__head">
+                <strong>{{ formatOfficeMessage(m.pptx.presentHud.gridHeading, { count: document.slides.length }) }}</strong>
+                <button
+                  type="button"
+                  class="pptx-present-grid-close"
+                  :aria-label="m.pptx.presentHud.closeGrid"
+                  @click="gridOpen = false"
+                >
+                  <OfficeIcon name="x" :size="15" />
+                </button>
+              </div>
+              <div class="pptx-present-grid-items">
+                <button
+                  v-for="slide in document.slides"
+                  :key="`grid-${loadGeneration}-${slide.index}`"
+                  type="button"
+                  class="pptx-present-grid-item"
+                  :class="{ 'pptx-present-grid-item--active': slide.index === activeIndex }"
+                  :data-testid="`pptx-grid-item-${slide.index}`"
+                  @click="jumpFromGrid(slide.index)"
+                >
+                  <span class="pptx-present-grid-frame" :style="{ aspectRatio: slideAspectRatio }">
+                    <PptxThumbnail
+                      v-if="pptxDocument.getSession()"
+                      class="pptx-present-grid-thumb"
+                      :session="requireSession()"
+                      :slide="slide"
+                      :width="180"
+                      :show-label="false"
+                      tabindex="-1"
+                      @select="jumpFromGrid"
+                    />
+                  </span>
+                  <span class="pptx-present-grid-meta">
+                    <b>{{ slide.number }}</b>
+                    <em>{{ slide.hidden ? m.pptx.presentHud.hiddenSlide : formatOfficeMessage(m.pptx.presentHud.slideNumberLabel, { number: slide.number }) }}</em>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
         </main>
 
         <div
@@ -299,6 +518,15 @@
         :next-slide="nextSlide"
         :present="isPresent"
         :running="isPresent && state === 'ready'"
+        :elapsed-ms="presenterTimer.elapsedMs.value"
+        :started-at-ms="presenterTimer.startedAtMs.value"
+        :timer-running="presenterTimer.running.value"
+        :status-label="presentStatusLabel"
+        :stroke-count="currentSlideStrokes.length"
+        :closable="isPresent && showPlaybackControls"
+        @toggle-timer="presenterTimer.toggle()"
+        @reset-timer="presenterTimer.reset()"
+        @close="setNotesOpen(false)"
       />
     </div>
 
@@ -314,40 +542,173 @@
       @select="run(() => onLinkMenuSelect($event))"
     />
 
+    <OfficeStatusBar
+      v-if="showToolbar && !isPresent"
+      class="pptx-viewer__status-bar"
+      :page="slideCount > 0 ? activeIndex + 1 : undefined"
+      :total-pages="slideCount > 0 ? slideCount : undefined"
+      :status="browseStatusText"
+      :view-modes="browseViewModes"
+      :active-view-mode="isSorter ? 'sorter' : 'single'"
+      :zoom="Math.round(displayZoom)"
+      :zoom-label="zoomMode === 'fit-width' ? m.pptx.editor.fitShort : undefined"
+      :min-zoom="25"
+      :max-zoom="400"
+      :zoom-step="25"
+      :fit-label="m.common.chrome.fitWidth"
+      :is-mobile="isMobileViewport"
+      :show-nav-toggle="showSidebar"
+      :show-inspector-toggle="showNotesToggle"
+      :nav-label="m.common.chrome.navSlides"
+      :inspector-label="m.common.chrome.notes"
+      @update:active-view-mode="onStatusViewMode"
+      @update:zoom="run(() => setZoom($event))"
+      @fit="onStatusFit"
+      @toggle-nav="toggleSidebar"
+      @toggle-inspector="toggleNotes"
+    />
+
     <footer v-if="isPresent && showPlaybackControls" class="pptx-viewer__playback-controls">
-      <div class="pptx-viewer__playback-group">
-        <button type="button" :disabled="state !== 'ready'" :aria-label="m.pptx.viewer.previousStep" @click="void invoke(previous)">{{ m.pptx.viewer.previousStep }}</button>
-        <button type="button" :disabled="state !== 'ready'" :aria-label="playbackToggleLabel" @click="togglePlayback">
-          {{ playbackToggleLabel }}
-        </button>
-        <button type="button" :disabled="state !== 'ready'" :aria-label="m.pptx.viewer.nextStep" @click="void invoke(next)">{{ m.pptx.viewer.nextStep }}</button>
-        <button type="button" :disabled="state !== 'ready'" :aria-label="m.pptx.viewer.replay" @click="void invoke(reset)">{{ m.pptx.viewer.replay }}</button>
+      <div
+        v-if="slideCount > 0"
+        class="pptx-present-scrubber"
+        role="tablist"
+        :aria-label="m.pptx.presentHud.progressAria"
+      >
+        <button
+          v-for="idx in slideCount"
+          :key="idx"
+          type="button"
+          class="pptx-present-scrubber__seg"
+          :class="{
+            'pptx-present-scrubber__seg--done': (idx - 1) < activeIndex,
+            'pptx-present-scrubber__seg--active': (idx - 1) === activeIndex,
+          }"
+          :aria-label="formatOfficeMessage(m.pptx.presentHud.goToSlideAria, { number: idx })"
+          @click="run(() => goToSlide(idx - 1))"
+        />
       </div>
-      <span class="pptx-viewer__playback-status">
-        {{ document ? `${activeIndex + 1} / ${document.slides.length}` : "0 / 0" }}
-        · {{ playbackStatusText }}
-      </span>
-      <span v-if="showCapabilityStatus && capability" class="pptx-viewer__capability">
-        {{ formatOfficeMessage(m.pptx.viewer.capability.strict, { count: capability.strict, total: capability.discovered }) }}
-        <template v-if="capability.approximate"> · {{ formatOfficeMessage(m.pptx.viewer.capability.approximate, { count: capability.approximate }) }}</template>
-        <template v-if="capability.static"> · {{ formatOfficeMessage(m.pptx.viewer.capability.static, { count: capability.static }) }}</template>
-        <template v-if="capability.unparsed"> · {{ formatOfficeMessage(m.pptx.viewer.capability.unparsed, { count: capability.unparsed }) }}</template>
-      </span>
-      <div class="pptx-viewer__playback-group">
-        <button
-          v-if="playbackSnapshot?.blockedMediaIds.length"
-          type="button"
-          :aria-label="m.pptx.viewer.resumeMediaAction"
-          @click="void invoke(() => resumeBlockedMedia())"
-        >{{ m.pptx.viewer.resumeMedia }}</button>
-        <button type="button" :aria-label="m.pptx.viewer.fullscreen" @click="void invoke(enterFullscreen)">{{ m.pptx.viewer.fullscreen }}</button>
-        <button
-          v-if="showPresentToggle"
-          type="button"
-          data-testid="pptx-exit-present"
-          :aria-label="m.pptx.viewer.viewModeBrowse"
-          @click="exitPresent"
-        >{{ m.pptx.viewer.viewModeBrowse }}</button>
+
+      <div class="pptx-present-hud-bar">
+        <div class="pptx-present-hud-pill" data-testid="pptx-present-hud-pill">
+          <div class="pptx-viewer__playback-group pptx-present-hud-nav">
+            <button
+              type="button"
+              class="pptx-present-btn"
+              :disabled="state !== 'ready'"
+              :aria-label="m.pptx.viewer.previousStep"
+              @click="void invoke(previous)"
+            >
+              <OfficeIcon name="chevron-left" :size="14" />
+              <span class="pptx-present-btn__text">{{ m.pptx.viewer.previousStep }}</span>
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn pptx-present-btn--primary"
+              :disabled="state !== 'ready'"
+              :aria-label="playbackToggleLabel"
+              @click="togglePlayback"
+            >
+              <OfficeIcon :name="playbackSnapshot?.status === 'running' ? 'pause' : 'play'" :size="13" />
+              <span class="pptx-present-btn__text">{{ playbackToggleLabel }}</span>
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn"
+              :disabled="state !== 'ready'"
+              :aria-label="m.pptx.viewer.nextStep"
+              @click="void invoke(next)"
+            >
+              <span class="pptx-present-btn__text">{{ m.pptx.viewer.nextStep }}</span>
+              <OfficeIcon name="chevron-right" :size="14" />
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn pptx-present-btn--secondary"
+              :disabled="state !== 'ready'"
+              :aria-label="m.pptx.viewer.replay"
+              @click="void invoke(reset)"
+            >
+              <OfficeIcon name="rotate-ccw" :size="13" />
+              <span class="pptx-present-btn__text">{{ m.pptx.viewer.replay }}</span>
+            </button>
+          </div>
+
+          <span class="pptx-present-hud-sep" aria-hidden="true" />
+
+          <div class="pptx-present-hud-status">
+            <span class="pptx-viewer__playback-status" data-testid="pptx-present-counter">
+              {{ document ? `${activeIndex + 1} / ${document.slides.length}` : "0 / 0" }}
+              · {{ playbackStatusText }}
+            </span>
+            <span v-if="showCapabilityStatus && capability" class="pptx-viewer__capability">
+              {{ formatOfficeMessage(m.pptx.viewer.capability.strict, { count: capability.strict, total: capability.discovered }) }}
+              <template v-if="capability.approximate"> · {{ formatOfficeMessage(m.pptx.viewer.capability.approximate, { count: capability.approximate }) }}</template>
+              <template v-if="capability.static"> · {{ formatOfficeMessage(m.pptx.viewer.capability.static, { count: capability.static }) }}</template>
+              <template v-if="capability.unparsed"> · {{ formatOfficeMessage(m.pptx.viewer.capability.unparsed, { count: capability.unparsed }) }}</template>
+            </span>
+          </div>
+
+          <span class="pptx-present-hud-sep" aria-hidden="true" />
+
+          <div class="pptx-viewer__playback-group pptx-present-hud-tools">
+            <button
+              v-if="playbackSnapshot?.blockedMediaIds.length"
+              type="button"
+              class="pptx-present-btn pptx-present-btn--active"
+              :aria-label="m.pptx.viewer.resumeMediaAction"
+              @click="void invoke(() => resumeBlockedMedia())"
+            >
+              <OfficeIcon name="play" :size="13" />
+              <span class="pptx-present-btn__text">{{ m.pptx.viewer.resumeMedia }}</span>
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn"
+              :class="{ 'pptx-present-btn--active': laserOn }"
+              data-testid="pptx-present-laser"
+              :aria-pressed="laserOn"
+              :aria-label="m.pptx.presentHud.laserAria"
+              @click="toggleLaser"
+            >
+              <OfficeIcon name="circle-dot" :size="13" />
+              <span class="pptx-present-btn__text">{{ m.pptx.presentHud.laser }}</span>
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn"
+              :class="{ 'pptx-present-btn--active': penOn }"
+              data-testid="pptx-present-pen"
+              :aria-pressed="penOn"
+              :aria-label="m.pptx.presentHud.penAria"
+              @click="togglePen"
+            >
+              <OfficeIcon name="pen" :size="13" />
+              <span class="pptx-present-btn__text">{{ m.pptx.presentHud.pen }}</span>
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn"
+              :class="{ 'pptx-present-btn--active': gridOpen }"
+              data-testid="pptx-present-grid"
+              :aria-pressed="gridOpen"
+              :aria-label="m.pptx.presentHud.gridAria"
+              @click="gridOpen = !gridOpen"
+            >
+              <OfficeIcon name="layout-grid" :size="13" />
+              <span class="pptx-present-btn__text">{{ m.pptx.presentHud.grid }}</span>
+            </button>
+            <button
+              type="button"
+              class="pptx-present-btn"
+              :aria-label="m.pptx.viewer.fullscreen"
+              @click="void invoke(enterFullscreen)"
+            >
+              <OfficeIcon name="maximize" :size="13" />
+              <span class="pptx-present-btn__text">{{ m.pptx.viewer.fullscreen }}</span>
+            </button>
+          </div>
+        </div>
       </div>
     </footer>
   </section>
@@ -387,8 +748,13 @@ import {
   OfficeButton,
   OfficeEmptyState,
   OfficeErrorState,
+  OfficeIcon,
   OfficeLoadingState,
+  OfficeNavPane,
   OfficeSpinner,
+  OfficeStatusBar,
+  type OfficeNavPresentation,
+  type OfficeStatusViewMode,
 } from "@arcships/vue-ui"
 import type { OfficeMenuEntry, ViewerKeyCommand } from "@arcships/vue-ui"
 import type { PptxZoomMode } from "./headless-types"
@@ -409,6 +775,7 @@ import {
 import { PPTX_FILE_ACCEPT, PPTX_FILE_EXTENSIONS, PPTX_FILE_MIME_TYPES } from "./pptx-file-types"
 import { usePptxDocument } from "./composables/usePptxDocument"
 import { usePptxPlayback } from "./composables/usePptxPlayback"
+import { formatPptxPresenterElapsed, usePptxPresenterTimer } from "./composables/presenter-clock"
 import { watchFontLoading } from "./composables/font-loading"
 import {
   PPTX_THUMBNAIL_OBSERVER,
@@ -564,6 +931,7 @@ const SIDEBAR_FALLBACK_VIEWPORT_PX = 640
 const PPTX_ZOOM_OPTIONS = [25, 50, 75, 100, 125, 150, 175, 200, 300, 400]
 
 const m = providePptxMessages(() => props.locale, () => props.messages)
+const isZh = computed(() => (props.locale ?? "en").toLowerCase().startsWith("zh"))
 
 // ── Drag-and-drop file import ──────────────────────────────────────
 // A dropped presentation becomes the effective source; `usePptxDocument`
@@ -680,6 +1048,7 @@ const {
 // zoom). Viewport-relative modes size the stage to the visible width so
 // Fit width/Fit page never leave a blank horizontal scroll area.
 const zoomMode = ref<PptxZoomMode | null>(null)
+const userChoseZoom = ref(false)
 const stageViewport = ref({ width: 0, height: 0 })
 const slideWidth = computed(() => document.value?.width || 960)
 const slideHeight = computed(() => document.value?.height || 540)
@@ -706,15 +1075,68 @@ const rendererZoom = computed(() => {
   return (scale * slideWidth.value / stage) * 100
 })
 
+const MOBILE_AUTO_FIT_WIDTH_PX = 640
+const COMPACT_NAV_WIDTH_PX = 720
+const viewerWidth = ref(0)
+const isMobileViewport = computed(() => viewerWidth.value > 0 && viewerWidth.value <= MOBILE_AUTO_FIT_WIDTH_PX)
+const isCompactViewport = computed(() => viewerWidth.value > 0 && viewerWidth.value <= COMPACT_NAV_WIDTH_PX)
+const navPresentation = computed<OfficeNavPresentation>(() => (isCompactViewport.value ? "overlay" : "docked"))
+const navPaneWidth = computed(() => Math.max(168, props.thumbnailWidth + 48))
+
+const browseStatusText = computed(() =>
+  activeSlide.value?.hidden ? m.value.pptx.viewer.hiddenSlide : undefined,
+)
+
+const browseViewModes = computed<OfficeStatusViewMode[] | undefined>(() => {
+  if (!props.showViewMode && !props.showPresentToggle) return undefined
+  const modes: OfficeStatusViewMode[] = []
+  if (props.showViewMode) {
+    modes.push(
+      { id: "single", label: m.value.pptx.viewer.viewModeSingle, icon: "presentation" },
+      { id: "sorter", label: m.value.pptx.viewer.viewModeSorter, icon: "layout-grid" },
+    )
+  }
+  if (props.showPresentToggle) {
+    modes.push({ id: "present", label: m.value.pptx.viewer.viewModePresent, icon: "play" })
+  }
+  return modes
+})
+
+function onStatusViewMode(mode: string): void {
+  if (mode === "present") setPresentMode("present")
+  else if (mode === "sorter" || mode === "single") setViewMode(mode)
+}
+
+function onStatusFit(): void {
+  run(() => setZoom(zoomMode.value === "fit-width" ? 100 : "fit-width"))
+}
+
 function measureStageViewport(): void {
   const element = stageScrollRef.value
   if (!element) return
   const styles = globalThis.getComputedStyle?.(element)
   const paddingX = styles ? Number.parseFloat(styles.paddingLeft) + Number.parseFloat(styles.paddingRight) : 0
   const paddingY = styles ? Number.parseFloat(styles.paddingTop) + Number.parseFloat(styles.paddingBottom) : 0
-  const width = (element.clientWidth || 0) - (Number.isFinite(paddingX) ? paddingX : 0)
+  const rawWidth = element.clientWidth || 0
+  const hostWidth = viewerRef.value?.clientWidth || rawWidth
+  if (hostWidth > 0) viewerWidth.value = hostWidth
+  const width = rawWidth - (Number.isFinite(paddingX) ? paddingX : 0)
   const height = (element.clientHeight || 0) - (Number.isFinite(paddingY) ? paddingY : 0)
   if (width > 0) stageViewport.value = { width, height: Math.max(0, height) }
+  if (!userChoseZoom.value && !isPresent.value && rawWidth > 0) {
+    if (rawWidth <= MOBILE_AUTO_FIT_WIDTH_PX && zoomMode.value !== "fit-width") {
+      zoomMode.value = "fit-width"
+      if (state.value === "ready") {
+        void nextTick(() => pptxDocument.refresh())
+      }
+    } else if (rawWidth > MOBILE_AUTO_FIT_WIDTH_PX && zoomMode.value === "fit-width") {
+      zoomMode.value = null
+      if (state.value === "ready") {
+        void pptxDocument.setZoom(100)
+        void nextTick(() => pptxDocument.refresh())
+      }
+    }
+  }
 }
 
 let stageViewportObserver: ResizeObserver | null = null
@@ -743,6 +1165,8 @@ watch(isPresent, (present) => {
   if (present && zoomMode.value) {
     zoomMode.value = null
     void pptxDocument.setZoom(100)
+  } else if (!present) {
+    void nextTick(() => measureStageViewport())
   }
 })
 
@@ -1105,6 +1529,183 @@ const playbackStatusText = computed(() => {
     disposed: m.value.pptx.viewer.status.disposed,
   }
   return labels[playbackSnapshot.value?.status ?? "idle"] ?? m.value.pptx.viewer.status.idle
+})
+
+// ── Cinema Theater HUD state (present mode) ─────────────────────────
+interface InkStroke {
+  color: string
+  points: string
+}
+
+const INK_COLORS = ["#ff453a", "#facc15", "#38bdf8"] as const
+const inkSvgRef = ref<SVGSVGElement | null>(null)
+const laserOn = ref(false)
+const laserPos = ref({ x: 50, y: 50, visible: false })
+const penOn = ref(false)
+const penColor = ref<string>(INK_COLORS[0])
+const isDrawing = ref(false)
+const strokesBySlide = ref<Record<number, InkStroke[]>>({})
+const curtain = ref<"none" | "black" | "white">("none")
+const gridOpen = ref(false)
+
+const currentSlideStrokes = computed(() => strokesBySlide.value[activeIndex.value] ?? [])
+const presentTitle = computed(() => sourceFileName(effectiveSource.value))
+
+// Single shared presenter timer for both the top studio bar and presenter rail.
+const presenterTimer = usePptxPresenterTimer(
+  () => isPresent.value && state.value === "ready" && (props.showPlaybackControls || presenterVisible.value),
+  () => curtain.value === "none",
+)
+const presentElapsedText = computed(() => formatPptxPresenterElapsed(presenterTimer.elapsedMs.value))
+
+const presentStatusLabel = computed(() => {
+  if (curtain.value === "black") return m.value.pptx.presentHud.blackScreenTitle
+  if (curtain.value === "white") return m.value.pptx.presentHud.whiteScreenTitle
+  if (penOn.value) return m.value.pptx.presentHud.annotating
+  if (laserOn.value) return m.value.pptx.presentHud.laser
+  return playbackStatusText.value
+})
+
+function toggleLaser(): void {
+  const next = !laserOn.value
+  laserOn.value = next
+  if (next) penOn.value = false
+  else laserPos.value.visible = false
+}
+
+function togglePen(): void {
+  const next = !penOn.value
+  penOn.value = next
+  if (next) {
+    laserOn.value = false
+    laserPos.value.visible = false
+  }
+}
+
+function toggleCurtain(kind: "black" | "white"): void {
+  curtain.value = curtain.value === kind ? "none" : kind
+}
+
+function clearInk(): void {
+  strokesBySlide.value = { ...strokesBySlide.value, [activeIndex.value]: [] }
+}
+
+function toInkCoords(event: PointerEvent): string | null {
+  const svg = inkSvgRef.value
+  if (!svg) return null
+  const rect = svg.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return null
+  const x = ((event.clientX - rect.left) / rect.width) * 1000
+  const y = ((event.clientY - rect.top) / rect.height) * 562.5
+  return `${x.toFixed(1)},${y.toFixed(1)}`
+}
+
+function onInkDown(event: PointerEvent): void {
+  if (!isPresent.value || !penOn.value || curtain.value !== "none") return
+  const pt = toInkCoords(event)
+  if (!pt) return
+  isDrawing.value = true
+  ;(event.currentTarget as Element | null)?.setPointerCapture?.(event.pointerId)
+  const list = [...(strokesBySlide.value[activeIndex.value] ?? [])]
+  list.push({ color: penColor.value, points: pt })
+  strokesBySlide.value = { ...strokesBySlide.value, [activeIndex.value]: list }
+}
+
+function onInkMove(event: PointerEvent): void {
+  if (!isDrawing.value || !penOn.value) return
+  const pt = toInkCoords(event)
+  if (!pt) return
+  const list = [...(strokesBySlide.value[activeIndex.value] ?? [])]
+  if (!list.length) return
+  const last = list[list.length - 1]!
+  list[list.length - 1] = { ...last, points: `${last.points} ${pt}` }
+  strokesBySlide.value = { ...strokesBySlide.value, [activeIndex.value]: list }
+}
+
+function onInkUp(): void {
+  isDrawing.value = false
+}
+
+function onStagePointerMove(event: PointerEvent): void {
+  if (!isPresent.value || !laserOn.value || penOn.value || curtain.value !== "none") return
+  const el = event.currentTarget as HTMLElement | null
+  if (!el) return
+  const rect = el.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return
+  laserPos.value = {
+    x: ((event.clientX - rect.left) / rect.width) * 100,
+    y: ((event.clientY - rect.top) / rect.height) * 100,
+    visible: true,
+  }
+}
+
+function onStagePointerLeave(): void {
+  laserPos.value.visible = false
+}
+
+function jumpFromGrid(index: number): void {
+  gridOpen.value = false
+  run(() => goToSlide(index))
+}
+
+function handlePresentHudKey(event: KeyboardEvent): boolean {
+  if (!isPresent.value || state.value !== "ready" || event.defaultPrevented) return false
+  if (event.ctrlKey || event.metaKey || event.altKey || isEditableViewerTarget(event.target)) return false
+  const key = event.key.toLowerCase()
+  if (key === "b") {
+    event.preventDefault()
+    toggleCurtain("black")
+    return true
+  }
+  if (key === "w") {
+    event.preventDefault()
+    toggleCurtain("white")
+    return true
+  }
+  if (key === "g") {
+    event.preventDefault()
+    gridOpen.value = !gridOpen.value
+    return true
+  }
+  if (key === "l") {
+    event.preventDefault()
+    toggleLaser()
+    return true
+  }
+  if (key === "p") {
+    event.preventDefault()
+    togglePen()
+    return true
+  }
+  if (event.key === "Escape") {
+    if (gridOpen.value) {
+      event.preventDefault()
+      gridOpen.value = false
+      return true
+    }
+    if (curtain.value !== "none") {
+      event.preventDefault()
+      curtain.value = "none"
+      return true
+    }
+    if (penOn.value) {
+      event.preventDefault()
+      penOn.value = false
+      return true
+    }
+  }
+  return false
+}
+
+watch(isPresent, (present) => {
+  if (!present) {
+    laserOn.value = false
+    laserPos.value.visible = false
+    penOn.value = false
+    isDrawing.value = false
+    curtain.value = "none"
+    gridOpen.value = false
+  }
 })
 
 function requireController(): PptxPlaybackController {
@@ -1638,6 +2239,8 @@ async function resume(): Promise<void> {
 }
 
 async function reset(): Promise<void> {
+  curtain.value = "none"
+  presenterTimer.reset()
   await playback.reset()
 }
 
@@ -1730,6 +2333,7 @@ function revealSlideStart(): void {
 }
 
 async function setZoom(value: number | PptxZoomMode): Promise<void> {
+  userChoseZoom.value = true
   if (typeof value === "string") {
     zoomMode.value = value
     measureStageViewport()
@@ -1755,6 +2359,7 @@ async function moveSearch(direction: 1 | -1): Promise<void> {
 }
 
 function onKeydown(event: KeyboardEvent): void {
+  if (handlePresentHudKey(event)) return
   if (handleBrowseScrollKey(event)) return
   viewerKeys.onKeydown(event)
 }

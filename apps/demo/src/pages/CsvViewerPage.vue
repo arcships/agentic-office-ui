@@ -3,6 +3,7 @@ import { computed, ref } from "vue"
 import { useRoute } from "vue-router"
 import { isBareBlockRoute } from "../lib/host-layout"
 import { CsvViewer, OfficeThemeProvider, type OfficeTheme } from "@arcships/vue-ui"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 
 const route = useRoute()
 const bare = computed(() => isBareBlockRoute(route.path, route.query))
@@ -44,59 +45,11 @@ function onError(error: { code: string }) {
 
 <template>
   <OfficeThemeProvider :theme="theme" :locale="locale">
-    <section :class="['csv-page', { 'csv-page--bare': bare }]" data-testid="csv-viewer-page">
-      <header v-if="!bare" class="csv-page__header">
-        <div>
-          <p class="csv-page__eyebrow">@arcships/vue-ui · issue #178</p>
-          <h1>CSV Viewer</h1>
-          <p class="csv-page__lead">
-            A read-only delimited-text surface on the shared Office chrome:
-            RFC 4180 parsing with BOM/UTF-16 detection, a virtualized semantic
-            table, cell search, zoom, upload and download. The table replaces
-            the upstream Glide canvas, so the visual delta is documented in
-            <code>docs/design/csv-viewer-adr.md</code>.
-          </p>
-        </div>
-        <div class="csv-page__controls">
-          <label>
-            Theme
-            <select v-model="theme" data-testid="csv-page-theme">
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-              <option value="system">System</option>
-            </select>
-          </label>
-          <label>
-            Locale
-            <select v-model="locale" data-testid="csv-page-locale">
-              <option value="en">English</option>
-              <option value="zh-CN">简体中文</option>
-            </select>
-          </label>
-          <label>
-            Height
-            <select v-model.number="height" data-testid="csv-page-height">
-              <option :value="420">420</option>
-              <option :value="560">560</option>
-              <option :value="700">700</option>
-            </select>
-          </label>
-        </div>
-      </header>
-
-      <p v-if="!bare" class="csv-page__status" data-testid="csv-page-status">{{ status }}</p>
-
+    <section v-if="bare" class="csv-page csv-page--bare" data-testid="csv-viewer-page">
       <section class="csv-page__section">
-        <div v-if="!bare" class="csv-page__section-heading">
-          <h2>Delimited text with search</h2>
-          <p>
-            {{ stats }}. Search highlights every visible match and scrolls the
-            active result into the virtual window.
-          </p>
-        </div>
         <CsvViewer
           :data="sampleText"
-          :height="bare ? undefined : height"
+          :height="undefined"
           :locale="locale"
           file-name="sales-pipeline.csv"
           search
@@ -106,43 +59,94 @@ function onError(error: { code: string }) {
           @error="onError"
         />
       </section>
+    </section>
 
-      <section v-if="!bare" class="csv-page__section">
-        <div class="csv-page__section-heading">
-          <h2>Empty / error / loading</h2>
-          <p>
-            The viewer reuses <code>OfficeEmptyState</code>,
-            <code>OfficeErrorState</code> and <code>OfficeLoadingState</code>.
-            Upload a file from any state.
-          </p>
+    <DemoStageShell
+      v-else
+      title="CSV Viewer"
+      icon="table"
+      accent="xlsx"
+      file-name="sales-pipeline.csv"
+      page-test-id="csv-viewer-page"
+      stage-class="product-surface"
+      bar-label="CSV viewer controls"
+    >
+      <template #meta>
+        <span class="ds-sr-only" data-testid="csv-page-status">{{ status }}</span>
+      </template>
+
+      <template #actions>
+        <label class="ds-select-wrap">
+          <span class="ds-sr-only">主题</span>
+          <select v-model="theme" class="ds-select" aria-label="主题" data-testid="csv-page-theme">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="system">系统</option>
+          </select>
+        </label>
+        <label class="ds-select-wrap">
+          <span class="ds-sr-only">语言</span>
+          <select v-model="locale" class="ds-select" aria-label="语言" data-testid="csv-page-locale">
+            <option value="en">EN</option>
+            <option value="zh-CN">中文</option>
+          </select>
+        </label>
+        <label class="ds-select-wrap">
+          <span class="ds-sr-only">高度</span>
+          <select v-model.number="height" class="ds-select" aria-label="高度" data-testid="csv-page-height">
+            <option :value="420">420px</option>
+            <option :value="560">560px</option>
+            <option :value="700">700px</option>
+          </select>
+        </label>
+      </template>
+
+      <div class="csv-demo__stage">
+        <CsvViewer
+          :data="sampleText"
+          :height="height"
+          :locale="locale"
+          file-name="sales-pipeline.csv"
+          search
+          class="csv-demo__viewer"
+          @load="onLoad"
+          @download="onDownload"
+          @error="onError"
+        />
+      </div>
+
+      <template #footer>
+        <div class="csv-demo__foot-head">
+          <span class="csv-demo__foot-title">Empty / error / loading states</span>
+          <span class="csv-demo__foot-meta">{{ stats }} · {{ status }}</span>
         </div>
-        <div class="csv-page__states">
-          <article class="csv-page__state-card">
+        <div class="csv-demo__states">
+          <article class="csv-demo__state-card">
             <h3>Empty</h3>
-            <CsvViewer :height="320" :locale="locale" class="csv-page__viewer" />
+            <CsvViewer :height="300" :locale="locale" class="csv-demo__viewer-card" />
           </article>
-          <article class="csv-page__state-card">
+          <article class="csv-demo__state-card">
             <h3>Parse error</h3>
             <CsvViewer
               :data="brokenText"
-              :height="320"
+              :height="300"
               :locale="locale"
-              class="csv-page__viewer"
+              class="csv-demo__viewer-card"
             />
           </article>
-          <article class="csv-page__state-card">
+          <article class="csv-demo__state-card">
             <h3>Loading</h3>
             <CsvViewer
               :data="sampleText"
-              :height="320"
+              :height="300"
               :locale="locale"
               loading
-              class="csv-page__viewer"
+              class="csv-demo__viewer-card"
             />
           </article>
         </div>
-      </section>
-    </section>
+      </template>
+    </DemoStageShell>
   </OfficeThemeProvider>
 </template>
 
@@ -198,57 +202,104 @@ function onError(error: { code: string }) {
 }
 .csv-page__controls select {
   min-width: 110px;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
+  padding: 5px 8px;
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--background);
   color: var(--foreground);
+  font-size: 12px;
 }
 .csv-page__status {
   margin: 0;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--muted);
+  background: var(--surface-subtle);
   color: var(--muted-foreground);
-  font-size: 13px;
+  font-size: 12px;
 }
 .csv-page__section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
 }
 .csv-page__section-heading h2 {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: 15px;
+  font-weight: 650;
 }
 .csv-page__section-heading p {
   margin: 0;
   color: var(--muted-foreground);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 .csv-page__viewer {
-  border: 1px solid var(--border);
+  border: 0.5px solid var(--border);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
-.csv-page__states {
+.csv-demo__stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.csv-demo__viewer {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+.csv-demo__foot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.csv-demo__foot-title {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.csv-demo__foot-meta {
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.csv-demo__states {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
-.csv-page__state-card {
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--card);
+.csv-demo__state-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  min-width: 0;
 }
-.csv-page__state-card h3 {
-  margin: 0 0 10px;
-  font-size: 13px;
+.csv-demo__state-card h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted-foreground);
+}
+.csv-demo__viewer-card {
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 .csv-page--bare {
   height: 100%;

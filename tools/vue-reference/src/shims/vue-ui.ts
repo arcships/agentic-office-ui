@@ -43,6 +43,34 @@ export { default as OfficeEmptyState } from "../../../../packages/vue-ui/src/com
 export { default as OfficeErrorState } from "../../../../packages/vue-ui/src/components/chrome/OfficeErrorState.vue";
 export { default as OfficeLoadingState } from "../../../../packages/vue-ui/src/components/chrome/OfficeLoadingState.vue";
 export { default as OfficeStatusBar } from "../../../../packages/vue-ui/src/components/chrome/OfficeStatusBar.vue";
+export { default as OfficeRibbon } from "../../../../packages/vue-ui/src/components/chrome/OfficeRibbon.vue";
+export { default as OfficeNavPane } from "../../../../packages/vue-ui/src/components/chrome/OfficeNavPane.vue";
+export { default as OfficeInspectorPane } from "../../../../packages/vue-ui/src/components/chrome/OfficeInspectorPane.vue";
+export { default as OfficeSelectionOverlay } from "../../../../packages/vue-ui/src/components/chrome/OfficeSelectionOverlay.vue";
+export type {
+  OfficeRibbonGroup,
+  OfficeRibbonItem,
+  OfficeRibbonProps,
+  OfficeRibbonTab,
+  OfficeRibbonVariant,
+} from "../../../../packages/vue-ui/src/components/chrome/OfficeRibbon.vue";
+export type {
+  OfficeNavPaneProps,
+  OfficeNavPresentation,
+  OfficeNavTab,
+} from "../../../../packages/vue-ui/src/components/chrome/OfficeNavPane.vue";
+export type {
+  OfficeInspectorPaneProps,
+  OfficeInspectorPresentation,
+  OfficeInspectorTab,
+} from "../../../../packages/vue-ui/src/components/chrome/OfficeInspectorPane.vue";
+export type {
+  OfficeSelectionActionItem,
+  OfficeSelectionKind,
+  OfficeSelectionOverlayProps,
+} from "../../../../packages/vue-ui/src/components/chrome/OfficeSelectionOverlay.vue";
+export type { OfficeStatusViewMode } from "../../../../packages/vue-ui/src/components/chrome/OfficeStatusBar.vue";
+export { useOfficeTheme } from "../../../../packages/vue-ui/src/composables/office-theme";
 export { default as OfficeLiveStatus } from "../../../../packages/vue-ui/src/components/OfficeLiveStatus.vue";
 export { default as OfficeSpinner } from "../../../../packages/vue-ui/src/components/ui/OfficeSpinner.vue";
 export { default as DocumentViewerSidebar } from "../../../../packages/vue-ui/src/components/chrome/DocumentViewerSidebar.vue";

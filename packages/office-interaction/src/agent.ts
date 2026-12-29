@@ -16,6 +16,8 @@ export type OfficeAgentErrorCode =
   | "INVALID_PARAMS"
   | "TOOL_FAILED"
   | "ABORTED"
+  | "VALIDATION_FAILED"
+  | "UNAUTHORIZED"
 
 export interface OfficeEditProposal {
   id: string

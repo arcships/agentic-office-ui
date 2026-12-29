@@ -1,5 +1,5 @@
 <template>
-  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'">
+  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'" app="xlsx">
   <div
     v-if="controller.tabs.length > 1 || showSingleSheetTabs"
     ref="stripRef"
@@ -7,6 +7,28 @@
     :class="{ 'xlsx-sheettabs--actions': showSheetActions }"
     data-testid="xlsx-sheet-tabs"
   >
+    <button
+      type="button"
+      class="xlsx-sheettabs__icon-btn"
+      data-testid="xlsx-sheet-directory-toggle"
+      :title="m.xlsx.sheetTabs.tabListLabel"
+      :aria-label="m.xlsx.sheetTabs.tabListLabel"
+      :aria-expanded="directoryOpen ? 'true' : 'false'"
+      @click="toggleDirectory"
+    >
+      <OfficeIcon name="list" :size="13" />
+    </button>
+    <button
+      v-if="!isReadOnly"
+      type="button"
+      class="xlsx-sheettabs__icon-btn"
+      data-testid="xlsx-sheet-add-quick"
+      :title="m.xlsx.sheetTabs.add"
+      :aria-label="m.xlsx.sheetTabs.add"
+      @click="controller.addSheet?.()"
+    >
+      <OfficeIcon name="plus" :size="13" />
+    </button>
     <button
       v-if="showSheetActions"
       type="button"
@@ -16,8 +38,28 @@
       :aria-label="m.xlsx.sheetTabs.previous"
       @click="prevTab"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6" /></svg>
+      <OfficeIcon name="chevron-left" :size="15" />
     </button>
+    <div
+      v-if="directoryOpen"
+      class="xlsx-sheettabs__directory"
+      role="menu"
+      data-testid="xlsx-sheet-directory"
+      :style="directoryStyle"
+    >
+      <button
+        v-for="(tab, idx) in controller.tabs"
+        :key="`dir-${tab.id ?? idx}`"
+        type="button"
+        role="menuitem"
+        class="xlsx-sheettabs__menu-item xlsx-sheettabs__dir-item"
+        :class="{ 'xlsx-sheettabs__dir-item--active': idx === activeTabIndex }"
+        @click="selectFromDirectory(idx)"
+      >
+        <span class="xlsx-sheettabs__tab-dot" :style="{ backgroundColor: sheetTabColor(idx) }" aria-hidden="true" />
+        <span>{{ tab.name }}</span>
+      </button>
+    </div>
     <div
       class="xlsx-sheettabs__scroll-area"
       :data-has-overflow-x="overflowing ? '' : undefined"
@@ -105,6 +147,7 @@
           @dblclick="onTabDblClick(tab, index)"
           @keydown="onTabKeydown(index, tab, $event)"
         >
+          <span class="xlsx-sheettabs__tab-dot" :style="{ backgroundColor: sheetTabColor(index) }" aria-hidden="true" />
           <span class="xlsx-sheettabs__tab-name">{{ tab.name }}</span>
         </button>
         <button
@@ -117,7 +160,7 @@
           :aria-label="`${m.xlsx.sheetTabs.unhide} ${tab.name}`"
           @click.stop="unhideTabFromStrip(tab)"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" /><circle cx="12" cy="12" r="2.5" /></svg>
+          <OfficeIcon name="eye" :size="14" />
         </button>
         <div
           v-if="hoveredTabIndex === index && renamingTabIndex !== index && thumbnailComputed[index]"
@@ -142,7 +185,7 @@
         :aria-label="m.xlsx.sheetTabs.add"
         @click="controller.addSheet()"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <OfficeIcon name="plus" :size="15" />
       </button>
       <button
         v-if="showSheetActions && !isReadOnly"
@@ -154,7 +197,7 @@
         :aria-label="m.xlsx.sheetTabs.remove"
         @click="removeActiveSheet"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M8 10v8M12 10v8M16 10v8M7 7l1 14h8l1-14" /></svg>
+        <OfficeIcon name="trash" :size="15" />
       </button>
     </div>
     </div>
@@ -176,7 +219,7 @@
       :aria-label="m.xlsx.sheetTabs.next"
       @click="nextTab"
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6" /></svg>
+      <OfficeIcon name="chevron-right" :size="15" />
     </button>
     <div
       v-if="renameError"
@@ -317,7 +360,7 @@ import type {
 } from "@arcships/xlsx-core";
 import { XLSX_MAX_SHEET_NAME_LENGTH } from "@arcships/xlsx-core";
 import { useXlsxViewerThumbnails } from "../composables/useXlsxViewerThumbnails";
-import { OfficeThemeProvider } from "@arcships/vue-ui";
+import { OfficeIcon, OfficeThemeProvider } from "@arcships/vue-ui";
 import { useXlsxMessages } from "../i18n";
 import { nextXlsxDomId } from "./dom-ids";
 
@@ -378,6 +421,10 @@ const canMoveSheets = computed(() => canManageSheets.value && props.controller.t
 const m = useXlsxMessages();
 const canRemoveActiveSheet = computed(() => Boolean(props.controller.activeSheet) && props.controller.sheets.length > 1);
 const maxSheetNameLength = XLSX_MAX_SHEET_NAME_LENGTH;
+const SHEET_TAB_COLORS = ["#4fa16b", "#3276cd", "#d97706", "#ef4444", "#8b5cf6"] as const;
+function sheetTabColor(index: number): string {
+  return SHEET_TAB_COLORS[index % SHEET_TAB_COLORS.length]!;
+}
 
 // Accessibility state. `focusedTabIndex` is the roving tab stop; `null` means
 // the strip does not own focus, so the active tab is the tab stop instead.
@@ -432,7 +479,30 @@ const renameAnchor = ref<{ left: number; top: number } | null>(null);
 // inline editor is read back through this helper.
 const renameInputRef = ref<HTMLInputElement | HTMLInputElement[] | null>(null);
 const tabMenu = ref<{ tabId: string; x: number; y: number } | null>(null);
+const directoryOpen = ref(false);
+const directoryAnchor = ref<{ left: number; top: number } | null>(null);
 const unhideMenuOpen = ref(false);
+
+function toggleDirectory(event: MouseEvent): void {
+  if (directoryOpen.value) {
+    directoryOpen.value = false;
+    return;
+  }
+  const rect = (event.currentTarget as HTMLElement | null)?.getBoundingClientRect?.();
+  directoryAnchor.value = rect ? { left: rect.left, top: rect.top } : null;
+  directoryOpen.value = true;
+}
+
+function selectFromDirectory(index: number): void {
+  directoryOpen.value = false;
+  props.controller.setActiveTabIndex(index);
+}
+
+const directoryStyle = computed<CSSProperties>(() => ({
+  left: `${directoryAnchor.value?.left ?? 8}px`,
+  top: `${directoryAnchor.value?.top ?? 0}px`,
+  transform: "translateY(calc(-100% - 4px))",
+}));
 const visibilityError = ref<string | null>(null);
 const visibilityErrorAnchor = ref<{ left: number; top: number } | null>(null);
 const menuTab = computed<XlsxWorkbookTab | null>(() => {
@@ -507,10 +577,10 @@ const thumbnailPopupStyle = computed<CSSProperties>(() => ({
   transform: "translate(-50%, calc(-100% - 11px))",
   inlineSize: "220px",
   overflow: "hidden",
-  backgroundColor: "color-mix(in oklab, var(--office-background) 95%, transparent)",
-  border: "1px solid var(--office-border, #e4e4e7)",
-  borderRadius: "var(--office-radius-lg, 8px)",
-  boxShadow: "0 20px 25px -5px rgba(0,0,0,0.10), 0 8px 10px -6px rgba(0,0,0,0.10)",
+  backgroundColor: "var(--office-panel-surface)",
+  border: "var(--office-hairline) solid var(--office-border)",
+  borderRadius: "var(--office-radius-lg)",
+  boxShadow: "var(--office-shadow-pop)",
   padding: "0",
   backdropFilter: "blur(12px)",
   pointerEvents: "none",
@@ -1235,30 +1305,81 @@ onUnmounted(() => {
  * `bg-background shadow-sm/5 dark:bg-input`.
  */
 .xlsx-sheettabs {
-  flex: 0 0 auto;
-  padding: 8px 12px;
-  border-block-start: 1px solid var(--office-border);
-  background: color-mix(in oklab, var(--office-muted) 40%, var(--office-background));
+  display: flex;
+  flex: 0 0 30px;
+  align-items: center;
+  gap: 4px;
+  block-size: 30px;
+  padding: 0 8px;
+  border-block-start: var(--office-hairline) solid var(--office-border);
+  background: var(--office-chrome-bg);
   user-select: none;
+}
+
+.xlsx-sheettabs__icon-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--office-radius-sm);
+  background: transparent;
+  color: var(--office-icon-ink);
+  cursor: pointer;
+}
+
+.xlsx-sheettabs__icon-btn:hover {
+  background: var(--office-chrome-card-hover);
+  color: var(--office-foreground);
+}
+
+.xlsx-sheettabs__directory {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 160px;
+  max-block-size: 240px;
+  padding: 4px;
+  overflow-y: auto;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-lg);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-pop);
+}
+
+.xlsx-sheettabs__dir-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.xlsx-sheettabs__dir-item--active {
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  font-weight: 600;
 }
 
 .xlsx-sheettabs__scroll-area {
   position: relative;
-  inline-size: 100%;
-  block-size: 2.5rem;
+  flex: 1 1 0%;
+  min-inline-size: 0;
+  block-size: 100%;
 }
 
 .xlsx-sheettabs__scroll {
+  display: flex;
+  align-items: center;
   block-size: 100%;
   inline-size: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-block-end: 0.875rem;
   scrollbar-width: none;
 }
 
-/* Hosts that opt into Excel's extra sheet controls still get the upstream
- * strip; the scroll area just shares the row with them. */
 .xlsx-sheettabs--actions {
   display: flex;
   align-items: center;
@@ -1274,18 +1395,17 @@ onUnmounted(() => {
   display: none;
 }
 
-/* Upstream grows the viewport when the tabs overflow the gutter. */
+/* Keep a compact 30px strip even when tabs overflow horizontally. */
 .xlsx-sheettabs__scroll-area[data-has-overflow-x] {
-  block-size: 3.125rem;
+  block-size: 100%;
 }
 
-/* Upstream ScrollArea's transient horizontal bar: 6px thumb, 4px inset,
- * foreground at 20%, visible only while scrolling. */
+/* Upstream ScrollArea's transient horizontal bar: 4px thumb, subtle overlay. */
 .xlsx-sheettabs__scrollbar {
   position: absolute;
   inset-inline: 4px;
-  inset-block-end: 4px;
-  block-size: 6px;
+  inset-block-end: 1px;
+  block-size: 3px;
   pointer-events: none;
 }
 
@@ -1306,12 +1426,11 @@ onUnmounted(() => {
   display: flex;
   flex: none;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   inline-size: fit-content;
-  gap: 0 2px;
-  padding: 2px;
-  border-radius: var(--office-radius-lg);
-  background: var(--office-muted);
+  gap: 2px;
+  padding: 0;
+  background: transparent;
   color: var(--office-muted-foreground);
   scroll-behavior: smooth;
 }
@@ -1349,54 +1468,41 @@ onUnmounted(() => {
 
 .xlsx-sheettabs__tab {
   position: relative;
-  display: flex;
+  display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
   gap: 6px;
   max-inline-size: 12rem;
-  block-size: 2.25rem;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-md);
+  block-size: 24px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
   background: transparent;
-  color: inherit;
+  color: var(--office-muted-foreground);
   font-family: inherit;
-  font-size: var(--office-text-base);
+  font-size: var(--office-text-2xs);
   font-weight: 500;
-  line-height: 1.5rem;
+  line-height: 1;
   white-space: nowrap;
   outline: none;
   cursor: pointer;
   transition:
-    color 150ms,
-    background-color 150ms,
-    box-shadow 150ms;
+    color var(--office-transition-fast),
+    background-color var(--office-transition-fast),
+    box-shadow var(--office-transition-fast);
 }
 
-@media (min-width: 640px) {
-  .xlsx-sheettabs__tab {
-    block-size: 2rem;
-    font-size: var(--office-text-sm);
-    line-height: 1.25rem;
-  }
-}
-
-/* Upstream `hover:text-muted-foreground` + `data-active:text-foreground`. */
 .xlsx-sheettabs__tab:hover {
-  color: var(--office-muted-foreground);
+  background: var(--office-chrome-card-hover);
+  color: var(--office-foreground);
 }
 
 .xlsx-sheettabs__tab--active {
   color: var(--office-foreground);
-  background: light-dark(
-    var(--office-background),
-    color-mix(in oklab, var(--office-foreground) 12%, var(--office-background))
-  );
-  background-clip: border-box;
-  box-shadow:
-    0 1px 3px 0 color-mix(in srgb, black 5%, transparent),
-    0 1px 2px -1px color-mix(in srgb, black 5%, transparent);
+  background: var(--office-chrome-card);
+  font-weight: 600;
+  box-shadow: var(--office-shadow-card);
 }
 
 .xlsx-sheettabs__tab--active:hover {
@@ -1406,6 +1512,13 @@ onUnmounted(() => {
 .xlsx-sheettabs__tab:focus-visible {
   /* Upstream `focus-visible:ring-2 ring-ring`: a 2px ring outside the trigger. */
   box-shadow: 0 0 0 2px var(--office-ring);
+}
+
+.xlsx-sheettabs__tab-dot {
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: var(--office-radius-full);
 }
 
 .xlsx-sheettabs__tab-name {

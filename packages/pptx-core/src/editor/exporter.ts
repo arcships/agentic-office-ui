@@ -506,9 +506,13 @@ function serializeRelsXml(rels: readonly PptxSlideRelationship[]): string {
   return `${xmlDeclaration()}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items}</Relationships>`
 }
 
-function serializeNotesXml(text: string): string {
+function serializeNotesParagraphsXml(text: string): string {
   const lines = text.replace(/\r\n/gu, "\n").split("\n")
-  const pXml = lines.map((line) => `<a:p><a:r><a:rPr lang="en-US" dirty="0"/><a:t>${escapeXmlText(line)}</a:t></a:r></a:p>`).join("")
+  return lines.map((line) => `<a:p><a:r><a:rPr lang="en-US" dirty="0"/><a:t>${escapeXmlText(line)}</a:t></a:r></a:p>`).join("")
+}
+
+function serializeNotesXml(text: string): string {
+  const pXml = serializeNotesParagraphsXml(text)
   return `${xmlDeclaration()}`
     + `<p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">`
     + `<p:cSld><p:spTree>`
@@ -516,6 +520,40 @@ function serializeNotesXml(text: string): string {
     + `<p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>`
     + `<p:sp><p:nvSpPr><p:cNvPr id="2" name="Notes Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${pXml}</p:txBody></p:sp>`
     + `</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`
+}
+
+function patchNotesXml(existingXml: string | undefined, text: string): string {
+  if (!existingXml) return serializeNotesXml(text)
+  const root = parseXml(existingXml)
+  const cSld = xmlFirstChild(root, "cSld")
+  const spTree = xmlFirstChild(cSld, "spTree")
+  if (!spTree) return serializeNotesXml(text)
+
+  const shapes = xmlChildElements(spTree, "sp")
+  // Prefer the body placeholder shape (notes text body).
+  let targetSp = shapes.find((sp) => {
+    const nvSpPr = xmlFirstChild(sp, "nvSpPr")
+    const nvPr = xmlFirstChild(nvSpPr, "nvPr")
+    const ph = xmlFirstChild(nvPr, "ph")
+    const phType = xmlAttr(ph, "type")
+    return phType === "body"
+  })
+  if (!targetSp) {
+    targetSp = shapes.find((sp) => Boolean(xmlFirstChild(sp, "txBody")))
+  }
+  if (!targetSp) return serializeNotesXml(text)
+
+  const txBody = xmlFirstChild(targetSp, "txBody")
+  if (!txBody) return serializeNotesXml(text)
+
+  const bodyPr = xmlFirstChild(txBody, "bodyPr")
+  const lstStyle = xmlFirstChild(txBody, "lstStyle")
+  const header = (bodyPr ? xmlSliceRaw(existingXml, bodyPr) : "<a:bodyPr/>")
+    + (lstStyle ? xmlSliceRaw(existingXml, lstStyle) : "<a:lstStyle/>")
+  const openTag = existingXml.slice(txBody.startOffset, txBody.innerStartOffset)
+  const closeTag = `</${txBody.name}>`
+  const newTxBody = `${openTag}${header}${serializeNotesParagraphsXml(text)}${closeTag}`
+  return existingXml.slice(0, txBody.startOffset) + newTxBody + existingXml.slice(txBody.endOffset)
 }
 
 /**
@@ -749,8 +787,9 @@ function exportPreserveMode(deck: EditablePptxDeck, level: 0 | 1 | 2 | 3 | 4 | 5
     || currentSlideIds.some((id, idx) => id !== archive.originalSlideIds[idx])
 
   for (const slide of deck.slides) {
-    const isDirty = Boolean(slide.dirty || slide.dirtyBackground || slide.dirtyNotes || slide.isNew || deck.dirtySlideIds.has(slide.id))
-    if (!isDirty && slide.originalBytes && !slide.isNew) {
+    const slideContentDirty = Boolean(slide.dirty || slide.dirtyBackground || slide.isNew)
+    const notesDirty = Boolean(slide.dirtyNotes)
+    if (!slideContentDirty && !notesDirty && slide.originalBytes && !slide.isNew) {
       // Untouched slide: preserve exact original bytes!
       out[slide.partPath] = slide.originalBytes
       continue
@@ -768,25 +807,34 @@ function exportPreserveMode(deck: EditablePptxDeck, level: 0 | 1 | 2 | 3 | 4 | 5
       nextNotesIndex,
     }
 
-    const slideXml = slide.isNew || !slide.originalXml
-      ? serializeFreshSlideXml(slide, ctx)
-      : patchSlideXmlPreservingTiming(slide, ctx)
-    out[slide.partPath] = strToU8(slideXml)
+    if (slideContentDirty || !slide.originalBytes) {
+      const slideXml = slide.isNew || !slide.originalXml
+        ? serializeFreshSlideXml(slide, ctx)
+        : patchSlideXmlPreservingTiming(slide, ctx)
+      out[slide.partPath] = strToU8(slideXml)
+    } else {
+      // Notes-only update: keep slide XML bytes 100% identical!
+      out[slide.partPath] = slide.originalBytes
+    }
 
     if (slide.isNew) {
       extraOverrides.set(`/${slide.partPath}`, CT_SLIDE)
     }
 
     // Speaker notes update
-    if (slide.dirtyNotes && slide.speakerNotes !== undefined) {
+    if (notesDirty && slide.speakerNotes !== undefined) {
       const notesPath = slide.notesPath ?? `ppt/notesSlides/notesSlide${nextNotesIndex()}.xml`
+      const existingNotesBytes = out[notesPath]
+      const existingNotesXml = existingNotesBytes ? strFromU8(existingNotesBytes) : undefined
       slide.notesPath = notesPath
-      out[notesPath] = strToU8(serializeNotesXml(slide.speakerNotes))
+      out[notesPath] = strToU8(patchNotesXml(existingNotesXml, slide.speakerNotes))
       extraOverrides.set(`/${notesPath}`, CT_NOTES)
       const notesRelPath = relationshipsPathFor(notesPath)
-      out[notesRelPath] = strToU8(serializeRelsXml([
-        { id: "rId1", type: REL_TYPE_SLIDE, target: `../slides/${slide.partPath.split("/").pop()}` },
-      ]))
+      if (!out[notesRelPath]) {
+        out[notesRelPath] = strToU8(serializeRelsXml([
+          { id: "rId1", type: REL_TYPE_SLIDE, target: `../slides/${slide.partPath.split("/").pop()}` },
+        ]))
+      }
       const hasNotesRel = ctx.rels.some((r) => r.type.toLowerCase().endsWith("/notesslide"))
       if (!hasNotesRel) {
         ctx.rels.push({

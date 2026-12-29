@@ -64,7 +64,7 @@ test("headless .xlsx session: read, write + =SUM recalculation, review accept/re
     assert.equal(session.defaultExportFormat, "xlsx");
     assert.equal(session.isConvertedFromLegacy, false);
     assert.equal(session.getAgentTools().length, XLSX_AGENT_TOOLS.length);
-    assert.equal(session.getAgentTools().length, 11);
+    assert.equal(session.getAgentTools().length, 21);
 
     const rev0 = session.getDocumentRevision();
     assert.equal(rev0.format, "xlsx");

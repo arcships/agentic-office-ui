@@ -1,20 +1,20 @@
 <template>
   <div class="page" data-testid="docx-viewer-page">
-    <header class="product-header">
-      <div>
-        <h1>Word / OpenDocument 文档查看器</h1>
-        <p class="desc">打开 Word 或 OpenDocument 文本文档后，可翻页、缩放、查看缩略图和下载原文件；OpenDocument 以只读方式打开，不提供 DOCX 导出。</p>
+    <header class="demo-bar" aria-label="DOCX viewer controls">
+      <div class="demo-bar__title">
+        <h1>DOCX Viewer</h1>
+        <span class="demo-pill" :title="displayName || selectedSample">{{ displayName || selectedSample }}</span>
       </div>
-      <div class="controls control-panel product-actions">
-        <label>
-          示例文档
+      <div class="demo-bar__actions">
+        <label class="demo-field-inline">
+          <span>示例</span>
           <select v-model="selectedSample" data-testid="docx-sample-select" @change="loadSelectedSample">
             <option v-for="sample in samples" :key="sample.file" :value="sample.file">
               {{ sample.label }}
             </option>
           </select>
         </label>
-        <button data-testid="docx-load-sample" @click="loadSelectedSample">打开示例</button>
+        <button data-testid="docx-load-sample" type="button" @click="loadSelectedSample">打开示例</button>
         <label class="checkbox-action">
           <input v-model="showTrackedChanges" data-testid="docx-demo-show-tracked-changes" type="checkbox" />
           显示修订
@@ -24,7 +24,7 @@
           显示批注
         </label>
         <label class="file-action">
-          打开本地文件
+          <span>打开本地文件</span>
           <input data-testid="docx-file-input" type="file" :accept="DOCX_FILE_ACCEPT" @change="onFileChange" />
         </label>
       </div>
@@ -33,44 +33,6 @@
     <p v-if="error" class="error" data-testid="docx-page-error">
       {{ errorCode ? `${errorCode}: ` : "" }}{{ error }}
     </p>
-
-    <fieldset class="props-panel" data-testid="docx-props-panel">
-      <legend>组件 Props</legend>
-      <label class="checkbox-label">
-        <input v-model="showToolbar" data-testid="docx-prop-show-toolbar" type="checkbox" />
-        showToolbar
-      </label>
-      <label class="checkbox-label">
-        <input v-model="showUpload" data-testid="docx-prop-show-upload" type="checkbox" />
-        showUpload
-      </label>
-      <label class="checkbox-label">
-        <input v-model="showDownload" data-testid="docx-prop-show-download" type="checkbox" />
-        showDownload
-      </label>
-      <label class="checkbox-label">
-        <input v-model="defaultThumbnailsOpen" data-testid="docx-prop-default-thumbnails-open" type="checkbox" />
-        defaultThumbnailsOpen
-      </label>
-      <label class="checkbox-label">
-        <input v-model="isDark" data-testid="docx-prop-is-dark" type="checkbox" />
-        isDark
-      </label>
-      <label class="select-label">
-        defaultZoom
-        <select v-model.number="defaultZoom" data-testid="docx-prop-default-zoom">
-          <option v-for="zoom in zoomOptions" :key="zoom" :value="zoom">{{ zoom }}%</option>
-        </select>
-      </label>
-      <label class="select-label">
-        viewMode
-        <select v-model="viewMode" data-testid="docx-prop-view-mode">
-          <option value="continuous">continuous</option>
-          <option value="single">single</option>
-          <option value="spread">spread</option>
-        </select>
-      </label>
-    </fieldset>
 
     <div class="viewer-container product-surface">
       <DocxViewer
@@ -89,7 +51,7 @@
         v-model:show-tracked-changes="showTrackedChanges"
         v-model:show-comments="showComments"
         :revision-display="revisionDisplayOverride"
-        style="height: 78vh;"
+        style="height: 100%;"
         @update:view-mode="viewMode = $event"
         @load-start="onViewerLoadStart"
         @load-success="onViewerLoadSuccess"
@@ -105,6 +67,46 @@
       <div data-testid="loaded-file"><strong>文件：</strong>{{ displayName || "未打开" }}</div>
       <div data-testid="docx-import-source"><strong>执行位置：</strong>{{ sourceKind }}</div>
     </div>
+
+    <details class="demo-drawer">
+      <summary>组件 Props</summary>
+      <fieldset class="props-panel" data-testid="docx-props-panel">
+        <label class="checkbox-label">
+          <input v-model="showToolbar" data-testid="docx-prop-show-toolbar" type="checkbox" />
+          showToolbar
+        </label>
+        <label class="checkbox-label">
+          <input v-model="showUpload" data-testid="docx-prop-show-upload" type="checkbox" />
+          showUpload
+        </label>
+        <label class="checkbox-label">
+          <input v-model="showDownload" data-testid="docx-prop-show-download" type="checkbox" />
+          showDownload
+        </label>
+        <label class="checkbox-label">
+          <input v-model="defaultThumbnailsOpen" data-testid="docx-prop-default-thumbnails-open" type="checkbox" />
+          defaultThumbnailsOpen
+        </label>
+        <label class="checkbox-label">
+          <input v-model="isDark" data-testid="docx-prop-is-dark" type="checkbox" />
+          isDark
+        </label>
+        <label class="select-label">
+          defaultZoom
+          <select v-model.number="defaultZoom" data-testid="docx-prop-default-zoom">
+            <option v-for="zoom in zoomOptions" :key="zoom" :value="zoom">{{ zoom }}%</option>
+          </select>
+        </label>
+        <label class="select-label">
+          viewMode
+          <select v-model="viewMode" data-testid="docx-prop-view-mode">
+            <option value="continuous">continuous</option>
+            <option value="single">single</option>
+            <option value="spread">spread</option>
+          </select>
+        </label>
+      </fieldset>
+    </details>
 
     <details class="runtime-details" data-testid="docx-runtime-details">
       <summary data-testid="docx-runtime-summary">运行配置与诊断</summary>
@@ -459,49 +461,49 @@ void loadSelectedSample()
 </script>
 
 <style scoped>
-.page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h1 { margin-bottom: 4px; font-size: 1.5em; }
-.desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; }
-.product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-.product-header .desc { margin-bottom: 0; }
-.product-actions { margin-bottom: 0; }
-.checkbox-action { align-items: center !important; flex-direction: row !important; white-space: nowrap; }
-.checkbox-action input { padding: 0; }
-.product-surface { box-shadow: 0 10px 30px rgb(15 23 42 / 8%); }
-.verification-section { margin-top: 8px; }
-.runtime-details { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; color: var(--muted-foreground); }
-.runtime-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--foreground); }
-.controls, .runtime-config { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
-.controls label, .runtime-config label { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted-foreground); }
-.controls button, .controls input, .controls select, .runtime-config button, .runtime-config input { padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
-.runtime-config { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); }
-.runtime-config legend { padding: 0 6px; font-size: 13px; color: var(--muted-foreground); }
-.runtime-config input[type="url"] { min-width: 280px; }
+.page { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 6px 12px 12px; width: 100%; min-width: 0; }
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-subtle); }
+.demo-bar__title { display: flex; align-items: center; gap: 6px; min-width: 0; }
+h1 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
+.demo-pill { padding: 2px 8px; border-radius: 999px; background: var(--background); border: 0.5px solid var(--border); color: var(--muted-foreground); font-size: 11px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.demo-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.demo-field-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; }
+.demo-field-inline select { max-width: 240px; }
+.checkbox-action { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted-foreground); white-space: nowrap; cursor: pointer; }
+.file-action {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px;
+  border: 0.5px solid var(--border); border-radius: var(--radius-md);
+  background: var(--background); color: var(--foreground); font-size: 12px; font-weight: 500;
+  cursor: pointer; box-shadow: var(--shadow-sm); white-space: nowrap;
+}
+.file-action:hover { background: var(--accent); }
+.file-action input { display: none; }
+.viewer-container { height: calc(100vh - 104px); min-height: 620px; border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.status-grid { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 6px 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--surface-subtle); font-size: 12px; color: var(--muted-foreground); }
+.demo-drawer, .runtime-details { border: 0.5px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; background: var(--surface-subtle); color: var(--muted-foreground); }
+.demo-drawer summary, .runtime-details summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--foreground); }
+.props-panel { display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; padding: 10px 0 2px; border: 0; }
+.props-panel .checkbox-label, .props-panel .select-label { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 12px; color: var(--foreground); white-space: nowrap; }
+.runtime-config { display: flex; gap: 10px 12px; align-items: flex-end; flex-wrap: wrap; margin: 10px 0; padding: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--background); }
+.runtime-config legend { padding: 0 6px; font-size: 12px; color: var(--muted-foreground); }
+.runtime-config label { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; font-size: 12px; color: var(--muted-foreground); }
+.runtime-config input[type="url"] { min-width: 260px; }
 .runtime-config .checkbox-label { flex-direction: row; align-items: center; }
-.runtime-config .checkbox-label input { padding: 0; }
-.source-graph { margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); font-size: 13px; }
-.source-graph h2 { margin: 0 0 8px; font-size: 13px; }
+.source-graph { margin: 10px 0; padding: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--background); font-size: 12px; color: var(--foreground); }
+.source-graph h2 { margin: 0 0 6px; font-size: 12px; }
 .source-graph h3 { margin: 0 0 4px; font-size: 12px; }
 .source-graph ul { margin: 0; padding-left: 18px; }
 .source-graph code { overflow-wrap: anywhere; }
-.source-graph-empty { margin: 0; }
+.source-graph-empty { margin: 0; color: var(--muted-foreground); }
 .source-graph-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0; }
-.source-graph-error { color: #ef4444; }
-.props-panel { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); }
-.props-panel legend { padding: 0 6px; font-size: 13px; font-weight: 600; color: var(--muted-foreground); }
-.props-panel .checkbox-label { display: flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--foreground); white-space: nowrap; }
-.props-panel .checkbox-label input { padding: 0; }
-.props-panel .select-label { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 13px; color: var(--foreground); }
-.props-panel select { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--background); }
-.error { color: #ef4444; font-size: 13px; }
-.status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); font-size: 13px; }
-.viewer-container { border: 1px solid var(--border); border-radius: var(--radius); overflow: auto; margin-bottom: 24px; }
+.source-graph-error { color: var(--destructive); }
+.runtime-details pre { max-height: 260px; overflow: auto; padding: 10px; border: 0.5px solid var(--border); border-radius: var(--radius-md); background: var(--background); white-space: pre-wrap; font-size: 11px; color: var(--foreground); }
+.error { margin: 0; padding: 6px 10px; border: 0.5px solid var(--destructive); border-radius: var(--radius-md); background: color-mix(in oklch, var(--destructive) 8%, var(--background)); color: color-mix(in oklch, var(--destructive) 78%, var(--foreground)); font-size: 12px; }
 .empty { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted-foreground); }
-.diagnostics { margin-top: 24px; font-size: 13px; }
-.diagnostics pre { max-height: 280px; overflow: auto; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--muted); white-space: pre-wrap; }
 @media (max-width: 760px) {
-  .page { padding: 10px; }
-  .product-header { align-items: stretch; }
-  .runtime-config input[type="url"] { min-width: min(280px, 76vw); }
+  .page { padding: 6px 8px 10px; }
+  .viewer-container { height: 640px; min-height: 520px; }
+  .demo-field-inline select { max-width: 180px; }
+  .runtime-config input[type="url"] { min-width: min(260px, 76vw); }
 }
 </style>

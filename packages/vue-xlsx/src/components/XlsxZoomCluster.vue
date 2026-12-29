@@ -18,7 +18,7 @@
       :disabled="!controller.canZoomOut"
       @click="controller.zoomOut()"
     >
-      <HugeIcon :icon="CircleMinusIcon" class="xlsx-toolbar__icon" />
+      <OfficeIcon name="circle-minus" class="xlsx-toolbar__icon" />
     </OfficeIconButton>
     <!--
       The resting SelectTrigger is painted here and a real <select> covers it:
@@ -53,7 +53,7 @@
       :disabled="!controller.canZoomIn"
       @click="controller.zoomIn()"
     >
-      <HugeIcon :icon="CirclePlusIcon" class="xlsx-toolbar__icon" />
+      <OfficeIcon name="circle-plus" class="xlsx-toolbar__icon" />
     </OfficeIconButton>
   </div>
 </template>
@@ -61,8 +61,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import type { XlsxViewerController } from "@arcships/xlsx-core";
-import { CircleMinusIcon, CirclePlusIcon } from "@hugeicons/core-free-icons";
-import { HugeIcon, OfficeIcon, OfficeIconButton } from "@arcships/vue-ui";
+import { OfficeIcon, OfficeIconButton } from "@arcships/vue-ui";
 import { useXlsxMessages } from "../i18n";
 
 const props = withDefaults(defineProps<{
@@ -121,47 +120,26 @@ function onZoomChange(event: Event): void {
   block-size: 100%;
   margin: 0;
   padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  background: light-dark(
-    var(--office-background),
-    color-mix(in oklab, var(--office-input) 32%, transparent)
-  );
-  /* Upstream is `not-dark:bg-clip-padding`: in light the translucent border
-   * paints over the row, in dark over the trigger's own fill. */
-  background-clip: padding-box;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-chrome-card, var(--office-background));
   color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
   text-align: start;
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    color-mix(in oklab, black 5%, transparent) 0 1px 2px 0;
+  box-shadow: var(--office-shadow-xs);
   cursor: pointer;
 }
 
-.xlsx-toolbar__zoom-trigger::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--office-radius-lg) - 1px);
-  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
-  pointer-events: none;
+.xlsx-toolbar__zoom-trigger:hover {
+  border-color: var(--office-border-strong, var(--office-input));
+  background: var(--office-chrome-card-hover, var(--office-accent));
 }
 
-/* Upstream swaps the light 1px bottom inset for a 1px top inset in dark. */
-[data-office-theme="dark"] .xlsx-toolbar__zoom-trigger {
-  background-clip: border-box;
-}
-
-[data-office-theme="dark"] .xlsx-toolbar__zoom-trigger::before {
-  /* `oklab` keeps the same rounding as the reference's
-   * `--alpha(var(--color-white) / 6%)` inset line; `srgb` lands 1/255 lower. */
-  box-shadow: 0 -1px 0 0 color-mix(in oklab, white 6%, transparent);
+.xlsx-toolbar__zoom-trigger:focus-visible {
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring, var(--office-ring));
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .xlsx-toolbar__zoom-value {

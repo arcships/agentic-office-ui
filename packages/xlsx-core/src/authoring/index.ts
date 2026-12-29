@@ -63,5 +63,8 @@ export {
 } from "./sheet-rename";
 export type { XlsxConditionalFormatDraft } from "../types";
 export { mergeWorkbookSheetAuthoringAssets } from "./sheet-merge";
-export { applyWorkbookAutoFilterOverrides } from "./auto-filter";
+export {
+  applyWorkbookAutoFilterOverrides,
+  setWorkbookAutoFilter,
+} from "./auto-filter";
 export type { WorkbookAutoFilterOverrides } from "./auto-filter";

@@ -143,7 +143,7 @@ test("G3: OfficeEditableSession<'ofd'> enforces conditional replace_ofd_text_obj
     pathToFileURL(resolve(repoRoot, "packages/vue-ofd/dist/index.js")).href
   )
 
-  // Signed e-invoice: MUST expose 7 tools (NO replace_ofd_text_object)
+  // Signed e-invoice: MUST expose 8 tools (adds verify_ofd_seals; NO replace_ofd_text_object or merge_ofd_template)
   const signedSample = loadSample("ofd-einvoice-vat")
   const signedSession = createOfdAgentSession(signedSample.bytes, {
     documentId: "ofd-einvoice-vat",
@@ -152,8 +152,10 @@ test("G3: OfficeEditableSession<'ofd'> enforces conditional replace_ofd_text_obj
   assert.equal(signedSession.format, "ofd")
   assert.equal(signedSession.isSigned, true)
   const signedTools = signedSession.getAgentTools().map((t) => t.name)
-  assert.equal(signedTools.length, 7, "signed OFD must expose 7 tools")
+  assert.equal(signedTools.length, 8, "signed OFD must expose 8 tools")
+  assert.equal(signedTools.includes("verify_ofd_seals"), true)
   assert.equal(signedTools.includes("replace_ofd_text_object"), false)
+  assert.equal(signedTools.includes("merge_ofd_template"), false)
 
   const blockedEdit = await signedSession.applyAgentTransaction({
     calls: [
@@ -171,7 +173,7 @@ test("G3: OfficeEditableSession<'ofd'> enforces conditional replace_ofd_text_obj
   assert.equal(tagsRes.results[0].ok, true)
   assert.equal(tagsRes.results[0].data.customTags.InvoiceNo, "26112000000000123456")
 
-  // Unsigned multipage doc: MUST expose 8 tools (includes replace_ofd_text_object)
+  // Unsigned multipage doc: MUST expose 10 tools (includes replace_ofd_text_object and merge_ofd_template)
   const unsignedSample = loadSample("ofd-multipage-editable")
   const unsignedSession = createOfdAgentSession(unsignedSample.bytes, {
     documentId: "ofd-multipage-editable",
@@ -179,8 +181,10 @@ test("G3: OfficeEditableSession<'ofd'> enforces conditional replace_ofd_text_obj
   })
   assert.equal(unsignedSession.isSigned, false)
   const unsignedTools = unsignedSession.getAgentTools().map((t) => t.name)
-  assert.equal(unsignedTools.length, 8, "unsigned OFD must expose 8 tools")
+  assert.equal(unsignedTools.length, 10, "unsigned OFD must expose 10 tools")
+  assert.equal(unsignedTools.includes("verify_ofd_seals"), true)
   assert.equal(unsignedTools.includes("replace_ofd_text_object"), true)
+  assert.equal(unsignedTools.includes("merge_ofd_template"), true)
 
   // Review mode: reject proposal keeps document unchanged
   const rejectTxn = await unsignedSession.applyAgentTransaction({

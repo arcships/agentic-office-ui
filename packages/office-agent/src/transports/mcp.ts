@@ -1,12 +1,19 @@
 import type { OfficeAgentTransactionResult } from "@arcships/office-interaction"
 import type { OfficeAgentBridge, OfficeAgentToolWithSession } from "../bridge"
-import { formatNamespacedToolName, parseNamespacedToolName } from "../llm-adapters"
+import {
+  extractMediaBlockFromResult,
+  formatNamespacedToolName,
+  parseNamespacedToolName,
+  stripLargeBase64FromValue,
+} from "../llm-adapters"
 import {
   createJsonRpcError,
   createJsonRpcSuccess,
   isJsonRpcRequest,
   JSON_RPC_ERROR_CODES,
+  OFFICE_AGENT_RPC_METHODS,
   OfficeAgentError,
+  type McpContentBlock,
   type McpJsonRpcRequest,
   type McpJsonRpcResponse,
   type McpResource,
@@ -22,6 +29,7 @@ export interface McpHandlerOptions {
   protocolVersion?: string
   separator?: string
   resourceScheme?: string
+  includeBuiltInTools?: boolean
 }
 
 export interface McpHandler {
@@ -36,16 +44,108 @@ const DEFAULT_SERVER_VERSION = "0.10.0"
 const DEFAULT_SEPARATOR = "__"
 const DEFAULT_SCHEME = "office"
 
+function serializeMultimodalResult(raw: unknown, isError = false): McpToolCallResult {
+  const media = extractMediaBlockFromResult(raw)
+  if (media) {
+    const compactMeta = stripLargeBase64FromValue(raw, { stripNativeMedia: true })
+    const content: McpContentBlock[] = [
+      { type: "text", text: JSON.stringify(compactMeta ?? {}) },
+      { type: media.type, data: media.data, mimeType: media.mimeType },
+    ]
+    return {
+      content,
+      isError,
+      structuredContent: compactMeta,
+    }
+  }
+  const sanitized = stripLargeBase64FromValue(raw, { stripNativeMedia: false })
+  return {
+    content: [{ type: "text", text: JSON.stringify(sanitized ?? null) }],
+    isError,
+    structuredContent: sanitized,
+  }
+}
+
 function serializeToolResult(result: OfficeAgentTransactionResult): McpToolCallResult {
   const isError =
-    !result.applied &&
-    result.results.some((entry) => !entry.ok) ||
+    (!result.applied && result.results.some((entry) => !entry.ok)) ||
     result.errorCode !== undefined
-  return {
-    content: [{ type: "text", text: JSON.stringify(result) }],
-    isError,
-    structuredContent: result,
+  // Check if a single-call tool result returned native image/audio media
+  if (result.results.length === 1 && result.results[0]?.ok) {
+    const inner = result.results[0].data
+    const innerMedia = extractMediaBlockFromResult(inner)
+    if (innerMedia) {
+      const compactOuter = stripLargeBase64FromValue(result, { stripNativeMedia: true })
+      return {
+        content: [
+          { type: "text", text: JSON.stringify(compactOuter) },
+          { type: innerMedia.type, data: innerMedia.data, mimeType: innerMedia.mimeType },
+        ],
+        isError,
+        structuredContent: compactOuter,
+      }
+    }
   }
+  return serializeMultimodalResult(result, isError)
+}
+
+const BUILTIN_RPC_METHOD_SET = new Set<string>(OFFICE_AGENT_RPC_METHODS)
+
+const BUILTIN_MCP_RPC_METHODS = new Set<string>([
+  "office/createDocument",
+  "office/mergeTemplate",
+  "office/extractContent",
+  "office/query",
+  "office/get",
+  "office/mutate",
+  "office/batch",
+  "office/rawGet",
+  "office/rawSet",
+  "office/rawListParts",
+  "office/validate",
+  "office/capturePreview",
+  "office/describe",
+  // v2 RPCs
+  "office/getCapabilities",
+  "office/listMedia",
+  "office/inspectMedia",
+  "office/extractMedia",
+  "office/replaceMedia",
+  "office/updateMediaPlayback",
+  "office/sampleMedia",
+  "office/readMedia",
+  "office/listScripts",
+  "office/readScript",
+  "office/stripScripts",
+  "office/inspectTimeline",
+  "office/updateTimeline",
+  "office/runBatchScript",
+])
+
+function builtInMcpToolDefinitions(): McpToolDefinition[] {
+  const methods = OFFICE_AGENT_RPC_METHODS.filter((m) => BUILTIN_MCP_RPC_METHODS.has(m))
+  return methods.map((method) => ({
+    name: method.replace("/", "_"),
+    description: `Built-in Office Agent RPC: ${method}`,
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: true,
+    },
+    annotations: {
+      rpcMethod: method,
+      builtIn: true,
+    },
+  }))
+}
+
+function resolveBuiltInRpcMethod(name: string): string | undefined {
+  if (BUILTIN_RPC_METHOD_SET.has(name)) return name
+  if (name.startsWith("office_")) {
+    const candidate = `office/${name.slice("office_".length)}`
+    if (BUILTIN_RPC_METHOD_SET.has(candidate)) return candidate
+  }
+  return undefined
 }
 
 export function createMcpHandler(
@@ -57,10 +157,11 @@ export function createMcpHandler(
   const protocolVersion = options.protocolVersion ?? DEFAULT_PROTOCOL_VERSION
   const separator = options.separator ?? DEFAULT_SEPARATOR
   const scheme = options.resourceScheme ?? DEFAULT_SCHEME
+  const includeBuiltInTools = options.includeBuiltInTools === true
 
   async function listTools(): Promise<McpToolDefinition[]> {
     const response = await bridge.invoke<{ tools: OfficeAgentToolWithSession[] }>("office/listTools")
-    return response.tools.map((tool) => ({
+    const sessionTools: McpToolDefinition[] = response.tools.map((tool) => ({
       name: formatNamespacedToolName(tool.name, tool.sessionId, separator),
       description: `[${tool.format}:${tool.sessionId}] ${tool.description}`,
       inputSchema: {
@@ -78,6 +179,7 @@ export function createMcpHandler(
         toolName: tool.name,
       },
     }))
+    return includeBuiltInTools ? [...sessionTools, ...builtInMcpToolDefinitions()] : sessionTools
   }
 
   async function listResources(): Promise<McpResource[]> {
@@ -199,6 +301,12 @@ export function createMcpHandler(
             params?.arguments && typeof params.arguments === "object" && !Array.isArray(params.arguments)
               ? (params.arguments as Readonly<Record<string, unknown>>)
               : {}
+
+          const builtInMethod = resolveBuiltInRpcMethod(rawName)
+          if (builtInMethod) {
+            const rpcResult = await bridge.invoke(builtInMethod, rawArgs)
+            return createJsonRpcSuccess(id, serializeMultimodalResult(rpcResult, false))
+          }
 
           const parsed = parseNamespacedToolName(rawName, separator)
           let sessionId = parsed.sessionId

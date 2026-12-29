@@ -1,12 +1,12 @@
 <template>
-  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'">
+  <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'" app="xlsx">
     <OfficeDialog
       :open="true"
       :title="m.xlsx.authoring.pageSetup.title"
       :close-label="m.xlsx.authoring.close"
       close-test-id="xlsx-page-setup-close"
       content-test-id="xlsx-page-setup-dialog"
-      :content-data="{ 'data-kind': 'pageSetup' }"
+      :content-data="{ 'data-kind': 'pageSetup', 'data-office-app': 'xlsx' }"
       class="xlsx-authoring xlsx-page-setup"
       @update:open="onDialogOpenChange"
     >

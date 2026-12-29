@@ -35,6 +35,7 @@ import {
   DEFAULT_DOC_PAGE_MARGIN,
   DEFAULT_DOC_PAGE_SIDE_MARGIN,
   buildParagraphNumberingLabels,
+  paragraphsMergeBorders,
   paragraphsSuppressInterParagraphSpacing,
   resolveFloatingPageOriginPx,
   resolveWrappedImageFlowClearancePx,
@@ -243,9 +244,14 @@ export default defineComponent({
 
     function onEditorPointerDown(event: Event): void {
       const target = event.target as Element | null
-      toolbarPointerDown = Boolean(
-        target?.closest?.(".docx-toolbar, .docx-toolbar-shell")
-      )
+      const pointer = event as PointerEvent
+      toolbarPointerDown =
+        pointer.button === 2 ||
+        Boolean(
+          target?.closest?.(
+            ".docx-toolbar, .docx-toolbar-shell, .docx-context-menu, .docx-context-menu-host, .docx-context-menu-backdrop, .docx-selection-anchor, .office-selection-overlay"
+          )
+        )
       if (toolbarPointerReset !== undefined) clearTimeout(toolbarPointerReset)
       toolbarPointerReset = setTimeout(resetToolbarPointerState, 0)
     }
@@ -303,7 +309,8 @@ export default defineComponent({
           sourceModel: controller.model,
           revisionDisplay: effectiveRevisionDisplay.value,
         })
-        if (restored) {
+        const activeElement = root.ownerDocument?.activeElement as HTMLElement | null | undefined
+        if (restored && !activeElement?.matches?.("textarea.docx-paragraph-mirror")) {
           // Focusing a contenteditable can synchronously collapse its native
           // selection and run the paragraph focus handler before the browser
           // emits selectionchange. Confirm the restored DOM range back into
@@ -569,6 +576,23 @@ export default defineComponent({
                   )
                 )
           const effectiveBeforePx = Math.max(0, rawBeforePx - spacingBeforeCollapsePx)
+          const prevSegmentNode = i > 0 ? segmentNode(segments[i - 1]) : undefined
+          const nextSegmentNode =
+            i + 1 < segments.length ? segmentNode(segments[i + 1]) : undefined
+          const mergeBorderTop =
+            prevSegmentNode?.type === "paragraph" &&
+            paragraphsMergeBorders(
+              prevSegmentNode,
+              node as ParagraphNode,
+              props.model.metadata.numberingDefinitions
+            )
+          const mergeBorderBottom =
+            nextSegmentNode?.type === "paragraph" &&
+            paragraphsMergeBorders(
+              node as ParagraphNode,
+              nextSegmentNode,
+              props.model.metadata.numberingDefinitions
+            )
           const bookmarkTarget = props.bookmarkTarget?.nodeIndex === segment.nodeIndex &&
             props.bookmarkTarget?.tableRowIndex === undefined
           children.push(
@@ -607,6 +631,8 @@ export default defineComponent({
               numberingLabel: paragraphNumberingLabel(segment.nodeIndex),
               suppressSpacingBefore: spacingSuppression.before,
               suppressSpacingAfter: spacingSuppression.after,
+              mergeBorderTop,
+              mergeBorderBottom,
               spacingBeforeCollapsePx: suppressSpacingBefore ? 0 : spacingBeforeCollapsePx,
               autoSpacingBeforePx: autoSpacing.beforePx,
               autoSpacingAfterPx: autoSpacing.afterPx,

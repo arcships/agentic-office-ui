@@ -1,0 +1,523 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "generatorScript": "scripts/fixtures/generate-editing-benchmark-corpus.mjs",
+  "syntheticFixtures": [
+    {
+      "id": "syn-docx-split-runs",
+      "format": "docx",
+      "path": "tests/editing-benchmark-corpus/files/tpl-contract-split-runs.docx",
+      "bytes": 5883,
+      "sha256": "45da5b33511e5f14818ddac569c5424fd0b4e18c242467859afffa6a516a0142",
+      "role": "template-split-runs-and-blast-radius",
+      "expectedComOpen": true,
+      "placeholders": [
+        "{{company_name}}",
+        "{{total_amount}}",
+        "{{contract_id}}",
+        "{{#line_items}}"
+      ],
+      "blastRadiusUntouchedParts": [
+        "docProps/custom.xml",
+        "word/styles.xml",
+        "word/fontTable.xml",
+        "word/footer1.xml"
+      ]
+    },
+    {
+      "id": "syn-xlsx-financial-v1",
+      "format": "xlsx",
+      "path": "tests/editing-benchmark-corpus/files/model-financial-v1.xlsx",
+      "bytes": 5456,
+      "sha256": "f35f1829eb8270a2ec9d3d7a150f6e84f7484c69f680ce0325ebd16e98471387",
+      "role": "cross-sheet-formula-and-regression-sheet",
+      "expectedComOpen": true,
+      "excelCells": [
+        {
+          "sheet": "Assumptions",
+          "cell": "B2",
+          "expected": 0.15,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Forecast",
+          "cell": "B5",
+          "expected": 370,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Forecast",
+          "cell": "C2",
+          "expected": 115,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Forecast",
+          "cell": "C5",
+          "expected": 425.5,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Summary",
+          "cell": "B2",
+          "expected": 370,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Summary",
+          "cell": "B3",
+          "expected": 55.5,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Summary",
+          "cell": "B4",
+          "expected": 425.5,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "Summary",
+          "cell": "B5",
+          "expected": 391.46,
+          "tolerance": 1e-9
+        },
+        {
+          "sheet": "AuditUntouched",
+          "cell": "C2",
+          "expected": 42,
+          "tolerance": 1e-9
+        }
+      ],
+      "blastRadiusUntouchedParts": [
+        "xl/worksheets/sheet4.xml",
+        "xl/styles.xml"
+      ]
+    },
+    {
+      "id": "syn-pptx-qbr-deck",
+      "format": "pptx",
+      "path": "tests/editing-benchmark-corpus/files/tpl-qbr-deck.pptx",
+      "bytes": 10753,
+      "sha256": "64e1ab5ff83fc99aad6510125b2f6e586e446c88b7fb693427242b3f4782f3b7",
+      "role": "template-notes-timing-and-dirty-slide-blast-radius",
+      "expectedComOpen": true,
+      "placeholders": [
+        "{{quarter}}",
+        "{{revenue}}"
+      ],
+      "blastRadiusUntouchedParts": [
+        "ppt/slides/slide2.xml",
+        "ppt/slides/slide3.xml",
+        "ppt/theme/theme1.xml",
+        "ppt/slideMasters/slideMaster1.xml"
+      ]
+    },
+    {
+      "id": "syn-ofd-notice-unsigned",
+      "format": "ofd",
+      "path": "tests/editing-benchmark-corpus/files/tpl-notice-unsigned.ofd",
+      "bytes": 1777,
+      "sha256": "2984eda5230d0ba02ef5ed9e4b0480beebdc9bad3599147c459c4fa3f63f408b",
+      "role": "unsigned-editable-template",
+      "expectedComOpen": false,
+      "placeholders": [
+        "{{doc_no}}",
+        "{{org_name}}"
+      ],
+      "blastRadiusUntouchedParts": [
+        "OFD.xml",
+        "Doc_0/PublicRes.xml"
+      ]
+    }
+  ],
+  "faultInjected": [
+    {
+      "id": "F01",
+      "format": "docx",
+      "faultClass": "broken_relationship",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-01-docx-broken-rels.docx",
+      "bytes": 5891,
+      "sha256": "ee5f52555e09f786e852ee8e4d158bd65fb478d4e9ac96b1cd9412b3efa791ea",
+      "expectedRuleCodeHint": "BROKEN_REL",
+      "description": "word/_rels/document.xml.rels references nonexistent missing-header-404.xml."
+    },
+    {
+      "id": "F02",
+      "format": "docx",
+      "faultClass": "malformed_xml",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-02-docx-malformed-xml.docx",
+      "bytes": 5891,
+      "sha256": "f0138514a592b7dc22641cca14bf58bfff803fd6a15eb264e5a756ffa606acfe",
+      "expectedRuleCodeHint": "MALFORMED_XML",
+      "description": "word/document.xml contains unclosed <w:p>/<w:r>/<w:t> elements."
+    },
+    {
+      "id": "F03",
+      "format": "docx",
+      "faultClass": "missing_content_type",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-03-docx-missing-content-type.docx",
+      "bytes": 5873,
+      "sha256": "7c91988be4990562dacaaff4c53a7e29a38d918eaeec5132d378ea9c54a5742c",
+      "expectedRuleCodeHint": "MISSING_CONTENT_TYPE",
+      "description": "[Content_Types].xml omits Override entry for /word/document.xml."
+    },
+    {
+      "id": "F04",
+      "format": "docx",
+      "faultClass": "broken_table_and_empty_heading",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-04-docx-broken-table.docx",
+      "bytes": 5918,
+      "sha256": "47f7edc5e142aa41b23fc27b67af3539122d2939fce7ff643f570b853eb70b49",
+      "expectedRuleCodeHint": "INVALID_TABLE_STRUCTURE",
+      "description": "Contains empty Heading1 paragraph and <w:tc> without required child <w:p>."
+    },
+    {
+      "id": "F05",
+      "format": "xlsx",
+      "faultClass": "formula_div0",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-05-xlsx-div0-error.xlsx",
+      "bytes": 5465,
+      "sha256": "687064095e50f51f9fc5c0cdc67674b0103f5eb9e87801dcd919e7f4c1d6d3a0",
+      "expectedRuleCodeHint": "FORMULA_ERROR_DIV0",
+      "description": "Forecast!B5 evaluates =1/0 yielding #DIV/0! error."
+    },
+    {
+      "id": "F06",
+      "format": "xlsx",
+      "faultClass": "formula_ref",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-06-xlsx-ref-error.xlsx",
+      "bytes": 5467,
+      "sha256": "daeaf158e94f9bfdfd39ae3aebd5cd8f77a26dd80cb848bd6f8d9d09d5c7ff54",
+      "expectedRuleCodeHint": "FORMULA_ERROR_REF",
+      "description": "Summary!B4 contains broken reference =#REF!+B3 yielding #REF! error."
+    },
+    {
+      "id": "F07",
+      "format": "xlsx",
+      "faultClass": "formula_name",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-07-xlsx-name-error.xlsx",
+      "bytes": 5471,
+      "sha256": "0fb00d7059388abfc052470ed2e2bcbf292731e2480832a421536ec1b0fa4b1c",
+      "expectedRuleCodeHint": "FORMULA_ERROR_NAME",
+      "description": "Summary!B5 invokes unknown function NO_SUCH_FUNC yielding #NAME? error."
+    },
+    {
+      "id": "F08",
+      "format": "pptx",
+      "faultClass": "layout_overflow_overlap",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-08-pptx-overflow-overlap.pptx",
+      "bytes": 10884,
+      "sha256": "7cc23972fefe315b79aa2402761379abbe221b80e4e919e123fa756b94931c13",
+      "expectedRuleCodeHint": "LAYOUT_OVERFLOW_OR_OVERLAP",
+      "description": "Slide 1 has one shape overflowing beyond 12192000 EMU width and one colliding >50% with Revenue Card."
+    },
+    {
+      "id": "F09",
+      "format": "pptx",
+      "faultClass": "missing_slide_rel",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-09-pptx-missing-slide-rel.pptx",
+      "bytes": 10760,
+      "sha256": "8893ec469bf17c275ac296c15422e6254537f12c8cf16d187fa63ecb56073356",
+      "expectedRuleCodeHint": "BROKEN_REL",
+      "description": "ppt/presentation.xml references slide rId99 missing from presentation.xml.rels."
+    },
+    {
+      "id": "F10",
+      "format": "ofd",
+      "faultClass": "missing_ofd_resource",
+      "path": "tests/editing-benchmark-corpus/files/fault-injected/fault-10-ofd-broken-resource.ofd",
+      "bytes": 1810,
+      "sha256": "ab69d733f347ea6a777ca6239c7e65566544068fe286d55b3d5fd0baf79fbc0b",
+      "expectedRuleCodeHint": "MISSING_RESOURCE",
+      "description": "Page_0/Content.xml references ImageObject ResourceID=999 absent from PublicRes.xml."
+    }
+  ],
+  "referencedFixtures": [
+    {
+      "id": "ref-docx-legal",
+      "format": "docx",
+      "path": "apps/demo/public/samples/legal-contract.docx",
+      "role": "real-complex",
+      "tags": [
+        "docx",
+        "contract",
+        "multi-page"
+      ],
+      "bytes": 37275,
+      "sha256": "8f918f37b62dee50d65fc6fe120c4f58753579e1f314698c2e6f23400a7d1b35"
+    },
+    {
+      "id": "ref-docx-review",
+      "format": "docx",
+      "path": "apps/demo/public/samples/review-threads.docx",
+      "role": "review-threads",
+      "tags": [
+        "docx",
+        "comments",
+        "review"
+      ],
+      "bytes": 38005,
+      "sha256": "28c5029ab40dae32ed8f73a4fe33aaa5ecf0f8d5308e71a9ee5d1c77b228b3b3"
+    },
+    {
+      "id": "ref-docx-cjk",
+      "format": "docx",
+      "path": "apps/demo/public/samples/chinese-mixed.docx",
+      "role": "cjk-utf16",
+      "tags": [
+        "docx",
+        "cjk",
+        "offsets"
+      ],
+      "bytes": 35981,
+      "sha256": "189b875ed681299e768ef21806a80295b592bc6f237972ca2a8d4e0154f8e91e"
+    },
+    {
+      "id": "ref-docx-wps",
+      "format": "docx",
+      "path": "tests/wps-ofd-corpus/files/wps-docx-gov-official.docx",
+      "role": "wps-compat",
+      "tags": [
+        "docx",
+        "wps",
+        "gov"
+      ],
+      "bytes": 3084,
+      "sha256": "feba1151b30c0e7f6c676560cd779fd83e5c56996447b3572e4dbbe3ab9f3d35"
+    },
+    {
+      "id": "ref-docx-corrupted",
+      "format": "docx",
+      "path": "apps/demo/public/samples/corrupted.docx",
+      "role": "negative-corrupted",
+      "tags": [
+        "docx",
+        "negative",
+        "security"
+      ],
+      "bytes": 680,
+      "sha256": "192b0379d3e2fb80d1097af0352734be79e66462d345e1cfacaa9eed49dedc6b"
+    },
+    {
+      "id": "ref-xlsx-fin",
+      "format": "xlsx",
+      "path": "apps/demo/public/samples/financial-model.xlsx",
+      "role": "real-complex",
+      "tags": [
+        "xlsx",
+        "formulas"
+      ],
+      "bytes": 8129,
+      "sha256": "d42c4527a7a3235ae566d990c7760cc402576f37f4545c2d54b7d07ed4ea257d"
+    },
+    {
+      "id": "ref-xlsx-charts",
+      "format": "xlsx",
+      "path": "apps/demo/public/samples/charts-images.xlsx",
+      "role": "charts-images",
+      "tags": [
+        "xlsx",
+        "charts",
+        "images"
+      ],
+      "bytes": 32255,
+      "sha256": "a92bbb9b840dbe01dfb24a0a158946e8f71a0dd0966bcd30780117726d91d18e"
+    },
+    {
+      "id": "ref-xlsx-large",
+      "format": "xlsx",
+      "path": "apps/demo/public/samples/xlsx-large-scale.xlsx",
+      "role": "scale-perf",
+      "tags": [
+        "xlsx",
+        "scale",
+        "memory"
+      ],
+      "bytes": 1396073,
+      "sha256": "387e16c03f2e34c9f966e8c73b180f5d07b02587077f6ffdd9e9ee7ab2a97422"
+    },
+    {
+      "id": "ref-xlsx-wps",
+      "format": "xlsx",
+      "path": "tests/wps-ofd-corpus/files/wps-xlsx-dispimg-catalog.xlsx",
+      "role": "wps-dispimg",
+      "tags": [
+        "xlsx",
+        "wps",
+        "dispimg"
+      ],
+      "bytes": 7737,
+      "sha256": "4d06f9edef7dea2b306e441207dcf78b81bbc4b8236752e4287ffa3de78fc82f"
+    },
+    {
+      "id": "ref-xlsx-corrupted",
+      "format": "xlsx",
+      "path": "apps/demo/public/samples/corrupted.xlsx",
+      "role": "negative-corrupted",
+      "tags": [
+        "xlsx",
+        "negative",
+        "security"
+      ],
+      "bytes": 680,
+      "sha256": "ad01e8e26ac9f42456a5ed9c4df5a68616ba2d889aaa9a64115f29b7ad22d7a2"
+    },
+    {
+      "id": "ref-pptx-structure",
+      "format": "pptx",
+      "path": "apps/demo/public/samples/deck-structure.pptx",
+      "role": "real-complex",
+      "tags": [
+        "pptx",
+        "structure",
+        "layout"
+      ],
+      "bytes": 15533,
+      "sha256": "09f1dfebf704d303f16ccb824ab5daa4d87cb906f44f0ce025b69cc3a87c215f"
+    },
+    {
+      "id": "ref-pptx-wps",
+      "format": "pptx",
+      "path": "tests/wps-ofd-corpus/files/wps-pptx-kso-smartlayout.pptx",
+      "role": "wps-kso",
+      "tags": [
+        "pptx",
+        "wps",
+        "smartlayout"
+      ],
+      "bytes": 8300,
+      "sha256": "a261758ab3630028c39b8cc9b472c12d11205fafe6d62e7d0e7a21660f0ba7f4"
+    },
+    {
+      "id": "ref-ofd-sealed",
+      "format": "ofd",
+      "path": "tests/wps-ofd-corpus/files/ofd-gov-redheader-sealed.ofd",
+      "role": "seal-tamper-defense",
+      "tags": [
+        "ofd",
+        "sealed",
+        "gbt38540",
+        "security"
+      ],
+      "bytes": 5999,
+      "sha256": "ca38be2d32349158fc1b0a15293840706508672f215f7a728bb06692d1cca5dd"
+    },
+    {
+      "id": "ref-ofd-einvoice",
+      "format": "ofd",
+      "path": "tests/wps-ofd-corpus/files/ofd-einvoice-vat.ofd",
+      "role": "real-einvoice",
+      "tags": [
+        "ofd",
+        "vat",
+        "tags"
+      ],
+      "bytes": 5093,
+      "sha256": "09d96c5dc0ccf6067e338bd9212a88c1ad3bb191555c83fc93742c4a49d95821"
+    },
+    {
+      "id": "ref-ofd-multipage",
+      "format": "ofd",
+      "path": "tests/wps-ofd-corpus/files/ofd-multipage-editable.ofd",
+      "role": "multipage-edit",
+      "tags": [
+        "ofd",
+        "multipage",
+        "editable"
+      ],
+      "bytes": 4022,
+      "sha256": "1fe7299c4eb0d8c325af77519b81a5102d8a8b56298aacd0847ac2ddaf5636e2"
+    },
+    {
+      "id": "ref-ofd-ctm",
+      "format": "ofd",
+      "path": "tests/wps-ofd-corpus/files/ofd-ctm-transform-stress.ofd",
+      "role": "ctm-coords",
+      "tags": [
+        "ofd",
+        "ctm",
+        "coords"
+      ],
+      "bytes": 1469,
+      "sha256": "69bbcd982baa51bf73a9db396bf7f032f705e05134e337bf62d480d73898e792"
+    },
+    {
+      "id": "ref-pdf-cjk",
+      "format": "pdf",
+      "path": "apps/demo/public/samples/cjk-report.pdf",
+      "role": "cjk-report",
+      "tags": [
+        "pdf",
+        "cjk",
+        "text"
+      ],
+      "bytes": 3301,
+      "sha256": "ce48dfe7f6a27ba0541ee408c12b3c441f3fd0abb72c43f0d41174091157147e"
+    },
+    {
+      "id": "ref-pdf-acroform",
+      "format": "pdf",
+      "path": "apps/demo/public/samples/pdf-acroform-annotations.pdf",
+      "role": "forms-annotations",
+      "tags": [
+        "pdf",
+        "acroform",
+        "annotations"
+      ],
+      "bytes": 11028,
+      "sha256": "f7081936078067aeaf27f48616e748a951cb1ec43c4f6e6ad68bbd80b65a7918"
+    },
+    {
+      "id": "ref-pdf-large",
+      "format": "pdf",
+      "path": "apps/demo/public/samples/large-contract.pdf",
+      "role": "redaction-multipage",
+      "tags": [
+        "pdf",
+        "redaction",
+        "scale"
+      ],
+      "bytes": 208838,
+      "sha256": "47d575278e886ba6fd8f745df8a1ce37c258a7b6999dcca562d0164cad761923"
+    },
+    {
+      "id": "ref-pdf-encrypted",
+      "format": "pdf",
+      "path": "apps/demo/public/samples/encrypted.pdf",
+      "role": "negative-encrypted",
+      "tags": [
+        "pdf",
+        "encrypted",
+        "security"
+      ],
+      "bytes": 2710,
+      "sha256": "90bbe4989aee286e7562536b2eec8674f5ee6a0266ef006932bfb449cbac9be1"
+    },
+    {
+      "id": "ref-pdf-corrupted",
+      "format": "pdf",
+      "path": "apps/demo/public/samples/corrupted.pdf",
+      "role": "negative-corrupted",
+      "tags": [
+        "pdf",
+        "negative",
+        "security"
+      ],
+      "bytes": 460,
+      "sha256": "28e13c89c4c9cee8c95d1d642acf36bffd2e691798f6ce183aba72a67b434b76"
+    },
+    {
+      "id": "ref-iwork-pages",
+      "format": "pages",
+      "path": "tests/wps-ofd-corpus/files/iwork-pages-with-preview.pages",
+      "role": "iwork-preview",
+      "tags": [
+        "iwork",
+        "pages",
+        "lifecycle"
+      ],
+      "bytes": 983,
+      "sha256": "4ce2bf7b1c95d3f0ff6ef14fa5ff36c7230f9b4e51df9c3ac40eaf30a6639b57"
+    }
+  ]
+}

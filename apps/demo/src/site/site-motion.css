@@ -1,0 +1,165 @@
+/* Agentic Office UI — Choreographed Motion Primitives (Portal & Demo Studio)
+ * Shared easing curves, duration scale, unscoped Vue <Transition> hooks,
+ * staggered reveal utility, and prefers-reduced-motion compliance.
+ */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swift: cubic-bezier(0.2, 0, 0, 1);
+
+  --dur-micro: 130ms;
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-slow: 440ms;
+}
+
+/* Dropdowns & popovers (Demos mega menu, Version menu, Studio switcher) */
+.site-pop-enter-active {
+  transform-origin: top left;
+  transition:
+    opacity 170ms var(--ease-out-expo),
+    transform 170ms var(--ease-spring);
+}
+
+.site-pop-leave-active {
+  transform-origin: top left;
+  transition:
+    opacity 120ms var(--ease-swift),
+    transform 120ms var(--ease-swift);
+}
+
+.site-pop-enter-from,
+.site-pop-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.975);
+}
+
+/* Search modal (backdrop opacity + .ssm-panel scale & rise) */
+.site-modal-enter-active {
+  transition: opacity 220ms var(--ease-out-expo);
+}
+
+.site-modal-leave-active {
+  transition: opacity 150ms var(--ease-swift);
+}
+
+.site-modal-enter-from,
+.site-modal-leave-to {
+  opacity: 0;
+}
+
+.site-modal-enter-active .ssm-panel {
+  transition:
+    opacity 220ms var(--ease-out-expo),
+    transform 220ms var(--ease-spring);
+}
+
+.site-modal-leave-active .ssm-panel {
+  transition:
+    opacity 150ms var(--ease-swift),
+    transform 150ms var(--ease-swift);
+}
+
+.site-modal-enter-from .ssm-panel,
+.site-modal-leave-to .ssm-panel {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+
+/* Mobile navigation drawer */
+.site-drawer-enter-active {
+  transition:
+    opacity 180ms var(--ease-out-expo),
+    transform 180ms var(--ease-spring);
+}
+
+.site-drawer-leave-active {
+  transition:
+    opacity 120ms var(--ease-swift),
+    transform 120ms var(--ease-swift);
+}
+
+.site-drawer-enter-from,
+.site-drawer-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Tab, category grid & panel swaps */
+.site-fade-slide-enter-active {
+  transition:
+    opacity 180ms var(--ease-out-expo),
+    transform 180ms var(--ease-spring);
+}
+
+.site-fade-slide-leave-active {
+  transition:
+    opacity 120ms var(--ease-swift),
+    transform 120ms var(--ease-swift);
+}
+
+.site-fade-slide-enter-from,
+.site-fade-slide-leave-to {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+/* Copy -> check & micro icon morph */
+.site-icon-pop-enter-active,
+.site-icon-pop-leave-active {
+  transition:
+    opacity 150ms var(--ease-spring),
+    transform 150ms var(--ease-spring);
+}
+
+.site-icon-pop-enter-from,
+.site-icon-pop-leave-to {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+/* Choreographed entrance reveal */
+@keyframes site-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-reveal-up {
+  animation: site-reveal-up var(--dur-slow) var(--ease-out-expo) var(--stagger-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-pop-enter-active,
+  .site-pop-leave-active,
+  .site-modal-enter-active,
+  .site-modal-leave-active,
+  .site-modal-enter-active .ssm-panel,
+  .site-modal-leave-active .ssm-panel,
+  .site-drawer-enter-active,
+  .site-drawer-leave-active,
+  .site-fade-slide-enter-active,
+  .site-fade-slide-leave-active,
+  .site-icon-pop-enter-active,
+  .site-icon-pop-leave-active,
+  .site-reveal-up,
+  .site-portal *,
+  .ds-page * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .site-reveal-up {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

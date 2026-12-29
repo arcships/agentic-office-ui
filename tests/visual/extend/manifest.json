@@ -286,7 +286,7 @@
       "files": 32
     }
   },
-  "treeSha256": "f8142d0b6627a5e8c4bef35f48e3cee60902c64fc311f0ab9720f283e191bc69",
+  "treeSha256": "de72a23e0e5d3718b6c68d3627a7247ed8f6dd6e430900ce870453f42950f144",
   "files": [
     {
       "path": "bounding-box-citations/default/dark-1280x720.png",
@@ -3552,8 +3552,8 @@
       "viewport": "1280x720",
       "width": 368,
       "height": 632,
-      "bytes": 7807,
-      "sha256": "a9ca01e4002a315fd12d42f966b4e5b4ae9f5618b8d750e1f1270e2c90ad6d25"
+      "bytes": 9125,
+      "sha256": "8de14d60915167d96408d796795b2b6115a6645d58559232277fa2d2ca361a4a"
     },
     {
       "path": "docx-sidebar/open/dark-1440x900.png",
@@ -3563,8 +3563,8 @@
       "viewport": "1440x900",
       "width": 368,
       "height": 632,
-      "bytes": 7807,
-      "sha256": "a9ca01e4002a315fd12d42f966b4e5b4ae9f5618b8d750e1f1270e2c90ad6d25"
+      "bytes": 9125,
+      "sha256": "8de14d60915167d96408d796795b2b6115a6645d58559232277fa2d2ca361a4a"
     },
     {
       "path": "docx-sidebar/open/dark-390x844.png",
@@ -3574,8 +3574,8 @@
       "viewport": "390x844",
       "width": 368,
       "height": 632,
-      "bytes": 7807,
-      "sha256": "a9ca01e4002a315fd12d42f966b4e5b4ae9f5618b8d750e1f1270e2c90ad6d25"
+      "bytes": 9125,
+      "sha256": "8de14d60915167d96408d796795b2b6115a6645d58559232277fa2d2ca361a4a"
     },
     {
       "path": "docx-sidebar/open/dark-768x1024.png",
@@ -3585,8 +3585,8 @@
       "viewport": "768x1024",
       "width": 368,
       "height": 632,
-      "bytes": 7807,
-      "sha256": "a9ca01e4002a315fd12d42f966b4e5b4ae9f5618b8d750e1f1270e2c90ad6d25"
+      "bytes": 9125,
+      "sha256": "8de14d60915167d96408d796795b2b6115a6645d58559232277fa2d2ca361a4a"
     },
     {
       "path": "docx-sidebar/open/light-1280x720.png",
@@ -3596,8 +3596,8 @@
       "viewport": "1280x720",
       "width": 368,
       "height": 632,
-      "bytes": 7798,
-      "sha256": "e6817b189679d6ef9867428a67cddc099482d43f312bb1050ebe0f433a85310d"
+      "bytes": 10054,
+      "sha256": "98cce755ed0d07430f5cf6997264578f312fab74fe8fc14c2f28cb3ddd399497"
     },
     {
       "path": "docx-sidebar/open/light-1440x900.png",
@@ -3607,8 +3607,8 @@
       "viewport": "1440x900",
       "width": 368,
       "height": 632,
-      "bytes": 7798,
-      "sha256": "e6817b189679d6ef9867428a67cddc099482d43f312bb1050ebe0f433a85310d"
+      "bytes": 10054,
+      "sha256": "98cce755ed0d07430f5cf6997264578f312fab74fe8fc14c2f28cb3ddd399497"
     },
     {
       "path": "docx-sidebar/open/light-390x844.png",
@@ -3618,8 +3618,8 @@
       "viewport": "390x844",
       "width": 368,
       "height": 632,
-      "bytes": 7798,
-      "sha256": "e6817b189679d6ef9867428a67cddc099482d43f312bb1050ebe0f433a85310d"
+      "bytes": 10054,
+      "sha256": "98cce755ed0d07430f5cf6997264578f312fab74fe8fc14c2f28cb3ddd399497"
     },
     {
       "path": "docx-sidebar/open/light-768x1024.png",
@@ -3629,8 +3629,8 @@
       "viewport": "768x1024",
       "width": 368,
       "height": 632,
-      "bytes": 7798,
-      "sha256": "e6817b189679d6ef9867428a67cddc099482d43f312bb1050ebe0f433a85310d"
+      "bytes": 10054,
+      "sha256": "98cce755ed0d07430f5cf6997264578f312fab74fe8fc14c2f28cb3ddd399497"
     },
     {
       "path": "docx-sidebar/skeleton/dark-1280x720.png",
@@ -10265,6 +10265,18 @@
       "updated": 40,
       "removed": 0,
       "gitHead": "c52e74ae3ab7ff92462f7d6eaac5087a434a42bb"
+    },
+    {
+      "date": "2026-12-27",
+      "reviewer": "eric8810",
+      "issue": "#365",
+      "reason": "Refresh docx-sidebar/open thumbnail fixture and Linux Chromium baselines after deterministic DOCX line-spacing layout fix (dddf952f) and restore white dark-mode thumbnail parity with Extend and pdf-sidebar (#199)",
+      "treeSha256": "de72a23e0e5d3718b6c68d3627a7247ed8f6dd6e430900ce870453f42950f144",
+      "files": 896,
+      "added": 0,
+      "updated": 8,
+      "removed": 0,
+      "gitHead": "784f5b3210bd23b6f176c1e0de62d91100754685"
     }
   ]
 }

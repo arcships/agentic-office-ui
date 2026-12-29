@@ -15,6 +15,9 @@
       class="docx-context-menu-host"
       data-testid="docx-context-menu-host"
       :data-docx-context-menu-kind="context?.kind"
+      :data-office-theme="resolvedTheme"
+      data-office-app="docx"
+      data-office-density="comfortable"
       :style="menuStyle"
       @contextmenu.prevent
       @keydown.esc.stop.prevent="close"
@@ -29,6 +32,9 @@
       aria-orientation="vertical"
       :aria-label="m.docx.contextMenu.label"
       :data-docx-context-menu-read-only="readOnly ? 'true' : undefined"
+      :data-office-theme="resolvedTheme"
+      data-office-app="docx"
+      data-office-density="comfortable"
       tabindex="-1"
       :style="menuStyle"
       @contextmenu.prevent
@@ -47,9 +53,9 @@
           tabindex="-1"
           @click="onAction('copy')"
         >
-          <span class="docx-context-menu-icon">📋</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="copy" :size="14" /></span>
           <span>{{ m.docx.contextMenu.copy }}</span>
-          <span class="docx-context-menu-shortcut">⌘C</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.copy }}</span>
         </button>
       </template>
       <template v-else>
@@ -61,9 +67,9 @@
           tabindex="-1"
           @click="onAction('cut')"
         >
-          <span class="docx-context-menu-icon">✂</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="scissors" :size="14" /></span>
           <span>{{ m.docx.contextMenu.cut }}</span>
-          <span class="docx-context-menu-shortcut">⌘X</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.cut }}</span>
         </button>
         <button
           class="docx-context-menu-item"
@@ -72,9 +78,9 @@
           tabindex="-1"
           @click="onAction('copy')"
         >
-          <span class="docx-context-menu-icon">📋</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="copy" :size="14" /></span>
           <span>{{ m.docx.contextMenu.copy }}</span>
-          <span class="docx-context-menu-shortcut">⌘C</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.copy }}</span>
         </button>
         <button
           class="docx-context-menu-item"
@@ -83,9 +89,9 @@
           tabindex="-1"
           @click="onAction('paste')"
         >
-          <span class="docx-context-menu-icon">📄</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="clipboard-paste" :size="14" /></span>
           <span>{{ m.docx.contextMenu.paste }}</span>
-          <span class="docx-context-menu-shortcut">⌘V</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.paste }}</span>
         </button>
 
         <div class="docx-context-menu-separator" role="separator" />
@@ -99,9 +105,9 @@
           :class="{ 'docx-context-menu-item--active': selectedRunStyle?.bold }"
           @click="onAction('bold')"
         >
-          <span class="docx-context-menu-icon docx-context-menu-icon--bold">B</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="bold" :size="14" /></span>
           <span>{{ m.docx.contextMenu.bold }}</span>
-          <span class="docx-context-menu-shortcut">⌘B</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.bold }}</span>
         </button>
         <button
           class="docx-context-menu-item"
@@ -111,9 +117,9 @@
           :class="{ 'docx-context-menu-item--active': selectedRunStyle?.italic }"
           @click="onAction('italic')"
         >
-          <span class="docx-context-menu-icon docx-context-menu-icon--italic">I</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="italic" :size="14" /></span>
           <span>{{ m.docx.contextMenu.italic }}</span>
-          <span class="docx-context-menu-shortcut">⌘I</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.italic }}</span>
         </button>
         <button
           class="docx-context-menu-item"
@@ -123,9 +129,9 @@
           :class="{ 'docx-context-menu-item--active': selectedRunStyle?.underline }"
           @click="onAction('underline')"
         >
-          <span class="docx-context-menu-icon docx-context-menu-icon--underline">U</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="underline" :size="14" /></span>
           <span>{{ m.docx.contextMenu.underline }}</span>
-          <span class="docx-context-menu-shortcut">⌘U</span>
+          <span class="docx-context-menu-shortcut">{{ SHORTCUTS.underline }}</span>
         </button>
         <button
           class="docx-context-menu-item"
@@ -135,7 +141,7 @@
           :class="{ 'docx-context-menu-item--active': selectedRunStyle?.strike }"
           @click="onAction('strike')"
         >
-          <span class="docx-context-menu-icon docx-context-menu-icon--strike">S</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="strikethrough" :size="14" /></span>
           <span>{{ m.docx.contextMenu.strikethrough }}</span>
         </button>
 
@@ -165,7 +171,7 @@
             :title="m.docx.contextMenu.noHighlight"
             @click="onAction('highlight', undefined)"
           >
-            ✕
+            <OfficeIcon name="x" :size="12" />
           </button>
         </div>
 
@@ -190,11 +196,11 @@
 
         <!-- Paragraph actions -->
         <button class="docx-context-menu-item" type="button" role="menuitem" tabindex="-1" @click="onAction('splitParagraph')">
-          <span class="docx-context-menu-icon">↵</span>
+          <span class="docx-context-menu-icon"><OfficeIcon name="pilcrow" :size="14" /></span>
           <span>{{ m.docx.contextMenu.splitParagraph }}</span>
         </button>
         <button class="docx-context-menu-item" type="button" role="menuitem" tabindex="-1" @click="onAction('deleteParagraph')">
-          <span class="docx-context-menu-icon docx-context-menu-icon--danger">🗑</span>
+          <span class="docx-context-menu-icon docx-context-menu-icon--danger"><OfficeIcon name="trash-2" :size="14" /></span>
           <span class="docx-context-menu-item--danger">{{ m.docx.contextMenu.deleteParagraph }}</span>
         </button>
 
@@ -290,7 +296,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineComponent, nextTick, ref, watch } from "vue"
+import { computed, defineComponent, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import type { PropType, VNodeChild } from "vue"
 import type {
   DocxContextMenuAction,
@@ -312,7 +318,7 @@ import {
   resolveDocxImageLayerOrderMenuActions,
   reviewDisplayParagraph,
 } from "@arcships/docx-core"
-import { resolveOfficeMenuKeyCommand } from "@arcships/vue-ui"
+import { OfficeIcon, resolveOfficeMenuKeyCommand } from "@arcships/vue-ui"
 import { useDocxMessages } from "../i18n"
 import {
   effectiveControllerRevisionDisplay,
@@ -321,7 +327,7 @@ import {
 } from "../composables/editor-selection"
 
 // ── Props ──────────────────────────────────────────────────────────
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   context: DocxContextMenuContext | undefined
   controller: DocxEditorController
   /** Viewport coordinates where the menu was opened. */
@@ -336,6 +342,8 @@ const props = defineProps<{
    * menu then only offers Copy.
    */
   readOnly?: boolean
+  /** Dark theme override for the teleported menu portal. */
+  isDark?: boolean
   /**
    * Host renderer that replaces the built-in text, image and table menu.
    * Omit to keep the default menu.
@@ -345,7 +353,9 @@ const props = defineProps<{
   renderTableContextMenu?: (
     props: DocxTableContextMenuRenderProps
   ) => unknown
-}>()
+}>(), {
+  isDark: false,
+})
 const m = useDocxMessages()
 
 const emit = defineEmits<{
@@ -385,6 +395,14 @@ const HostMenu = defineComponent({
 const MENU_FALLBACK_WIDTH = 240
 const MENU_FALLBACK_HEIGHT = 420
 const MENU_VIEWPORT_GAP = 8
+const SHORTCUTS = {
+  cut: "Ctrl+X",
+  copy: "Ctrl+C",
+  paste: "Ctrl+V",
+  bold: "Ctrl+B",
+  italic: "Ctrl+I",
+  underline: "Ctrl+U",
+} as const
 
 // Lightweight element contract: satisfied by real DOM nodes and by the
 // non-DOM node objects used by the component test renderer.
@@ -410,6 +428,9 @@ const anchorX = computed(() => props.x ?? props.context?.position?.x ?? 0)
 const anchorY = computed(() => props.y ?? props.context?.position?.y ?? 0)
 // ── Computed ───────────────────────────────────────────────────────
 const visible = computed(() => !!props.context)
+const resolvedTheme = computed(() =>
+  props.isDark || props.controller.documentTheme === "dark" ? "dark" : "light"
+)
 
 const tableContext = computed<DocxTableContextMenuContext | undefined>(() => (
   props.context?.tableContext
@@ -509,31 +530,31 @@ const builtInActions = computed<DocxContextMenuAction[]>(() => {
   const readOnly = Boolean(props.readOnly)
   const actions: DocxContextMenuAction[] = []
   if (!readOnly) {
-    actions.push({ id: "cut", label: menu.cut, shortcut: "⌘X" })
+    actions.push({ id: "cut", label: menu.cut, shortcut: SHORTCUTS.cut })
   }
-  actions.push({ id: "copy", label: menu.copy, shortcut: "⌘C" })
+  actions.push({ id: "copy", label: menu.copy, shortcut: SHORTCUTS.copy })
   if (readOnly) return actions
 
-  actions.push({ id: "paste", label: menu.paste, shortcut: "⌘V" })
+  actions.push({ id: "paste", label: menu.paste, shortcut: SHORTCUTS.paste })
   const runStyle = selectedRunStyle.value
   actions.push(
     {
       id: "bold",
       label: menu.bold,
-      shortcut: "⌘B",
+      shortcut: SHORTCUTS.bold,
       separatorBefore: true,
       checked: Boolean(runStyle?.bold),
     },
     {
       id: "italic",
       label: menu.italic,
-      shortcut: "⌘I",
+      shortcut: SHORTCUTS.italic,
       checked: Boolean(runStyle?.italic),
     },
     {
       id: "underline",
       label: menu.underline,
-      shortcut: "⌘U",
+      shortcut: SHORTCUTS.underline,
       checked: Boolean(runStyle?.underline),
     },
     {
@@ -949,9 +970,35 @@ async function onAction(action: string, value?: string): Promise<void> {
 }
 
 function close(): void {
+  detachEscapeListener()
   restoreInvokerFocus()
   emit("close")
 }
+
+let escapeListenerAttached = false
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+  if (!visible.value || event.key !== "Escape") return
+  event.preventDefault()
+  event.stopPropagation()
+  close()
+}
+
+function attachEscapeListener(): void {
+  if (escapeListenerAttached || typeof document === "undefined") return
+  document.addEventListener?.("keydown", onDocumentKeydown)
+  escapeListenerAttached = true
+}
+
+function detachEscapeListener(): void {
+  if (!escapeListenerAttached || typeof document === "undefined") return
+  document.removeEventListener?.("keydown", onDocumentKeydown)
+  escapeListenerAttached = false
+}
+
+onBeforeUnmount(() => {
+  detachEscapeListener()
+})
 
 // ── Focus return ───────────────────────────────────────────────────
 // Closing must hand focus back to the surface that opened the menu; otherwise
@@ -1013,10 +1060,12 @@ watch(
   async (context) => {
     if (!context) {
       activeItemIndex.value = -1
+      detachEscapeListener()
       return
     }
     menuWidth.value = MENU_FALLBACK_WIDTH
     menuHeight.value = MENU_FALLBACK_HEIGHT
+    attachEscapeListener()
     captureInvoker()
     await nextTick()
     measureMenu()
@@ -1059,18 +1108,24 @@ function onMenuKeydown(event: KeyboardEvent): void {
 .docx-context-menu-host {
   outline: none;
 }
+.docx-context-menu,
+.docx-context-menu * {
+  box-sizing: border-box;
+}
 .docx-context-menu {
-  min-width: 200px;
-  max-height: 100vh;
+  min-width: 220px;
+  max-height: min(460px, calc(100vh - 16px));
   overflow-y: auto;
   outline: none;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  font-family: var(--office-font-sans);
+  background: var(--office-panel-surface);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-lg);
+  box-shadow: var(--office-shadow-pop);
   padding: 4px;
-  font-size: 13px;
-  color: #374151;
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-xs);
+  color: var(--office-foreground);
 }
 .docx-context-menu-item {
   display: flex;
@@ -1078,92 +1133,97 @@ function onMenuKeydown(event: KeyboardEvent): void {
   gap: 8px;
   width: 100%;
   padding: 6px 8px;
-  border: none;
-  background: none;
-  border-radius: 4px;
+  border: var(--office-hairline) solid transparent;
+  background: transparent;
+  border-radius: var(--office-radius-sm);
   cursor: pointer;
   text-align: left;
-  font-size: 13px;
+  font-size: var(--office-text-xs);
   color: inherit;
+  transition:
+    background-color var(--office-transition-fast),
+    color var(--office-transition-fast);
 }
-.docx-context-menu-item:hover {
-  background: #f3f4f6;
+.docx-context-menu-item:hover:not(:disabled) {
+  background: var(--office-chrome-card-hover);
+}
+.docx-context-menu-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
 }
 .docx-context-menu-item:focus-visible,
 .docx-context-menu-color-btn:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 1px;
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 @media (pointer: coarse) {
   .docx-context-menu-item { min-height: 44px; }
 }
 .docx-context-menu-item--active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  font-weight: 600;
 }
 .docx-context-menu-item--danger {
-  color: #ef4444;
+  color: var(--office-destructive-foreground);
 }
 .docx-context-menu-icon {
-  width: 20px;
-  text-align: center;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--office-icon-ink);
 }
-.docx-context-menu-icon--bold {
-  font-weight: 700;
-}
-.docx-context-menu-icon--italic {
-  font-style: italic;
-}
-.docx-context-menu-icon--underline {
-  text-decoration: underline;
-}
-.docx-context-menu-icon--strike {
-  text-decoration: line-through;
+.docx-context-menu-item--active .docx-context-menu-icon {
+  color: var(--office-app-accent);
 }
 .docx-context-menu-icon--danger {
-  color: #ef4444;
+  color: var(--office-destructive-foreground);
 }
 .docx-context-menu-shortcut {
   margin-left: auto;
-  color: #9ca3af;
-  font-size: 11px;
+  color: var(--office-muted-foreground);
+  font-size: var(--office-text-micro);
 }
 .docx-context-menu-separator {
-  height: 1px;
-  background: #e5e7eb;
+  height: var(--office-hairline);
+  background: var(--office-border);
   margin: 4px 8px;
 }
 .docx-context-menu-section-title {
-  padding: 4px 8px;
-  font-size: 11px;
+  padding: 5px 8px 2px;
+  font-size: var(--office-text-micro);
   font-weight: 600;
-  color: #6b7280;
+  letter-spacing: 0.03em;
+  color: var(--office-muted-foreground);
   text-transform: uppercase;
 }
 .docx-context-menu-color-row {
   display: flex;
-  gap: 3px;
-  padding: 4px 8px;
+  gap: 5px;
+  padding: 4px 8px 6px;
   flex-wrap: wrap;
 }
 .docx-context-menu-color-btn {
-  width: 20px;
-  height: 20px;
-  border: 1px solid #d1d5db;
-  border-radius: 3px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
   cursor: pointer;
 }
 .docx-context-menu-color-btn:hover {
-  outline: 2px solid #3b82f6;
-  outline-offset: 1px;
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .docx-context-menu-color-btn--none {
-  background: #fff;
+  background: var(--office-panel-surface);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
-  color: #6b7280;
+  font-size: var(--office-text-micro);
+  color: var(--office-muted-foreground);
 }
 </style>

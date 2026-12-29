@@ -406,7 +406,8 @@ test("formulas on other sheets follow edits to the referenced sheet", async () =
     assert.equal(formula(controller, 42, 0), "=Assumptions!A13", "unquoted sheet references also move");
 
     controller.setActiveSheetIndex(0);
-    assert.equal(formula(controller, 42, 0), "='P&L'!A1", "references to another sheet stay put");
+    assert.equal(formula(controller, 42, 0), "", "the vacated row is cleared after the shift");
+    assert.equal(formula(controller, 43, 0), "='P&L'!A1", "references to another sheet stay put at the shifted row");
 
     controller.deleteRows(11);
     controller.setActiveSheetIndex(1);
@@ -602,25 +603,37 @@ test("the ribbon exposes structural, paste-special, number-format and name entry
     findByTestId(mounted.root, "xlsx-ribbon-cut").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-copy").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-paste").props.onClick();
-    findByTestId(mounted.root, "xlsx-ribbon-insert-row-above").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-insert-row-below").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-delete-row").props.onClick();
-    findByTestId(mounted.root, "xlsx-ribbon-insert-column-left").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-insert-column-right").props.onClick();
+    const insertTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "insert");
+    assert.ok(insertTab, "insert tab is rendered");
+    insertTab.props.onClick();
+    await vue.nextTick();
+    findByTestId(mounted.root, "xlsx-ribbon-insert-row-above").props.onClick();
+    findByTestId(mounted.root, "xlsx-ribbon-insert-column-left").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-delete-column").props.onClick();
+    const formulasTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "formulas");
+    assert.ok(formulasTab, "formulas tab is rendered");
+    formulasTab.props.onClick();
+    await vue.nextTick();
     findByTestId(mounted.root, "xlsx-ribbon-paste-special").props.onClick();
     findByTestId(mounted.root, "xlsx-ribbon-number-format").props.onClick();
+    const dataTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "data");
+    assert.ok(dataTab, "data tab is rendered");
+    dataTab.props.onClick();
+    await vue.nextTick();
     findByTestId(mounted.root, "xlsx-ribbon-names").props.onClick();
     await vue.nextTick();
     assert.deepEqual(calls, [
       ["cut"],
       ["copy"],
       ["paste"],
-      ["insertRows", 2],
       ["insertRows", 3],
       ["deleteRows", 2],
-      ["insertColumns", 1],
       ["insertColumns", 2],
+      ["insertRows", 2],
+      ["insertColumns", 1],
       ["deleteColumns", 1],
     ]);
     assert.deepEqual(authoring, ["pasteSpecial", "numberFormat", "names"]);
@@ -651,4 +664,106 @@ function fakeController(overrides = {}) {
   };
   return { calls, controller: base };
 }
+
+test("insertRows twice below row 1 leaves both inserted rows empty with zero duplication", async () => {
+  const { app, controller } = await mountController({ file: sampleBuffer("financial-model.xlsx") });
+  try {
+    assert.equal(cell(controller, 0, 0), "Driver");
+    assert.equal(cell(controller, 1, 0), "Starting Customers");
+    assert.equal(cell(controller, 1, 1), "120");
+
+    assert.equal(controller.insertRows(1, 1), true);
+    assert.equal(cell(controller, 0, 0), "Driver");
+    assert.equal(cell(controller, 1, 0), "");
+    assert.equal(cell(controller, 1, 1), "");
+    assert.equal(cell(controller, 2, 0), "Starting Customers");
+    assert.equal(cell(controller, 2, 1), "120");
+
+    assert.equal(controller.insertRows(1, 1), true);
+    assert.equal(cell(controller, 0, 0), "Driver");
+    assert.equal(cell(controller, 1, 0), "");
+    assert.equal(cell(controller, 1, 1), "");
+    assert.equal(cell(controller, 2, 0), "");
+    assert.equal(cell(controller, 2, 1), "");
+    assert.equal(cell(controller, 3, 0), "Starting Customers");
+    assert.equal(cell(controller, 3, 1), "120");
+  } finally {
+    app.unmount();
+  }
+});
+
+test("insertColumns twice right of column A leaves both inserted columns empty with zero duplication", async () => {
+  const { app, controller } = await mountController({ file: sampleBuffer("financial-model.xlsx") });
+  try {
+    assert.equal(cell(controller, 1, 0), "Starting Customers");
+    assert.equal(cell(controller, 1, 1), "120");
+
+    assert.equal(controller.insertColumns(1, 1), true);
+    assert.equal(cell(controller, 1, 0), "Starting Customers");
+    assert.equal(cell(controller, 1, 1), "");
+    assert.equal(cell(controller, 1, 2), "120");
+
+    assert.equal(controller.insertColumns(1, 1), true);
+    assert.equal(cell(controller, 1, 0), "Starting Customers");
+    assert.equal(cell(controller, 1, 1), "");
+    assert.equal(cell(controller, 1, 2), "");
+    assert.equal(cell(controller, 1, 3), "120");
+  } finally {
+    app.unmount();
+  }
+});
+
+test("insertRows on sparse sheet with empty middle cells never duplicates rows", async () => {
+  const { app, controller } = await mountController({ file: sampleBuffer("financial-model.xlsx") });
+  try {
+    controller.setCellValue({ row: 10, col: 0 }, "top");
+    // row 11 is intentionally completely empty
+    controller.setCellValue({ row: 12, col: 0 }, "bottom");
+    controller.setCellFormula({ row: 12, col: 1 }, "=10+20");
+
+    assert.equal(controller.insertRows(10, 1), true);
+    assert.equal(cell(controller, 10, 0), "");
+    assert.equal(cell(controller, 11, 0), "top");
+    assert.equal(cell(controller, 12, 0), "", "empty middle row must stay empty after shift");
+    assert.equal(cell(controller, 13, 0), "bottom");
+    assert.equal(formula(controller, 13, 1), "=10+20");
+
+    assert.equal(controller.insertRows(10, 1), true);
+    assert.equal(cell(controller, 10, 0), "");
+    assert.equal(cell(controller, 11, 0), "");
+    assert.equal(cell(controller, 12, 0), "top");
+    assert.equal(cell(controller, 13, 0), "");
+    assert.equal(cell(controller, 14, 0), "bottom");
+    assert.equal(formula(controller, 14, 1), "=10+20");
+  } finally {
+    app.unmount();
+  }
+});
+
+test("deleteRows and deleteColumns with undo/redo restore exact cells and formulas", async () => {
+  const { app, controller } = await mountController({ file: sampleBuffer("financial-model.xlsx") });
+  try {
+    controller.setCellValue({ row: 20, col: 0 }, "r0");
+    controller.setCellValue({ row: 21, col: 0 }, "r1");
+    controller.setCellValue({ row: 22, col: 0 }, "r2");
+    controller.setCellFormula({ row: 22, col: 1 }, "=A23");
+    assert.equal(cell(controller, 21, 0), "r1");
+
+    assert.equal(controller.deleteRows(21, 1), true);
+    assert.equal(cell(controller, 21, 0), "r2");
+    assert.equal(formula(controller, 21, 1), "=A22");
+
+    controller.undo();
+    await waitFor(() => cell(controller, 21, 0) === "r1", "undo restores deleted row");
+    await waitFor(() => controller.canRedo, "undo records a redo entry");
+    assert.equal(cell(controller, 22, 0), "r2");
+    assert.equal(formula(controller, 22, 1), "=A23");
+
+    controller.redo();
+    await waitFor(() => cell(controller, 21, 0) === "r2", "redo deletes row again");
+    assert.equal(formula(controller, 21, 1), "=A22");
+  } finally {
+    app.unmount();
+  }
+});
 

@@ -187,6 +187,126 @@ export function rangeContainsCell(range: XlsxCellRange, cell: XlsxCellAddress): 
   );
 }
 
+/**
+ * Returns whether a worksheet cell holds a formula, formatted display text, or
+ * non-empty raw value. Frees the temporary WASM cell handle immediately.
+ */
+export function isWorksheetCellNonEmpty(
+  worksheet: ReturnType<Workbook["getSheet"]>,
+  row: number,
+  col: number
+): boolean {
+  if (row < 0 || col < 0) {
+    return false;
+  }
+  const formula = worksheet.getFormulaAt(row, col);
+  if (typeof formula === "string" && formula.length > 0) {
+    return true;
+  }
+  const formatted = worksheet.getFormattedValueAt(row, col);
+  if (typeof formatted === "string" && formatted.trim().length > 0) {
+    return true;
+  }
+  const cell = worksheet.getCellAt(row, col);
+  try {
+    const value = cell.toJs();
+    if (value === null || value === undefined) {
+      return false;
+    }
+    return String(value).trim().length > 0;
+  } finally {
+    cell.free();
+  }
+}
+
+/**
+ * Expands `anchor` outward to the contiguous non-empty rectangular data block
+ * surrounding it (similar to Excel's CurrentRegion). Returns `null` when
+ * `anchor` itself is empty.
+ */
+export function resolveContiguousDataRange(
+  worksheet: ReturnType<Workbook["getSheet"]>,
+  anchor: XlsxCellAddress,
+  bounds?: { maxRow?: number; maxCol?: number }
+): XlsxCellRange | null {
+  const startRow = Math.max(0, Math.floor(anchor.row));
+  const startCol = Math.max(0, Math.floor(anchor.col));
+  if (!isWorksheetCellNonEmpty(worksheet, startRow, startCol)) {
+    return null;
+  }
+
+  const usedRange = worksheet.usedRange() as [number, number, number, number] | null;
+  const usedMaxRow = usedRange ? Math.max(0, usedRange[2]) : startRow;
+  const usedMaxCol = usedRange ? Math.max(0, usedRange[3]) : startCol;
+  const limitRow = Math.min(
+    Math.max(usedMaxRow, bounds?.maxRow ?? 0, startRow),
+    startRow + 20_000
+  );
+  const limitCol = Math.min(
+    Math.max(usedMaxCol, bounds?.maxCol ?? 0, startCol),
+    startCol + 256
+  );
+
+  let minRow = startRow;
+  let maxRow = startRow;
+  let minCol = startCol;
+  let maxCol = startCol;
+
+  const maxIterations = (limitRow - 0) + (limitCol - 0) + 8;
+  for (let iteration = 0; iteration < maxIterations; iteration += 1) {
+    let expanded = false;
+
+    if (minRow > 0) {
+      for (let col = minCol; col <= maxCol; col += 1) {
+        if (isWorksheetCellNonEmpty(worksheet, minRow - 1, col)) {
+          minRow -= 1;
+          expanded = true;
+          break;
+        }
+      }
+    }
+
+    if (maxRow < limitRow) {
+      for (let col = minCol; col <= maxCol; col += 1) {
+        if (isWorksheetCellNonEmpty(worksheet, maxRow + 1, col)) {
+          maxRow += 1;
+          expanded = true;
+          break;
+        }
+      }
+    }
+
+    if (minCol > 0) {
+      for (let row = minRow; row <= maxRow; row += 1) {
+        if (isWorksheetCellNonEmpty(worksheet, row, minCol - 1)) {
+          minCol -= 1;
+          expanded = true;
+          break;
+        }
+      }
+    }
+
+    if (maxCol < limitCol) {
+      for (let row = minRow; row <= maxRow; row += 1) {
+        if (isWorksheetCellNonEmpty(worksheet, row, maxCol + 1)) {
+          maxCol += 1;
+          expanded = true;
+          break;
+        }
+      }
+    }
+
+    if (!expanded) {
+      break;
+    }
+  }
+
+  return {
+    start: { row: minRow, col: minCol },
+    end: { row: maxRow, col: maxCol }
+  };
+}
+
 export function resolveSheetDisplayUsedRange(
   usedRange: [number, number, number, number],
   sheetState?: {

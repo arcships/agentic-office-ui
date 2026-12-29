@@ -10,6 +10,7 @@
     flush
     :label="m.docx.thumbnail.pages"
     :data-office-theme="isDark ? 'dark' : 'light'"
+    data-office-app="docx"
     data-office-density="comfortable"
     @update:open="onSidebarOpen"
   >
@@ -1255,6 +1256,7 @@ function onSidebarOpen(open: boolean): void {
 .docx-thumbnail-item {
   box-sizing: border-box;
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   align-items: center;
   gap: 8px;
@@ -1264,47 +1266,42 @@ function onSidebarOpen(open: boolean): void {
   color: var(--office-muted-foreground);
   font-size: var(--office-text-xs);
   line-height: 16px;
-  cursor: default;
+  cursor: pointer;
   outline: none;
   user-select: none;
-  transition: box-shadow 150ms ease;
+  transition:
+    box-shadow var(--office-transition-fast),
+    background-color var(--office-transition-fast);
 }
 .docx-thumbnail-item:hover {
-  background: var(--office-sidebar-accent);
+  background: var(--office-chrome-card-hover);
 }
 .docx-thumbnail-item--active {
-  background: var(--office-sidebar-accent);
-  color: var(--office-foreground);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
+  font-weight: 600;
 }
 .docx-thumbnail-item:focus-visible {
-  box-shadow:
-    0 0 0 2px var(--office-ring),
-    0 0 0 3px var(--office-background);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .docx-thumbnail-card {
   flex: none;
   inline-size: 92px;
-  border: 0;
+  border: var(--office-hairline) solid var(--office-border-subtle);
   border-radius: var(--office-radius-md);
-  background: var(--office-background);
-  box-shadow: var(--office-shadow-xs);
+  background: var(--office-paper, var(--office-background));
+  box-shadow: var(--office-shadow-card);
 }
 .docx-thumbnail-card--active {
-  box-shadow: var(--office-shadow-sm);
+  border-color: var(--office-app-accent-ring);
+  box-shadow: var(--office-shadow-card);
 }
 /* `preview-class-name` lands inside the FileThumbnail root, so restyling it
    needs a deep selector: white page sheet at the card radius. */
 .docx-thumbnail-panel :deep(.docx-thumbnail-preview) {
   border-radius: var(--office-radius-md);
-  background: #fff;
-}
-.docx-thumbnail-panel--dark :deep(.docx-thumbnail-preview) {
-  background: var(--office-surface);
-  outline: 1px solid var(--office-border);
-  outline-offset: -1px;
-}
-.docx-thumbnail-panel--dark .docx-thumbnail-canvas {
-  filter: invert(0.88) hue-rotate(180deg);
+  background: var(--office-paper);
 }
 /* A blank page a section's parity inserted stays an empty sheet; the dashed
    edge keeps it from reading as a page that failed to render. */

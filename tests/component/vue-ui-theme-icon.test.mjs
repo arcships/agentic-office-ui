@@ -38,6 +38,26 @@ function read(relativePath) {
 }
 
 const foundSvg = (root) => walk(root).find((node) => node.type === "svg");
+const strokeWidthOf = (svg) => {
+  if (svg.props?.["stroke-width"] !== undefined) return svg.props["stroke-width"];
+  const stroked = walk(svg).find((node) => node.type === "path" && node.props?.["stroke-width"] !== undefined);
+  if (stroked?.props?.["stroke-width"] !== undefined) return stroked.props["stroke-width"];
+  const html = typeof svg.props?.innerHTML === "string" ? svg.props.innerHTML : "";
+  const match = html.match(/stroke-width="([^"]+)"/);
+  return match ? Number(match[1]) : undefined;
+};
+const iconSizeVar = (svg) => {
+  const style = svg.props?.style;
+  if (Array.isArray(style)) {
+    for (const item of style) {
+      if (item && typeof item === "object" && "--office-icon-size" in item) {
+        return item["--office-icon-size"];
+      }
+    }
+    return undefined;
+  }
+  return style?.["--office-icon-size"];
+};
 
 function installMatchMedia(initialMatches) {
   const queries = [];
@@ -92,7 +112,7 @@ test("OfficeThemeProvider SSR renders without window and keeps both attributes",
   assert.match(html, /data-office-theme="system"/);
   assert.match(html, /data-office-theme-resolved="light"/);
   assert.match(html, /data-office-density="comfortable"/);
-  assert.match(html, /<svg[^>]*stroke-width="2"/);
+  assert.match(html, /<svg[\s\S]*?<path[^>]*stroke-width="2"/);
   assert.match(html, /<svg[^>]*aria-label="Done"/);
   assert.match(html, /<svg[^>]*role="img"/);
   assert.doesNotMatch(html, /aria-hidden="true"[^>]*aria-label/u);
@@ -244,7 +264,7 @@ test("OfficeIcon renders registry icons with size, stroke and a11y props", async
   assert.ok(svg, "OfficeIcon must render an svg");
   assert.equal(svg.props["aria-hidden"], "true");
   assert.equal(svg.props.focusable, "false");
-  assert.equal(svg.props["stroke-width"], 2);
+  assert.equal(strokeWidthOf(svg), 2);
   assert.equal(svg.props.width, 16, "default SVG width must match the 1rem token");
   assert.equal(svg.props.height, 16);
   assert.ok(String(svg.props.class).includes("office-icon"));
@@ -255,19 +275,19 @@ test("OfficeIcon renders registry icons with size, stroke and a11y props", async
   assert.equal(labelledSvg.props["aria-label"], "Search");
   assert.equal(labelledSvg.props.role, "img");
   assert.equal(labelledSvg.props["aria-hidden"], undefined);
-  assert.equal(labelledSvg.props["stroke-width"], 1.5);
+  assert.equal(strokeWidthOf(labelledSvg), 1.5);
   labelled.app.unmount();
 
   const sized = await mount(OfficeIcon, { name: "plus", size: 20 });
   const sizedSvg = foundSvg(sized.root);
   assert.equal(sizedSvg.props.width, 20);
   assert.equal(sizedSvg.props.height, 20);
-  assert.equal(sizedSvg.props.style["--office-icon-size"], "20px");
+  assert.equal(iconSizeVar(sizedSvg), "20px");
   sized.app.unmount();
 
   const cssSized = await mount(OfficeIcon, { name: "plus", size: "1.25rem" });
   const cssSvg = foundSvg(cssSized.root);
-  assert.equal(cssSvg.props.style["--office-icon-size"], "1.25rem");
+  assert.equal(iconSizeVar(cssSvg), "1.25rem");
   assert.equal(cssSvg.props.width, 16);
   cssSized.app.unmount();
 });

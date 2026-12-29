@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { isBareBlockRoute } from "../lib/host-layout"
 import {
+  OfficeIcon,
   OfficeThemeProvider,
   SchemaBuilder,
   parseJsonSchema,
@@ -11,6 +12,7 @@ import {
   type SchemaBuilderSchema,
   type SerializedSchema,
 } from "@arcships/vue-ui"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { SCHEMA_BUILDER_FIXTURE, SCHEMA_BUILDER_IMPORT_SAMPLE } from "../lib/schema-builder-fixture"
 import { SCHEMA_BUILDER_REFERENCE_FIXTURE } from "../lib/schema-builder-reference-fixture"
 import { readDemoTheme } from "../lib/demo-visual-settings"
@@ -75,76 +77,88 @@ function reset(): void {
 
 <template>
   <OfficeThemeProvider :theme="theme">
-    <section :class="['sb-page', { 'sb-page--bare': bare }]" data-testid="schema-builder-demo">
-      <header v-if="!bare" class="sb-page__header">
-        <div>
-          <p class="sb-page__eyebrow">@arcships/vue-ui</p>
-          <h1>SchemaBuilder</h1>
-          <p class="sb-page__lead">
-            Extraction schema editor: named fields with type, required flag and
-            description, nested object/array fields, JSON Schema import/export and
-            live validation. Resize to 390 / 768 / 1440 for the responsive states.
-          </p>
-        </div>
-        <div class="sb-page__controls">
-          <label>
-            Theme
-            <select v-model="theme" data-testid="schema-builder-theme">
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-              <option value="system">System</option>
-            </select>
-          </label>
-          <label class="sb-page__toggle">
-            <input v-model="readOnly" type="checkbox" data-testid="schema-builder-readonly">
-            Read only
-          </label>
-          <button type="button" class="sb-page__button" data-testid="schema-builder-sample" @click="loadImportSample">
-            Load sample JSON
-          </button>
-          <button type="button" class="sb-page__button" data-testid="schema-builder-reset" @click="reset">
-            Reset
-          </button>
-        </div>
-      </header>
-
+    <section v-if="bare" class="sb-page sb-page--bare" data-testid="schema-builder-demo">
       <div class="sb-page__layout">
         <div class="sb-page__stage">
           <SchemaBuilder
           v-model:schema="schema"
           :read-only="readOnly"
-          :description="
-            bare ? undefined : 'Invoice extraction schema used by the review surfaces.'
-          "
+          :description="undefined"
           data-testid="schema-builder-block"
           @schema-change="onSchemaChange"
           @validation-change="onValidationChange"
           @export="onExport"
         />
         </div>
-
-        <aside v-if="!bare" class="sb-page__panel">
-          <h2>Events</h2>
-          <dl>
-            <dt>Last event</dt>
-            <dd data-testid="schema-builder-last-event">{{ lastEvent }}</dd>
-            <dt>Fields</dt>
-            <dd data-testid="schema-builder-field-count">{{ fieldCount }}</dd>
-            <dt>Validation issues</dt>
-            <dd data-testid="schema-builder-issue-count">{{ issues.length }}</dd>
-            <dt>Exported JSON</dt>
-            <dd data-testid="schema-builder-exported">{{ exported }}</dd>
-          </dl>
-          <p class="sb-page__hint">
-            Reorder with the drag handles, or focus a handle and use Space/Enter
-            then ArrowUp/ArrowDown. Add nested fields on object rows and on array
-            rows whose item type is object. The JSON tab renders the serialized
-            JSON Schema; “Load sample JSON” imports a JSON Schema object and
-            reports unsupported keywords as warnings.
-          </p>
-        </aside>
       </div>
     </section>
+
+    <DemoStageShell
+      v-else
+      title="Schema Builder"
+      icon="braces"
+      accent="neutral"
+      page-test-id="schema-builder-demo"
+      stage-class="product-surface"
+      bar-label="Schema builder controls"
+    >
+      <template #actions>
+        <label class="ds-select-wrap">
+          <span class="ds-sr-only">主题</span>
+          <select v-model="theme" class="ds-select" aria-label="主题" data-testid="schema-builder-theme">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="system">系统</option>
+          </select>
+        </label>
+        <label class="ds-toggle">
+          <input v-model="readOnly" type="checkbox" data-testid="schema-builder-readonly">
+          <span>只读</span>
+        </label>
+        <button type="button" class="ds-btn" data-testid="schema-builder-sample" @click="loadImportSample">
+          <OfficeIcon name="upload" :size="13" />
+          <span>示例</span>
+        </button>
+        <button type="button" class="ds-btn" data-testid="schema-builder-reset" @click="reset">
+          <OfficeIcon name="rotate-ccw" :size="13" />
+          <span>重置</span>
+        </button>
+      </template>
+
+      <div class="sb-demo__stage">
+        <SchemaBuilder
+          v-model:schema="schema"
+          :read-only="readOnly"
+          description="Invoice extraction schema used by the review surfaces."
+          class="sb-demo__block"
+          data-testid="schema-builder-block"
+          @schema-change="onSchemaChange"
+          @validation-change="onValidationChange"
+          @export="onExport"
+        />
+      </div>
+
+      <template #footer>
+        <div class="ds-dev-grid sb-demo__foot-grid">
+          <div class="sb-demo__stat">
+            <span class="sb-demo__label">Last event</span>
+            <span class="sb-demo__value" data-testid="schema-builder-last-event">{{ lastEvent }}</span>
+          </div>
+          <div class="sb-demo__stat">
+            <span class="sb-demo__label">Fields</span>
+            <span class="sb-demo__value" data-testid="schema-builder-field-count">{{ fieldCount }}</span>
+          </div>
+          <div class="sb-demo__stat">
+            <span class="sb-demo__label">Validation issues</span>
+            <span class="sb-demo__value" data-testid="schema-builder-issue-count">{{ issues.length }}</span>
+          </div>
+          <div class="sb-demo__stat sb-demo__stat--wide">
+            <span class="sb-demo__label">Exported JSON</span>
+            <span class="sb-demo__value" data-testid="schema-builder-exported">{{ exported }}</span>
+          </div>
+        </div>
+      </template>
+    </DemoStageShell>
   </OfficeThemeProvider>
 </template>
 
@@ -194,15 +208,15 @@ function reset(): void {
 .sb-page__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; }
 .sb-page__controls label { display: inline-flex; align-items: center; gap: 6px; color: var(--office-muted-foreground); }
 .sb-page__controls select {
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-md);
-  background: var(--office-background);
+  background: var(--office-field-bg, var(--office-background));
   color: var(--office-foreground);
   font: inherit;
   padding: 5px 8px;
 }
 .sb-page__button {
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-md);
   background: var(--office-background);
   color: var(--office-foreground);
@@ -217,9 +231,10 @@ function reset(): void {
   gap: 20px;
 }
 .sb-page__panel {
-  border: 1px solid var(--office-border);
+  border: 0.5px solid var(--office-border);
   border-radius: var(--office-radius-lg);
   background: var(--office-card);
+  box-shadow: var(--office-shadow-card);
   color: var(--office-card-foreground);
   padding: 16px;
 }
@@ -242,8 +257,56 @@ function reset(): void {
   height: 100%;
   block-size: 100%;
 }
+.sb-demo__stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  padding: 0;
+}
+.sb-demo__block,
+.sb-demo__stage :deep(.schema-builder) {
+  flex: 1 1 auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sb-demo__foot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px 20px;
+}
+.sb-demo__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sb-demo__stat--wide {
+  grid-column: span 2;
+}
+.sb-demo__label {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sb-demo__value {
+  color: var(--foreground);
+  font-size: 12px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 @media (max-width: 900px) {
   .sb-page__layout { grid-template-columns: minmax(0, 1fr); }
+  .sb-demo__stat--wide { grid-column: auto; }
 }
 @media (max-width: 640px) {
   .sb-page { padding: 16px 12px; }

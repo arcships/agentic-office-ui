@@ -8,6 +8,7 @@
 import {
   PDF_AGENT_TOOLS,
   createPdfAgentSession,
+  extractPdfSubsetPages,
   validatePdfAgentToolCall,
   type OfficeAgentErrorCode,
   type OfficeAgentToolCall,
@@ -59,6 +60,7 @@ export {
   createPdfAgentSession,
   createPdfRenderRuntime,
   disposeSharedPdfiumEngines,
+  extractPdfSubsetPages,
   validatePdfAgentToolCall,
 }
 

@@ -1,18 +1,12 @@
 // Adapted from extend-hq/ui 70fe70c6f1e1eee53954c6923f3d9f583557a57e (MIT). Copyright (c) 2026 CrowdView Inc, dba Extend; portions Copyright (c) 2023 shadcn.
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, type Component } from "vue"
-import {
-  FileImageIcon,
-  FileSpreadsheetIcon,
-  FileUploadIcon,
-  Upload01Icon,
-} from "@hugeicons/core-free-icons"
 import FileThumbnail from "./FileThumbnail.vue"
+import OfficeIcon from "./OfficeIcon.vue"
 import {
   FILE_UPLOAD_DEFAULT_ACCEPT,
   FILE_UPLOAD_DEFAULT_ACCEPTED_TYPES,
 } from "./file-upload-defaults"
-import { HugeIcon, type HugeIconData } from "./HugeIcon"
 import { useOfficeUiMessages } from "../i18n"
 import type {
   FileUploadAcceptedIcon,
@@ -60,14 +54,14 @@ interface FileUploadListItem {
 
 interface ResolvedAcceptedType {
   label?: string
-  component: Component
-  iconData?: HugeIconData
+  component?: Component
+  iconName?: string
 }
 
-const HUGE_ICONS: Record<string, HugeIconData> = {
-  image: FileImageIcon,
-  pdf: FileUploadIcon,
-  sheet: FileSpreadsheetIcon,
+const ICON_NAMES: Record<string, string> = {
+  image: "file-image",
+  pdf: "file-up",
+  sheet: "file-spreadsheet",
 }
 
 const ICON_TRANSFORMS = [
@@ -119,8 +113,7 @@ function resolveAcceptedType(
   }
   return {
     label: entry.label,
-    component: HugeIcon,
-    iconData: HUGE_ICONS[key] ?? FileImageIcon,
+    iconName: ICON_NAMES[key] ?? "file-image",
   }
 }
 
@@ -316,7 +309,12 @@ onBeforeUnmount(() => revokePreviewUrls(selectedFiles.value))
         >
           <component
             :is="type.component"
-            v-bind="type.iconData ? { icon: type.iconData } : {}"
+            v-if="type.component"
+            class="file-upload__icon"
+          />
+          <OfficeIcon
+            v-else
+            :name="type.iconName ?? 'file-image'"
             class="file-upload__icon"
           />
         </div>
@@ -331,7 +329,7 @@ onBeforeUnmount(() => revokePreviewUrls(selectedFiles.value))
         </div>
       </div>
       <div class="file-upload__chip">
-        <HugeIcon :icon="Upload01Icon" class="file-upload__chip-icon" />
+        <OfficeIcon name="upload" class="file-upload__chip-icon" />
         <span>{{ isDragging && !props.disabled ? displayDraggingLabel : displayBrowseLabel }}</span>
       </div>
       <input
@@ -407,16 +405,16 @@ onBeforeUnmount(() => revokePreviewUrls(selectedFiles.value))
   gap: var(--office-ui-space-5);
   overflow: hidden;
   padding: calc(var(--office-ui-space-5) * 2) var(--office-ui-space-6);
-  border: var(--office-border-width) dashed var(--file-upload-border);
+  border: var(--office-hairline) dashed var(--file-upload-border);
   border-radius: var(--office-radius-2xl);
-  background: var(--office-background);
+  background: var(--office-panel-surface);
   color: var(--office-foreground);
   text-align: center;
   cursor: pointer;
-  outline-color: color-mix(in oklab, var(--office-ring) 50%, transparent);
+  outline-color: var(--office-app-accent-ring);
   transition:
-    border-color 200ms ease-out,
-    background-color 200ms ease-out;
+    border-color var(--office-transition-fast),
+    background-color var(--office-transition-fast);
 }
 .file-upload__dropzone:hover:not(.is-disabled) {
   border-color: var(--file-upload-border-hover);
@@ -445,12 +443,12 @@ onBeforeUnmount(() => revokePreviewUrls(selectedFiles.value))
   width: 3rem;
   height: 3rem;
   place-items: center;
-  border: var(--office-border-width) solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-xl);
-  background: var(--office-background);
+  background: var(--office-chrome-card);
   color: var(--office-muted-foreground);
   background-clip: padding-box;
-  box-shadow: var(--file-upload-card-shadow);
+  box-shadow: var(--office-shadow-card);
   transition:
     transform var(--file-upload-icon-duration) var(--file-upload-icon-ease),
     color var(--file-upload-icon-duration) var(--file-upload-icon-ease),

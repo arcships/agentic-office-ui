@@ -3,6 +3,9 @@
     <div
       class="docx-pagesetup-backdrop"
       data-testid="docx-page-setup-backdrop"
+      :data-office-theme="isDark ? 'dark' : 'light'"
+      data-office-app="docx"
+      data-office-density="comfortable"
       @pointerdown="emit('close')"
     />
     <div
@@ -10,6 +13,9 @@
       class="docx-pagesetup"
       :class="{ 'docx-pagesetup--dark': isDark }"
       data-testid="docx-page-setup-dialog"
+      :data-office-theme="isDark ? 'dark' : 'light'"
+      data-office-app="docx"
+      data-office-density="comfortable"
       role="dialog"
       aria-modal="true"
       :aria-label="m.docx.pageSetup.title"
@@ -26,7 +32,9 @@
           :title="m.docx.pageSetup.close"
           :aria-label="m.docx.pageSetup.close"
           @click="emit('close')"
-        >×</button>
+        >
+          <OfficeIcon name="x" :size="15" />
+        </button>
       </header>
 
       <label v-if="sections.length > 1" class="docx-pagesetup__field">
@@ -164,7 +172,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue"
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import {
   TWIPS_PER_INCH,
   DOCX_PAGE_SIZE_PRESETS,
@@ -176,6 +184,7 @@ import {
   type DocxPageSizeUpdate,
 } from "@arcships/docx-core"
 import { formatOfficeMessage } from "@arcships/office-interaction"
+import { OfficeIcon } from "@arcships/vue-ui"
 import { useDocxMessages } from "../i18n"
 import type {
   DocxPageSetupApplyPatch,
@@ -200,8 +209,25 @@ const m = useDocxMessages()
 
 // Focus the dialog so Escape and the tab order start inside it.
 const dialogRef = ref<HTMLElement | undefined>()
+
+function onDocumentKeydown(event: KeyboardEvent): void {
+  if (event.key !== "Escape") return
+  event.preventDefault()
+  event.stopPropagation()
+  emit("close")
+}
+
 onMounted(() => {
   dialogRef.value?.focus?.()
+  if (typeof document !== "undefined") {
+    document.addEventListener?.("keydown", onDocumentKeydown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof document !== "undefined") {
+    document.removeEventListener?.("keydown", onDocumentKeydown)
+  }
 })
 
 const paperSizeOptions = computed(() => [
@@ -358,8 +384,14 @@ function apply(): void {
 .docx-pagesetup-backdrop {
   position: fixed;
   inset: 0;
-  background: rgb(15 23 42 / 45%);
+  background: color-mix(in oklab, var(--office-foreground) 32%, transparent);
+  backdrop-filter: blur(2px);
   z-index: 60;
+}
+
+.docx-pagesetup,
+.docx-pagesetup * {
+  box-sizing: border-box;
 }
 
 .docx-pagesetup {
@@ -375,18 +407,20 @@ function apply(): void {
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   padding: 16px 18px 14px;
-  border: 1px solid #d7dbe3;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 18px 48px rgb(15 23 42 / 22%);
-  color: #1f2937;
-  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-xl);
+  background: var(--office-panel-surface);
+  box-shadow: var(--office-shadow-pop);
+  color: var(--office-foreground);
+  font-family: var(--office-font-sans);
+  font-size: var(--office-text-xs);
+  line-height: var(--office-leading-sm);
 }
 
 .docx-pagesetup--dark {
-  border-color: #3f4756;
-  background: #1c2129;
-  color: #e5e7eb;
+  border-color: var(--office-border);
+  background: var(--office-panel-surface);
+  color: var(--office-foreground);
 }
 
 .docx-pagesetup__header {
@@ -398,49 +432,60 @@ function apply(): void {
 
 .docx-pagesetup__title {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--office-text-sm);
   font-weight: 600;
 }
 
 .docx-pagesetup__close {
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border: 0;
+  border-radius: var(--office-radius-sm);
   background: transparent;
-  color: inherit;
-  font-size: 18px;
+  color: var(--office-icon-ink);
+  font-size: var(--office-text-base);
   line-height: 1;
   cursor: pointer;
+}
+
+.docx-pagesetup__close:hover {
+  background: var(--office-chrome-card-hover);
+  color: var(--office-foreground);
 }
 
 .docx-pagesetup__group {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: 4px;
-  border-top: 1px solid #e5e7eb;
+  padding-top: 8px;
+  border-top: var(--office-hairline) solid var(--office-border-subtle);
 }
 
 .docx-pagesetup--dark .docx-pagesetup__group {
-  border-top-color: #3f4756;
+  border-top-color: var(--office-border-subtle);
 }
 
 .docx-pagesetup__group-title {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: var(--office-text-2xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #6b7280;
+  color: var(--office-muted-foreground);
 }
 
 .docx-pagesetup--dark .docx-pagesetup__group-title {
-  color: #9ca3af;
+  color: var(--office-muted-foreground);
 }
 
 .docx-pagesetup__field {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
   color: inherit;
 }
 
@@ -457,22 +502,31 @@ function apply(): void {
 }
 
 .docx-pagesetup__input {
-  padding: 5px 7px;
-  border: 1px solid #cbd2dc;
-  border-radius: 6px;
-  background: #ffffff;
-  color: inherit;
+  padding: 5px 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
   font: inherit;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
+}
+
+.docx-pagesetup__input:hover:not(:disabled) {
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
 }
 
 .docx-pagesetup--dark .docx-pagesetup__input {
-  border-color: #4b5563;
-  background: #11151b;
+  border-color: var(--office-border);
+  background: var(--office-field-bg);
 }
 
 .docx-pagesetup__input:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: 1px;
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .docx-pagesetup__orientation {
@@ -486,67 +540,76 @@ function apply(): void {
 .docx-pagesetup__orientation legend {
   margin-bottom: 4px;
   padding: 0;
-  font-size: 12px;
-  color: #6b7280;
+  font-size: var(--office-text-2xs);
+  color: var(--office-muted-foreground);
 }
 
 .docx-pagesetup--dark .docx-pagesetup__orientation legend {
-  color: #9ca3af;
+  color: var(--office-muted-foreground);
 }
 
 .docx-pagesetup__radio {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--office-text-xs);
 }
 
 .docx-pagesetup__hint {
   margin: 0;
-  font-size: 11px;
-  color: #6b7280;
+  font-size: var(--office-text-2xs);
+  color: var(--office-muted-foreground);
 }
 
 .docx-pagesetup--dark .docx-pagesetup__hint {
-  color: #9ca3af;
+  color: var(--office-muted-foreground);
 }
 
 .docx-pagesetup__error {
   margin: 0;
-  color: #b91c1c;
-  font-size: 12px;
+  color: var(--office-destructive-foreground);
+  font-size: var(--office-text-2xs);
 }
 
 .docx-pagesetup__actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  padding-top: 4px;
+  padding-top: 8px;
+  border-top: var(--office-hairline) solid var(--office-border-subtle);
 }
 
 .docx-pagesetup__button {
   padding: 6px 14px;
-  border: 1px solid #cbd2dc;
-  border-radius: 6px;
-  background: #ffffff;
-  color: inherit;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-chrome-card);
+  color: var(--office-foreground);
   font: inherit;
   cursor: pointer;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
+}
+
+.docx-pagesetup__button:hover:not(:disabled) {
+  border-color: var(--office-border-strong);
+  background: var(--office-chrome-card-hover);
 }
 
 .docx-pagesetup--dark .docx-pagesetup__button {
-  border-color: #4b5563;
-  background: #11151b;
+  border-color: var(--office-border);
+  background: var(--office-chrome-card);
 }
 
 .docx-pagesetup__button--primary {
-  border-color: #2563eb;
-  background: #2563eb;
-  color: #ffffff;
+  border-color: var(--office-app-accent);
+  background: var(--office-app-accent);
+  color: var(--office-primary-foreground);
 }
 
 .docx-pagesetup__button:disabled {
-  opacity: 0.55;
-  cursor: default;
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 </style>

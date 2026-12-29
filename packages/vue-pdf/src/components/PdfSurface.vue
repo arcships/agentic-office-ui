@@ -4,6 +4,7 @@
     class="pdf-surface-shell"
     :class="{ 'pdf-surface--dark': props.isDark }"
     :data-office-theme="props.isDark ? 'dark' : 'light'"
+    data-office-app="pdf"
     :style="minHeightStyle"
     data-testid="pdf-surface-shell"
     @keydown="onSurfaceShellKeydown"
@@ -3806,7 +3807,7 @@ onBeforeUnmount(async () => {
   min-height: 0;
   touch-action: pan-x pan-y;
   min-width: 0;
-  --pdf-surface-bg: #525659;
+  --pdf-surface-bg: var(--office-canvas-bg, var(--office-muted));
   --pdf-surface-page-filter: none;
   background: var(--pdf-surface-bg);
 }
@@ -3830,16 +3831,19 @@ onBeforeUnmount(async () => {
   filter: var(--pdf-dark-page-filter, invert(1) hue-rotate(180deg));
 }
 .pdf-surface-shell.pdf-surface--dark .pdf-surface__nav :deep(.thumbnail__placeholder) {
-  background: #0f172a;
-  color: #94a3b8;
+  background: var(--office-panel-surface);
+  color: var(--office-muted-foreground);
 }
 .pdf-surface__thumbnails-skeleton { padding: 0; }
 .pdf-surface--dark {
-  --pdf-surface-bg: #020617;
+  --pdf-surface-bg: var(--office-canvas-bg, var(--office-background));
   --pdf-surface-page-filter: var(--pdf-dark-page-filter, invert(1) hue-rotate(180deg));
 }
 /* The scroll surface is focusable for keyboard paging; keep the ring visible. */
-.pdf-surface:focus-visible { outline: 2px solid #60a5fa; outline-offset: -2px; }
+.pdf-surface:focus-visible {
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: calc(-1 * var(--office-ring-width));
+}
 .pdf-surface__empty,
 .pdf-surface__loading,
 .pdf-surface__error {
@@ -3909,7 +3913,8 @@ onBeforeUnmount(async () => {
 }
 .pdf-surface__page-slot {
   position: relative;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  border: var(--office-hairline) solid var(--office-border);
+  box-shadow: var(--office-shadow-paper);
 }
 .pdf-surface__page-img {
   display: block;
@@ -3930,7 +3935,9 @@ onBeforeUnmount(async () => {
   user-select: none;
   -webkit-user-select: none;
 }
-.pdf-surface--dark .pdf-surface__page-slot { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7); }
+.pdf-surface--dark .pdf-surface__page-slot {
+  box-shadow: var(--office-shadow-paper);
+}
 /* Real DOM text over the bitmap: transparent, positioned per glyph and
    transformed once per page; pointer events stay on the interaction layer. */
 .pdf-surface__text-layer {
@@ -3963,20 +3970,24 @@ onBeforeUnmount(async () => {
 .pdf-surface__interaction[data-selection-mode="object"] { cursor: pointer; }
 .pdf-surface__interaction[data-selection-mode="region"] { cursor: crosshair; touch-action: none; }
 .pdf-surface__region-frame {
-  background: rgb(37 99 235 / 0.08);
-  border: 2px solid #2563eb;
+  background: var(--office-app-accent-soft);
+  border: var(--office-ring-width) solid var(--office-app-accent);
   box-sizing: border-box;
   pointer-events: none;
   position: absolute;
 }
 .pdf-surface__search-hit,
 .pdf-surface__selection-hit { box-sizing: border-box; position: absolute; }
-.pdf-surface__search-hit { background: rgba(250, 204, 21, .38); }
-.pdf-surface__search-hit--active {
-  background: rgba(245, 158, 11, .56);
-  outline: 2px solid rgba(180, 83, 9, .9);
+.pdf-surface__search-hit {
+  background: color-mix(in oklab, var(--office-warning) 38%, transparent);
 }
-.pdf-surface__selection-hit { background: rgba(37, 99, 235, .34); }
+.pdf-surface__search-hit--active {
+  background: color-mix(in oklab, var(--office-warning) 56%, transparent);
+  outline: var(--office-ring-width) solid var(--office-warning-foreground);
+}
+.pdf-surface__selection-hit {
+  background: color-mix(in oklab, var(--office-app-accent) 26%, transparent);
+}
 /* Invisible link/widget hit rectangles; the Surface hit-tests them on click. */
 .pdf-surface__annotation-hit { box-sizing: border-box; position: absolute; pointer-events: none; }
 .pdf-surface__annotation-hit--interactive { pointer-events: auto; cursor: pointer; }
@@ -3991,8 +4002,8 @@ onBeforeUnmount(async () => {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: var(--office-text-sm, 13px);
-  color: var(--office-foreground, #111827);
+  font-size: var(--office-text-sm);
+  color: var(--office-foreground);
 }
 .pdf-surface__annotation-field--inline {
   flex-direction: row;
@@ -4012,27 +4023,32 @@ onBeforeUnmount(async () => {
   width: 100%;
   min-height: 72px;
   padding: 6px 8px;
-  border: 1px solid var(--office-border, #d1d5db);
-  border-radius: var(--office-radius-md, 6px);
-  background: var(--office-background, #ffffff);
-  color: var(--office-foreground, #111827);
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
+  color: var(--office-foreground);
   font: inherit;
   box-sizing: border-box;
   resize: vertical;
+}
+.pdf-surface__annotation-textarea:focus-visible {
+  border-color: var(--office-app-accent);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring);
+  outline-offset: var(--office-ring-offset-width);
 }
 .pdf-surface__annotation-color {
   width: 32px;
   height: 24px;
   padding: 0;
-  border: 1px solid var(--office-border, #d1d5db);
-  border-radius: 4px;
-  background: transparent;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-sm);
+  background: var(--office-field-bg);
   cursor: pointer;
 }
 .pdf-surface__annotation-error {
   margin: 0;
-  font-size: var(--office-text-xs, 12px);
-  color: #dc2626;
+  font-size: var(--office-text-xs);
+  color: var(--office-destructive-foreground);
 }
 .pdf-surface__annotation-readonly {
   margin: 0;
@@ -4054,12 +4070,12 @@ onBeforeUnmount(async () => {
   position: absolute;
 }
 .pdf-surface__form-control--text {
-  background: color-mix(in srgb, var(--office-background) 92%, transparent);
-  border: 1px solid color-mix(in srgb, var(--office-info) 45%, transparent);
+  background: var(--office-field-bg);
+  border: var(--office-hairline) solid color-mix(in oklab, var(--office-app-accent) 45%, transparent);
   border-radius: var(--office-radius-sm);
   color: var(--office-foreground);
   font: inherit;
-  padding: 0 2px;
+  padding: 0 4px;
 }
 .pdf-surface__form-control:disabled { opacity: 0.7; }
 .pdf-surface__page-loading,
@@ -4108,8 +4124,8 @@ onBeforeUnmount(async () => {
 }
 
 .pdf-surface__object-outline {
-  border: 2px solid var(--office-info);
-  outline: 1px solid color-mix(in srgb, var(--office-background) 75%, transparent);
+  border: var(--office-ring-width) solid var(--office-app-accent);
+  outline: var(--office-hairline) solid color-mix(in oklab, var(--office-background) 75%, transparent);
   box-sizing: border-box;
   pointer-events: none;
   position: absolute;
@@ -4117,10 +4133,10 @@ onBeforeUnmount(async () => {
 }
 
 .pdf-surface__object-outline-label {
-  background: var(--office-info-foreground);
+  background: var(--office-app-accent);
   border-radius: var(--office-radius-sm);
-  color: var(--office-background);
-  font-size: 0.6875rem;
+  color: var(--office-paper);
+  font-size: var(--office-text-micro);
   left: -2px;
   max-width: 280px;
   overflow: hidden;

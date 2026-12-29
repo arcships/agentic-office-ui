@@ -54,3 +54,124 @@ export function usePptxPresenterClock(active: () => boolean): Ref<number> {
 
   return elapsed
 }
+
+export interface PptxPresenterTimer {
+  readonly elapsedMs: Ref<number>
+  readonly running: Ref<boolean>
+  readonly startedAtMs: Ref<number>
+  pause(): void
+  resume(): void
+  toggle(): void
+  reset(): void
+}
+
+/**
+ * Shared presenter timer with pause/resume/reset built on a single interval.
+ * Used by `PptxViewer` so the top studio bar pill and the presenter rail stay
+ * synchronized without creating duplicate timers.
+ */
+export function usePptxPresenterTimer(
+  active: () => boolean,
+  counting: () => boolean = active,
+): PptxPresenterTimer {
+  const elapsedMs = ref(0)
+  const running = ref(true)
+  const startedAtMs = ref(Date.now())
+  let accumMs = 0
+  let segmentStart: number | null = null
+  let handle: ReturnType<typeof setInterval> | null = null
+
+  const syncElapsed = () => {
+    if (segmentStart !== null) {
+      elapsedMs.value = accumMs + Math.max(0, Date.now() - segmentStart)
+    } else {
+      elapsedMs.value = accumMs
+    }
+  }
+
+  const clearTimer = () => {
+    if (handle === null) return
+    clearInterval(handle)
+    handle = null
+  }
+
+  const stop = () => {
+    clearTimer()
+    accumMs = 0
+    segmentStart = null
+    elapsedMs.value = 0
+    running.value = true
+  }
+
+  const start = () => {
+    clearTimer()
+    const now = Date.now()
+    startedAtMs.value = now
+    accumMs = 0
+    elapsedMs.value = 0
+    running.value = true
+    segmentStart = counting() ? now : null
+    if (typeof setInterval !== "function") return
+    handle = setInterval(() => {
+      if (!active()) return
+      if (running.value && counting()) {
+        if (segmentStart === null) segmentStart = Date.now()
+        syncElapsed()
+      } else if (segmentStart !== null) {
+        accumMs += Math.max(0, Date.now() - segmentStart)
+        segmentStart = null
+        elapsedMs.value = accumMs
+      }
+    }, PRESENTER_TICK_MS)
+  }
+
+  const pause = () => {
+    if (!running.value) return
+    if (segmentStart !== null) {
+      accumMs += Math.max(0, Date.now() - segmentStart)
+      segmentStart = null
+    }
+    running.value = false
+    elapsedMs.value = accumMs
+  }
+
+  const resume = () => {
+    if (running.value) return
+    running.value = true
+    if (active() && counting()) segmentStart = Date.now()
+    syncElapsed()
+  }
+
+  const toggle = () => {
+    if (running.value) pause()
+    else resume()
+  }
+
+  const reset = () => {
+    accumMs = 0
+    elapsedMs.value = 0
+    const now = Date.now()
+    startedAtMs.value = now
+    segmentStart = active() && running.value && counting() ? now : null
+  }
+
+  watch(active, (value) => {
+    if (value) start()
+    else stop()
+  }, { flush: "sync", immediate: true })
+
+  watch(counting, (isCounting) => {
+    if (!active() || !running.value) return
+    if (isCounting) {
+      if (segmentStart === null) segmentStart = Date.now()
+    } else if (segmentStart !== null) {
+      accumMs += Math.max(0, Date.now() - segmentStart)
+      segmentStart = null
+      elapsedMs.value = accumMs
+    }
+  }, { flush: "sync" })
+
+  onScopeDispose(stop)
+
+  return { elapsedMs, running, startedAtMs, pause, resume, toggle, reset }
+}

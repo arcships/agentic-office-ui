@@ -482,3 +482,15 @@ PPTX 的生产工具栏是 `PptxViewerToolbar`，行结构、控件顺序、32/2
 布局/演示/备注/全屏/查找不在上游默认行里，统一收进右侧 `⋯` 操作菜单；搜索
 `Ctrl/Cmd+F` 打开工具栏下方的 find bar。证据与像素数字见
 [pptx-chrome.md](./pptx-chrome.md#7-测试与像素证据)。
+
+## 12. Design System v2 新增共享 Chrome 原语（Stage 3A）
+
+新增组件均位于 `packages/vue-ui/src/components/chrome/`，纯消费 `--office-*` token 与 `<OfficeIcon>`，不包含任何 AI 对话框/弹层：
+
+| 组件 | 职责 | 关键 Props / Events |
+|---|---|---|
+| `OfficeRibbon` | 双模式 Chrome 顶栏：`variant="ribbon"`（Mac-Office 双层卡片功能区、`#group-<id>` / `#subbar` 插槽、`<fieldset :disabled="readOnly">`、双击折叠、移动 44px AppBar + 40px 快捷条）；`variant="viewer"`（46px 单行阅读顶栏，`#quick-access` / `#viewer-center` / `#meta`，`<=640px` 响应式无横向溢出） | `variant`、`tabs`、`activeTab`、`fileName`、`appBadge`、`navOpen`、`inspectorOpen`、`collapsed`、`isMobile`、`quickActions`、`canUndo`、`canRedo`、`canSave`、`readOnly`、`undoTestId`、`redoTestId`、`saveTestId`、`navTestId`、`inspectorTestId`；item 支持 `testId`、`pressed`、`ariaLabel`、`badge`、`variant`；group 支持 `slotName` |
+| `OfficeNavPane` | 左侧文档导航面板：支持 `docked`（默认 220px + 0.5px 右发丝线）与 `overlay`（浮层 + 遮罩），可选多标签切换（3+ tabs 自动双列网格），`#header` / 默认 / `#footer` 插槽，子项 `flex-shrink: 0` 防挤压 | `open`、`tabs`、`activeTab`、`presentation`、`title`、`closeLabel`、`width`、`class`；emit `update:activeTab`、`close` |
+| `OfficeInspectorPane` | 三态响应式属性检查器：desktop `docked`（276px）、tablet `overlay-right` 抽屉、mobile `bottom-sheet`，3+ tabs 自动双列网格（奇数末项跨两列）防裁切，子项 `flex-shrink: 0` 防压缩 | `tabs`、`activeTab`、`presentation`、`title`、`scopeLabel`、`closeLabel`；emit `update:activeTab`、`close` |
+| `OfficeSelectionOverlay` | 四类标准选区控件（`text` / `range` / `object` / `region`），`object` 内容区透明不遮挡真实对象，操作条 `flex: 0 0 auto` 防裁切，支持受控 `activeIds` 与 `disabled` | `kind`、`label`、`meta`、`accent`、`sampleText`、`compact`、`inline`、`actions`、`activeIds`、`disabled`；emit `action` |
+| `OfficeStatusBar`（v2 扩展） | 保留全部既有 props/slots/testids；新增可选结构化状态项、徽章、视图模式分段按钮与缩放滑杆/步进/适宽，移动端 `+` 按钮保证不越界裁切 | `leftItems`、`statusBadge`、`statusOk`、`viewModes`、`activeViewMode`、`zoom`、`zoomLabel`、`minZoom`、`maxZoom`、`zoomStep`、`fitLabel`、`isMobile`、`showNavToggle`、`showInspectorToggle`；emit `update:activeViewMode`、`update:zoom`、`fit`、`toggle-nav`、`toggle-inspector` |

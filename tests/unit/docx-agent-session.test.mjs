@@ -256,9 +256,10 @@ function paragraphText(node) {
     .join("");
 }
 
-test("DOCX agent exposes exactly the 11 typed tools and rejects invalid args", () => {
+test("DOCX agent exposes all 23 typed tools (11 core + 12 systematic) and rejects invalid args", () => {
   const names = docxAgent.DOCX_AGENT_TOOLS.map((t) => t.name);
-  assert.deepEqual(names, [
+  assert.equal(names.length, 23);
+  assert.deepEqual(names.slice(0, 11), [
     "read_document_outline",
     "read_paragraphs",
     "read_table",
@@ -271,6 +272,19 @@ test("DOCX agent exposes exactly the 11 typed tools and rejects invalid args", (
     "add_comment",
     "set_form_field",
   ]);
+  for (const extra of [
+    "merge_template",
+    "set_page_setup",
+    "set_header_footer",
+    "insert_section_break",
+    "reply_comment",
+    "resolve_comment",
+    "delete_comment",
+    "search_replace",
+    "set_paragraph_style",
+  ]) {
+    assert.ok(names.includes(extra), `missing DOCX tool: ${extra}`);
+  }
   for (const tool of docxAgent.DOCX_AGENT_TOOLS) {
     assert.equal(tool.format, "docx");
     assert.equal(tool.parameters.type, "object");
@@ -471,7 +485,7 @@ test("useDocxAgentSession implements OfficeEditableSession<'docx'> with accept/r
   });
 
   assert.equal(session.format, "docx");
-  assert.equal(session.getAgentTools().length, 11);
+  assert.equal(session.getAgentTools().length, 23);
 
   const states = [];
   const unsubscribe = session.subscribe((s) => states.push(s));

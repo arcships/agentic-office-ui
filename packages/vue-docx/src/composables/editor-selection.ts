@@ -20,6 +20,7 @@ import {
   displayTextOffsetForSourceOffset,
   getParagraphAtLocation,
   hiddenParagraphTextRanges,
+  normalizeTextRange,
   paragraphText,
   reviewDisplayParagraph,
   sameTextRange,
@@ -90,6 +91,7 @@ export function readDocxTextHostText(host: HTMLElement): string {
   function readNode(node: Node): string {
     const element = node as Element
     if (element.matches?.("[data-docx-numbering-label='true']")) return ""
+    if (element.matches?.("textarea.docx-paragraph-mirror")) return ""
     // Footnote/endnote markers are display-only: their label is not paragraph text.
     if (element.matches?.("[data-docx-note-marker='true']")) return ""
     if (element.matches?.("[data-docx-image-child-index]")) return ""
@@ -320,7 +322,7 @@ export function sourceTextRangeToDisplayTextRange(
 // (`paragraphText`): list numbering labels, note markers and tracked change
 // deletions. Counting them shifts every caret/selection offset.
 export const PARAGRAPH_NON_TEXT_CONTENT_SELECTOR =
-  "[data-docx-numbering-label='true'],[data-docx-note-marker='true'],[data-docx-tracked-change='deletion']"
+  "[data-docx-numbering-label='true'],[data-docx-note-marker='true'],[data-docx-tracked-change='deletion'],textarea.docx-paragraph-mirror"
 
 function fragmentTextLength(fragment: DocumentFragment): number {
   fragment.querySelectorAll?.(PARAGRAPH_NON_TEXT_CONTENT_SELECTOR).forEach((element) => element.remove())
@@ -443,10 +445,29 @@ function expandedRange(range?: DocxTextRange): boolean {
   )
 }
 
-function toolbarOwnsFocus(root: HTMLElement): boolean {
+function chromeOwnsFocus(root: HTMLElement): boolean {
   const activeElement = root.ownerDocument?.activeElement
   return Boolean(activeElement && "closest" in activeElement &&
-    activeElement.closest(".docx-toolbar, .docx-toolbar-shell"))
+    activeElement.closest(
+      ".docx-toolbar, .docx-toolbar-shell, .docx-context-menu, .docx-context-menu-host, .docx-context-menu-backdrop, .docx-selection-anchor, .office-selection-overlay"
+    ))
+}
+
+function mirrorTextareaDisplayRange(
+  textarea: HTMLTextAreaElement,
+  root: HTMLElement
+): DocxTextRange | undefined {
+  if (!root.contains?.(textarea)) return undefined
+  const host = closestTextHost(textarea)
+  const location = host ? locationForHost(host) : undefined
+  if (!location) return undefined
+  const len = textarea.value.length
+  const start = Math.max(0, Math.min(textarea.selectionStart ?? 0, len))
+  const end = Math.max(start, Math.min(textarea.selectionEnd ?? start, len))
+  return {
+    start: { location, offset: start },
+    end: { location, offset: end },
+  }
 }
 
 /** Map the browser's current selection to the public DOCX text-range shape. */
@@ -500,30 +521,107 @@ export function syncDomSelectionToEditor(
   selection?: Selection | null,
   options: SelectionSyncOptions = {}
 ): DocxTextRange | undefined {
+  const revisionDisplay = options.revisionDisplay ?? effectiveControllerRevisionDisplay(editor)
+  if (!selection) {
+    const activeElement = root.ownerDocument?.activeElement as HTMLElement | null | undefined
+    if (
+      activeElement?.matches?.("textarea.docx-paragraph-mirror") &&
+      root.contains?.(activeElement)
+    ) {
+      const displayRange = mirrorTextareaDisplayRange(activeElement as HTMLTextAreaElement, root)
+      if (displayRange) {
+        const range = displayTextRangeToSourceTextRange(
+          editor.model,
+          revisionDisplay,
+          displayRange
+        )
+        if (
+          compareTextRangeBoundaries(range.start, range.end) === 0 &&
+          expandedRange(editor.activeTextRange) &&
+          (options.preserveExpandedSelection || chromeOwnsFocus(root))
+        ) {
+          return editor.activeTextRange
+        }
+        if (!sameTextRange(editor.activeTextRange, range)) {
+          editor.setActiveTextRange(range, {
+            preservePendingRunStyle: options.preservePendingRunStyle,
+          })
+        }
+        return range
+      }
+    }
+  }
   const currentSelection = selection ?? root.ownerDocument?.getSelection?.() ??
     (typeof window !== "undefined" ? window.getSelection() : null)
   if (!currentSelection) return undefined
-  const displayRange = docxTextRangeFromDomSelection(currentSelection, root)
+  if (
+    currentSelection.isCollapsed &&
+    expandedRange(editor.activeTextRange) &&
+    (options.preserveExpandedSelection || chromeOwnsFocus(root))
+  ) {
+    return editor.activeTextRange
+  }
+  let displayRange: DocxTextRange | undefined
+  if (currentSelection.rangeCount > 0 && currentSelection.isCollapsed) {
+    const nativeRange = currentSelection.getRangeAt(0)
+    const host = closestTextHost(nativeRange.startContainer)
+    if (host && host === nativeRange.startContainer && root.contains?.(host)) {
+      const mirrorTextarea = host.querySelector?.("textarea.docx-paragraph-mirror") as HTMLTextAreaElement | null
+      if (
+        mirrorTextarea &&
+        (mirrorTextarea.selectionStart ?? 0) < (mirrorTextarea.selectionEnd ?? 0)
+      ) {
+        displayRange = mirrorTextareaDisplayRange(mirrorTextarea, root)
+      }
+    }
+  }
+  if (!displayRange) {
+    displayRange = docxTextRangeFromDomSelection(currentSelection, root)
+  }
   if (!displayRange) return undefined
-  const revisionDisplay = options.revisionDisplay ?? effectiveControllerRevisionDisplay(editor)
   const range = displayTextRangeToSourceTextRange(
     editor.model,
     revisionDisplay,
     displayRange
   )
-  if (
-    currentSelection.isCollapsed &&
-    expandedRange(editor.activeTextRange) &&
-    (options.preserveExpandedSelection || toolbarOwnsFocus(root))
-  ) {
-    return editor.activeTextRange
-  }
   if (!sameTextRange(editor.activeTextRange, range)) {
     editor.setActiveTextRange(range, {
       preservePendingRunStyle: options.preservePendingRunStyle,
     })
   }
   return range
+}
+
+/** Build a native DOM Range for a model text range without mutating window selection. */
+export function createDomRangeFromTextRange(
+  root: HTMLElement,
+  range: DocxTextRange,
+  options?: {
+    sourceModel?: DocModel
+    revisionDisplay?: DocxRevisionDisplay
+  }
+): Range | undefined {
+  const normalized = normalizeTextRange(range)
+  const displayRange = options?.sourceModel
+    ? sourceTextRangeToDisplayTextRange(
+        options.sourceModel,
+        options.revisionDisplay ?? "inline",
+        normalized
+      )
+    : normalized
+  const startHost = hostForLocation(root, displayRange.start.location)
+  const endHost = hostForLocation(root, displayRange.end.location)
+  if (!startHost || !endHost) return undefined
+  try {
+    const start = domPositionForTextOffset(startHost, displayRange.start.offset)
+    const end = domPositionForTextOffset(endHost, displayRange.end.offset)
+    const nativeRange = root.ownerDocument.createRange()
+    nativeRange.setStart(start.node, start.offset)
+    nativeRange.setEnd(end.node, end.offset)
+    return nativeRange
+  } catch {
+    return undefined
+  }
 }
 
 /** Restore a model range after Vue has replaced a contenteditable subtree. */
@@ -553,6 +651,39 @@ export function restoreDomSelectionFromTextRange(
   const endHost = hostForLocation(root, displayRange.end.location)
   if (!startHost || !endHost) return false
   if (options.owner && !options.owner.contains(startHost)) return false
+
+  const mirrorTextarea =
+    startHost === endHost
+      ? (startHost.querySelector?.("textarea.docx-paragraph-mirror") as HTMLTextAreaElement | null)
+      : null
+  if (mirrorTextarea) {
+    // Mirror hosts render static text and take keyboard input through their
+    // overlay textarea. Pointing window.getSelection() at the static DOM div
+    // clobbers Chromium's textarea caret and drops subsequent keydown input.
+    if (options.sourceModel) {
+      const paragraph = paragraphAtRangeLocation(options.sourceModel, displayRange.start.location)
+      if (paragraph) {
+        const expectedText = paragraphText(
+          reviewDisplayParagraph(paragraph, options.revisionDisplay ?? "inline")
+        )
+        if (mirrorTextarea.value !== expectedText) {
+          mirrorTextarea.value = expectedText
+        }
+      }
+    }
+    const startOffset = Math.max(0, Math.min(displayRange.start.offset, mirrorTextarea.value.length))
+    const endOffset = Math.max(startOffset, Math.min(displayRange.end.offset, mirrorTextarea.value.length))
+    if (options.focus && root.ownerDocument?.activeElement !== mirrorTextarea) {
+      mirrorTextarea.focus({ preventScroll: true })
+    }
+    if (
+      mirrorTextarea.selectionStart !== startOffset ||
+      mirrorTextarea.selectionEnd !== endOffset
+    ) {
+      mirrorTextarea.setSelectionRange(startOffset, endOffset)
+    }
+    return true
+  }
 
   try {
     const start = domPositionForTextOffset(startHost, displayRange.start.offset)

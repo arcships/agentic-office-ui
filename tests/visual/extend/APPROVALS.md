@@ -16,6 +16,7 @@ fails when the committed tree is not covered by the most recent record.
 | 2026-11-21 | dim-agent | #174 | 4-viewport DoD baseline coverage (#174): add 1280x720 and 768x1024 for every gate-blocking surface; existing 1440x900 and 390x844 PNGs re-capture byte-identically. | 864 | `309cf6a38e62` |
 | 2026-11-21 | dim-agent | #170 | Add xlsx-ribbon format row on the 4-viewport baseline matrix (#170/#174) | 896 | `c95ccf8e1bea` |
 | 2026-11-21 | eric8810 | #199 | PDF toolbar zoom chevron now uses the pinned upstream Hugeicons glyph (ChevronDownIcon), matching the reference route | 896 | `f8142d0b6627` |
+| 2026-12-27 | eric8810 | #365 | Refresh docx-sidebar/open thumbnail fixture and Linux Chromium baselines after deterministic DOCX line-spacing layout fix (dddf952f) and restore white dark-mode thumbnail parity with Extend and pdf-sidebar (#199) | 896 | `de72a23e0e5d` |
 
 `pnpm ui:baseline capture --only <surface> --approve --reviewer <handle>`
 `--issue <#nnn> --reason <why>` is the only supported way to add a row.

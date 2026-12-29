@@ -332,8 +332,6 @@ jobs:
 
       - name: Run acceptance shard ${{ matrix.shard }}
         run: node scripts/ci/run-acceptance-shard.mjs ${{ matrix.shard }}
-        env:
-          NODE_OPTIONS: --max-old-space-size=2048
 
       - name: Upload shard evidence
         if: always()

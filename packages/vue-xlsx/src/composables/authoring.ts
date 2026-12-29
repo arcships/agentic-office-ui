@@ -38,6 +38,7 @@ import {
 } from "@arcships/xlsx-core";
 import type { XlsxControllerContext } from "./internal";
 import { mapWorksheetTables } from "./workbook-state";
+import { resolveContiguousDataRange } from "./selection";
 
 function normalizeRange(range: XlsxCellRange): XlsxCellRange {
   const startRow = Math.min(range.start.row, range.end.row);
@@ -576,6 +577,17 @@ export function createAuthoringDomain(ctx: XlsxControllerContext) {
       return selection;
     }
     const sheet = ctx.activeSheet.value;
+    const anchor = ctx.activeCell.value ?? selection?.start ?? null;
+    const worksheet = ctx.getActiveWorksheet();
+    if (anchor && worksheet && sheet) {
+      const block = resolveContiguousDataRange(worksheet, anchor, {
+        maxCol: sheet.maxUsedCol,
+        maxRow: sheet.maxUsedRow
+      });
+      if (block) {
+        return block;
+      }
+    }
     if (!sheet || sheet.maxUsedRow < sheet.minUsedRow || sheet.maxUsedCol < sheet.minUsedCol) {
       return null;
     }

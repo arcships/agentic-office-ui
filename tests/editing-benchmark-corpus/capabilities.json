@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0.0",
+  "scoreScale": [0, 0.5, 1.0],
+  "categories": [
+    { "id": "C1", "name": "Lifecycle (Create / Open / Merge / Extract / Export)", "weight": 20 },
+    { "id": "C2", "name": "3-Layer Editing (L1 Query + L2 Verbs + Deep Tools + L3 Raw XML)", "weight": 50 },
+    { "id": "C3", "name": "Self-Check & Discovery (validate / capturePreview / describe)", "weight": 18 },
+    { "id": "C4", "name": "Browser Transports (6 Transports)", "weight": 12 }
+  ],
+  "items": [
+    {
+      "id": "C1.01",
+      "category": "C1",
+      "format": "all",
+      "weight": 4,
+      "label": "Unified openOfficeSession / runtime.open with magic sniffing (50+ formats + iWork)",
+      "probe": { "kind": "export", "package": "@arcships/office-agent", "names": ["openOfficeSession", "createOfficeAgentRuntime"] }
+    },
+    {
+      "id": "C1.02",
+      "category": "C1",
+      "format": "docx",
+      "weight": 3,
+      "label": "Create DOCX from blank / Markdown / structured JSON spec",
+      "probe": { "kind": "export", "package": "@arcships/docx-core/agent", "names": ["createDocxFromMarkdown", "createDocxDocument"] }
+    },
+    {
+      "id": "C1.03",
+      "category": "C1",
+      "format": "xlsx",
+      "weight": 3,
+      "label": "Create XLSX from JSON / schema spec",
+      "probe": { "kind": "export", "package": "@arcships/xlsx-core/agent", "names": ["createXlsxFromJson", "createBlankXlsxWorkbook"] }
+    },
+    {
+      "id": "C1.04",
+      "category": "C1",
+      "format": "pptx",
+      "weight": 3,
+      "label": "Create PPTX deck from outline / blank deck factory",
+      "probe": { "kind": "export", "package": "@arcships/pptx-core/editor", "names": ["createBlankPptxDeck", "createPptxFromOutline"] }
+    },
+    {
+      "id": "C1.05",
+      "category": "C1",
+      "format": "docx",
+      "weight": 3,
+      "label": "Template merge {{key}} & table repeat blocks (split-run safe)",
+      "probe": { "kind": "tool", "package": "@arcships/docx-core/agent", "names": ["merge_template"] }
+    },
+    {
+      "id": "C1.06",
+      "category": "C1",
+      "format": "all",
+      "weight": 2,
+      "label": "Structured content extraction (Markdown / JSON / plain text)",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/extractContent"] }
+    },
+    {
+      "id": "C1.07",
+      "category": "C1",
+      "format": "all",
+      "weight": 2,
+      "label": "Export bytes + OFD-to-PDF conversion",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/exportBytes", "office/exportOfdAsPdf"] }
+    },
+
+    {
+      "id": "C2.L1.01",
+      "category": "C2",
+      "format": "all",
+      "weight": 5,
+      "label": "L1 Path / CSS / Locator query (query / get)",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/query", "office/get"] }
+    },
+    {
+      "id": "C2.L2.01",
+      "category": "C2",
+      "format": "all",
+      "weight": 5,
+      "label": "L2 Universal structural verbs (add / set / remove / move / swap / batch)",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/mutate", "office/batch"] }
+    },
+    {
+      "id": "C2.L3.01",
+      "category": "C2",
+      "format": "all",
+      "weight": 4,
+      "label": "L3 Raw XML escape hatch (raw_get / raw_set with well-formedness & seal guard)",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/rawGet", "office/rawSet"] }
+    },
+    {
+      "id": "C2.DOCX.01",
+      "category": "C2",
+      "format": "docx",
+      "weight": 4,
+      "label": "DOCX core editing tools (outline, read/replace/insert/delete paragraph, format, table, comment, form)",
+      "probe": { "kind": "tool", "package": "@arcships/docx-core/agent", "names": ["read_document_outline", "read_paragraphs", "read_table", "replace_paragraph_text", "insert_paragraph", "delete_paragraph", "format_text_range", "edit_table_cells", "insert_table_row", "add_comment", "set_form_field"] }
+    },
+    {
+      "id": "C2.DOCX.02",
+      "category": "C2",
+      "format": "docx",
+      "weight": 4,
+      "label": "DOCX deep ops woken (page setup, headers/footers, section break, comment reply/resolve/delete, search-replace, heading/alignment)",
+      "probe": { "kind": "tool", "package": "@arcships/docx-core/agent", "names": ["set_page_setup", "set_header_footer", "insert_section_break", "reply_comment", "resolve_comment", "delete_comment", "search_replace", "set_paragraph_style"] }
+    },
+    {
+      "id": "C2.XLSX.01",
+      "category": "C2",
+      "format": "xlsx",
+      "weight": 4,
+      "label": "XLSX core editing tools (summary, read/write, format, heatmap, chart, table, validation, freeze, comment, image)",
+      "probe": { "kind": "tool", "package": "@arcships/xlsx-core/agent", "names": ["read_workbook_summary", "read_range", "write_cells", "format_range", "apply_conditional_heatmap", "insert_or_update_chart", "create_table", "set_data_validation", "set_freeze_panes", "add_comment", "set_cell_image"] }
+    },
+    {
+      "id": "C2.XLSX.02",
+      "category": "C2",
+      "format": "xlsx",
+      "weight": 4,
+      "label": "XLSX deep authoring/WASM tools woken (sheet add/remove/rename/reorder/visibility, row/col shift, merge/unmerge, named range, pivot, hyperlink, autofilter, protection, page setup)",
+      "probe": { "kind": "tool", "package": "@arcships/xlsx-core/agent", "names": ["manage_sheets", "insert_delete_rows_cols", "merge_cells", "set_named_range", "manage_pivot_table", "set_hyperlink", "set_auto_filter", "set_column_row_size", "set_sheet_protection", "set_page_setup"] }
+    },
+    {
+      "id": "C2.PPTX.01",
+      "category": "C2",
+      "format": "pptx",
+      "weight": 4,
+      "label": "PPTX core editing tools (outline, slide, audit_layout, add/delete/reorder slide, textbox/shape/table/chart, style, script, land)",
+      "probe": { "kind": "tool", "package": "@arcships/pptx-core/editor", "names": ["read_deck_outline", "read_slide", "audit_layout", "add_slide", "delete_slide", "reorder_slides", "add_textbox", "add_shape", "add_table", "update_element_text", "update_element_geometry", "update_element_style", "update_table_cell", "update_chart_data", "delete_element", "run_layout_script", "land_generated_pages"] }
+    },
+    {
+      "id": "C2.PPTX.02",
+      "category": "C2",
+      "format": "pptx",
+      "weight": 4,
+      "label": "PPTX deep tools woken (speaker notes, image insert, duplicate slide, replace placeholders, raw slide XML, find/replace)",
+      "probe": { "kind": "tool", "package": "@arcships/pptx-core/editor", "names": ["update_speaker_notes", "add_image", "duplicate_slide", "merge_template", "search_replace_deck"] }
+    },
+    {
+      "id": "C2.OFD.01",
+      "category": "C2",
+      "format": "ofd",
+      "weight": 4,
+      "label": "OFD core editing tools (outline/tags, page text, highlight, comment, freetext, stamp, redact, replace text)",
+      "probe": { "kind": "tool", "package": "@arcships/ofd-core/agent", "names": ["read_ofd_outline_and_tags", "read_ofd_page_text", "highlight_ofd_region", "add_ofd_comment", "insert_ofd_freetext", "place_ofd_stamp", "redact_ofd_region", "replace_ofd_text_object"] }
+    },
+    {
+      "id": "C2.OFD.02",
+      "category": "C2",
+      "format": "ofd",
+      "weight": 2,
+      "label": "OFD deep tools woken (verify_ofd_seals, inspect_seal_metadata, merge_ofd_template)",
+      "probe": { "kind": "tool", "package": "@arcships/ofd-core/agent", "names": ["verify_ofd_seals", "merge_ofd_template"] }
+    },
+    {
+      "id": "C2.PDF.01",
+      "category": "C2",
+      "format": "pdf",
+      "weight": 4,
+      "label": "PDF core editing tools (outline, page text, annotations, forms, highlight, comment, freetext, shape, fill, mark/apply redaction)",
+      "probe": { "kind": "tool", "package": "@arcships/vue-pdf/headless", "names": ["read_pdf_outline", "read_page_text", "list_annotations", "list_form_fields", "highlight_text_range", "add_review_comment", "insert_free_text", "add_shape_annotation", "fill_form_fields", "mark_redaction", "apply_redactions"] }
+    },
+    {
+      "id": "C2.PDF.02",
+      "category": "C2",
+      "format": "pdf",
+      "weight": 2,
+      "label": "PDF deep tools woken (page labels, bookmarks, link extraction, signature check, merge/split)",
+      "probe": { "kind": "tool", "package": "@arcships/vue-pdf/headless", "names": ["read_page_labels", "check_pdf_signatures", "list_links", "extract_pages"] }
+    },
+
+    {
+      "id": "C3.01",
+      "category": "C3",
+      "format": "all",
+      "weight": 7,
+      "label": "Structural & semantic validate() returning typed issue codes across all 5 formats",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/validate"] }
+    },
+    {
+      "id": "C3.02",
+      "category": "C3",
+      "format": "all",
+      "weight": 6,
+      "label": "capturePreview() returning real PNG bytes + element bounding boxes ('AI Eyes')",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/capturePreview"] }
+    },
+    {
+      "id": "C3.03",
+      "category": "C3",
+      "format": "all",
+      "weight": 5,
+      "label": "describe() / compact tool schema discovery (equivalent to OfficeCLI help --json)",
+      "probe": { "kind": "rpc", "package": "@arcships/office-agent", "names": ["office/describe"] }
+    },
+
+    {
+      "id": "C4.01",
+      "category": "C4",
+      "format": "all",
+      "weight": 2,
+      "label": "MCP JSON-RPC handler (initialize, ping, tools/list, tools/call, resources/list, resources/read)",
+      "probe": { "kind": "transport", "package": "@arcships/office-agent/transports", "names": ["createMcpHandler"] }
+    },
+    {
+      "id": "C4.02",
+      "category": "C4",
+      "format": "all",
+      "weight": 2,
+      "label": "WebMCP navigator.modelContext auto-registration",
+      "probe": { "kind": "transport", "package": "@arcships/office-agent/transports", "names": ["registerWebMcpTools"] }
+    },
+    {
+      "id": "C4.03",
+      "category": "C4",
+      "format": "all",
+      "weight": 2,
+      "label": "WebSocket reverse-tunnel transport",
+      "probe": { "kind": "transport", "package": "@arcships/office-agent/transports", "names": ["connectWebSocketBridge"] }
+    },
+    {
+      "id": "C4.04",
+      "category": "C4",
+      "format": "all",
+      "weight": 2,
+      "label": "Window postMessage / MessagePort Transferable zero-copy transport",
+      "probe": { "kind": "transport", "package": "@arcships/office-agent/transports", "names": ["attachWindowMessageBridge", "attachMessagePortBridge", "createMessagePortClient"] }
+    },
+    {
+      "id": "C4.05",
+      "category": "C4",
+      "format": "all",
+      "weight": 2,
+      "label": "BroadcastChannel same-origin cross-tab transport",
+      "probe": { "kind": "transport", "package": "@arcships/office-agent/transports", "names": ["attachBroadcastChannelBridge", "createBroadcastChannelClient"] }
+    },
+    {
+      "id": "C4.06",
+      "category": "C4",
+      "format": "all",
+      "weight": 2,
+      "label": "Opt-in global handle (__AGENTIC_OFFICE__) with token guard",
+      "probe": { "kind": "transport", "package": "@arcships/office-agent/transports", "names": ["mountGlobalBridge"] }
+    }
+  ]
+}

@@ -249,10 +249,10 @@ function onReject(proposalId: string) {
 }
 
 .xlsx-proposal-overlay__card {
-  background-color: var(--office-popover);
-  border: 1px solid var(--office-border);
+  background-color: var(--office-panel-surface);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-md);
-  box-shadow: var(--office-shadow-md);
+  box-shadow: var(--office-shadow-pop);
   color: var(--office-popover-foreground);
   display: flex;
   flex-direction: column;
@@ -325,7 +325,7 @@ function onReject(proposalId: string) {
 }
 
 .xlsx-proposal-overlay__btn {
-  border: 1px solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-sm);
   cursor: pointer;
   font-family: var(--office-font-sans);
@@ -333,6 +333,9 @@ function onReject(proposalId: string) {
   font-weight: 500;
   line-height: var(--office-leading-xs);
   padding: 0.125rem 0.5rem;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
 }
 
 .xlsx-proposal-overlay__btn--accept {

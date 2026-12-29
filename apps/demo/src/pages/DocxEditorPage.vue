@@ -1,97 +1,127 @@
 <template>
-  <div class="page" data-testid="docx-editor-page">
-    <header class="product-header">
-      <div>
-        <h1>DOCX 编辑器</h1>
-        <p class="desc">直接选择文字并编辑格式；支持撤销、缩放、缩略图、导入和导出。OpenDocument 文本只能只读查看，不能编辑或导出。</p>
-      </div>
-      <div class="controls control-panel product-actions">
-        <button data-testid="docx-editor-load-sample" type="button" :disabled="editor?.isImporting" @click="loadSample()">
-          打开示例
-        </button>
-        <!-- Host-side actions: the reference editor toolbar has no slot for
-             these, so they live on the page and drive the editor API. -->
-        <button data-testid="editor-find-toggle" type="button" @click="editorRef?.toggleFind()">
-          查找
-        </button>
-        <label class="select-label">
-          修订显示
-          <select
-            data-testid="editor-revision-display"
-            :value="editor.revisionDisplay"
-            @change="editor.setRevisionDisplay(($event.target as HTMLSelectElement).value as 'inline' | 'balloons' | 'none')"
-          >
-            <option value="inline">行内</option>
-            <option value="balloons">批注框</option>
-            <option value="none">不显示</option>
-          </select>
-        </label>
-        <button data-testid="editor-accept-all-changes" type="button" @click="editor.acceptAllTrackedChanges()">接受全部</button>
-        <button data-testid="editor-reject-all-changes" type="button" @click="editor.rejectAllTrackedChanges()">拒绝全部</button>
-        <button data-testid="editor-new" type="button" @click="editor.newDocument()">新建</button>
-        <span class="host-file-name">{{ editor.fileName }}</span>
-        <label class="toggle-label">
-          <input data-testid="editor-readonly" type="checkbox" :checked="isReadOnly" @change="isReadOnly = ($event.target as HTMLInputElement).checked" />
-          只读
-        </label>
-      </div>
-    </header>
+  <DemoStageShell
+    title="DOCX Editor"
+    icon="file-text"
+    accent="docx"
+    :file-name="editor.fileName"
+    page-test-id="docx-editor-page"
+    stage-class="product-surface"
+    bar-label="DOCX editor controls"
+  >
+    <template #actions>
+      <button
+        class="ds-btn"
+        data-testid="docx-editor-load-sample"
+        type="button"
+        :disabled="editor?.isImporting"
+        @click="loadSample()"
+      >
+        <OfficeIcon name="file-text" :size="13" />
+        <span>示例</span>
+      </button>
+      <button
+        class="ds-btn"
+        data-testid="editor-new"
+        type="button"
+        @click="editor.newDocument()"
+      >
+        <OfficeIcon name="plus" :size="13" />
+        <span>新建</span>
+      </button>
+      <span class="ds-select-wrap">
+        <select
+          class="ds-select"
+          data-testid="editor-revision-display"
+          aria-label="修订显示"
+          :value="editor.revisionDisplay"
+          @change="editor.setRevisionDisplay(($event.target as HTMLSelectElement).value as 'inline' | 'balloons' | 'none')"
+        >
+          <option value="inline">行内</option>
+          <option value="balloons">批注框</option>
+          <option value="none">不显示</option>
+        </select>
+      </span>
+      <label class="ds-toggle">
+        <input
+          data-testid="editor-readonly"
+          type="checkbox"
+          :checked="isReadOnly"
+          @change="isReadOnly = ($event.target as HTMLInputElement).checked"
+        />
+        <span>只读</span>
+      </label>
+    </template>
 
-    <div class="editor-container product-surface">
-      <DocxEditorViewer
-        ref="editorRef"
-        v-if="editor"
-        :editor="editor"
-        :editable="!isReadOnly"
-        :can-toggle-read-only="true"
-        :show-toolbar="true"
-        :show-find="true"
-        :show-page-setup="true"
-        :show-style-preview="true"
-        :show-comment-tools="true"
-        :show-list-depth="true"
-        :show-column-controls="true"
-        @update:editable="isReadOnly = !$event"
-        :is-dark="isDark"
-        style="height: 702px;"
-      />
-      <div v-else class="empty"><p>编辑器正在初始化……</p></div>
-    </div>
+    <DocxEditorViewer
+      ref="editorRef"
+      v-if="editor"
+      :editor="editor"
+      :editable="!isReadOnly"
+      :can-toggle-read-only="true"
+      :show-toolbar="true"
+      :show-find="true"
+      :show-page-setup="true"
+      :show-style-preview="true"
+      :show-comment-tools="true"
+      :show-list-depth="true"
+      :show-column-controls="true"
+      @update:editable="isReadOnly = !$event"
+      :is-dark="isDark"
+      style="height: 100%;"
+    />
+    <div v-else class="empty"><p>编辑器正在初始化……</p></div>
 
-    <div class="editor-runtime-state verification-section">
-      <div data-testid="page-status" :data-state="pageState">状态：{{ pageState }}</div>
-      <div data-testid="loaded-file">文件：{{ editor.fileName }}</div>
-      <div data-testid="editor-editable-state" :data-state="isReadOnly ? 'readonly' : 'editable'">
-        编辑：{{ isReadOnly ? "关闭" : "开启" }}
+    <template #footer>
+      <div class="ds-dev-grid">
+        <div data-testid="page-status" :data-state="pageState">状态：{{ pageState }}</div>
+        <div data-testid="loaded-file">文件：{{ editor.fileName }}</div>
+        <div data-testid="editor-editable-state" :data-state="isReadOnly ? 'readonly' : 'editable'">
+          编辑：{{ isReadOnly ? "关闭" : "开启" }}
+        </div>
+        <div data-testid="editor-history-state" :data-can-undo="String(editor.canUndo)" :data-can-redo="String(editor.canRedo)">
+          历史：撤销={{ editor.canUndo }}，重做={{ editor.canRedo }}
+        </div>
+        <p v-if="editor.importError" class="ds-error load-error" data-testid="load-error" :data-error-code="editorErrorCode">
+          {{ editorErrorCode }}: {{ editor.importError.message }}
+        </p>
       </div>
-      <div data-testid="editor-history-state" :data-can-undo="String(editor.canUndo)" :data-can-redo="String(editor.canRedo)">
-        历史：撤销={{ editor.canUndo }}，重做={{ editor.canRedo }}
-      </div>
-      <p v-if="editor.importError" class="error" data-testid="load-error" :data-error-code="editorErrorCode">
-        {{ editorErrorCode }}: {{ editor.importError.message }}
-      </p>
-    </div>
 
-    <details class="acceptance-panel" data-testid="editor-api-fixture-panel">
-      <summary>自动化 API 夹具（不计入验收）</summary>
-      <p class="acceptance-note">
-        表格、图片和格式验收必须通过真实工具栏与指针操作完成。此面板只暴露公开 API 的
-        只读快照和导出字节夹具，不是验收路径。
-      </p>
-      <div class="acceptance-actions">
-        <button data-testid="editor-export-bytes-fixture" class="btn-secondary" @click="exportAcceptanceBytes">读取导出字节</button>
-      </div>
-      <pre data-testid="editor-selection-snapshot" class="acceptance-snapshot">{{ selectionSnapshot }}</pre>
-      <pre data-testid="editor-model-snapshot" class="acceptance-snapshot">{{ modelSnapshot }}</pre>
-      <pre data-testid="editor-export-bytes-state" :data-state="exportBytesState" class="acceptance-snapshot">{{ exportBytesSnapshot }}</pre>
-    </details>
-  </div>
+      <details class="ds-dev-details" data-testid="editor-api-fixture-panel">
+        <summary>自动化 API 夹具（不计入验收）</summary>
+        <div class="dev-details-body">
+          <p class="acceptance-note">
+            表格、图片和格式验收必须通过真实工具栏与指针操作完成。此面板只暴露公开 API 的
+            只读快照和导出字节夹具，不是验收路径。
+          </p>
+          <div class="acceptance-actions">
+            <button class="ds-btn ds-btn--xs" data-testid="editor-find-toggle" type="button" @click="editorRef?.toggleFind()">
+              查找
+            </button>
+            <button class="ds-btn ds-btn--xs" data-testid="editor-accept-all-changes" type="button" @click="editor.acceptAllTrackedChanges()">
+              接受全部
+            </button>
+            <button class="ds-btn ds-btn--xs" data-testid="editor-reject-all-changes" type="button" @click="editor.rejectAllTrackedChanges()">
+              拒绝全部
+            </button>
+            <button class="ds-btn ds-btn--xs" data-testid="editor-export-bytes-fixture" type="button" @click="exportAcceptanceBytes">
+              读取导出字节
+            </button>
+          </div>
+          <pre data-testid="editor-selection-snapshot" class="acceptance-snapshot">{{ selectionSnapshot }}</pre>
+          <pre data-testid="editor-model-snapshot" class="acceptance-snapshot">{{ modelSnapshot }}</pre>
+          <pre data-testid="editor-export-bytes-state" :data-state="exportBytesState" class="acceptance-snapshot">{{ exportBytesSnapshot }}</pre>
+        </div>
+      </details>
+    </template>
+  </DemoStageShell>
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from "vue"
 import { DocxEditorViewer, useDocxEditor } from "@arcships/vue-docx"
+import { OfficeIcon } from "@arcships/vue-ui"
 import { createBlankDocumentModel, type DocModel } from "@arcships/docx-core"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
 // ── Starter model ────────────────────────────────────────────────────
@@ -341,41 +371,10 @@ async function exportAcceptanceBytes(): Promise<void> {
 </script>
 
 <style scoped>
-.page { padding: 16px; max-width: 1440px; margin: 0 auto; width: 100%; min-width: 0; }
-h1 { margin-bottom: 4px; font-size: 1.5em; }
-.desc { color: var(--muted-foreground); margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
-.product-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
-.product-header .desc { margin-bottom: 0; }
-.product-actions { margin-bottom: 0; }
-.product-surface { box-shadow: 0 10px 30px rgb(15 23 42 / 8%); }
-.verification-section { margin-top: 8px; }
-
-.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
-.control-separator { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
-.btn-primary { padding: 8px 14px; border: none; background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius-md); cursor: pointer; font-size: 13px; font-weight: 500; }
-.btn-primary:hover { opacity: 0.9; }
-.btn-secondary { padding: 8px 14px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); border-radius: var(--radius-md); cursor: pointer; font-size: 13px; }
-.btn-secondary:hover { background: var(--accent); }
-.toggle-label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted-foreground); cursor: pointer; user-select: none; }
-.editor-runtime-state { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: -4px 0 16px; color: var(--muted-foreground); font-size: 13px; }
-.error { color: #b91c1c; margin: 0; }
-.acceptance-panel { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--muted); }
-.acceptance-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.acceptance-note { margin: 6px 0 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
+.load-error { grid-column: 1 / -1; margin: 0; }
+.dev-details-body { padding: 10px 12px; }
+.acceptance-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.acceptance-note { margin: 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.5; }
 .acceptance-snapshot { margin: 8px 0 0; max-height: 96px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; color: var(--muted-foreground); }
-
-.editor-container { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 24px; background: #f3f4f6; }
 .empty { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted-foreground); }
-
-.api-verify { margin-top: 24px; }
-.api-verify h3 { margin-bottom: 4px; }
-.api-verify table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.api-verify th, .api-verify td { padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-.api-note { color: var(--muted-foreground); border: 1px solid var(--border); background: var(--muted); border-radius: var(--radius); padding: 10px 12px; font-size: 13px; line-height: 1.5; margin: 0 0 16px; }
-.pass { color: #16a34a; font-weight: 600; }
-.warn { color: #b45309; font-weight: 600; }
-@media (max-width: 760px) {
-  .page { padding: 10px; }
-  .product-header { align-items: stretch; }
-}
 </style>

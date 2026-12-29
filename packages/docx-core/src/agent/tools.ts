@@ -6,7 +6,19 @@ import {
   type OfficeEditApplyMode,
 } from "@arcships/office-interaction";
 import { createDocxObjectIndex } from "../docx-object-index";
-import { addDocumentComment, replyToDocumentComment } from "../editor/comment-ops";
+import {
+  addDocumentComment,
+  deleteDocumentComment,
+  replyToDocumentComment,
+  resolveDocumentComment,
+} from "../editor/comment-ops";
+import {
+  addHeaderFooter,
+  setPageMargins,
+  setPageSize,
+} from "../editor/page-setup-ops";
+import { replaceTextInDocxParagraphs } from "../editor/search-replace-ops";
+import { insertSectionBreak } from "../editor/section-break-ops";
 import { collectTrackedChangesFromModel } from "../editor/helpers/tracked-changes";
 import { paragraphText } from "../editor/helpers/paragraph-inspect";
 import { paragraphLocationKey } from "../editor/helpers/text-mutation";
@@ -33,6 +45,7 @@ import type {
   ParagraphAlignment,
   ParagraphChildNode,
   ParagraphNode,
+  SectionBreakType,
   TableCellNode,
   TableNode,
   TextRunNode,
@@ -43,6 +56,7 @@ import {
   serializeTextRunXml,
   serializeTextStyleToRPr,
 } from "./byte-preserving-export";
+import { mergeDocxModelTemplate } from "./template-merge";
 import type {
   DocxAgentToolExecutionOptions,
   DocxAgentToolExecutionResult,
@@ -213,10 +227,19 @@ const RAW_DOCX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
           type: "string",
           description: "Replacement text.",
         },
+        replacement: {
+          type: "string",
+          description: "Alias for text.",
+        },
         searchText: {
           type: "string",
           minLength: 1,
           description: "Optional substring to replace inside the paragraph instead of the whole paragraph.",
+        },
+        find: {
+          type: "string",
+          minLength: 1,
+          description: "Alias for searchText.",
         },
         matchAll: {
           type: "boolean",
@@ -224,7 +247,6 @@ const RAW_DOCX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
         },
         mode: MODE_PROP,
       },
-      required: ["text"],
       additionalProperties: false,
     },
   },
@@ -248,6 +270,8 @@ const RAW_DOCX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
         },
         afterNodeIndex: NODE_INDEX_PROP,
         beforeNodeIndex: NODE_INDEX_PROP,
+        afterParagraphIndex: PARAGRAPH_INDEX_PROP,
+        beforeParagraphIndex: PARAGRAPH_INDEX_PROP,
         headingLevel: {
           type: "integer",
           minimum: 1,
@@ -311,6 +335,16 @@ const RAW_DOCX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
           type: "integer",
           minimum: 0,
           description: "Exclusive UTF-16 end offset (defaults to paragraph length).",
+        },
+        startOffset: {
+          type: "integer",
+          minimum: 0,
+          description: "Alias for start.",
+        },
+        endOffset: {
+          type: "integer",
+          minimum: 0,
+          description: "Alias for end.",
         },
         bold: { type: "boolean" },
         italic: { type: "boolean" },
@@ -455,6 +489,278 @@ const RAW_DOCX_AGENT_TOOLS: OfficeAgentToolDefinition[] = [
       additionalProperties: false,
     },
   },
+  {
+    name: "merge_template",
+    format: "docx",
+    readOnly: false,
+    description:
+      "Substitute {{key}} placeholders (including split-run placeholders) and expand {{#items}}...{{/items}} table repeat rows while preserving untouched package parts byte-for-byte.",
+    parameters: {
+      type: "object",
+      properties: {
+        data: {
+          type: "object",
+          description: "Key-value template merge context; array values expand matching {{#key}}...{{/key}} table rows.",
+        },
+        includeHeadersFooters: {
+          type: "boolean",
+          description: "Also merge placeholders inside headers/footers/notes (defaults to true).",
+        },
+        removeEmptyRows: {
+          type: "boolean",
+          description: "Remove repeat template rows when bound array is empty (defaults to true).",
+        },
+        missingPolicy: {
+          type: "string",
+          enum: ["preserve", "empty"],
+          description: 'Behavior for keys absent from data ("preserve" or "empty"; defaults to "preserve").',
+        },
+        mode: MODE_PROP,
+      },
+      required: ["data"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_page_setup",
+    format: "docx",
+    readOnly: false,
+    description:
+      "Update page margins (twips), page size (twips), and/or orientation for a document section.",
+    parameters: {
+      type: "object",
+      properties: {
+        sectionIndex: {
+          type: "integer",
+          minimum: 0,
+          description: "Zero-based section index (defaults to 0).",
+        },
+        marginTopTwips: { type: "number", minimum: 0 },
+        marginBottomTwips: { type: "number", minimum: 0 },
+        marginLeftTwips: { type: "number", minimum: 0 },
+        marginRightTwips: { type: "number", minimum: 0 },
+        headerTwips: { type: "number", minimum: 0 },
+        footerTwips: { type: "number", minimum: 0 },
+        gutterTwips: { type: "number", minimum: 0 },
+        pageWidthTwips: { type: "number", minimum: 720 },
+        pageHeightTwips: { type: "number", minimum: 720 },
+        orientation: {
+          type: "string",
+          enum: ["portrait", "landscape"],
+        },
+        mode: MODE_PROP,
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_header_footer",
+    format: "docx",
+    readOnly: false,
+    description:
+      "Create or update a section header or footer part (default, first, or even variant).",
+    parameters: {
+      type: "object",
+      properties: {
+        slot: {
+          type: "string",
+          enum: ["header", "footer"],
+          description: 'Target slot: "header" or "footer".',
+        },
+        variant: {
+          type: "string",
+          enum: ["default", "first", "even"],
+          description: 'Header/footer variant (defaults to "default").',
+        },
+        text: {
+          type: "string",
+          description: "Plain text placed in the header or footer.",
+        },
+        sectionIndex: {
+          type: "integer",
+          minimum: 0,
+          description: "Zero-based section index (defaults to 0).",
+        },
+        mode: MODE_PROP,
+      },
+      required: ["slot", "text"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "insert_section_break",
+    format: "docx",
+    readOnly: false,
+    description:
+      "Insert a section break after the specified top-level paragraph node index.",
+    parameters: {
+      type: "object",
+      properties: {
+        afterNodeIndex: NODE_INDEX_PROP,
+        breakType: {
+          type: "string",
+          enum: ["nextPage", "continuous", "evenPage", "oddPage"],
+          description: 'Section break type (defaults to "nextPage").',
+        },
+        mode: MODE_PROP,
+      },
+      required: ["afterNodeIndex"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "reply_comment",
+    format: "docx",
+    readOnly: false,
+    description: "Reply to an existing comment thread identified by parentId.",
+    parameters: {
+      type: "object",
+      properties: {
+        parentId: { type: "integer", minimum: 0 },
+        text: { type: "string", minLength: 1 },
+        author: { type: "string" },
+        initials: { type: "string" },
+        date: { type: "string" },
+      },
+      required: ["parentId", "text"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "resolve_comment",
+    format: "docx",
+    readOnly: false,
+    description: "Resolve or reopen a comment thread identified by commentId.",
+    parameters: {
+      type: "object",
+      properties: {
+        commentId: { type: "integer", minimum: 0 },
+        resolved: { type: "boolean", description: "True to resolve, false to reopen (defaults to true)." },
+      },
+      required: ["commentId"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "delete_comment",
+    format: "docx",
+    readOnly: false,
+    description: "Delete a comment (and its replies, if it is a thread root) along with its anchors.",
+    parameters: {
+      type: "object",
+      properties: {
+        commentId: { type: "integer", minimum: 0 },
+      },
+      required: ["commentId"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "search_replace",
+    format: "docx",
+    readOnly: false,
+    description:
+      "Find and replace text across body paragraphs and table cells while preserving run formatting.",
+    parameters: {
+      type: "object",
+      properties: {
+        find: { type: "string", minLength: 1 },
+        replacement: { type: "string" },
+        matchCase: { type: "boolean" },
+        wholeWord: { type: "boolean" },
+        maxReplacements: { type: "integer", minimum: 1 },
+        mode: MODE_PROP,
+      },
+      required: ["find", "replacement"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "set_paragraph_style",
+    format: "docx",
+    readOnly: false,
+    description:
+      "Update paragraph heading level, styleId, alignment, spacing before/after (pt), or line spacing multiplier.",
+    parameters: {
+      type: "object",
+      properties: {
+        nodeIndex: NODE_INDEX_PROP,
+        paragraphIndex: PARAGRAPH_INDEX_PROP,
+        sourceId: SOURCE_ID_PROP,
+        locator: LOCATOR_PROP,
+        headingLevel: { type: "integer", minimum: 1, maximum: 6 },
+        styleId: { type: "string" },
+        align: {
+          type: "string",
+          enum: ["left", "center", "right", "justify", "both", "distribute", "start", "end"],
+        },
+        spaceBeforePt: { type: "number", minimum: 0 },
+        spaceAfterPt: { type: "number", minimum: 0 },
+        lineSpacing: { type: "number", minimum: 0.5, maximum: 10 },
+        mode: MODE_PROP,
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "insert_table",
+    format: "docx",
+    readOnly: false,
+    description: "Insert a new table into the document body at the specified position.",
+    parameters: {
+      type: "object",
+      properties: {
+        rows: {
+          type: "array",
+          minItems: 1,
+          description: "2D array of string cell values.",
+        },
+        index: { type: "integer", minimum: 0 },
+        afterNodeIndex: NODE_INDEX_PROP,
+        beforeNodeIndex: NODE_INDEX_PROP,
+        headerRow: { type: "boolean" },
+        columnWidthsTwips: { type: "array" },
+        mode: MODE_PROP,
+      },
+      required: ["rows"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "delete_table_row",
+    format: "docx",
+    readOnly: false,
+    description: "Delete a row from a body table addressed by tableIndex, nodeIndex, sourceId, or locator.",
+    parameters: {
+      type: "object",
+      properties: {
+        tableIndex: TABLE_INDEX_PROP,
+        nodeIndex: NODE_INDEX_PROP,
+        sourceId: SOURCE_ID_PROP,
+        locator: LOCATOR_PROP,
+        rowIndex: { type: "integer", minimum: 0 },
+        mode: MODE_PROP,
+      },
+      required: ["rowIndex"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "move_node",
+    format: "docx",
+    readOnly: false,
+    description: "Move a top-level body node (paragraph or table) from fromIndex to toIndex.",
+    parameters: {
+      type: "object",
+      properties: {
+        fromIndex: NODE_INDEX_PROP,
+        toIndex: NODE_INDEX_PROP,
+        mode: MODE_PROP,
+      },
+      required: ["fromIndex", "toIndex"],
+      additionalProperties: false,
+    },
+  },
 ];
 
 export const DOCX_AGENT_TOOLS: readonly OfficeAgentToolDefinition[] = Object.freeze(
@@ -528,13 +834,34 @@ export function validateDocxAgentToolCall(
     });
   }
 
+  if (call.tool === "replace_paragraph_text") {
+    if (typeof args.text !== "string" && typeof args.replacement !== "string") {
+      extraErrors.push('one of "text" or "replacement" is required');
+    }
+  }
+
   if (call.tool === "format_text_range") {
-    if (
-      typeof args.start === "number" &&
-      typeof args.end === "number" &&
-      args.end < args.start
-    ) {
+    const startVal =
+      typeof args.start === "number"
+        ? args.start
+        : typeof args.startOffset === "number"
+          ? args.startOffset
+          : undefined;
+    const endVal =
+      typeof args.end === "number"
+        ? args.end
+        : typeof args.endOffset === "number"
+          ? args.endOffset
+          : undefined;
+    if (startVal !== undefined && endVal !== undefined && endVal < startVal) {
       extraErrors.push('"end" must be >= "start"');
+    }
+  }
+
+  if (call.tool === "insert_table") {
+    const rows = args.rows;
+    if (!Array.isArray(rows) || rows.length === 0 || !rows.every((r) => Array.isArray(r))) {
+      extraErrors.push('"rows" must be a non-empty 2D array');
     }
   }
 
@@ -1110,6 +1437,26 @@ function splitParagraphChildrenAtOffsets(
   return { children: out, selectedTextIndexes };
 }
 
+function clampToSurrogateBoundary(
+  text: string,
+  offset: number,
+  bias: "start" | "end",
+): number {
+  const clamped = Math.max(0, Math.min(text.length, Math.round(offset)));
+  if (clamped > 0 && clamped < text.length) {
+    const prev = text.charCodeAt(clamped - 1);
+    const curr = text.charCodeAt(clamped);
+    if (prev >= 0xd800 && prev <= 0xdbff && curr >= 0xdc00 && curr <= 0xdfff) {
+      return bias === "start" ? clamped - 1 : clamped + 1;
+    }
+  }
+  return clamped;
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function resolveMode(
   args: Readonly<Record<string, unknown>>,
   options: DocxAgentToolExecutionOptions,
@@ -1360,8 +1707,14 @@ export function executeDocxAgentToolCall(
         return { tool: call.tool, ok: false, model, error: target.error };
       }
       const oldText = paragraphTextContent(target.paragraph);
-      const replacementText = String(args.text);
-      const searchText = typeof args.searchText === "string" ? args.searchText : undefined;
+      const replacementText =
+        typeof args.text === "string" ? args.text : String(args.replacement ?? "");
+      const searchText =
+        typeof args.searchText === "string"
+          ? args.searchText
+          : typeof args.find === "string"
+            ? args.find
+            : undefined;
       const matchAll = args.matchAll === true;
 
       let newText: string;
@@ -1499,6 +1852,20 @@ export function executeDocxAgentToolCall(
         insertAt = Math.max(0, Math.min(model.nodes.length, args.afterNodeIndex + 1));
       } else if (typeof args.beforeNodeIndex === "number" && Number.isInteger(args.beforeNodeIndex)) {
         insertAt = Math.max(0, Math.min(model.nodes.length, args.beforeNodeIndex));
+      } else if (
+        typeof args.afterParagraphIndex === "number" &&
+        Number.isInteger(args.afterParagraphIndex)
+      ) {
+        const paras = bodyParagraphNodeIndexes(model);
+        const nodeIdx = paras[args.afterParagraphIndex];
+        insertAt = nodeIdx !== undefined ? nodeIdx + 1 : model.nodes.length;
+      } else if (
+        typeof args.beforeParagraphIndex === "number" &&
+        Number.isInteger(args.beforeParagraphIndex)
+      ) {
+        const paras = bodyParagraphNodeIndexes(model);
+        const nodeIdx = paras[args.beforeParagraphIndex];
+        insertAt = nodeIdx !== undefined ? nodeIdx : model.nodes.length;
       }
 
       const runStyle: TextStyle | undefined =
@@ -1692,14 +2059,20 @@ export function executeDocxAgentToolCall(
       }
       const beforeNodeSnapshot = cloneDocNode(target.paragraph);
       const oldText = paragraphTextContent(target.paragraph);
-      const start = Math.max(
-        0,
-        Math.min(oldText.length, typeof args.start === "number" ? args.start : 0),
-      );
-      const end = Math.max(
-        start,
-        Math.min(oldText.length, typeof args.end === "number" ? args.end : oldText.length),
-      );
+      const rawStart =
+        typeof args.start === "number"
+          ? args.start
+          : typeof args.startOffset === "number"
+            ? args.startOffset
+            : 0;
+      const rawEnd =
+        typeof args.end === "number"
+          ? args.end
+          : typeof args.endOffset === "number"
+            ? args.endOffset
+            : oldText.length;
+      const start = clampToSurrogateBoundary(oldText, rawStart, "start");
+      const end = Math.max(start, clampToSurrogateBoundary(oldText, rawEnd, "end"));
 
       const stylePatch: TextStyle = {};
       if (args.bold !== undefined) stylePatch.bold = Boolean(args.bold);
@@ -2275,6 +2648,674 @@ export function executeDocxAgentToolCall(
           afterPreview,
           rollbackKind: "form-field",
           beforeNodeSnapshot,
+        },
+      };
+    }
+
+    case "merge_template": {
+      const data = args.data as Record<string, unknown>;
+      const merged = mergeDocxModelTemplate(model, data, {
+        includeHeadersFooters: args.includeHeadersFooters !== false,
+        removeEmptyRows: args.removeEmptyRows !== false,
+        missingPolicy: args.missingPolicy === "empty" ? "empty" : "preserve",
+      });
+      const changed = merged.dirtyNodeIndexes.length > 0 || merged.headersFootersModified;
+      return {
+        tool: call.tool,
+        ok: true,
+        model: merged.model,
+        data: {
+          replacedCount: merged.replacedCount,
+          expandedRows: merged.expandedRows,
+          headersFootersModified: merged.headersFootersModified,
+        },
+        ...(changed
+          ? {
+              mutation: {
+                dirtyNodeIndexes: merged.dirtyNodeIndexes,
+                structuralChange: merged.expandedRows > 0,
+                requiresPackageFallback: merged.headersFootersModified || merged.expandedRows > 0,
+                revisionIds: [],
+                summary: `Merged template (${merged.replacedCount} replacement(s), ${merged.expandedRows} expanded row(s))`,
+                rollbackKind: "snapshot" as const,
+              },
+            }
+          : {}),
+      };
+    }
+
+    case "set_page_setup": {
+      const sectionIndex =
+        typeof args.sectionIndex === "number" && Number.isInteger(args.sectionIndex)
+          ? args.sectionIndex
+          : 0;
+      let nextModel = model;
+
+      const marginPatch: Record<string, number> = {};
+      if (typeof args.marginTopTwips === "number") marginPatch.topTwips = args.marginTopTwips;
+      if (typeof args.marginBottomTwips === "number") marginPatch.bottomTwips = args.marginBottomTwips;
+      if (typeof args.marginLeftTwips === "number") marginPatch.leftTwips = args.marginLeftTwips;
+      if (typeof args.marginRightTwips === "number") marginPatch.rightTwips = args.marginRightTwips;
+      if (typeof args.headerTwips === "number") marginPatch.headerTwips = args.headerTwips;
+      if (typeof args.footerTwips === "number") marginPatch.footerTwips = args.footerTwips;
+      if (typeof args.gutterTwips === "number") marginPatch.gutterTwips = args.gutterTwips;
+      if (Object.keys(marginPatch).length > 0) {
+        nextModel = setPageMargins(nextModel, sectionIndex, marginPatch);
+      }
+
+      const sizePatch: {
+        widthTwips?: number;
+        heightTwips?: number;
+        orientation?: "portrait" | "landscape";
+      } = {};
+      if (typeof args.pageWidthTwips === "number") sizePatch.widthTwips = args.pageWidthTwips;
+      if (typeof args.pageHeightTwips === "number") sizePatch.heightTwips = args.pageHeightTwips;
+      if (args.orientation === "portrait" || args.orientation === "landscape") {
+        sizePatch.orientation = args.orientation;
+      }
+      if (Object.keys(sizePatch).length > 0) {
+        nextModel = setPageSize(nextModel, sectionIndex, sizePatch);
+      }
+
+      const changed = nextModel !== model;
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: { sectionIndex, changed, margins: marginPatch, pageSize: sizePatch },
+        ...(changed
+          ? {
+              mutation: {
+                dirtyNodeIndexes: [],
+                structuralChange: false,
+                requiresPackageFallback: true,
+                revisionIds: [],
+                summary: `Update page setup for section ${sectionIndex + 1}`,
+                rollbackKind: "snapshot" as const,
+              },
+            }
+          : {}),
+      };
+    }
+
+    case "set_header_footer": {
+      const slot = args.slot === "footer" ? "footer" : "header";
+      const variant =
+        args.variant === "first" || args.variant === "even" ? args.variant : "default";
+      const text = String(args.text);
+      const sectionIndex =
+        typeof args.sectionIndex === "number" && Number.isInteger(args.sectionIndex)
+          ? args.sectionIndex
+          : 0;
+
+      let nextModel = addHeaderFooter(model, sectionIndex, slot, { referenceType: variant });
+      if (nextModel === model) {
+        nextModel = cloneDocModelShallow(model);
+      }
+      const listKey = slot === "header" ? "headerSections" : "footerSections";
+      const sections = nextModel.metadata.sections ?? [];
+      const clampedSecIdx = Math.max(0, Math.min(sectionIndex, Math.max(0, sections.length - 1)));
+      const normalizeVar = (v?: string) => (v?.trim().toLowerCase() || "default");
+
+      let updatedPartName: string | undefined;
+      const newNodes: DocNode[] = [
+        { type: "paragraph", children: [{ type: "text", text }] },
+      ];
+
+      if (sections[clampedSecIdx]) {
+        const clonedSections = sections.map((sec, idx) => {
+          if (idx !== clampedSecIdx) return sec;
+          const entries = (sec[listKey] ?? []).map((entry) => {
+            if (normalizeVar(entry.referenceType) !== variant) return entry;
+            updatedPartName = entry.partName;
+            return { ...entry, nodes: newNodes };
+          });
+          return { ...sec, [listKey]: entries };
+        });
+        nextModel.metadata.sections = clonedSections;
+      }
+
+      const topList = nextModel.metadata[listKey] ?? [];
+      const updatedTop = topList.map((entry) => {
+        const matches = updatedPartName
+          ? entry.partName === updatedPartName
+          : normalizeVar(entry.referenceType) === variant;
+        if (!matches) return entry;
+        updatedPartName = entry.partName;
+        return { ...entry, nodes: newNodes };
+      });
+      nextModel.metadata[listKey] = updatedTop;
+
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: {
+          slot,
+          variant,
+          sectionIndex: clampedSecIdx,
+          partName: updatedPartName,
+          text,
+        },
+        mutation: {
+          dirtyNodeIndexes: [],
+          structuralChange: false,
+          requiresPackageFallback: true,
+          revisionIds: [],
+          summary: `Set ${variant} ${slot} text for section ${clampedSecIdx + 1}`,
+          afterPreview: truncatePreview(text),
+          rollbackKind: "snapshot" as const,
+        },
+      };
+    }
+
+    case "insert_section_break": {
+      const afterNodeIndex = Number(args.afterNodeIndex);
+      if (
+        !Number.isInteger(afterNodeIndex) ||
+        afterNodeIndex < 0 ||
+        afterNodeIndex >= model.nodes.length
+      ) {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: `afterNodeIndex out of range: ${afterNodeIndex}`,
+        };
+      }
+      if (model.nodes[afterNodeIndex]?.type !== "paragraph") {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: `Body node ${afterNodeIndex} is not a paragraph; section breaks must follow a paragraph.`,
+        };
+      }
+      const breakType: SectionBreakType =
+        args.breakType === "continuous" ||
+        args.breakType === "evenPage" ||
+        args.breakType === "oddPage"
+          ? args.breakType
+          : "nextPage";
+
+      const nextModel = insertSectionBreak(model, afterNodeIndex, breakType);
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: {
+          afterNodeIndex,
+          breakType,
+          sectionCount: Math.max(1, nextModel.metadata.sections?.length ?? 1),
+        },
+        mutation: {
+          dirtyNodeIndexes: [afterNodeIndex],
+          structuralChange: true,
+          requiresPackageFallback: true,
+          revisionIds: [],
+          targetNodeIndex: afterNodeIndex,
+          summary: `Insert ${breakType} section break after node ${afterNodeIndex + 1}`,
+          rollbackKind: "snapshot" as const,
+        },
+      };
+    }
+
+    case "reply_comment": {
+      const parentId = Number(args.parentId);
+      const text = String(args.text).trim();
+      const commentAuthor =
+        typeof args.author === "string" && args.author.trim() ? args.author.trim() : author;
+      const initials =
+        typeof args.initials === "string" && args.initials.trim()
+          ? args.initials.trim()
+          : options.initials;
+      const commentDate =
+        typeof args.date === "string" && args.date.trim() ? args.date.trim() : date;
+
+      const replied = replyToDocumentComment(model, parentId, text, {
+        author: commentAuthor,
+        initials,
+        date: commentDate,
+      });
+      if (!replied) {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: `Parent comment ${parentId} not found or reply text empty.`,
+        };
+      }
+      return {
+        tool: call.tool,
+        ok: true,
+        model: replied.model,
+        data: { commentId: replied.commentId, parentId },
+        mutation: {
+          dirtyNodeIndexes: [],
+          structuralChange: false,
+          requiresPackageFallback: true,
+          revisionIds: [],
+          commentId: replied.commentId,
+          summary: `Reply to comment ${parentId}`,
+          afterPreview: truncatePreview(text),
+          rollbackKind: "add-comment" as const,
+        },
+      };
+    }
+
+    case "resolve_comment": {
+      const commentId = Number(args.commentId);
+      const resolved = args.resolved !== false;
+      const nextModel = resolveDocumentComment(model, commentId, resolved);
+      if (!nextModel) {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: `Comment ${commentId} not found.`,
+        };
+      }
+      const changed = nextModel !== model;
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: { commentId, resolved, changed },
+        ...(changed
+          ? {
+              mutation: {
+                dirtyNodeIndexes: [],
+                structuralChange: false,
+                requiresPackageFallback: true,
+                revisionIds: [],
+                commentId,
+                summary: `${resolved ? "Resolve" : "Reopen"} comment ${commentId}`,
+                rollbackKind: "snapshot" as const,
+              },
+            }
+          : {}),
+      };
+    }
+
+    case "delete_comment": {
+      const commentId = Number(args.commentId);
+      const nextModel = deleteDocumentComment(model, commentId);
+      if (!nextModel) {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: `Comment ${commentId} not found.`,
+        };
+      }
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: { commentId, deleted: true },
+        mutation: {
+          dirtyNodeIndexes: [],
+          structuralChange: false,
+          requiresPackageFallback: true,
+          revisionIds: [],
+          commentId,
+          summary: `Delete comment ${commentId}`,
+          rollbackKind: "snapshot" as const,
+        },
+      };
+    }
+
+    case "search_replace": {
+      const find = String(args.find);
+      const replacement = String(args.replacement);
+      const matchCase = args.matchCase !== false;
+      const wholeWord = args.wholeWord === true;
+      const maxReplacements =
+        typeof args.maxReplacements === "number" && Number.isInteger(args.maxReplacements)
+          ? Math.max(1, args.maxReplacements)
+          : Infinity;
+
+      const flags = matchCase ? "g" : "gi";
+      const pattern = wholeWord
+        ? new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRegExp(find)}(?![\\p{L}\\p{N}_])`, `${flags}u`)
+        : new RegExp(escapeRegExp(find), flags);
+
+      const edits: Array<{
+        location: ParagraphLocation;
+        start: number;
+        end: number;
+        replacement: string;
+        topLevelIndex: number;
+      }> = [];
+
+      const scanParagraph = (p: ParagraphNode, location: ParagraphLocation, topLevelIndex: number) => {
+        if (edits.length >= maxReplacements) return;
+        const text = paragraphTextContent(p);
+        pattern.lastIndex = 0;
+        let m: RegExpExecArray | null;
+        while ((m = pattern.exec(text)) !== null) {
+          if (edits.length >= maxReplacements) break;
+          if (m[0].length === 0) break;
+          edits.push({
+            location,
+            start: m.index,
+            end: m.index + m[0].length,
+            replacement,
+            topLevelIndex,
+          });
+        }
+      };
+
+      model.nodes.forEach((node, nodeIndex) => {
+        if (edits.length >= maxReplacements) return;
+        if (node.type === "paragraph") {
+          scanParagraph(node, { kind: "paragraph", nodeIndex }, nodeIndex);
+        } else {
+          node.rows.forEach((row, rowIndex) => {
+            row.cells.forEach((cell, cellIndex) => {
+              let pIdx = 0;
+              cell.nodes.forEach((cn) => {
+                if (cn.type === "paragraph") {
+                  scanParagraph(
+                    cn,
+                    {
+                      kind: "table-cell",
+                      tableIndex: nodeIndex,
+                      rowIndex,
+                      cellIndex,
+                      paragraphIndex: pIdx,
+                    },
+                    nodeIndex,
+                  );
+                  pIdx += 1;
+                }
+              });
+            });
+          });
+        }
+      });
+
+      if (edits.length === 0) {
+        return {
+          tool: call.tool,
+          ok: true,
+          model,
+          data: { replacedCount: 0, dirtyNodeIndexes: [] },
+        };
+      }
+
+      const dirtySet = new Set<number>(edits.map((e) => e.topLevelIndex));
+      const applied = replaceTextInDocxParagraphs(
+        model,
+        edits.map(({ location, start, end, replacement: rep }) => ({
+          location,
+          start,
+          end,
+          replacement: rep,
+        })),
+      );
+
+      return {
+        tool: call.tool,
+        ok: true,
+        model: applied.model,
+        data: {
+          replacedCount: applied.applied,
+          dirtyNodeIndexes: [...dirtySet].sort((a, b) => a - b),
+          mode,
+        },
+        mutation: {
+          dirtyNodeIndexes: [...dirtySet].sort((a, b) => a - b),
+          structuralChange: false,
+          requiresPackageFallback: false,
+          revisionIds: [],
+          summary: `Replace ${applied.applied} occurrence(s) of "${truncatePreview(find, 40)}"`,
+          beforePreview: truncatePreview(find),
+          afterPreview: truncatePreview(replacement),
+          rollbackKind: "snapshot" as const,
+        },
+      };
+    }
+
+    case "set_paragraph_style": {
+      const target = resolveParagraphNodeIndex(model, args);
+      if ("error" in target) {
+        return { tool: call.tool, ok: false, model, error: target.error };
+      }
+      const beforeNodeSnapshot = cloneDocNode(target.paragraph);
+      const nextModel = cloneDocModelShallow(model);
+      const nextParagraph = cloneParagraph(target.paragraph);
+      const nextStyle = { ...(nextParagraph.style ?? {}) };
+
+      if (args.headingLevel !== undefined) {
+        const lvl = args.headingLevel as HeadingLevel;
+        nextStyle.headingLevel = lvl;
+        if (typeof args.styleId !== "string") {
+          nextStyle.styleId = `Heading${lvl}`;
+        }
+      }
+      if (typeof args.styleId === "string" && args.styleId.trim()) {
+        nextStyle.styleId = args.styleId.trim();
+      }
+      if (typeof args.align === "string") {
+        nextStyle.align = args.align as ParagraphAlignment;
+      }
+      if (
+        args.spaceBeforePt !== undefined ||
+        args.spaceAfterPt !== undefined ||
+        args.lineSpacing !== undefined
+      ) {
+        const spacing = { ...(nextStyle.spacing ?? {}) };
+        if (typeof args.spaceBeforePt === "number") {
+          spacing.beforeTwips = Math.round(args.spaceBeforePt * 20);
+        }
+        if (typeof args.spaceAfterPt === "number") {
+          spacing.afterTwips = Math.round(args.spaceAfterPt * 20);
+        }
+        if (typeof args.lineSpacing === "number") {
+          spacing.lineTwips = Math.round(args.lineSpacing * 240);
+          spacing.lineRule = "auto";
+        }
+        nextStyle.spacing = spacing;
+      }
+
+      nextParagraph.style = nextStyle;
+      invalidateParagraphSourceXml(nextParagraph);
+      nextModel.nodes[target.nodeIndex] = nextParagraph;
+
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: {
+          nodeIndex: target.nodeIndex,
+          paragraphIndex: target.paragraphIndex,
+          style: nextStyle,
+        },
+        mutation: {
+          dirtyNodeIndexes: [target.nodeIndex],
+          structuralChange: false,
+          requiresPackageFallback: false,
+          revisionIds: [],
+          targetNodeIndex: target.nodeIndex,
+          summary: `Update style for paragraph ${target.paragraphIndex + 1}`,
+          rollbackKind: "snapshot" as const,
+          beforeNodeSnapshot,
+        },
+      };
+    }
+
+    case "insert_table": {
+      const rawRows = args.rows as unknown[][];
+      const headerRow = args.headerRow === true;
+      const colCount = Math.max(1, ...rawRows.map((r) => r.length));
+      const customWidths = Array.isArray(args.columnWidthsTwips)
+        ? (args.columnWidthsTwips as unknown[])
+            .map((w) => Number(w))
+            .filter((w) => Number.isFinite(w) && w > 0)
+        : undefined;
+      const defaultColWidth = Math.max(720, Math.floor(9000 / colCount));
+      const columnWidthsTwips = Array.from({ length: colCount }, (_, i) =>
+        customWidths && customWidths[i] !== undefined ? Math.round(customWidths[i]!) : defaultColWidth,
+      );
+
+      let insertAt = model.nodes.length;
+      if (typeof args.index === "number" && Number.isInteger(args.index)) {
+        insertAt = Math.max(0, Math.min(model.nodes.length, args.index));
+      } else if (typeof args.afterNodeIndex === "number" && Number.isInteger(args.afterNodeIndex)) {
+        insertAt = Math.max(0, Math.min(model.nodes.length, args.afterNodeIndex + 1));
+      } else if (typeof args.beforeNodeIndex === "number" && Number.isInteger(args.beforeNodeIndex)) {
+        insertAt = Math.max(0, Math.min(model.nodes.length, args.beforeNodeIndex));
+      }
+
+      const table: TableNode = {
+        type: "table",
+        style: {
+          widthTwips: columnWidthsTwips.reduce((a, b) => a + b, 0),
+          columnWidthsTwips,
+        },
+        rows: rawRows.map((row, rowIndex) => ({
+          type: "table-row",
+          ...(headerRow && rowIndex === 0 ? { style: { isHeader: true } } : {}),
+          cells: Array.from({ length: colCount }, (_, cellIndex) => {
+            const val = row[cellIndex];
+            const text = val === null || val === undefined ? "" : String(val);
+            return {
+              type: "table-cell",
+              style: { widthTwips: columnWidthsTwips[cellIndex] },
+              nodes: [
+                {
+                  type: "paragraph",
+                  children: [
+                    {
+                      type: "text",
+                      text,
+                      ...(headerRow && rowIndex === 0 ? { style: { bold: true } } : {}),
+                    },
+                  ],
+                },
+              ],
+            };
+          }),
+        })),
+      };
+
+      const nextModel = cloneDocModelShallow(model);
+      nextModel.nodes = [...model.nodes];
+      nextModel.nodes.splice(insertAt, 0, table);
+      shiftDocumentSectionStartNodeIndexes(nextModel, insertAt, 1);
+
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: {
+          nodeIndex: insertAt,
+          rowCount: table.rows.length,
+          colCount,
+        },
+        mutation: {
+          dirtyNodeIndexes: [insertAt],
+          structuralChange: true,
+          requiresPackageFallback: true,
+          revisionIds: [],
+          targetNodeIndex: insertAt,
+          summary: `Insert ${table.rows.length}x${colCount} table at node ${insertAt + 1}`,
+          rollbackKind: "snapshot" as const,
+        },
+      };
+    }
+
+    case "delete_table_row": {
+      const target = resolveTableNodeIndex(model, args);
+      if ("error" in target) {
+        return { tool: call.tool, ok: false, model, error: target.error };
+      }
+      const rowIndex = Number(args.rowIndex);
+      if (rowIndex < 0 || rowIndex >= target.table.rows.length) {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: `Row index ${rowIndex} out of range in table ${target.tableIndex}.`,
+        };
+      }
+      if (target.table.rows.length <= 1) {
+        return {
+          tool: call.tool,
+          ok: false,
+          model,
+          error: "Cannot delete the last remaining row of a table.",
+        };
+      }
+      const beforeNodeSnapshot = cloneDocNode(target.table);
+      const nextModel = cloneDocModelShallow(model);
+      const nextTable = cloneDocNode(target.table) as TableNode;
+      nextTable.rows.splice(rowIndex, 1);
+      nextTable.sourceXml = undefined;
+      nextModel.nodes[target.nodeIndex] = nextTable;
+
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: {
+          tableIndex: target.tableIndex,
+          nodeIndex: target.nodeIndex,
+          deletedRowIndex: rowIndex,
+          rowCount: nextTable.rows.length,
+        },
+        mutation: {
+          dirtyNodeIndexes: [target.nodeIndex],
+          structuralChange: false,
+          requiresPackageFallback: false,
+          revisionIds: [],
+          targetNodeIndex: target.nodeIndex,
+          summary: `Delete row ${rowIndex + 1} from table ${target.tableIndex + 1}`,
+          rollbackKind: "snapshot" as const,
+          beforeNodeSnapshot,
+        },
+      };
+    }
+
+    case "move_node": {
+      const fromIndex = Number(args.fromIndex);
+      const toIndex = Number(args.toIndex);
+      if (
+        !Number.isInteger(fromIndex) ||
+        fromIndex < 0 ||
+        fromIndex >= model.nodes.length
+      ) {
+        return { tool: call.tool, ok: false, model, error: `fromIndex out of range: ${fromIndex}` };
+      }
+      if (
+        !Number.isInteger(toIndex) ||
+        toIndex < 0 ||
+        toIndex >= model.nodes.length
+      ) {
+        return { tool: call.tool, ok: false, model, error: `toIndex out of range: ${toIndex}` };
+      }
+      if (fromIndex === toIndex) {
+        return { tool: call.tool, ok: true, model, data: { fromIndex, toIndex, changed: false } };
+      }
+      const nextModel = cloneDocModelShallow(model);
+      nextModel.nodes = [...model.nodes];
+      const [moved] = nextModel.nodes.splice(fromIndex, 1);
+      nextModel.nodes.splice(toIndex, 0, moved!);
+
+      return {
+        tool: call.tool,
+        ok: true,
+        model: nextModel,
+        data: { fromIndex, toIndex, changed: true },
+        mutation: {
+          dirtyNodeIndexes: [],
+          structuralChange: true,
+          requiresPackageFallback: true,
+          revisionIds: [],
+          targetNodeIndex: toIndex,
+          summary: `Move node from ${fromIndex + 1} to ${toIndex + 1}`,
+          rollbackKind: "snapshot" as const,
         },
       };
     }

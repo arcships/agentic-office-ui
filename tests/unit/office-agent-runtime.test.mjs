@@ -289,7 +289,7 @@ test("package boundary: zero @arcships/office-runtime and zero vue in manifest a
   const pkg = JSON.parse(pkgText)
 
   assert.equal(pkg.name, "@arcships/office-agent")
-  assert.equal(pkg.version, "0.10.0")
+  assert.equal(pkg.version, "0.11.0")
   assert.equal(pkg.publishConfig?.access, "public")
   assert.deepEqual(Object.keys(pkg.dependencies), ["@arcships/office-interaction"])
   assert.equal(pkgText.includes("@arcships/office-runtime"), false)
@@ -301,7 +301,7 @@ test("package boundary: zero @arcships/office-runtime and zero vue in manifest a
     "@arcships/ofd-core",
     "@arcships/vue-pdf",
   ]) {
-    assert.equal(pkg.peerDependencies[peer], "^0.10.0")
+    assert.equal(pkg.peerDependencies[peer], "^0.11.0")
     assert.equal(pkg.peerDependenciesMeta[peer]?.optional, true)
   }
 

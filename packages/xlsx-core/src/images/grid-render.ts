@@ -764,7 +764,8 @@ function parseCellComments(archive: ArchiveEntries, path: string): XlsxCellComme
     if (!cell) return [];
     const authorId = Number(node.getAttribute("authorId") ?? Number.NaN);
     const text = getFirstChild(node, "text")?.textContent ?? "";
-    return [{ cell, text, author: Number.isFinite(authorId) ? authors[authorId] : undefined }];
+    const author = Number.isFinite(authorId) ? authors[authorId] : undefined;
+    return [{ cell, text, author: author || undefined }];
   });
 }
 

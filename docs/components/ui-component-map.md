@@ -58,7 +58,11 @@
 | `apps/v4/components/extend/pdf-editor-shared.tsx`（`PdfEditorEmptyState`） | reference-only | `OfficeEmptyState` | `office-empty-state` | ✅ blocking（#158：16/16） | glyph 可选，`gap-2 px-4 py-10`，`max-w-56 text-xs` 描述 |
 | `apps/v4/components/extend/xlsx-viewer.tsx`（`loadError` 卡片） | reference-only | `OfficeErrorState` | `office-error-state` | ✅ blocking（#158：24/24） | `max-w-md rounded-lg border p-4 text-sm` + `mt-4` action；长消息按卡片宽度换行 |
 | `apps/v4/components/extend/docx-viewer.tsx` / `xlsx-viewer.tsx`（`ViewerLoadingSurface`） | reference-only | `OfficeLoadingState` | `office-loading-state` | ✅ blocking（#158：16/16） | `grid min-h-52 place-items-center` + 16px spinner |
-| `apps/v4/components/extend/pdf-viewer.tsx`（footer 区） | reference-only | `OfficeStatusBar` | `office-status-bar` | ✅ blocking（#158：8/8） | `border-t bg-muted/40 px-3 py-2 text-xs`；左侧页码/状态、右侧文件名 |
+| `apps/v4/components/extend/pdf-viewer.tsx`（footer 区） | reference-only | `OfficeStatusBar` | `office-status-bar` | ✅ blocking（#158：8/8） | `border-t bg-muted/40 px-3 py-2 text-xs`；左侧页码/状态、右侧文件名；v2 可选结构化 `leftItems` / `viewModes` / `zoom` / `isMobile` |
+| Design System v2（纯控件库） | new | `OfficeRibbon` | — | — | Mac-Office 2 层功能区（`variant="ribbon"`：双击折叠、`<fieldset :disabled>`、#group-<id> 插槽、#subbar 插槽）+ 46px 阅读顶栏（`variant="viewer"`：#viewer-center、<=640px 响应式）+ 移动 44px AppBar |
+| Design System v2（纯控件库） | new | `OfficeNavPane` | — | — | 左侧导航面板（`docked` 220px / `overlay` 浮层 + scrim、可选 tabs、`.office-nav-pane__body > * { flex-shrink: 0 }`） |
+| Design System v2（纯控件库） | new | `OfficeInspectorPane` | — | — | 三态响应式检查器（desktop `docked` 276px / tablet `overlay-right` / mobile `bottom-sheet`；3+ tabs 自动双列网格防裁切） |
+| Design System v2（纯控件库） | new | `OfficeSelectionOverlay` | — | — | 四类标准选区控件（`text` / `range` / `object` / `region`），`object` 透明内容区，支持受控 `activeIds` 与 `disabled`，零 AI 操作 |
 
 ## 3. 文件组件（#163）
 

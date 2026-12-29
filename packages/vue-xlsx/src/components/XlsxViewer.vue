@@ -17,38 +17,43 @@
     @drop="onDrop"
     tabindex="0"
   >
-    <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'" :locale="locale" :messages="messages">
-    <XlsxToolbar
-      v-if="showDefaultToolbar"
-      ref="toolbarRef"
+    <OfficeThemeProvider :theme="isDark ? 'dark' : 'light'" :locale="locale" :messages="messages" app="xlsx">
+    <XlsxRibbon
+      v-if="showRibbon || showDefaultToolbar"
+      ref="ribbonRef"
       :controller="controller"
       :is-dark="isDark ?? false"
+      :read-only="effectiveReadOnly"
+      :variant="showRibbon ? (chromeVariant === 'editor' ? 'editor' : 'ribbon') : 'viewer'"
+      :chrome-variant="chromeVariant"
       :search="surfaceSearch"
       :show-upload="showUpload"
-      :variant="chromeVariant"
-      @search-close="viewerRef?.focus()"
+      :show-inspector-toggle="Boolean(controller.activeSheet)"
+      :inspector-open="inspectorOpen"
+      :show-grid-lines="effectiveShowGridLines"
+      :show-read-only-toggle="showRibbon && chromeVariant !== 'editor'"
+      :is-mobile="isMobileViewport"
+      @authoring="openAuthoring"
+      @start-formula-edit="onStartFormulaEdit"
+      @pivot="onPivot"
       @upload="emit('upload')"
       @toggle-theme="emit('toggleTheme')"
-      @authoring="openAuthoring"
-    />
-    <XlsxEditorRibbon
-      v-if="showRibbon && chromeVariant === 'editor'"
-      :controller="controller"
-      :is-dark="isDark ?? false"
-      :read-only="effectiveReadOnly"
-      @pivot="emit('pivot', $event)"
-    />
-    <XlsxRibbon
-      v-else-if="showRibbon"
-      :controller="controller"
-      :is-dark="isDark ?? false"
-      :read-only="effectiveReadOnly"
-      :variant="chromeVariant"
-      @authoring="openAuthoring"
+      @toggle-inspector="toggleInspector"
+      @toggle-gridlines="toggleGridlines"
+      @search-close="viewerRef?.focus()"
       @update:read-only="onReadOnlyChange"
-    />
+    >
+      <template v-if="showFormulaBar" #subbar>
+        <XlsxFormulaBar
+          :controller="controller"
+          :is-dark="isDark ?? false"
+          :read-only="effectiveReadOnly"
+          :variant="chromeVariant"
+        />
+      </template>
+    </XlsxRibbon>
     <XlsxFormulaBar
-      v-if="showFormulaBar"
+      v-else-if="showFormulaBar"
       :controller="controller"
       :is-dark="isDark ?? false"
       :read-only="effectiveReadOnly"
@@ -80,6 +85,7 @@
     >
       {{ dropError }}
     </div>
+    <div class="xlsx-viewer__workspace">
     <div ref="bodyRef" class="xlsx-viewer__body">
       <div
         v-if="controller.isLoading"
@@ -185,6 +191,7 @@
           :selection-color="selectionColor"
           :selection-fill-color="selectionFillColor"
           :render-mode="renderMode"
+          :show-grid-lines-override="showGridLinesOverride"
           @cell-double-click="onCellDoubleClick"
           @viewport-change="gridViewport = $event"
         >
@@ -260,11 +267,24 @@
         @close="controller.closePrintPreview()"
       />
     </div>
+    <XlsxInspectorPane
+      v-if="inspectorOpen && controller.activeSheet"
+      :controller="controller"
+      :presentation="inspectorPresentation"
+      :active-tab="inspectorTab"
+      :read-only="effectiveReadOnly"
+      @update:active-tab="inspectorTab = $event"
+      @close="closeInspector"
+      @authoring="openAuthoring"
+    />
+    </div>
     <XlsxAuthoringDialog
       v-if="authoringKind"
       :controller="controller"
       :kind="authoringKind"
       :is-dark="isDark ?? false"
+      :initial-chart-family="authoringOptions.chartFamily"
+      :initial-chart-mode="authoringOptions.mode"
       @close="closeAuthoring"
     />
     <XlsxSheetTabs
@@ -294,12 +314,12 @@ import { createTouchGestureTracker, nextDoubleTapZoom } from "@arcships/office-r
 import type { XlsxViewerController, XlsxCellAddress, XlsxCellStyleContext, XlsxWorkbookTab } from "@arcships/xlsx-core";
 import type { OfficeLocale, OfficeMessagesOverride } from "@arcships/office-interaction";
 import XlsxGrid from "./XlsxGrid.vue";
-import XlsxToolbar from "./XlsxToolbar.vue";
 import XlsxRibbon from "./XlsxRibbon.vue";
-import XlsxEditorRibbon from "./XlsxEditorRibbon.vue";
 import XlsxFormulaBar from "./XlsxFormulaBar.vue";
+import XlsxInspectorPane from "./XlsxInspectorPane.vue";
 import XlsxSheetTabs from "./XlsxSheetTabs.vue";
 import XlsxStatusBar from "./XlsxStatusBar.vue";
+import type { OfficeInspectorPresentation } from "@arcships/vue-ui";
 import XlsxRangeHighlightLayer from "./XlsxRangeHighlightLayer.vue";
 import XlsxChartOverlay from "./XlsxChartOverlay.vue";
 import XlsxImageLayer from "./XlsxImageLayer.vue";
@@ -308,7 +328,7 @@ import XlsxSelectionOverlay from "./XlsxSelectionOverlay.vue";
 import XlsxContextMenu from "./XlsxContextMenu.vue";
 import XlsxAuthoringDialog from "./XlsxAuthoringDialog.vue";
 import XlsxPrintPreview from "./XlsxPrintPreview.vue";
-import type { XlsxAuthoringDialogKind } from "./authoring-dialog";
+import type { XlsxAuthoringDialogKind, XlsxAuthoringDialogOptions } from "./authoring-dialog";
 import XlsxChartsheetSurface from "./XlsxChartsheetSurface.vue";
 import { formatBinaryBytes } from "../composables/formatting";
 import { OfficeLiveStatus } from "@arcships/vue-ui";
@@ -601,8 +621,54 @@ const liveStatusMessage = computed(() => {
 type GridInstance = InstanceType<typeof XlsxGrid>;
 const viewerRef = ref<HTMLElement | null>(null);
 const bodyRef = ref<HTMLElement | null>(null);
-const toolbarRef = ref<InstanceType<typeof XlsxToolbar> | null>(null);
+const ribbonRef = ref<InstanceType<typeof XlsxRibbon> | null>(null);
 const gridRef = ref<GridInstance | null>(null);
+const viewerWidth = ref(0);
+const viewerHeight = ref(0);
+const inspectorOpen = ref(false);
+const inspectorUserToggled = ref(false);
+const inspectorTab = ref<"format" | "objects">("format");
+const showGridLinesOverride = ref<boolean | null>(null);
+let viewerResizeObserver: ResizeObserver | undefined;
+
+const effectiveShowGridLines = computed(
+  () => showGridLinesOverride.value ?? (props.controller.activeSheet?.showGridLines !== false),
+);
+const isMobileViewport = computed(() => viewerWidth.value > 0 && viewerWidth.value <= 640);
+const inspectorPresentation = computed<OfficeInspectorPresentation>(() => {
+  if (viewerWidth.value > 0 && viewerWidth.value <= 640) return "bottom-sheet";
+  if (viewerWidth.value > 0 && viewerWidth.value <= 960) return "overlay-right";
+  return "docked";
+});
+
+function syncViewerSize(): void {
+  const el = viewerRef.value;
+  if (!el) return;
+  const rect = el.getBoundingClientRect?.();
+  const w = Math.round(rect?.width || el.clientWidth || 0);
+  const h = Math.round(rect?.height || el.clientHeight || 0);
+  if (w > 0) viewerWidth.value = w;
+  if (h > 0) viewerHeight.value = h;
+  const canAutoOpenInspector =
+    !effectiveReadOnly.value && props.chromeVariant === "editor" && w >= 1180 && h >= 600;
+  if (!inspectorUserToggled.value) {
+    inspectorOpen.value = canAutoOpenInspector;
+  }
+}
+
+function toggleInspector(): void {
+  inspectorUserToggled.value = true;
+  inspectorOpen.value = !inspectorOpen.value;
+}
+
+function closeInspector(): void {
+  inspectorUserToggled.value = true;
+  inspectorOpen.value = false;
+}
+
+function toggleGridlines(): void {
+  showGridLinesOverride.value = !effectiveShowGridLines.value;
+}
 const contextMenuRef = ref<{
   openAt(clientX: number, clientY: number, target?: unknown): boolean
   openForChart(chartId: string, clientX: number, clientY: number): boolean
@@ -610,6 +676,7 @@ const contextMenuRef = ref<{
 } | null>(null);
 const gridViewport = ref({ height: 0, scrollLeft: 0, scrollTop: 0, width: 0 });
 const authoringKind = ref<XlsxAuthoringDialogKind | null>(null);
+const authoringOptions = ref<XlsxAuthoringDialogOptions>({});
 // The tab strip points `aria-controls` at this id; both are unique per viewer.
 const gridId = nextXlsxDomId("xlsx-grid");
 
@@ -715,19 +782,46 @@ watch(
  */
 let authoringInvoker: HTMLElement | null = null;
 
-function openAuthoring(kind: XlsxAuthoringDialogKind) {
+function openAuthoring(kind: XlsxAuthoringDialogKind, options?: XlsxAuthoringDialogOptions) {
   authoringInvoker = typeof document === "undefined"
     ? null
     : (document.activeElement as HTMLElement | null);
+  authoringOptions.value = options ?? {};
+  if (options?.chartId) {
+    props.controller.selectChart?.(options.chartId);
+  }
   authoringKind.value = kind;
 }
 
 async function closeAuthoring(): Promise<void> {
   authoringKind.value = null;
+  authoringOptions.value = {};
   const target = authoringInvoker ?? viewerRef.value;
   authoringInvoker = null;
   await nextTick();
   target?.focus?.();
+}
+
+function onPivot(action: "insert" | "fields"): void {
+  emit("pivot", action);
+  const ext = props.controller as XlsxViewerController & {
+    createPivotSummarySheet?: () => boolean;
+  };
+  if (action === "insert") {
+    ext.createPivotSummarySheet?.();
+  } else if (action === "fields") {
+    inspectorUserToggled.value = true;
+    inspectorTab.value = "objects";
+    inspectorOpen.value = true;
+  }
+}
+
+function onStartFormulaEdit(cell: XlsxCellAddress, initialValue: string): void {
+  if (effectiveReadOnly.value) return;
+  const grid = gridRef.value as (GridInstance & {
+    startEdit?: (target: XlsxCellAddress, value?: string) => void;
+  }) | null;
+  grid?.startEdit?.(cell, initialValue);
 }
 const gridElement = computed<HTMLElement | null>(() => gridRef.value?.scrollContainer ?? null);
 const surfaceSearch = useXlsxSearch(
@@ -847,12 +941,12 @@ function onKeydown(event: KeyboardEvent) {
     return;
   }
   if (
-    props.showDefaultToolbar
+    (props.showDefaultToolbar || props.showRibbon)
     && (event.ctrlKey || event.metaKey)
     && event.key.toLocaleLowerCase() === "f"
   ) {
     event.preventDefault();
-    toolbarRef.value?.openSearch();
+    ribbonRef.value?.openSearch();
     return;
   }
 
@@ -1000,6 +1094,11 @@ watch(() => props.controller.activeTabIndex, () => {
 });
 
 onMounted(() => {
+  syncViewerSize();
+  if (typeof ResizeObserver !== "undefined" && viewerRef.value) {
+    viewerResizeObserver = new ResizeObserver(syncViewerSize);
+    viewerResizeObserver.observe(viewerRef.value);
+  }
   const element = bodyRef.value;
   if (!element) return;
   element.addEventListener("pointerdown", onTouchPointerDown, { passive: true });
@@ -1010,6 +1109,8 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  viewerResizeObserver?.disconnect();
+  viewerResizeObserver = undefined;
   printPageStyle?.remove?.();
   printPageStyle = undefined;
   gestureToken += 1;
@@ -1048,6 +1149,15 @@ defineExpose({
 }
 /* The viewer root is focusable for keyboard users; keep that focus visible. */
 .xlsx-viewer:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+
+.xlsx-viewer__workspace {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
 
 .xlsx-viewer__body {
   display: flex;

@@ -97,10 +97,19 @@ test("DocxToolbar keeps a gesture zoom value selectable and exposes toggle state
 
   zoomPercent.value = 113;
   await vue.nextTick();
+  const viewTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "view");
+  assert.ok(viewTab, "view tab must render");
+  viewTab.props.onClick();
+  await vue.nextTick();
   const zoom = findByTestId(mounted.root, "editor-zoom");
   assert.ok(zoom);
   assert.equal(zoom.props.value, 113, "the select must keep the current gesture zoom");
   assert.ok(selectOptionValues(mounted.root, "editor-zoom").includes(113));
+
+  const homeTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "home");
+  assert.ok(homeTab, "home tab must render");
+  homeTab.props.onClick();
+  await vue.nextTick();
 
   const bold = findByTestId(mounted.root, "editor-bold");
   assert.ok(bold);
@@ -108,12 +117,14 @@ test("DocxToolbar keeps a gesture zoom value selectable and exposes toggle state
   assert.equal(bold.props["aria-pressed"], true);
   assert.equal(hasClass(bold, "active"), true);
 
-  for (const testId of ["editor-italic", "editor-underline", "editor-strike"]) {
+  for (const testId of ["editor-italic", "editor-underline"]) {
     const toggle = findByTestId(mounted.root, testId);
     assert.ok(toggle, `${testId} must render`);
     assert.equal(toggle.props["aria-pressed"], true, `${testId} must expose its active state`);
     assert.equal(hasClass(toggle, "active"), true);
   }
+  assert.equal(findByTestId(mounted.root, "editor-strike"), undefined, "strikethrough moved to Inspector Properties");
+  assert.equal(findByTestId(mounted.root, "editor-clear-formatting") !== undefined, true, "clear formatting renders in Home Font group");
 
   const center = findByTestId(mounted.root, "editor-align-center");
   const left = findByTestId(mounted.root, "editor-align-left");
@@ -134,6 +145,10 @@ test("DocxToolbar keeps a gesture zoom value selectable and exposes toggle state
   assert.equal(centerAfterCaretMove.props["aria-pressed"], false);
   assert.equal(hasClass(centerAfterCaretMove, "active"), false);
 
+  const insertTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "insert");
+  assert.ok(insertTab, "insert tab must render");
+  insertTab.props.onClick();
+  await vue.nextTick();
   const link = findByTestId(mounted.root, "editor-link");
   assert.ok(link);
   assert.equal(link.props["aria-label"], "Link");

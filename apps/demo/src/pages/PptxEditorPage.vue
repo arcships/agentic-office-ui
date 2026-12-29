@@ -1,62 +1,68 @@
 <template>
-  <div class="pptx-editor-page" data-testid="pptx-editor-page">
-    <header class="pptx-editor-page__header">
-      <div>
-        <h1>PPTX Editor — 原生编辑与演示</h1>
-        <p>支持可视化拖拽/缩放/文本编辑、布局审计、安全脚本、Agent 修订与无损导出，一键切换 Edit / Present 播放模式。</p>
-      </div>
-      <div class="pptx-editor-page__actions">
-        <button
-          type="button"
-          class="pptx-editor-page__btn"
-          data-testid="pptx-editor-load-sample"
-          @click="loadSample"
-        >
-          加载示例 Deck
-        </button>
-        <button
-          type="button"
-          class="pptx-editor-page__btn"
-          data-testid="pptx-editor-new-blank"
-          @click="createBlank"
-        >
-          新建空白
-        </button>
-        <label class="pptx-editor-page__upload">
-          <span>打开本地 .pptx</span>
-          <input
-            data-testid="pptx-editor-file-input"
-            type="file"
-            accept=".pptx,.pptm,.ppsx,.ppsm,.potx,.potm,application/vnd.openxmlformats-officedocument.presentationml.presentation"
-            @change="onFileChange"
-          />
-        </label>
-      </div>
-    </header>
+  <DemoStageShell
+    title="PPTX Editor"
+    icon="presentation"
+    accent="pptx"
+    :file-name="fileName"
+    file-name-test-id="pptx-editor-filename"
+    page-test-id="pptx-editor-page"
+    stage-test-id="pptx-editor-region"
+    stage-class="product-surface"
+    bar-label="PPTX editor controls"
+  >
+    <template #meta>
+      <span class="ds-sr-only" data-testid="pptx-editor-status" role="status">{{ status }}</span>
+    </template>
 
-    <div class="pptx-editor-page__meta">
-      <span><strong>文件：</strong><span data-testid="pptx-editor-filename">{{ fileName }}</span></span>
-      <span><strong>状态：</strong><span data-testid="pptx-editor-status" role="status">{{ status }}</span></span>
-    </div>
+    <template #actions>
+      <button
+        type="button"
+        class="ds-btn"
+        data-testid="pptx-editor-load-sample"
+        @click="loadSample"
+      >
+        <OfficeIcon name="file-text" :size="13" />
+        <span>示例</span>
+      </button>
+      <button
+        type="button"
+        class="ds-btn"
+        data-testid="pptx-editor-new-blank"
+        @click="createBlank"
+      >
+        <OfficeIcon name="plus" :size="13" />
+        <span>新建</span>
+      </button>
+      <label class="ds-upload">
+        <OfficeIcon name="upload" :size="13" />
+        <span>本地文件</span>
+        <input
+          data-testid="pptx-editor-file-input"
+          type="file"
+          accept=".pptx,.pptm,.ppsx,.ppsm,.potx,.potm,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+          @change="onFileChange"
+        />
+      </label>
+    </template>
 
-    <div class="pptx-editor-page__surface product-surface" data-testid="pptx-editor-region">
-      <PptxEditor
-        ref="editorRef"
-        :source="source"
-        :file-name="fileName"
-        :is-dark="isDark"
-        height="720px"
-        :initial-zoom="0.72"
-        @error="onEditorError"
-        @save="onEditorSave"
-      />
-    </div>
-  </div>
+    <PptxEditor
+      ref="editorRef"
+      :source="source"
+      :file-name="fileName"
+      :is-dark="isDark"
+      height="100%"
+      :initial-zoom="0.72"
+      @error="onEditorError"
+      @save="onEditorSave"
+    />
+  </DemoStageShell>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from "vue"
 import { PptxEditor } from "@arcships/vue-pptx"
+import { OfficeIcon } from "@arcships/vue-ui"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
 const DEFAULT_SAMPLE = "/samples/deck-structure.pptx"
@@ -117,102 +123,3 @@ onMounted(() => {
   void loadSample()
 })
 </script>
-
-<style scoped>
-.pptx-editor-page {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
-  padding: 18px 24px 24px;
-}
-
-.pptx-editor-page__header {
-  align-items: center;
-  display: flex;
-  gap: 24px;
-  justify-content: space-between;
-}
-
-.pptx-editor-page__header h1 {
-  font-size: 20px;
-  margin: 0 0 4px;
-}
-
-.pptx-editor-page__header p,
-.pptx-editor-page__meta {
-  color: var(--muted-foreground);
-  font-size: 13px;
-  margin: 0;
-}
-
-.pptx-editor-page__actions {
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.pptx-editor-page__btn {
-  background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--foreground);
-  cursor: pointer;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 7px 12px;
-}
-
-.pptx-editor-page__btn:hover {
-  background: var(--muted);
-}
-
-.pptx-editor-page__upload {
-  background: var(--primary);
-  border-radius: var(--radius);
-  color: var(--primary-foreground);
-  cursor: pointer;
-  flex: 0 0 auto;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 12px;
-}
-
-.pptx-editor-page__upload input {
-  display: none;
-}
-
-.pptx-editor-page__meta {
-  align-items: center;
-  background: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 8px 12px;
-}
-
-.pptx-editor-page__surface {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  flex: 1;
-  min-height: 720px;
-  overflow: hidden;
-}
-
-@media (max-width: 720px) {
-  .pptx-editor-page {
-    padding: 16px;
-  }
-
-  .pptx-editor-page__header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-</style>

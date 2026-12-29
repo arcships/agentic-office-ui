@@ -428,13 +428,13 @@ test("DOCX and XLSX context menus share focus entry, arrow keys, Escape and focu
   assert.match(menu, /function onMenuKeydown\(event: KeyboardEvent\): void/);
   assert.match(menu, /captureInvoker\(\)/);
   assert.doesNotMatch(menu, /window\.addEventListener\(["']keydown/);
-  assert.match(menu, /import \{ resolveOfficeMenuKeyCommand \} from "@arcships\/vue-ui"/);
+  assert.match(menu, /import \{[^}]*\bresolveOfficeMenuKeyCommand\b[^}]*\} from "@arcships\/vue-ui"/);
   assert.match(menu, /resolveOfficeMenuKeyCommand\(\s*event\.key,\s*collectMenuItems\(\)\.length,\s*activeItemIndex\.value,?\s*\)/);
   assert.match(menu, /if \(command\.type === "focus"\) \{\s*focusMenuItem\(command\.index\)/);
   assert.match(menu, /function focusMenuItem\(index: number\): void/);
   assert.match(menu, /item\.setAttribute\?\.\("tabindex"/);
   assert.match(menu, /function restoreInvokerFocus\(\): void/);
-  assert.match(menu, /function close\(\): void \{\s*restoreInvokerFocus\(\)\s*emit\("close"\)/);
+  assert.match(menu, /function close\(\): void \{[\s\S]*?restoreInvokerFocus\(\)\s*emit\("close"\)/);
   assert.match(menu, /captureInvoker\(\)\r?\n\s*await nextTick\(\)\r?\n\s*measureMenu\(\)\r?\n\s*focusMenuItem\(0\)/);
 
   // XLSX delegates the whole gesture set to the shared Reka menu primitive.

@@ -297,7 +297,7 @@ test("new component code uses tokens instead of bare visual values", () => {
 
 test("icon adapter only names the icons it ships", () => {
   const source = read("packages/vue-ui/src/icons.ts");
-  assert.match(source, /from "@lucide\/vue"/u);
+  assert.match(source, /from "kubai-icons-vue\/line"/u);
   assert.doesNotMatch(source, /import\s+\*\s+as/u, "never import the whole icon pack");
   assert.match(source, /OFFICE_ICONS = Object\.freeze\(/u);
 });
@@ -310,9 +310,9 @@ test("package exports theme.css and keeps style.css backward compatible", () => 
   assert.ok(packageJson.sideEffects.includes("./dist/style.css"));
   assert.ok(packageJson.sideEffects.includes("./dist/theme.css"));
   assert.ok(packageJson.sideEffects.includes("./dist/tokens.css"));
-  assert.equal(typeof packageJson.dependencies["@lucide/vue"], "string");
-  assert.match(packageJson.dependencies["@lucide/vue"], /^\^?\d+\./u);
-  assert.match(viteConfig, /"@lucide\/vue"/u, "@lucide/vue must stay external");
+  assert.equal(typeof packageJson.dependencies["kubai-icons-vue"], "string");
+  assert.match(packageJson.dependencies["kubai-icons-vue"], /^\^?\d+\./u);
+  assert.match(viteConfig, /"kubai-icons-vue"/u, "kubai-icons-vue must stay external");
   assert.match(viteConfig, /officeThemeStyles/u);
   assert.match(viteConfig, /dist\/theme\.css/u);
 });

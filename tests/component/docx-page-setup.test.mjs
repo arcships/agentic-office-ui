@@ -185,6 +185,11 @@ test("the toolbar opens the page-setup dialog and applies margins and orientatio
     const { controller } = mounted;
     assert.equal(findByTestIdInBody("docx-page-setup-dialog"), undefined);
 
+    const layoutTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "layout");
+    assert.ok(layoutTab, "the ribbon renders the layout tab");
+    layoutTab.props.onClick();
+    await vue.nextTick();
+
     const openButton = findByTestId(mounted.root, "editor-page-setup");
     assert.ok(openButton, "the toolbar exposes a page-setup button");
     openButton.props.onClick();
@@ -243,6 +248,11 @@ test("the toolbar opens the page-setup dialog and applies margins and orientatio
 test("the dialog cancels without touching the model", async () => {
   const mounted = await mountEditor(modelWithParagraphs(2));
   try {
+    const layoutTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "layout");
+    assert.ok(layoutTab, "the ribbon renders the layout tab");
+    layoutTab.props.onClick();
+    await vue.nextTick();
+
     findByTestId(mounted.root, "editor-page-setup").props.onClick();
     await vue.nextTick();
     findByTestIdInBody("docx-page-setup-margin-top").props.onInput({
@@ -461,6 +471,10 @@ test("the header band and dialog use the message catalog", async () => {
     await vue.nextTick();
     const band = findByTestId(mounted.root, "docx-page-header-edit");
     assert.equal(textContent(band), messages.docx.headerFooter.header);
+    const layoutTab = walk(mounted.root).find((node) => node.props?.["data-ribbon-tab"] === "layout");
+    assert.ok(layoutTab, "the ribbon renders the layout tab");
+    layoutTab.props.onClick();
+    await vue.nextTick();
     findByTestId(mounted.root, "editor-page-setup").props.onClick();
     await vue.nextTick();
     const dialog = findByTestIdInBody("docx-page-setup-dialog");

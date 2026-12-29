@@ -1,35 +1,14 @@
 <script setup lang="ts">
 /**
- * DOCX viewer toolbar (issue #159).
- *
- * Layout source: `tools/extend-reference/src/vendor/extend/docx-toolbar.tsx`
- * (Extend UI `DocxToolbar`, pinned 70fe70c6). The default row is the upstream
- * row: thumbnails toggle, Page + page number + of N on the left; zoom out,
- * zoom level, zoom in, separator and the actions trigger on the right.
- *
- * Every other DOCX command the product ships (find, comments, tracked changes,
- * revision display, view mode, fit, theme, upload, download) lives in the
- * actions menu or behind an opt-in host prop, exactly like upstream's
- * `DocxFileActionsMenu` / `toolbarActions` slots. Commands, events and test ids
- * are unchanged.
+ * DOCX viewer reading header built on Design System v2 `OfficeRibbon variant="viewer"`.
+ * Preserves all 22 data-testids, all 18 emits, focused page draft input,
+ * gesture zoom options, inline/popover search, and actions menu.
  */
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import {
-  ArrowHorizontalIcon,
-  ArrowVerticalIcon,
-  CircleMinusIcon,
-  CirclePlusIcon,
-  Comment01Icon,
-  FileDiffIcon,
-  Moon02Icon,
-  MoreHorizontalIcon,
-  SidebarLeftIcon,
-  Sun03Icon,
-} from "@hugeicons/core-free-icons"
-import {
-  HugeIcon,
   OfficeIcon,
   OfficeIconButton,
+  OfficeRibbon,
   OfficeSearchPopover,
 } from "@arcships/vue-ui"
 import { formatOfficeMessage } from "@arcships/office-interaction"
@@ -64,7 +43,6 @@ const props = withDefaults(
     showDownload?: boolean
     /**
      * Opt-in: show the document file name next to the thumbnails toggle.
-     * Off by default so the default row matches the upstream toolbar.
      */
     showFileName?: boolean
     /**
@@ -118,6 +96,7 @@ const viewModes = ["continuous", "single", "spread"] as const
 const revisionDisplays = ["inline", "balloons", "none"] as const
 
 const m = useDocxMessages()
+const APP_BADGE = "DOCX"
 
 const displayPage = computed(() => {
   const total = Math.max(0, Math.trunc(props.totalPages) || 0)
@@ -128,7 +107,9 @@ const displayTotal = computed(() =>
   props.totalPages > 0 ? String(props.totalPages) : "-",
 )
 const zoomPercent = computed(() => Math.round(props.zoom))
-/** Upstream appends the current gesture zoom when it is not a preset. */
+const zoomDisplayLabel = computed(() =>
+  props.fitMode === "width" ? m.value.docx.toolbar.fitWidth : `${zoomPercent.value}%`,
+)
 const zoomSelectOptions = computed(() => {
   const current = Math.round(props.zoom * 100) / 100
   if (zoomOptions.includes(current)) return zoomOptions
@@ -252,8 +233,6 @@ const actionsOpen = ref(false)
 const actionsRoot = ref<HTMLElement | null>(null)
 
 function toggleActions(): void {
-  // Upstream keeps the trigger enabled while the document controls are
-  // disabled, so an empty viewer can still reach Upload.
   if (actionsOpen.value) {
     actionsOpen.value = false
     return
@@ -338,320 +317,332 @@ defineExpose({
   <div
     class="docx-viewer-toolbar"
     role="toolbar"
-    :aria-label="m.common.chrome.toolbar"
+    :aria-label="m.common.chrome.readingHeader"
     data-testid="docx-viewer-toolbar"
     :data-office-theme="isDark ? 'dark' : 'light'"
+    data-office-app="docx"
     data-office-density="comfortable"
     @keydown.esc.stop="closeActions(); closeSearch()"
   >
-    <div class="docx-viewer-toolbar__leading">
-      <span class="docx-viewer-toolbar__tooltip-trigger">
-        <OfficeIconButton
-          variant="ghost"
-          size="icon-sm"
-          class="docx-viewer-toolbar__icon-button"
-          data-testid="docx-sidebar-toggle"
-          :aria-pressed="sidebarOpen"
-          :label="m.docx.toolbar.toggleThumbnails"
-          :disabled="disabled"
-          @click="emit('toggleSidebar')"
-        >
-          <HugeIcon :icon="SidebarLeftIcon" class="docx-viewer-toolbar__icon" />
-        </OfficeIconButton>
-      </span>
-
-      <span v-if="showFileName" class="docx-viewer-toolbar__file" :title="fileName">{{ fileName }}</span>
-
-      <div class="docx-viewer-toolbar__page">
-        <span>{{ m.common.page.label }}</span>
-        <span
-          class="docx-viewer-toolbar__page-control"
-          :data-disabled="disabled || totalPages < 1 ? 'true' : undefined"
-        >
-          <span class="docx-viewer-toolbar__page-display" aria-hidden="true">{{ displayPage }}</span>
-          <input
-            class="docx-viewer-toolbar__page-input"
-            type="text"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            autocomplete="off"
-            v-model="pageDraft"
-            :disabled="disabled || totalPages < 1"
-            @input="pageFocused = true"
-            :aria-label="m.common.page.label"
-            data-testid="docx-page-current"
-            @focus="onPageFocus"
-            @change="commitPageDraft"
-            @blur="onPageBlur"
-            @keydown="onPageKeydown"
-          />
-        </span>
-        <span class="docx-viewer-toolbar__page-total" data-testid="docx-page-total">{{ m.common.page.of }} {{ displayTotal }}</span>
-      </div>
-    </div>
-
-    <div class="docx-viewer-toolbar__trailing">
-      <div class="docx-viewer-toolbar__group">
-        <span class="docx-viewer-toolbar__tooltip-trigger">
+    <OfficeRibbon
+      variant="viewer"
+      :nav-open="sidebarOpen"
+      :show-nav-toggle="false"
+      :show-inspector-toggle="false"
+      app-badge="DOCX"
+      :file-name="showFileName ? fileName : ''"
+    >
+      <template #quick-access>
+        <div class="docx-viewer-toolbar__leading">
           <OfficeIconButton
             variant="ghost"
             size="icon-sm"
             class="docx-viewer-toolbar__icon-button"
-            data-testid="docx-zoom-out"
-            :label="m.common.zoom.out"
-            :disabled="!canZoomOut"
-            @click="stepZoom(-1)"
+            data-testid="docx-sidebar-toggle"
+            :aria-pressed="sidebarOpen"
+            :label="m.docx.toolbar.toggleThumbnails"
+            :disabled="disabled"
+            @click="emit('toggleSidebar')"
           >
-            <HugeIcon :icon="CircleMinusIcon" class="docx-viewer-toolbar__icon" />
+            <OfficeIcon :name="sidebarOpen ? 'panel-left-close' : 'panel-left-open'" :size="15" />
           </OfficeIconButton>
-        </span>
-        <span class="docx-viewer-toolbar__zoom" :data-disabled="disabled ? 'true' : undefined">
-          <button
-            type="button"
-            class="docx-viewer-toolbar__zoom-trigger"
-            tabindex="-1"
-            aria-hidden="true"
-          >
-            <span class="docx-viewer-toolbar__zoom-value">{{ zoomPercent }}%</span>
-            <OfficeIcon name="chevron-down" class="docx-viewer-toolbar__zoom-icon" />
-          </button>
-          <select
-            class="docx-viewer-toolbar__zoom-native"
-            :value="zoom"
-            :disabled="disabled"
-            :aria-label="m.common.zoom.level"
-            data-testid="docx-zoom-select"
-            @change="onZoomSelect"
-          >
-            <option v-for="value in zoomSelectOptions" :key="value" :value="value">
-              {{ value }}%
-            </option>
-          </select>
-        </span>
-        <span class="docx-viewer-toolbar__tooltip-trigger">
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-viewer-toolbar__icon-button"
-            data-testid="docx-zoom-in"
-            :label="m.common.zoom.in"
-            :disabled="!canZoomIn"
-            @click="stepZoom(1)"
-          >
-            <HugeIcon :icon="CirclePlusIcon" class="docx-viewer-toolbar__icon" />
-          </OfficeIconButton>
-        </span>
-      </div>
-
-      <span v-if="showSearch" class="docx-viewer-toolbar__search">
-        <OfficeSearchPopover
-          ref="searchPopoverRef"
-          inline
-          :model-value="searchQuery"
-          :result-count="searchResultCount"
-          :active-index="searchResultIndex"
-          :status-text="searchStatusText"
-          :case-sensitive="searchCaseSensitive"
-          :whole-word="searchWholeWord"
-          :regex="searchRegex"
-          :show-options="true"
-          :disabled="disabled"
-          :placeholder="m.docx.toolbar.searchPlaceholder"
-          input-type="search"
-          test-id-prefix="docx-search"
-          @update:model-value="emit('update:searchQuery', $event)"
-          @update:case-sensitive="emit('update:searchCaseSensitive', $event)"
-          @update:whole-word="emit('update:searchWholeWord', $event)"
-          @update:regex="emit('update:searchRegex', $event)"
-          @previous="emit('searchPrevious')"
-          @next="emit('searchNext')"
-          @close="closeSearch"
-        />
-      </span>
-
-      <div class="docx-viewer-toolbar__separator" role="separator" aria-orientation="vertical" />
-
-      <span ref="actionsRoot" class="docx-viewer-toolbar__actions-wrap">
-        <span class="docx-viewer-toolbar__tooltip-trigger">
-          <OfficeIconButton
-            variant="ghost"
-            size="icon-sm"
-            class="docx-viewer-toolbar__icon-button"
-            data-testid="docx-toolbar-actions"
-            :label="m.docx.toolbar.openActions"
-            :active="actionsOpen"
-            aria-haspopup="menu"
-            :aria-expanded="actionsOpen"
-            @click="toggleActions"
-          >
-            <HugeIcon :icon="MoreHorizontalIcon" class="docx-viewer-toolbar__icon" />
-          </OfficeIconButton>
-        </span>
-
-        <div
-          v-if="actionsOpen"
-          class="docx-viewer-toolbar__popover docx-viewer-toolbar__menu"
-          role="menu"
-          :aria-label="m.docx.toolbar.openActions"
-          data-testid="docx-actions-menu"
-          @keydown.esc.stop.prevent="closeActions"
-        >
-          <button
-            type="button"
-            class="docx-viewer-toolbar__menu-item"
-            role="menuitem"
-            data-testid="docx-find"
-            :disabled="disabled"
-            @click="findInDocument"
-          >
-            <OfficeIcon name="search" />
-            <span>{{ m.docx.toolbar.searchPlaceholder }}</span>
-          </button>
-          <div class="docx-viewer-toolbar__menu-separator" role="separator" />
-          <button
-            type="button"
-            class="docx-viewer-toolbar__menu-item"
-            role="menuitemcheckbox"
-            data-testid="docx-show-comments"
-            :aria-checked="showComments"
-            :disabled="disabled"
-            @click="runAction('comments')"
-          >
-            <HugeIcon :icon="Comment01Icon" class="docx-viewer-toolbar__menu-icon" />
-            <span>{{ commentsLabel }}</span>
-            <span v-if="showComments" class="docx-viewer-toolbar__menu-check" aria-hidden="true">✓</span>
-          </button>
-          <button
-            type="button"
-            class="docx-viewer-toolbar__menu-item"
-            role="menuitemcheckbox"
-            data-testid="docx-show-tracked-changes"
-            :aria-checked="showTrackedChanges"
-            :disabled="disabled"
-            @click="runAction('trackedChanges')"
-          >
-            <HugeIcon :icon="FileDiffIcon" class="docx-viewer-toolbar__menu-icon" />
-            <span>{{ trackedChangesLabel }}</span>
-            <span v-if="showTrackedChanges" class="docx-viewer-toolbar__menu-check" aria-hidden="true">✓</span>
-          </button>
-
-          <template v-if="showReviewControls">
-            <div class="docx-viewer-toolbar__menu-separator" role="separator" />
-            <div
-              class="docx-viewer-toolbar__menu-group"
-              role="group"
-              :aria-label="m.docx.toolbar.revisionDisplay"
-              data-testid="docx-revision-display"
-            >
-              <button
-                v-for="display in revisionDisplays"
-                :key="display"
-                type="button"
-                class="docx-viewer-toolbar__menu-item"
-                role="menuitemradio"
-                :aria-checked="display === revisionDisplay"
-                :data-display-active="display === revisionDisplay ? 'true' : undefined"
-                :data-testid="`docx-revision-display-${display}`"
-                :disabled="disabled"
-                @click="selectRevisionDisplay(display)"
-              >
-                <span>{{ revisionDisplayLabels[display] }}</span>
-              </button>
-            </div>
-          </template>
-
-          <template v-if="showViewControls">
-            <div class="docx-viewer-toolbar__menu-separator" role="separator" />
-            <div
-              class="docx-viewer-toolbar__menu-group"
-              role="group"
-              :aria-label="m.docx.toolbar.viewMode"
-              data-testid="docx-view-mode"
-            >
-              <button
-                v-for="mode in viewModes"
-                :key="mode"
-                type="button"
-                class="docx-viewer-toolbar__menu-item"
-                role="menuitemradio"
-                :aria-checked="mode === viewMode"
-                :data-view-mode-active="mode === viewMode ? 'true' : undefined"
-                :data-testid="`docx-view-mode-${mode}`"
-                :disabled="disabled"
-                @click="selectViewMode(mode)"
-              >
-                <span>{{ viewModeLabels[mode] }}</span>
-              </button>
-            </div>
-            <button
-              type="button"
-              class="docx-viewer-toolbar__menu-item"
-              role="menuitemradio"
-              data-testid="docx-fit-width"
-              :aria-checked="fitMode === 'width'"
-              :disabled="disabled"
-              @click="selectFitMode(fitMode === 'width' ? 'none' : 'width')"
-            >
-              <HugeIcon :icon="ArrowHorizontalIcon" class="docx-viewer-toolbar__menu-icon" />
-              <span>{{ m.docx.toolbar.fitWidth }}</span>
-            </button>
-            <button
-              type="button"
-              class="docx-viewer-toolbar__menu-item"
-              role="menuitemradio"
-              data-testid="docx-fit-page"
-              :aria-checked="fitMode === 'page'"
-              :disabled="disabled"
-              @click="selectFitMode(fitMode === 'page' ? 'none' : 'page')"
-            >
-              <HugeIcon :icon="ArrowVerticalIcon" class="docx-viewer-toolbar__menu-icon" />
-              <span>{{ m.docx.toolbar.fitPage }}</span>
-            </button>
-          </template>
-
-          <div class="docx-viewer-toolbar__menu-separator" role="separator" />
-          <button
-            type="button"
-            class="docx-viewer-toolbar__menu-item"
-            role="menuitemcheckbox"
-            data-testid="docx-theme-toggle"
-            :aria-checked="isDark"
-            :disabled="disabled"
-            @click="runAction('theme')"
-          >
-            <HugeIcon
-              :icon="isDark ? Sun03Icon : Moon02Icon"
-              class="docx-viewer-toolbar__menu-icon"
-            />
-            <span>{{ themeToggleLabel }}</span>
-            <span v-if="isDark" class="docx-viewer-toolbar__menu-check" aria-hidden="true">✓</span>
-          </button>
-          <button
-            v-if="showUpload"
-            type="button"
-            class="docx-viewer-toolbar__menu-item"
-            role="menuitem"
-            data-testid="docx-upload"
-            @click="runAction('upload')"
-          >
-            <OfficeIcon name="upload" />
-            <span>{{ m.docx.toolbar.upload }}</span>
-          </button>
-          <button
-            v-if="showDownload"
-            type="button"
-            class="docx-viewer-toolbar__menu-item"
-            role="menuitem"
-            data-testid="docx-download"
-            :disabled="disabled || !canDownload"
-            @click="runAction('download')"
-          >
-            <OfficeIcon name="download" />
-            <span>{{ m.docx.toolbar.download }}</span>
-          </button>
+          <span class="office-ribbon__app-badge">{{ APP_BADGE }}</span>
+          <span v-if="showFileName" class="docx-viewer-toolbar__file" :title="fileName">{{ fileName }}</span>
         </div>
-      </span>
-    </div>
+      </template>
+
+      <template #viewer-center>
+        <div class="docx-viewer-toolbar__center">
+          <div class="docx-viewer-toolbar__page">
+            <span>{{ m.common.page.label }}</span>
+            <span
+              class="docx-viewer-toolbar__page-control"
+              :data-disabled="disabled || totalPages < 1 ? 'true' : undefined"
+            >
+              <span class="docx-viewer-toolbar__page-display" aria-hidden="true">{{ displayPage }}</span>
+              <input
+                class="docx-viewer-toolbar__page-input"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                autocomplete="off"
+                v-model="pageDraft"
+                :disabled="disabled || totalPages < 1"
+                :aria-label="m.common.page.label"
+                data-testid="docx-page-current"
+                @input="pageFocused = true"
+                @focus="onPageFocus"
+                @change="commitPageDraft"
+                @blur="onPageBlur"
+                @keydown="onPageKeydown"
+              />
+            </span>
+            <span class="docx-viewer-toolbar__page-total" data-testid="docx-page-total">{{ m.common.page.of }} {{ displayTotal }}</span>
+          </div>
+
+          <span v-if="showSearch" class="docx-viewer-toolbar__search">
+            <OfficeSearchPopover
+              ref="searchPopoverRef"
+              inline
+              :model-value="searchQuery"
+              :result-count="searchResultCount"
+              :active-index="searchResultIndex"
+              :status-text="searchStatusText"
+              :case-sensitive="searchCaseSensitive"
+              :whole-word="searchWholeWord"
+              :regex="searchRegex"
+              :show-options="true"
+              :disabled="disabled"
+              :placeholder="m.docx.toolbar.searchPlaceholder"
+              input-type="search"
+              test-id-prefix="docx-search"
+              @update:model-value="emit('update:searchQuery', $event)"
+              @update:case-sensitive="emit('update:searchCaseSensitive', $event)"
+              @update:whole-word="emit('update:searchWholeWord', $event)"
+              @update:regex="emit('update:searchRegex', $event)"
+              @previous="emit('searchPrevious')"
+              @next="emit('searchNext')"
+              @close="closeSearch"
+            />
+          </span>
+        </div>
+      </template>
+
+      <template #meta>
+        <div class="docx-viewer-toolbar__trailing">
+          <div class="docx-viewer-toolbar__group">
+            <OfficeIconButton
+              variant="ghost"
+              size="icon-sm"
+              class="docx-viewer-toolbar__icon-button"
+              data-testid="docx-zoom-out"
+              :label="m.common.zoom.out"
+              :disabled="!canZoomOut"
+              @click="stepZoom(-1)"
+            >
+              <OfficeIcon name="circle-minus" :size="15" />
+            </OfficeIconButton>
+            <span class="docx-viewer-toolbar__zoom" :data-disabled="disabled ? 'true' : undefined">
+              <button
+                type="button"
+                class="docx-viewer-toolbar__zoom-trigger"
+                :disabled="disabled"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <span class="docx-viewer-toolbar__zoom-value">{{ zoomDisplayLabel }}</span>
+                <OfficeIcon name="chevron-down" :size="12" class="docx-viewer-toolbar__zoom-icon" />
+              </button>
+              <select
+                class="docx-viewer-toolbar__zoom-native"
+                :value="zoom"
+                :disabled="disabled"
+                :aria-label="m.common.zoom.level"
+                data-testid="docx-zoom-select"
+                @change="onZoomSelect"
+              >
+                <option v-for="value in zoomSelectOptions" :key="value" :value="value">
+                  {{ value }}%
+                </option>
+              </select>
+            </span>
+            <OfficeIconButton
+              variant="ghost"
+              size="icon-sm"
+              class="docx-viewer-toolbar__icon-button"
+              data-testid="docx-zoom-in"
+              :label="m.common.zoom.in"
+              :disabled="!canZoomIn"
+              @click="stepZoom(1)"
+            >
+              <OfficeIcon name="circle-plus" :size="15" />
+            </OfficeIconButton>
+          </div>
+
+          <div class="docx-viewer-toolbar__separator" role="separator" aria-orientation="vertical" />
+
+          <span ref="actionsRoot" class="docx-viewer-toolbar__actions-wrap">
+            <OfficeIconButton
+              variant="ghost"
+              size="icon-sm"
+              class="docx-viewer-toolbar__icon-button"
+              data-testid="docx-toolbar-actions"
+              :label="m.docx.toolbar.openActions"
+              :active="actionsOpen"
+              aria-haspopup="menu"
+              :aria-expanded="actionsOpen"
+              @click="toggleActions"
+            >
+              <OfficeIcon name="more-horizontal" :size="15" />
+            </OfficeIconButton>
+
+            <div
+              v-if="actionsOpen"
+              class="docx-viewer-toolbar__popover docx-viewer-toolbar__menu"
+              role="menu"
+              :aria-label="m.docx.toolbar.openActions"
+              data-testid="docx-actions-menu"
+              @keydown.esc.stop.prevent="closeActions"
+            >
+              <button
+                type="button"
+                class="docx-viewer-toolbar__menu-item"
+                role="menuitem"
+                data-testid="docx-find"
+                :disabled="disabled"
+                @click="findInDocument"
+              >
+                <OfficeIcon name="search" :size="14" />
+                <span>{{ m.docx.toolbar.searchPlaceholder }}</span>
+              </button>
+              <div class="docx-viewer-toolbar__menu-separator" role="separator" />
+              <button
+                type="button"
+                class="docx-viewer-toolbar__menu-item"
+                role="menuitemcheckbox"
+                data-testid="docx-show-comments"
+                :aria-checked="showComments"
+                :disabled="disabled"
+                @click="runAction('comments')"
+              >
+                <OfficeIcon name="message-square" :size="14" class="docx-viewer-toolbar__menu-icon" />
+                <span>{{ commentsLabel }}</span>
+                <OfficeIcon v-if="showComments" name="check" :size="13" class="docx-viewer-toolbar__menu-check" />
+              </button>
+              <button
+                type="button"
+                class="docx-viewer-toolbar__menu-item"
+                role="menuitemcheckbox"
+                data-testid="docx-show-tracked-changes"
+                :aria-checked="showTrackedChanges"
+                :disabled="disabled"
+                @click="runAction('trackedChanges')"
+              >
+                <OfficeIcon name="file-diff" :size="14" class="docx-viewer-toolbar__menu-icon" />
+                <span>{{ trackedChangesLabel }}</span>
+                <OfficeIcon v-if="showTrackedChanges" name="check" :size="13" class="docx-viewer-toolbar__menu-check" />
+              </button>
+
+              <template v-if="showReviewControls">
+                <div class="docx-viewer-toolbar__menu-separator" role="separator" />
+                <div
+                  class="docx-viewer-toolbar__menu-group"
+                  role="group"
+                  :aria-label="m.docx.toolbar.revisionDisplay"
+                  data-testid="docx-revision-display"
+                >
+                  <button
+                    v-for="display in revisionDisplays"
+                    :key="display"
+                    type="button"
+                    class="docx-viewer-toolbar__menu-item"
+                    role="menuitemradio"
+                    :aria-checked="display === revisionDisplay"
+                    :data-display-active="display === revisionDisplay ? 'true' : undefined"
+                    :data-testid="`docx-revision-display-${display}`"
+                    :disabled="disabled"
+                    @click="selectRevisionDisplay(display)"
+                  >
+                    <span>{{ revisionDisplayLabels[display] }}</span>
+                  </button>
+                </div>
+              </template>
+
+              <template v-if="showViewControls">
+                <div class="docx-viewer-toolbar__menu-separator" role="separator" />
+                <div
+                  class="docx-viewer-toolbar__menu-group"
+                  role="group"
+                  :aria-label="m.docx.toolbar.viewMode"
+                  data-testid="docx-view-mode"
+                >
+                  <button
+                    v-for="mode in viewModes"
+                    :key="mode"
+                    type="button"
+                    class="docx-viewer-toolbar__menu-item"
+                    role="menuitemradio"
+                    :aria-checked="mode === viewMode"
+                    :data-view-mode-active="mode === viewMode ? 'true' : undefined"
+                    :data-testid="`docx-view-mode-${mode}`"
+                    :disabled="disabled"
+                    @click="selectViewMode(mode)"
+                  >
+                    <span>{{ viewModeLabels[mode] }}</span>
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  class="docx-viewer-toolbar__menu-item"
+                  role="menuitemradio"
+                  data-testid="docx-fit-width"
+                  :aria-checked="fitMode === 'width'"
+                  :disabled="disabled"
+                  @click="selectFitMode(fitMode === 'width' ? 'none' : 'width')"
+                >
+                  <OfficeIcon name="move-horizontal" :size="14" class="docx-viewer-toolbar__menu-icon" />
+                  <span>{{ m.docx.toolbar.fitWidth }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="docx-viewer-toolbar__menu-item"
+                  role="menuitemradio"
+                  data-testid="docx-fit-page"
+                  :aria-checked="fitMode === 'page'"
+                  :disabled="disabled"
+                  @click="selectFitMode(fitMode === 'page' ? 'none' : 'page')"
+                >
+                  <OfficeIcon name="move-vertical" :size="14" class="docx-viewer-toolbar__menu-icon" />
+                  <span>{{ m.docx.toolbar.fitPage }}</span>
+                </button>
+              </template>
+
+              <div class="docx-viewer-toolbar__menu-separator" role="separator" />
+              <button
+                type="button"
+                class="docx-viewer-toolbar__menu-item"
+                role="menuitemcheckbox"
+                data-testid="docx-theme-toggle"
+                :aria-checked="isDark"
+                :disabled="disabled"
+                @click="runAction('theme')"
+              >
+                <OfficeIcon
+                  :name="isDark ? 'sun' : 'moon'"
+                  :size="14"
+                  class="docx-viewer-toolbar__menu-icon"
+                />
+                <span>{{ themeToggleLabel }}</span>
+                <OfficeIcon v-if="isDark" name="check" :size="13" class="docx-viewer-toolbar__menu-check" />
+              </button>
+              <button
+                v-if="showUpload"
+                type="button"
+                class="docx-viewer-toolbar__menu-item"
+                role="menuitem"
+                data-testid="docx-upload"
+                @click="runAction('upload')"
+              >
+                <OfficeIcon name="upload" :size="14" />
+                <span>{{ m.docx.toolbar.upload }}</span>
+              </button>
+              <button
+                v-if="showDownload"
+                type="button"
+                class="docx-viewer-toolbar__menu-item"
+                role="menuitem"
+                data-testid="docx-download"
+                :disabled="disabled || !canDownload"
+                @click="runAction('download')"
+              >
+                <OfficeIcon name="download" :size="14" />
+                <span>{{ m.docx.toolbar.download }}</span>
+              </button>
+            </div>
+          </span>
+        </div>
+      </template>
+    </OfficeRibbon>
 
     <div
       v-if="searchOpen && !showSearch"
@@ -688,11 +679,6 @@ defineExpose({
 </template>
 
 <style scoped>
-/*
- * The row is the upstream Extend `min-h-12 px-3 py-2 gap-2` toolbar with
- * `justify-between`. Parity measures this component against the pinned
- * reference, so it owns its padding/gap instead of using OfficeToolbar's.
- */
 .docx-viewer-toolbar,
 .docx-viewer-toolbar * {
   box-sizing: border-box;
@@ -700,71 +686,50 @@ defineExpose({
 
 .docx-viewer-toolbar {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-block-size: 48px;
-  padding: 8px 12px;
-  border-block-end: 1px solid var(--office-border);
-  background: var(--office-background);
+  flex: 0 0 auto;
+  min-inline-size: 0;
   color: var(--office-foreground);
   font-family: inherit;
-  font-size: var(--office-text-base);
-  line-height: var(--office-leading-base);
+  font-size: var(--office-text-sm);
+  line-height: var(--office-leading-sm);
 }
 
 .docx-viewer-toolbar__leading,
+.docx-viewer-toolbar__center,
 .docx-viewer-toolbar__trailing {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  gap: 6px;
   min-inline-size: 0;
 }
 
-.docx-viewer-toolbar__leading {
-  gap: 8px;
+.docx-viewer-toolbar__center {
+  flex-wrap: nowrap;
+  justify-content: center;
 }
 
 .docx-viewer-toolbar__trailing {
-  margin-inline-start: auto;
   justify-content: flex-end;
   gap: 4px;
 }
 
-.docx-viewer-toolbar__tooltip-trigger {
-  display: inline-flex;
-}
-
-.docx-viewer-toolbar__icon {
-  display: block;
-  inline-size: 16px;
-  block-size: 16px;
-  flex-shrink: 0;
-  opacity: 0.8;
-}
-
 .docx-viewer-toolbar__file {
-  color: var(--office-foreground);
-  font-size: var(--office-text-sm);
-  font-weight: 600;
   max-inline-size: 13.75rem;
   overflow: hidden;
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.docx-viewer-toolbar .office-icon-button[data-active="true"] {
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--office-ring) 40%, transparent);
 }
 
 .docx-viewer-toolbar__page {
   display: flex;
   align-items: center;
-  color: var(--office-primary);
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
+  gap: 2px;
+  color: var(--office-foreground);
+  font-size: var(--office-text-xs);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -773,12 +738,12 @@ defineExpose({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  block-size: 28px;
+  block-size: 26px;
   flex: none;
-  padding: 0 9px;
-  border: 1px solid transparent;
-  border-radius: var(--office-radius-lg);
-  background: transparent;
+  padding: 0 8px;
+  border: var(--office-hairline) solid transparent;
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
   color: inherit;
   font: inherit;
   cursor: text;
@@ -786,7 +751,6 @@ defineExpose({
 
 .docx-viewer-toolbar__page-display {
   display: block;
-  line-height: 20px;
   pointer-events: none;
 }
 
@@ -806,39 +770,33 @@ defineExpose({
 }
 
 .docx-viewer-toolbar__page-control:hover:not([data-disabled="true"]) {
-  background: var(--office-accent);
-  color: var(--office-accent-foreground);
+  background: var(--office-chrome-card-hover);
 }
 
 .docx-viewer-toolbar__page-control:focus-within {
-  box-shadow:
-    0 0 0 1px var(--office-background),
-    0 0 0 3px var(--office-ring);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring, var(--office-ring));
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .docx-viewer-toolbar__page-control[data-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.64;
-}
-
-.docx-viewer-toolbar__page-input:disabled {
-  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .docx-viewer-toolbar__page-total {
-  color: inherit;
+  color: var(--office-muted-foreground);
 }
 
 .docx-viewer-toolbar__group {
   display: flex;
   flex: none;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .docx-viewer-toolbar__separator {
   flex: none;
-  inline-size: 1px;
+  inline-size: var(--office-hairline);
   block-size: 16px;
   margin: 0 4px;
   background: var(--office-border);
@@ -848,9 +806,10 @@ defineExpose({
   position: relative;
   display: inline-flex;
   flex: none;
-  inline-size: 104px;
-  min-inline-size: 104px;
-  block-size: 28px;
+  inline-size: auto;
+  min-inline-size: 76px;
+  max-inline-size: 112px;
+  block-size: 26px;
 }
 
 .docx-viewer-toolbar__zoom-trigger {
@@ -858,40 +817,27 @@ defineExpose({
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
   inline-size: 100%;
   block-size: 100%;
   margin: 0;
-  padding: 0 9px;
-  border: 1px solid var(--office-input);
-  border-radius: var(--office-radius-lg);
-  background: var(--office-background);
-  background: light-dark(
-    var(--office-background),
-    color-mix(in oklab, var(--office-input) 32%, transparent)
-  );
-  background-clip: padding-box;
+  padding: 0 8px;
+  border: var(--office-hairline) solid var(--office-border);
+  border-radius: var(--office-radius-md);
+  background: var(--office-field-bg);
   color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
+  font-size: var(--office-text-xs);
   text-align: start;
-  box-shadow:
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    0 0 0 0 transparent,
-    color-mix(in oklab, black 5%, transparent) 0 1px 2px 0;
   cursor: pointer;
+  transition:
+    background-color var(--office-transition-fast),
+    border-color var(--office-transition-fast);
 }
 
-.docx-viewer-toolbar__zoom-trigger::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--office-radius-lg) - 1px);
-  box-shadow: 0 1px 0 0 color-mix(in srgb, black 4%, transparent);
-  pointer-events: none;
+.docx-viewer-toolbar__zoom-trigger:hover {
+  border-color: var(--office-border-strong);
+  background: var(--office-field-bg-hover);
 }
 
 .docx-viewer-toolbar__zoom-value {
@@ -900,12 +846,12 @@ defineExpose({
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .docx-viewer-toolbar__zoom-icon {
   flex: none;
-  margin-inline-end: -4px;
-  opacity: 0.8;
+  opacity: 0.75;
 }
 
 .docx-viewer-toolbar__zoom-native {
@@ -928,40 +874,25 @@ defineExpose({
   display: none;
 }
 
-[data-office-theme="dark"] .docx-viewer-toolbar__zoom-trigger {
-  background-clip: border-box;
-}
-
-[data-office-theme="dark"] .docx-viewer-toolbar__zoom-trigger::before {
-  box-shadow: 0 -1px 0 0 color-mix(in oklab, white 6%, transparent);
-}
-
 .docx-viewer-toolbar__zoom-native option {
   color: var(--office-foreground);
   background: var(--office-popover);
 }
 
 .docx-viewer-toolbar__zoom[data-disabled="true"] .docx-viewer-toolbar__zoom-trigger {
-  opacity: 0.64;
-  box-shadow: none;
-}
-
-.docx-viewer-toolbar__zoom[data-disabled="true"] .docx-viewer-toolbar__zoom-trigger::before {
-  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.72;
 }
 
 .docx-viewer-toolbar__zoom:focus-within .docx-viewer-toolbar__zoom-trigger {
-  border-color: var(--office-ring);
-  box-shadow:
-    0 0 0 1px var(--office-background),
-    0 0 0 3px var(--office-ring);
+  outline: var(--office-ring-width) solid var(--office-app-accent-ring, var(--office-ring));
+  outline-offset: var(--office-ring-offset-width);
 }
 
 .docx-viewer-toolbar__search {
   display: flex;
   align-items: center;
   flex: 0 1 auto;
-  gap: 4px;
   min-inline-size: 0;
 }
 
@@ -975,11 +906,11 @@ defineExpose({
   inset-block-start: calc(100% + 6px);
   inset-inline-end: 0;
   z-index: 50;
-  border: 1px solid var(--office-border);
+  border: var(--office-hairline) solid var(--office-border);
   border-radius: var(--office-radius-lg);
   background: var(--office-popover);
   color: var(--office-popover-foreground);
-  box-shadow: var(--office-shadow-md);
+  box-shadow: var(--office-shadow-pop);
 }
 
 .docx-viewer-toolbar__find {
@@ -1005,7 +936,7 @@ defineExpose({
 }
 
 .docx-viewer-toolbar__menu-separator {
-  block-size: 1px;
+  block-size: var(--office-hairline);
   margin: 4px -4px;
   background: var(--office-border);
 }
@@ -1022,95 +953,57 @@ defineExpose({
   background: transparent;
   color: var(--office-foreground);
   font: inherit;
-  font-size: var(--office-text-sm);
+  font-size: var(--office-text-xs);
   text-align: start;
   cursor: pointer;
 }
 
 .docx-viewer-toolbar__menu-item:hover:not(:disabled),
 .docx-viewer-toolbar__menu-item:focus-visible {
-  background: var(--office-accent);
-  color: var(--office-accent-foreground);
+  background: var(--office-chrome-card-hover, var(--office-accent));
+  color: var(--office-foreground);
   outline: none;
 }
 
 .docx-viewer-toolbar__menu-item[data-view-mode-active="true"],
 .docx-viewer-toolbar__menu-item[data-display-active="true"] {
-  background: color-mix(in oklab, var(--office-primary) 10%, transparent);
-  color: var(--office-primary);
+  background: var(--office-app-accent-soft);
+  color: var(--office-app-accent);
   font-weight: 600;
 }
 
 .docx-viewer-toolbar__menu-item:disabled {
   cursor: not-allowed;
-  opacity: 0.64;
-}
-
-.docx-viewer-toolbar__menu-item svg.office-icon,
-.docx-viewer-toolbar__menu-icon {
-  flex: none;
-  inline-size: 16px;
-  block-size: 16px;
-  opacity: 0.8;
+  opacity: 0.6;
 }
 
 .docx-viewer-toolbar__menu-check {
   margin-inline-start: auto;
-  color: var(--office-primary);
-}
-
-/* The upstream row wraps below the 640px Tailwind breakpoint; the container
- * queries below keep the DOCX-specific compact variants. */
-@media (max-width: 639px) {
-  .docx-viewer-toolbar__page-control,
-  .docx-viewer-toolbar__zoom,
-  .docx-viewer-toolbar__zoom-trigger {
-    block-size: 32px;
-  }
-
-  .docx-viewer-toolbar__page-control,
-  .docx-viewer-toolbar__zoom-trigger {
-    font-size: var(--office-text-base);
-    line-height: var(--office-leading-base);
-  }
-
-  .docx-viewer-toolbar__page-display {
-    line-height: var(--office-leading-base);
-  }
-
-  .docx-viewer-toolbar__zoom-icon {
-    inline-size: 18px;
-    block-size: 18px;
-  }
+  color: var(--office-app-accent);
 }
 
 @container docx-shell (max-width: 720px) {
-  .docx-viewer-toolbar__trailing {
-    flex: 1 1 100%;
-  }
-
-  .docx-viewer-toolbar__leading {
-    flex: 1 1 100%;
-  }
-
-  .docx-viewer-toolbar__file {
-    flex: 1 1 auto;
-    max-inline-size: none;
-  }
-}
-
-@container docx-shell (max-width: 460px) {
-  .docx-viewer-toolbar {
-    padding-inline: 8px;
-    gap: 4px;
-  }
-
   .docx-viewer-toolbar__file {
     display: none;
   }
 
-  .docx-viewer-toolbar__leading {
-    justify-content: space-between;
+  .docx-viewer-toolbar__center {
+    gap: 4px;
+  }
+}
+
+@container docx-shell (max-width: 460px) {
+  .docx-viewer-toolbar__zoom {
+    min-inline-size: 64px;
+    max-inline-size: 96px;
+  }
+
+  .docx-viewer-toolbar__zoom-trigger {
+    padding-inline: 6px;
+  }
+
+  .docx-viewer-toolbar__separator {
+    margin-inline: 2px;
   }
 }
 
@@ -1126,19 +1019,10 @@ defineExpose({
     min-inline-size: 44px;
   }
 
-  /* The row's custom controls are wrappers around the native form elements,
-     so they grow with them on touch surfaces. */
   .docx-viewer-toolbar__zoom,
   .docx-viewer-toolbar__zoom-trigger,
   .docx-viewer-toolbar__page-control {
     min-block-size: 44px;
-  }
-
-  .docx-viewer-toolbar__zoom-native {
-    inset-block-start: 50%;
-    inset-block-end: auto;
-    block-size: 44px;
-    translate: 0 -50%;
   }
 }
 </style>
