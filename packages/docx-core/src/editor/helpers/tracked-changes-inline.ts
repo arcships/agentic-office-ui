@@ -29,7 +29,7 @@ export interface ParagraphVisibleUnit {
 }
 
 const VISIBLE_UNIT_PATTERN =
-  /<(?:w|a):t\b[^>]*>([\s\S]*?)<\/(?:w|a):t>|<w:tab\b[^>]*\/?>|<w:(?:br|cr)\b[^>]*\/?>|<w:(?:footnoteReference|endnoteReference)\b[^>]*\/?>|<(?:w:drawing|w:pict)\b[^>]*>[\s\S]*?<\/(?:w:drawing|w:pict)>/gi;
+  /<w:t\b[^>]*>([\s\S]*?)<\/w:t>|<w:tab\b[^>]*\/?>|<w:(?:br|cr)\b[^>]*\/?>|<w:(?:footnoteReference|endnoteReference)\b[^>]*\/?>|<(?:w:drawing|w:pict)\b[^>]*>[\s\S]*?<\/(?:w:drawing|w:pict)>/gi;
 
 function rangeContains(
   ranges: Array<{ start: number; end: number }>,
@@ -75,6 +75,7 @@ export function collectParagraphVisibleUnits(
   }
 
   const textBoxRanges = extractBalancedTagRanges(sourceXml, "w:txbxContent");
+  const fallbackRanges = extractBalancedTagRanges(sourceXml, "mc:Fallback");
   const formFieldRanges = formFieldContentRanges(sourceXml);
   const units: ParagraphVisibleUnit[] = [];
 
@@ -82,6 +83,7 @@ export function collectParagraphVisibleUnits(
     const start = match.index ?? 0;
     if (
       rangeContains(textBoxRanges, start) ||
+      rangeContains(fallbackRanges, start) ||
       rangeContains(formFieldRanges, start)
     ) {
       continue;
@@ -160,7 +162,8 @@ export function mapVisibleUnitsToParagraphChildren(
     | { visibleIndex: number; remainingText: string }
     | undefined;
 
-  for (const unit of units) {
+  for (let unitIndex = 0; unitIndex < units.length; unitIndex += 1) {
+    const unit = units[unitIndex]!;
     // A `w:tab` the model did not keep as its own child (numbering/indented
     // paragraphs often drop the leading tab) must not consume a child slot:
     // one skipped tab would shift every later unit by one and leave *every*
@@ -199,6 +202,48 @@ export function mapVisibleUnitsToParagraphChildren(
       pendingMergedChild = undefined;
     }
 
+    // Skip over any leading form-field children before probing so our saved
+    // cursor starts at the next renderable model child.
+    while (
+      childIndex < children.length &&
+      children[childIndex]?.type === "form-field"
+    ) {
+      childIndex += 1;
+    }
+    if (childIndex >= children.length) {
+      continue;
+    }
+
+    // If the current model child does not match `unit` at all, check whether
+    // the immediate next XML unit matches it: when the importer dropped `unit`
+    // (e.g. a deleted/ignored control run), skipping `unit` avoids stealing an
+    // identical later child or exhausting `childIndex`.
+    const immediateChild = children[childIndex]!;
+    const immediateMatchesUnit =
+      unitMatchesChild(unit, immediateChild) ||
+      (immediateChild.type === "text" &&
+        !immediateChild.noteReference &&
+        isTextLikeUnit(unit) &&
+        unit.text.length > 0 &&
+        immediateChild.text.startsWith(unit.text));
+    if (!immediateMatchesUnit && unitIndex + 1 < units.length) {
+      const nextUnit = units[unitIndex + 1]!;
+      const immediateMatchesNext =
+        unitMatchesChild(nextUnit, immediateChild) ||
+        (immediateChild.type === "text" &&
+          !immediateChild.noteReference &&
+          isTextLikeUnit(nextUnit) &&
+          nextUnit.text.length > 0 &&
+          immediateChild.text.startsWith(nextUnit.text));
+      if (immediateMatchesNext) {
+        continue;
+      }
+    }
+
+    const savedChildIndex = childIndex;
+    const savedVisibleChildIndex = visibleChildIndex;
+    let matched = false;
+
     while (childIndex < children.length) {
       const child = children[childIndex];
       if (child.type === "form-field") {
@@ -211,6 +256,7 @@ export function mapVisibleUnitsToParagraphChildren(
         unit.visibleChildIndex = visibleChildIndex;
         childIndex += 1;
         visibleChildIndex += 1;
+        matched = true;
         break;
       }
 
@@ -228,11 +274,19 @@ export function mapVisibleUnitsToParagraphChildren(
         }
         childIndex += 1;
         visibleChildIndex += 1;
+        matched = true;
         break;
       }
 
       childIndex += 1;
       visibleChildIndex += 1;
+    }
+
+    if (!matched) {
+      // Restore cursors so one unmatched XML unit never orphans every
+      // subsequent tracked revision in the paragraph.
+      childIndex = savedChildIndex;
+      visibleChildIndex = savedVisibleChildIndex;
     }
   }
 }

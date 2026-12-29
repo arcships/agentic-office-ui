@@ -16,6 +16,7 @@ import type {
   ParagraphNode
 } from "../../engine/types";
 import { paragraphSectionPropertiesXml } from "../../engine/section-break";
+import { sourceXmlHasDeletedParagraphMark } from "../../engine/normalize";
 import type {
   DocumentPageNodeSegment,
   ParagraphLineRange,
@@ -268,18 +269,21 @@ export function paragraphIsEffectivelyEmpty(
 export function paragraphHasDeletedParagraphMark(
   paragraph: ParagraphNode
 ): boolean {
-  if (paragraph.paragraphMarkDeleted === true) {
-    return true;
+  const sourceXml = paragraph.sourceXml ?? "";
+  if (sourceXml) {
+    return sourceXmlHasDeletedParagraphMark(sourceXml);
   }
 
-  const sourceXml = paragraph.sourceXml ?? "";
-  return /<w:pPr\b[\s\S]*?<w:rPr\b[\s\S]*?<w:del\b/i.test(sourceXml);
+  return paragraph.paragraphMarkDeleted === true;
 }
 
 export function paragraphCollapsesIntoPreviousParagraph(
   paragraph: ParagraphNode,
   previousNode?: DocModel["nodes"][number]
 ): boolean {
+  if (paragraph.commentRanges && paragraph.commentRanges.length > 0) {
+    return false;
+  }
   return (
     paragraphIsEffectivelyEmpty(paragraph) &&
     previousNode?.type === "paragraph" &&

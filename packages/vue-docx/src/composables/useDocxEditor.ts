@@ -194,7 +194,7 @@ export function useDocxEditor(
   const documentTheme = ref<DocxDocumentTheme>(options.initialDocumentTheme ?? "light")
   const showTrackedChanges = ref(options.initialShowTrackedChanges ?? false)
   const revisionDisplay = ref<DocxRevisionDisplay>(
-    options.initialRevisionDisplay ?? "balloons"
+    options.initialRevisionDisplay ?? "inline"
   )
   const setRevisionDisplay = (display: DocxRevisionDisplay): void => {
     revisionDisplay.value = display

@@ -259,7 +259,7 @@ export interface DocxViewerRootProps {
   showTrackedChanges?: boolean | null
   /**
    * Review display mode. `null` follows the controller and falls back to
-   * `balloons`. Display only: the source model and export keep every revision.
+   * `inline`. Display only: the source model and export keep every revision.
    */
   revisionDisplay?: DocxRevisionDisplay | null
   showComments?: boolean | null
@@ -652,7 +652,7 @@ const trackedChangesVisible = computed(
   () => props.showTrackedChanges ?? props.controller?.showTrackedChanges ?? false
 )
 const effectiveRevisionDisplay = computed<DocxRevisionDisplay>(
-  () => props.revisionDisplay ?? props.controller?.revisionDisplay ?? "balloons"
+  () => props.revisionDisplay ?? props.controller?.revisionDisplay ?? "inline"
 )
 // Hiding revisions means the final text, regardless of the preferred markup
 // mode; the selector keeps its value for when revisions are shown again.

@@ -384,7 +384,7 @@ test("inline keeps comment cards even though revision cards are hidden", async (
   }
 });
 
-test("the viewer toolbar switches from balloons to inline and back", async () => {
+test("the viewer toolbar switches from inline to balloons and back", async () => {
   const mounted = await mount(DocxViewer, {
     model: revisionModel(),
     showToolbar: true,
@@ -419,22 +419,22 @@ test("the viewer toolbar switches from balloons to inline and back", async () =>
       await settle();
     };
 
-    assert.deepEqual(await activeDisplay(), ["balloons"]);
-    assert.doesNotMatch(html(), /gone/u);
-
-    await chooseDisplay("inline");
     assert.deepEqual(await activeDisplay(), ["inline"]);
     assert.match(html(), /gone/u);
     assert.match(html(), /data-docx-tracked-change="deletion"/u);
+
+    await chooseDisplay("balloons");
+    assert.deepEqual(await activeDisplay(), ["balloons"]);
+    assert.doesNotMatch(html(), /gone/u);
 
     await chooseDisplay("none");
     assert.deepEqual(await activeDisplay(), ["none"]);
     assert.doesNotMatch(html(), /gone/u);
     assert.doesNotMatch(html(), /data-docx-tracked-change=/u);
 
-    await chooseDisplay("balloons");
-    assert.deepEqual(await activeDisplay(), ["balloons"]);
-    assert.doesNotMatch(html(), /gone/u);
+    await chooseDisplay("inline");
+    assert.deepEqual(await activeDisplay(), ["inline"]);
+    assert.match(html(), /gone/u);
     assert.deepEqual(mounted.warnings, []);
   } finally {
     mounted.app.unmount();

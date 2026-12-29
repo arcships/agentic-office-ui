@@ -17,11 +17,11 @@ import type { ParagraphCommentRange } from "./types";
 export type { ParagraphCommentRange };
 
 const COMMENT_RANGE_START_PATTERN =
-  /<w:commentRangeStart\b[^>]*w:id="(-?\d+)"[^>]*\/?>/gi;
+  /<w:commentRangeStart\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi;
 const COMMENT_RANGE_END_PATTERN =
-  /<w:commentRangeEnd\b[^>]*w:id="(-?\d+)"[^>]*\/?>/gi;
+  /<w:commentRangeEnd\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi;
 const COMMENT_REFERENCE_PATTERN =
-  /<w:commentReference\b[^>]*w:id="(-?\d+)"[^>]*\/?>/gi;
+  /<w:commentReference\b[^>]*\bw:id=["'](-?\d+)["'][^>]*\/?>/gi;
 
 /**
  * Units that advance the paragraph text cursor while scanning paragraph XML.
@@ -289,7 +289,17 @@ export function resolveParagraphCommentRanges(
     const anchorText = range.anchorText ?? "";
     if (anchorText.length === 0) {
       const start = clampOffset(range.start, textLength);
-      resolved.push({ ...range, start, end: start });
+      const end = Math.max(start, clampOffset(range.end, textLength));
+      resolved.push({
+        ...range,
+        start,
+        end,
+        anchorText:
+          end > start ? paragraphTextValue.slice(start, end) || undefined : undefined,
+      });
+      if (end > start) {
+        searchFrom = Math.max(searchFrom, end);
+      }
       continue;
     }
 

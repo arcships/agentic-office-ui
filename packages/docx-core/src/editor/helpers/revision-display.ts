@@ -168,17 +168,30 @@ export function sourceTextOffsetForDisplayOffset(
 
 function remapCommentRanges(
   ranges: readonly ParagraphCommentRange[] | undefined,
-  hiddenRanges: readonly HiddenParagraphTextRange[]
+  hiddenRanges: readonly HiddenParagraphTextRange[],
+  displayText: string
 ): ParagraphCommentRange[] | undefined {
   if (!ranges || ranges.length === 0 || hiddenRanges.length === 0) {
     return ranges ? [...ranges] : undefined;
   }
 
-  return ranges.map((range) => ({
-    commentId: range.commentId,
-    start: displayTextOffsetForSourceOffset(hiddenRanges, range.start),
-    end: displayTextOffsetForSourceOffset(hiddenRanges, range.end),
-  }));
+  return ranges.map((range) => {
+    const start = displayTextOffsetForSourceOffset(hiddenRanges, range.start);
+    const end = Math.max(
+      start,
+      displayTextOffsetForSourceOffset(hiddenRanges, range.end)
+    );
+    const anchorText =
+      end > start
+        ? displayText.slice(start, end) || range.anchorText
+        : undefined;
+    return {
+      commentId: range.commentId,
+      start,
+      end,
+      anchorText,
+    };
+  });
 }
 
 /**
@@ -245,7 +258,11 @@ export function reviewDisplayParagraph(
     next.sourceXml = stripDeletedRevisionXml(paragraph.sourceXml);
   }
   if (paragraph.commentRanges?.length) {
-    next.commentRanges = remapCommentRanges(paragraph.commentRanges, hiddenRanges);
+    next.commentRanges = remapCommentRanges(
+      paragraph.commentRanges,
+      hiddenRanges,
+      paragraphText(next)
+    );
   }
   return next;
 }

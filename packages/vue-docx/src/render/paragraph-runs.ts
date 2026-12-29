@@ -189,6 +189,7 @@ export function renderParagraphRuns(
   const revisionDisplay: DocxRevisionDisplay = showTrackedChanges
     ? requestedRevisionDisplay
     : "none"
+  const sourceParagraph = paragraph
   // The display model drops deleted model runs in balloons/none mode before
   // any tab, field or revision layout reads the paragraph's children.
   paragraph = reviewDisplayParagraph(paragraph, revisionDisplay)
@@ -284,9 +285,51 @@ export function renderParagraphRuns(
     showTrackedChanges && revisionDisplay !== "none"
   const showDeletionSegments =
     showTrackedInlineMarkup && revisionDisplay === "inline"
+  const showBalloonDeletionAnchors =
+    showTrackedInlineMarkup && revisionDisplay === "balloons"
   const trackedMarkup = showTrackedInlineMarkup
     ? resolveParagraphTrackedMarkup(paragraph)
     : undefined
+  // In balloons mode, deleted runs leave the body text so gutter cards can
+  // represent them. Collect their change ids at each display cursor so we can
+  // emit zero-width line anchors (`data-docx-tracked-change-anchor`) without
+  // putting deleted text back into the flow.
+  const balloonDeletionAnchorsByCursor = (() => {
+    if (!showBalloonDeletionAnchors) return undefined
+    const map = new Map<number, string[]>()
+    const addAnchor = (cursor: number, changeId: string): void => {
+      const list = map.get(cursor) ?? []
+      if (!list.includes(changeId)) {
+        list.push(changeId)
+        map.set(cursor, list)
+      }
+    }
+    if (trackedMarkup) {
+      trackedMarkup.deletedSegmentsByVisibleChildIndex.forEach((segments, cursor) => {
+        for (const segment of segments) {
+          addAnchor(cursor, segment.change.id)
+        }
+      })
+    }
+    if (sourceParagraph !== paragraph) {
+      const sourceTracked = resolveParagraphTrackedMarkup(sourceParagraph)
+      if (sourceTracked) {
+        let sourceVisibleCursor = 0
+        let displayVisibleCursor = 0
+        for (const child of sourceParagraph.children) {
+          if (child.type === "form-field") continue
+          const change = sourceTracked.inlineChangeByVisibleChildIndex[sourceVisibleCursor]
+          sourceVisibleCursor += 1
+          if (change && (change.kind === "deletion" || change.kind === "move-from")) {
+            addAnchor(displayVisibleCursor, change.id)
+          } else {
+            displayVisibleCursor += 1
+          }
+        }
+      }
+    }
+    return map.size > 0 ? map : undefined
+  })()
   const commentMarkup =
     options?.showCommentHighlights === true
       ? resolveParagraphCommentMarkup(paragraph)
@@ -354,6 +397,30 @@ export function renderParagraphRuns(
     keySeed: string,
     fallbackStyle?: TextRunNode["style"] | FormFieldRunNode["style"]
   ): void => {
+    if (showBalloonDeletionAnchors && balloonDeletionAnchorsByCursor) {
+      const anchorIds = balloonDeletionAnchorsByCursor.get(trackedVisibleChildCursor)
+      if (anchorIds && anchorIds.length > 0) {
+        anchorIds.forEach((changeId, anchorIndex) => {
+          target.push(
+            h("span", {
+              key: `${keySeed}-tracked-del-anchor-${trackedVisibleChildCursor}-${anchorIndex}`,
+              "data-docx-tracked-change-anchor": changeId,
+              "aria-hidden": "true",
+              style: {
+                display: "inline-block",
+                width: 0,
+                height: "1em",
+                overflow: "hidden",
+                pointerEvents: "none",
+                userSelect: "none",
+                verticalAlign: "baseline",
+              },
+            })
+          )
+        })
+      }
+      return
+    }
     if (!trackedMarkup || !showDeletionSegments) return
     const segments = trackedMarkup.deletedSegmentsByVisibleChildIndex.get(
       trackedVisibleChildCursor
@@ -604,7 +671,7 @@ export function renderParagraphRuns(
   const consumeTrackedVisibleChild = (
     child: ParagraphNode["children"][number]
   ): void => {
-    if (!trackedMarkup && !commentMarkup) return
+    if (!trackedMarkup && !commentMarkup && !balloonDeletionAnchorsByCursor) return
     if (child.type === "form-field") return
     trackedVisibleChildCursor += 1
   }

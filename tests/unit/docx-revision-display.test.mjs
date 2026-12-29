@@ -126,7 +126,9 @@ test("comment ranges are remapped onto the display text", () => {
   };
   const review = core.reviewDisplayParagraph(paragraph, "balloons");
 
-  assert.deepEqual(review.commentRanges, [{ commentId: 3, start: 0, end: 10 }]);
+  assert.deepEqual(review.commentRanges, [
+    { commentId: 3, start: 0, end: 10, anchorText: "Keep new t" },
+  ]);
   assert.deepEqual(paragraph.commentRanges, [{ commentId: 3, start: 0, end: 14 }]);
 });
 

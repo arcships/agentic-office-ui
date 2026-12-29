@@ -478,14 +478,19 @@ function rewriteContentRevisions(
 // ---------------------------------------------------------------------------
 
 /**
- * True when the revision is already drawn inline and must not repeat as a
- * gutter card. Inserted and moved-to runs are highlighted in the text itself;
- * table row/cell revisions have no inline representation of their own and keep
- * their card even though they carry the `insertion` kind.
+ * True when the revision is already drawn inline (or is a paragraph-mark
+ * revision) and must not repeat as a gutter card. Inserted and moved-to runs
+ * are highlighted in the text itself; paragraph-mark revisions (`w:pPr/w:rPr`)
+ * are never shown as sidebar comment cards; table row/cell revisions have no
+ * inline representation of their own and keep their card even though they carry
+ * the `insertion` kind.
  */
 export function trackedChangeDuplicatesInlineMarkup(
   change: DocxTrackedChange
 ): boolean {
+  if (change.isParagraphMark) {
+    return true;
+  }
   if (!change.inlineAnchorId) {
     return false;
   }

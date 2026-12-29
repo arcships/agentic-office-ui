@@ -421,6 +421,7 @@ command("vue-component-behavior-2", process.execPath, [
       "tests/component/docx-search-refresh.test.mjs",
       "tests/component/docx-search-replace.test.mjs",
       "tests/component/docx-annotation-gutter.test.mjs",
+      "tests/component/docx-comments-alignment.test.mjs",
       "tests/component/docx-fixture-fidelity.test.mjs",
       "tests/component/docx-comment-ranges.test.mjs",
       "tests/component/docx-comments-crud.test.mjs",

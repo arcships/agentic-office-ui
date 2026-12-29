@@ -357,7 +357,8 @@ const props = withDefaults(
     defaultShowComments?: boolean
     /**
      * Review display when `revisionDisplay` is uncontrolled. Defaults to
-     * `balloons`, which keeps insertions inline and moves deletions to cards.
+     * `inline`, showing insertions and deletions in the text flow and keeping
+     * the right gutter for comments.
      */
     defaultRevisionDisplay?: DocxRevisionDisplay
     /** `null` follows the internal state; display only, export keeps revisions. */
@@ -399,7 +400,7 @@ const props = withDefaults(
     isDark: false,
     defaultShowTrackedChanges: true,
     defaultShowComments: true,
-    defaultRevisionDisplay: "balloons" as DocxRevisionDisplay,
+    defaultRevisionDisplay: "inline" as DocxRevisionDisplay,
     revisionDisplay: null,
     showTrackedChanges: null,
     showComments: null,

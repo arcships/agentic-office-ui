@@ -144,7 +144,7 @@ export default defineComponent({
     /** Review display mode; controls inline revision markup and gutter cards. */
     revisionDisplay: {
       type: String as PropType<DocxRevisionDisplay>,
-      default: "balloons",
+      default: "inline",
     },
     commentsEnabled: { type: Boolean, default: false },
     pageNumber: { type: Number, required: true },

@@ -299,7 +299,12 @@ test("the revision sample document round-trips through accept-all and reject-all
 // ---------------------------------------------------------------------------
 
 async function mountViewer({ model, ...props }) {
-  return mount(DocxViewerRoot, { model, zoomScale: 100, ...props });
+  return mount(DocxViewerRoot, {
+    model,
+    zoomScale: 100,
+    revisionDisplay: "balloons",
+    ...props,
+  });
 }
 
 function gutterCards(root) {
