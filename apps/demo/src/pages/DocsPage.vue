@@ -7,10 +7,12 @@ import { useSiteLocale, useSiteTheme } from "../site/site-theme"
 import DocRenderer from "../site/docs/DocRenderer.vue"
 import {
   adjacentDocs,
+  ensureDocsLoaded,
   findDocBySlug,
   getAllDocs,
   getDocGroupLabel,
   getDocGroups,
+  isDocsLoaded,
 } from "../site/docs/registry"
 
 const route = useRoute()
@@ -28,22 +30,36 @@ const activeSlug = computed(() => {
   return typeof raw === "string" && raw.trim() ? raw.trim() : "getting-started"
 })
 
+const docsReady = computed(() => isDocsLoaded(locale.value))
+
 const currentDoc = computed(() => findDocBySlug(activeSlug.value, locale.value))
 
 const currentGroupLabel = computed(() =>
   currentDoc.value ? getDocGroupLabel(currentDoc.value.group, locale.value) : "",
 )
 
-// Redirect unknown slugs gracefully to the first doc
+// Redirect unknown slugs gracefully to the first doc once the locale bundle is loaded.
 watch(
-  [activeSlug, currentDoc],
-  ([slug, doc]) => {
+  [activeSlug, currentDoc, docsReady],
+  ([slug, doc, ready]) => {
+    if (!ready) return
     const all = getAllDocs(locale.value)
     if (!doc && all.length > 0 && slug !== all[0].slug) {
       router.replace(`/docs/${all[0].slug}`)
     }
   },
   { immediate: true },
+)
+
+watch(
+  currentDoc,
+  async (doc) => {
+    if (typeof document !== "undefined") {
+      document.title = doc ? `${doc.title} — Agentic Office UI` : "Docs — Agentic Office UI"
+    }
+    await nextTick()
+    setupScrollSpy()
+  },
 )
 
 const navLinks = computed(() => adjacentDocs(activeSlug.value, locale.value))
@@ -116,10 +132,12 @@ watch(
 
 watch(
   locale,
-  async () => {
+  async (loc) => {
+    await ensureDocsLoaded(loc)
     await nextTick()
     setupScrollSpy()
   },
+  { immediate: true },
 )
 
 onMounted(async () => {
@@ -207,7 +225,13 @@ onBeforeUnmount(() => {
 
       <!-- Center Prose Column -->
       <main class="docs-main">
-        <article v-if="currentDoc" class="docs-article" :class="`docs-article--${currentDoc.accent}`">
+        <div v-if="!docsReady && !currentDoc" class="docs-loading" role="status">
+          <div class="docs-loading__line docs-loading__line--title" />
+          <div class="docs-loading__line docs-loading__line--desc" />
+          <div class="docs-loading__line" />
+          <div class="docs-loading__line docs-loading__line--short" />
+        </div>
+        <article v-else-if="currentDoc" class="docs-article" :class="`docs-article--${currentDoc.accent}`">
           <!-- Article Header -->
           <header class="docs-header">
             <h1 class="docs-header__title">{{ currentDoc.title }}</h1>
@@ -417,6 +441,38 @@ onBeforeUnmount(() => {
 .docs-main {
   min-width: 0;
   padding: 44px 48px 96px;
+}
+
+.docs-loading {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.docs-loading__line {
+  height: 16px;
+  border-radius: 6px;
+  background: var(--site-chip-bg);
+  width: 100%;
+}
+
+.docs-loading__line--title {
+  height: 36px;
+  width: 52%;
+  margin-bottom: 6px;
+}
+
+.docs-loading__line--desc {
+  height: 20px;
+  width: 78%;
+  margin-bottom: 18px;
+}
+
+.docs-loading__line--short {
+  width: 64%;
 }
 
 .docs-article {

@@ -1,11 +1,4 @@
-import { INTRO_AND_FORMAT_DOCS } from "./content/intro-formats"
-import { AGENT_UI_API_DOCS } from "./content/agent-ui-api"
-import { API_REFERENCE_DOCS } from "./content/api-reference"
-import { STANDARDS_AND_BENCHMARKS_DOCS } from "./content/standards-benchmarks"
-import { INTRO_AND_FORMAT_DOCS_EN } from "./content/en/intro-formats"
-import { AGENT_UI_API_DOCS_EN } from "./content/en/agent-ui-api"
-import { API_REFERENCE_DOCS_EN } from "./content/en/api-reference"
-import { STANDARDS_AND_BENCHMARKS_DOCS_EN } from "./content/en/standards-benchmarks"
+import { shallowReactive } from "vue"
 import type { SiteLocale } from "../site-theme"
 import type { DocBlock, DocGroupKey, DocPageDef, FormatAccent } from "./types"
 
@@ -27,22 +20,40 @@ export const DOC_GROUP_LABELS: Record<DocGroupKey, { zh: string; en: string }> =
   标准与发布: { zh: "标准与发布", en: "Standards & Releases" },
 }
 
-export const ALL_DOCS: DocPageDef[] = [
-  ...INTRO_AND_FORMAT_DOCS,
-  ...AGENT_UI_API_DOCS,
-  ...API_REFERENCE_DOCS,
-  ...STANDARDS_AND_BENCHMARKS_DOCS,
-]
+const docsByLocale = shallowReactive<Record<SiteLocale, DocPageDef[] | null>>({
+  zh: null,
+  en: null,
+})
 
-export const ALL_DOCS_EN: DocPageDef[] = [
-  ...INTRO_AND_FORMAT_DOCS_EN,
-  ...AGENT_UI_API_DOCS_EN,
-  ...API_REFERENCE_DOCS_EN,
-  ...STANDARDS_AND_BENCHMARKS_DOCS_EN,
-]
+const inflight: Partial<Record<SiteLocale, Promise<DocPageDef[]>>> = {}
+
+export function isDocsLoaded(locale: SiteLocale = "zh"): boolean {
+  return docsByLocale[locale] !== null
+}
+
+export async function ensureDocsLoaded(locale: SiteLocale = "zh"): Promise<DocPageDef[]> {
+  const cached = docsByLocale[locale]
+  if (cached) return cached
+
+  const pending = inflight[locale]
+  if (pending) return pending
+
+  const loader = (
+    locale === "en"
+      ? import("./bundles/en").then((m) => m.ALL_DOCS_EN)
+      : import("./bundles/zh").then((m) => m.ALL_DOCS_ZH)
+  ).then((docs) => {
+    docsByLocale[locale] = docs
+    delete inflight[locale]
+    return docs
+  })
+
+  inflight[locale] = loader
+  return loader
+}
 
 export function getAllDocs(locale: SiteLocale = "zh"): DocPageDef[] {
-  return locale === "en" ? ALL_DOCS_EN : ALL_DOCS
+  return docsByLocale[locale] ?? []
 }
 
 export function getDocGroupLabel(group: DocGroupKey, locale: SiteLocale = "zh"): string {
@@ -60,9 +71,6 @@ export function getDocGroups(
     items: docs.filter((doc) => doc.group === groupKey),
   })).filter((group) => group.items.length > 0)
 }
-
-export const DOC_GROUPS: Array<{ key: DocGroupKey; title: string; items: DocPageDef[] }> =
-  getDocGroups("zh")
 
 export function findDocBySlug(slug: string, locale: SiteLocale = "zh"): DocPageDef | undefined {
   return getAllDocs(locale).find((doc) => doc.slug === slug)
