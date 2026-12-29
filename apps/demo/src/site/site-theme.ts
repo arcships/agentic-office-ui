@@ -65,7 +65,7 @@ function readInitialLocale(): SiteLocale {
       // Ignore storage access errors.
     }
   }
-  return "zh"
+  return "en"
 }
 
 const siteThemeRef = ref<SiteTheme>(readInitialSiteTheme())
