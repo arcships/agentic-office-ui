@@ -44,7 +44,9 @@ Props：`data`、`file`、`src`、`fileName`、`delimiter`、`search`、
 
 实例方法：`reload()`、`retry()`、`download()`、`openFilePicker()`、
 `runSearch()`、`clearSearch()`、`nextResult()`、`previousResult()`、
-`setZoom()`、`zoomIn()`、`zoomOut()`、`selectCell()`、`getState()`。
+`setZoom()`、`zoomIn()`、`zoomOut()`、`selectCell()`、`setColumnWidth()`、
+`autoFitColumn()`、`enterCaretMode()`、`exitCaretMode()`、`copySelection()`、
+`getState()`。
 
 纯函数：`parseCsvText`、`decodeCsvBuffer`、`serializeCsv`、
 `detectCsvDelimiter`、`normalizeCsvDelimiter`、`findCsvMatches`、
@@ -83,11 +85,21 @@ Props：`data`、`file`、`src`、`fileName`、`delimiter`、`search`、
 - 搜索浮层显示 `当前/总数`、`列名!A1`、上一项/下一项和 Clear。
 - 缩放预设 75/100/125/150/200；行高、表头、列宽、字体和行号宽度一起缩放。
 
+## 列宽调整、全文查看栏与键盘/光标交互（#377）
+
+`CsvViewer` 保持只读语义（不修改底层 CSV 内容），但完整支持被截断内容的查看与键盘/光标操作：
+
+- **列宽拖拽与双击自适应**：表头右侧提供 `col-resize` 拖拽手柄（`64px–960px`），双击手柄自动按表头与采样行内容计算最合适列宽（最多采样 1,000 行，并包含当前可见行和选中行）。
+- **选中单元格全文栏**：未选中时默认不显示（保持首屏零视觉漂移）；选中任意单元格后在网格顶部展示只读全文栏（地址、列名、完整未截断值、`Copy` 按钮），支持光标落点、左右滚动和文本复制；按 `Esc` 返回网格焦点。
+- **ARIA Grid 键盘导航与范围选区**：`role="grid"` 维护 roving `tabindex`、`aria-activedescendant` 与 `aria-multiselectable="true"`。支持方向键移格、`Shift+`方向键 / `Shift+Click` 扩展矩形选区、`Tab`/`Shift+Tab` 顺序遍历（首尾可跳出表格）、`Home`/`End`、`Ctrl/Cmd+Home`/`End`、`PageUp`/`PageDown`、`Esc` 收起选区以及 `Ctrl/Cmd+C` 复制选区（TSV 格式）。
+- **单元格只读光标模式**：再次单击已选中单元格、双击单元格（自动选词）或按 `Enter` / `F2`，会在单元格内挂载只读 `<input readonly>` / `<textarea readonly>`。在光标模式下，`←`/`→`/`Shift+←`/`Shift+→`/`Home`/`End`/`Ctrl/Cmd+A`/`Ctrl/Cmd+C` 由浏览器原生处理并自动横向滚动显示被裁切文本；`↑`/`↓`（多行文本首/末行）与 `Tab` 切格，`Esc` 退出并恢复单元格焦点。
+- **原生拖选复制**：按住鼠标拖动单元格内文字超过 4px 且产生非空选区时保留原生文本选区，不抢夺焦点。
+
 ## 可访问性
 
 - 原生 `<table role="grid">`：列头/行号/gridcell、`aria-selected`、
-  `aria-rowcount`/`aria-colcount`。
-- 单元格可点击选择；工具栏、缩放、搜索和菜单均为语义控件。
+  `aria-activedescendant`、`aria-multiselectable`、`aria-rowcount`/`aria-colcount` 与 roving `tabindex`。
+- 单元格支持鼠标选格/拖选/进光标模式与键盘导航；工具栏、缩放、搜索、列宽手柄和菜单均为语义控件。
 - 上传 input 有可访问名称；loading spinner 有 `role="status"`。
 
 ## 与参考的差异（#309）
@@ -95,8 +107,7 @@ Props：`data`、`file`、`src`、`fileName`、`delimiter`、`search`、
 - 参考是 Glide canvas；这里是 DOM/CSS。**默认桌面 0.91%、移动 1.99%**
   （light），差异来自文字 AA、canvas 基线与 DOM line-height；空/错/loading
   ≤0.2%，弹出层约 1–2%。
-- 参考 Glide 的多行/范围拖拽选择、列宽拖拽和 canvas 无障碍未移植；这里是
-  单单元格选择 + roving 搜索选择。
+- 已补齐列宽拖拽/双击自适应、选中单元格全文栏、ARIA grid 键盘导航、`Shift` 范围选区和只读光标模式（#377）；组件定位仍是只读查看器，不包含单元格数据回写编辑。
 - `Download` 使用 `serializeCsv` RFC 4180，不是 `Papa.unparse`。
 - `fetch-error` 是产品扩展，上游只有 `data`。
 - L1 `csv-viewer` 仍是 pending #301；旧的 canvas 像素门槛不能由原生 DOM 满足，
