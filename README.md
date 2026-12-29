@@ -24,10 +24,7 @@ English · [简体中文](README.zh-CN.md)
 
 <br/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/readme-hero-en-dark.png">
-  <img src="docs/assets/brand/readme-hero-en-light.png" alt="Agentic Office UI — One Optical Engine, Five Office Formats, Built for AI Agents" width="100%">
-</picture>
+<img src="docs/assets/brand/github-social-preview.png" alt="Agentic Office UI — Word, Excel, PPT, PDF & OFD editable in the browser, ready for AI agents" width="100%">
 
 </div>
 
