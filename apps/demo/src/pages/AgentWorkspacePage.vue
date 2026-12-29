@@ -1,82 +1,89 @@
 <template>
-  <div class="workspace" data-testid="agent-workspace-page">
-    <header class="workspace__header">
-      <div class="workspace__title">
-        <h1>Agentic Office Workspace</h1>
-        <p>统一五格式工作台：支持 50+ 文件格式自动识别、可视化对象引用、L1 内存 Agent 工具调用、修订差异审阅、手动编辑与本地字节无损往返验证。</p>
-      </div>
-      <div class="workspace__header-actions">
-        <div class="workspace__tabs" role="tablist" aria-label="Document format">
-          <button
-            v-for="tab in formatTabs"
-            :key="tab.id"
-            type="button"
-            role="tab"
-            :aria-selected="activeFormat === tab.id"
-            :class="['workspace__tab', { 'workspace__tab--active': activeFormat === tab.id }]"
-            :data-testid="`workspace-tab-${tab.id}`"
-            @click="switchFormat(tab.id)"
-          >
-            {{ tab.label }}
-          </button>
-        </div>
+  <DemoStageShell
+    title="Agent Workspace"
+    icon="bot"
+    :accent="activeFormat"
+    :file-name="displayedFileName"
+    file-name-test-id="workspace-active-file"
+    page-test-id="agent-workspace-page"
+    stage-class="product-surface"
+    bar-label="Agent workspace controls"
+  >
+    <template #meta>
+      <code class="ds-sr-only" data-testid="workspace-active-format">{{ activeFormatLabel }}</code>
+      <span class="ds-sr-only" data-testid="workspace-status" role="status">{{ statusMessage }}</span>
+    </template>
+
+    <template #actions>
+      <div class="ds-seg" role="tablist" aria-label="Document format">
         <button
-          v-if="activeFormat === 'ofd'"
+          v-for="tab in formatTabs"
+          :key="tab.id"
           type="button"
-          class="workspace__btn"
-          :disabled="!ofdSource"
-          data-testid="workspace-export-ofd-pdf"
-          @click="handleExportOfdAsPdf"
+          role="tab"
+          :aria-selected="activeFormat === tab.id"
+          :class="['ds-seg-btn', { 'is-active': activeFormat === tab.id }]"
+          :data-testid="`workspace-tab-${tab.id}`"
+          @click="switchFormat(tab.id)"
         >
-          {{ officeMessages.common.legacyConversion.exportAsPdf }}
+          {{ tab.label }}
         </button>
-        <label class="workspace__upload">
-          <span>打开本地文件</span>
-          <input
-            type="file"
-            :accept="ALL_FORMATS_ACCEPT"
-            data-testid="workspace-file-input"
-            @change="onLocalFileChange"
-          />
-        </label>
       </div>
-    </header>
+      <button
+        v-if="activeFormat === 'ofd'"
+        type="button"
+        class="ds-btn"
+        :disabled="!ofdSource"
+        data-testid="workspace-export-ofd-pdf"
+        @click="handleExportOfdAsPdf"
+      >
+        <OfficeIcon name="download" :size="13" />
+        <span>导出 PDF</span>
+      </button>
+      <label class="ds-upload">
+        <OfficeIcon name="upload" :size="13" />
+        <span>本地文件</span>
+        <input
+          type="file"
+          :accept="ALL_FORMATS_ACCEPT"
+          data-testid="workspace-file-input"
+          @change="onLocalFileChange"
+        />
+      </label>
+    </template>
 
-    <div
-      v-if="formatErrorBanner"
-      class="workspace__alert workspace__alert--error"
-      role="alert"
-      data-testid="workspace-format-error"
-      :data-error-code="formatErrorBanner.code"
-    >
-      <strong>{{ formatErrorBanner.code }}:</strong>
-      <span>{{ formatErrorBanner.message }}</span>
-      <button type="button" class="workspace__btn workspace__btn--xs" @click="formatErrorBanner = null">关闭</button>
-    </div>
+    <template #alert>
+      <div
+        v-if="formatErrorBanner"
+        class="ds-error aw-alert"
+        role="alert"
+        data-testid="workspace-format-error"
+        :data-error-code="formatErrorBanner.code"
+      >
+        <strong>{{ formatErrorBanner.code }}:</strong>
+        <span>{{ formatErrorBanner.message }}</span>
+        <button
+          type="button"
+          class="ds-btn ds-btn--ghost ds-btn--xs aw-alert__close"
+          aria-label="关闭错误提示"
+          @click="formatErrorBanner = null"
+        >
+          <OfficeIcon name="x" :size="12" />
+        </button>
+      </div>
 
-    <div
-      v-if="legacyBannerText && !formatLoadFailed"
-      class="workspace__alert workspace__alert--legacy"
-      role="status"
-      data-testid="workspace-legacy-banner"
-    >
-      <span>{{ legacyBannerText }}</span>
-    </div>
-
-    <div class="workspace__status-strip">
-      <span><strong>格式：</strong><code data-testid="workspace-active-format">{{ activeFormatLabel }}</code></span>
-      <span><strong>文件：</strong><span data-testid="workspace-active-file">{{ displayedFileName }}</span></span>
-      <span><strong>状态：</strong><span data-testid="workspace-status" role="status">{{ statusMessage }}</span></span>
-      <span v-if="lastSavedInfo" data-testid="workspace-saved-info">
-        <strong>最近导出：</strong>{{ lastSavedInfo.byteLength }} bytes · <code>{{ lastSavedInfo.hash }}</code>
-      </span>
-      <span class="workspace__ref-chip" data-testid="workspace-active-ref">
-        <strong>引用目标：</strong>{{ activeRefLabel }}
-      </span>
-    </div>
+      <div
+        v-if="legacyBannerText && !formatLoadFailed"
+        class="aw-alert aw-alert--legacy"
+        role="status"
+        data-testid="workspace-legacy-banner"
+      >
+        <span>{{ legacyBannerText }}</span>
+      </div>
+    </template>
 
     <div class="workspace__body">
-      <section class="workspace__canvas product-surface" aria-label="Document workspace canvas" data-testid="workspace-canvas">
+      <section class="workspace__canvas" aria-label="Document workspace canvas" data-testid="workspace-canvas">
         <div v-if="formatLoadFailed" class="workspace__canvas-error" role="alert" data-testid="workspace-canvas-error">
           <strong>{{ formatErrorBanner?.code ?? "LOAD_ERROR" }}</strong>
           <p>{{ formatErrorBanner?.message ?? statusMessage }}</p>
@@ -160,184 +167,262 @@
       </section>
 
       <aside class="workspace__sidebar" aria-label="Agent Console and Proposal Review">
-        <section class="workspace__panel">
-          <div class="workspace__panel-head">
-            <h2>Agent 审阅与历史</h2>
-            <span class="workspace__badge" data-testid="workspace-pending-count">
+        <header class="aw-insp-head">
+          <div class="aw-insp-head__left">
+            <h2 class="aw-insp-head__title">Agent 控制台</h2>
+            <span class="ds-pill" data-testid="workspace-pending-count">
               {{ activePendingProposals.length }} pending
             </span>
           </div>
-          <div class="workspace__mode-row">
-            <label>
-              <span>应用模式</span>
-              <select v-model="applyMode" data-testid="workspace-apply-mode">
-                <option value="review">Review (提案审阅)</option>
-                <option value="immediate">Immediate (直接应用)</option>
-              </select>
-            </label>
-            <div class="workspace__btn-group">
+          <div class="aw-insp-head__actions">
+            <button
+              type="button"
+              class="ds-btn ds-btn--ghost ds-btn--xs aw-icon-btn"
+              :disabled="!activeCanUndo"
+              aria-label="撤销"
+              title="撤销"
+              data-testid="workspace-undo"
+              @click="handleUndo"
+            >
+              <OfficeIcon name="undo-2" :size="13" />
+            </button>
+            <button
+              type="button"
+              class="ds-btn ds-btn--ghost ds-btn--xs aw-icon-btn"
+              :disabled="!activeCanRedo"
+              aria-label="重做"
+              title="重做"
+              data-testid="workspace-redo"
+              @click="handleRedo"
+            >
+              <OfficeIcon name="redo-2" :size="13" />
+            </button>
+          </div>
+        </header>
+
+        <div class="aw-insp-tabs">
+          <div class="ds-seg aw-insp-seg" role="tablist" aria-label="Agent inspector tabs">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="inspectorTab === 'review'"
+              :class="['ds-seg-btn', { 'is-active': inspectorTab === 'review' }]"
+              @click="inspectorTab = 'review'"
+            >
+              审阅与快捷
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="inspectorTab === 'console'"
+              :class="['ds-seg-btn', { 'is-active': inspectorTab === 'console' }]"
+              @click="inspectorTab = 'console'"
+            >
+              工具控制台
+            </button>
+          </div>
+        </div>
+
+        <div class="aw-insp-scroll">
+          <template v-if="inspectorTab === 'review'">
+            <section class="aw-section">
+              <div class="aw-mode-row">
+                <label class="ds-select-wrap aw-mode-select">
+                  <span class="ds-sr-only">应用模式</span>
+                  <select v-model="applyMode" class="ds-select" aria-label="应用模式" data-testid="workspace-apply-mode">
+                    <option value="review">Review (提案审阅)</option>
+                    <option value="immediate">Immediate (直接应用)</option>
+                  </select>
+                </label>
+                <div class="aw-btn-row">
+                  <button
+                    type="button"
+                    class="ds-btn ds-btn--primary ds-btn--xs"
+                    :disabled="activePendingProposals.length === 0"
+                    data-testid="workspace-accept-all"
+                    @click="handleAcceptAll"
+                  >
+                    全部接受
+                  </button>
+                  <button
+                    type="button"
+                    class="ds-btn ds-btn--xs"
+                    :disabled="activePendingProposals.length === 0"
+                    data-testid="workspace-reject-all"
+                    @click="handleRejectAll"
+                  >
+                    全部拒绝
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="aw-section">
+              <div class="aw-section-head">
+                <h3>引用目标</h3>
+                <button
+                  type="button"
+                  class="ds-btn ds-btn--ghost ds-btn--xs"
+                  data-testid="workspace-clear-ref"
+                  @click="clearReference"
+                >
+                  清除
+                </button>
+              </div>
+              <div class="aw-ref-current" data-testid="workspace-active-ref">
+                <span class="aw-ref-current__label">当前：</span>
+                <span class="aw-ref-current__value">{{ activeRefLabel }}</span>
+              </div>
+              <div class="aw-chip-grid">
+                <button
+                  v-for="preset in currentRefPresets"
+                  :key="preset.label"
+                  type="button"
+                  class="ds-btn ds-btn--xs aw-chip"
+                  :class="{ 'is-active': activeRefLabel === preset.label }"
+                  :data-testid="`workspace-ref-${preset.id}`"
+                  @click="pinReference(preset.label, preset.tool, preset.args)"
+                >
+                  {{ preset.label }}
+                </button>
+              </div>
+            </section>
+
+            <section class="aw-section">
+              <div class="aw-section-head">
+                <h3>快捷 L1 Agent 动作</h3>
+              </div>
+              <div class="aw-chip-grid">
+                <button
+                  v-for="action in currentQuickActions"
+                  :key="action.id"
+                  type="button"
+                  class="ds-btn ds-btn--xs"
+                  :disabled="isRunningTool"
+                  :data-testid="`workspace-quick-${action.id}`"
+                  @click="runQuickAction(action)"
+                >
+                  {{ action.label }}
+                </button>
+              </div>
+            </section>
+
+            <section class="aw-section aw-section--proposals">
+              <div class="aw-section-head">
+                <h3>待审阅提案</h3>
+                <span class="aw-count-meta">{{ activePendingProposals.length }}</span>
+              </div>
+              <div v-if="activePendingProposals.length === 0" class="workspace__empty">
+                暂无待审阅提案。执行修改类 Agent 工具后可逐项接受或拒绝回滚。
+              </div>
+              <div v-else class="aw-proposal-list">
+                <article
+                  v-for="proposal in activePendingProposals"
+                  :key="proposal.id"
+                  class="workspace__proposal"
+                  :data-testid="`workspace-proposal-${proposal.id}`"
+                >
+                  <div class="workspace__proposal-summary">{{ proposal.summary }}</div>
+                  <div v-if="proposal.beforePreview || proposal.afterPreview" class="workspace__proposal-diff">
+                    <span class="workspace__diff-before">{{ proposal.beforePreview || "—" }}</span>
+                    <span class="aw-diff-arrow">→</span>
+                    <span class="workspace__diff-after">{{ proposal.afterPreview || "—" }}</span>
+                  </div>
+                  <div class="aw-btn-row">
+                    <button
+                      type="button"
+                      class="ds-btn ds-btn--xs ds-btn--primary"
+                      data-testid="workspace-proposal-accept"
+                      @click="handleAcceptProposal(proposal.id)"
+                    >
+                      接受
+                    </button>
+                    <button
+                      type="button"
+                      class="ds-btn ds-btn--xs"
+                      data-testid="workspace-proposal-reject"
+                      @click="handleRejectProposal(proposal.id)"
+                    >
+                      拒绝
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </template>
+
+          <template v-else>
+            <section class="aw-section">
+              <div class="aw-section-head">
+                <h3>工具 / 脚本控制台</h3>
+              </div>
+              <label class="workspace__field">
+                <span>工具名称</span>
+                <span class="ds-select-wrap aw-full-select">
+                  <select v-model="selectedToolName" class="ds-select" data-testid="workspace-tool-select" @change="applyToolTemplate">
+                    <option v-for="tool in activeToolDefinitions" :key="tool.name" :value="tool.name">
+                      {{ tool.name }}{{ tool.readOnly ? " (read)" : "" }}
+                    </option>
+                  </select>
+                </span>
+              </label>
+              <label class="workspace__field">
+                <span>参数 JSON</span>
+                <textarea
+                  v-model="toolArgsJson"
+                  rows="6"
+                  spellcheck="false"
+                  data-testid="workspace-tool-args"
+                />
+              </label>
               <button
                 type="button"
-                class="workspace__btn"
-                :disabled="!activeCanUndo"
-                data-testid="workspace-undo"
-                @click="handleUndo"
+                class="ds-btn ds-btn--primary aw-run-btn"
+                :disabled="isRunningTool || !selectedToolName"
+                data-testid="workspace-run-tool"
+                @click="runConsoleTool"
               >
-                撤销
+                {{ isRunningTool ? "执行中…" : "执行 L1 Agent 工具" }}
               </button>
-              <button
-                type="button"
-                class="workspace__btn"
-                :disabled="!activeCanRedo"
-                data-testid="workspace-redo"
-                @click="handleRedo"
-              >
-                重做
-              </button>
-            </div>
-          </div>
-          <div class="workspace__btn-group">
-            <button
-              type="button"
-              class="workspace__btn workspace__btn--primary"
-              :disabled="activePendingProposals.length === 0"
-              data-testid="workspace-accept-all"
-              @click="handleAcceptAll"
-            >
-              全部接受
-            </button>
-            <button
-              type="button"
-              class="workspace__btn"
-              :disabled="activePendingProposals.length === 0"
-              data-testid="workspace-reject-all"
-              @click="handleRejectAll"
-            >
-              全部拒绝
-            </button>
-          </div>
-        </section>
+              <div v-if="lastToolOutput" class="workspace__log" data-testid="workspace-tool-output">
+                <pre>{{ lastToolOutput }}</pre>
+              </div>
+            </section>
 
-        <section class="workspace__panel">
-          <div class="workspace__panel-head">
-            <h2>引用目标选择器</h2>
-            <button
-              type="button"
-              class="workspace__btn workspace__btn--xs"
-              data-testid="workspace-clear-ref"
-              @click="clearReference"
-            >
-              清除
-            </button>
-          </div>
-          <div class="workspace__quick-grid">
-            <button
-              v-for="preset in currentRefPresets"
-              :key="preset.label"
-              type="button"
-              class="workspace__chip"
-              :class="{ 'workspace__chip--active': activeRefLabel === preset.label }"
-              :data-testid="`workspace-ref-${preset.id}`"
-              @click="pinReference(preset.label, preset.tool, preset.args)"
-            >
-              {{ preset.label }}
-            </button>
-          </div>
-        </section>
-
-        <section class="workspace__panel">
-          <div class="workspace__panel-head">
-            <h2>快捷 L1 Agent 动作</h2>
-          </div>
-          <div class="workspace__quick-grid">
-            <button
-              v-for="action in currentQuickActions"
-              :key="action.id"
-              type="button"
-              class="workspace__btn workspace__btn--xs"
-              :disabled="isRunningTool"
-              :data-testid="`workspace-quick-${action.id}`"
-              @click="runQuickAction(action)"
-            >
-              {{ action.label }}
-            </button>
-          </div>
-        </section>
-
-        <section class="workspace__panel">
-          <div class="workspace__panel-head">
-            <h2>工具 / 脚本控制台</h2>
-          </div>
-          <label class="workspace__field">
-            <span>工具名称</span>
-            <select v-model="selectedToolName" data-testid="workspace-tool-select" @change="applyToolTemplate">
-              <option v-for="tool in activeToolDefinitions" :key="tool.name" :value="tool.name">
-                {{ tool.name }}{{ tool.readOnly ? " (read)" : "" }}
-              </option>
-            </select>
-          </label>
-          <label class="workspace__field">
-            <span>参数 JSON</span>
-            <textarea
-              v-model="toolArgsJson"
-              rows="5"
-              spellcheck="false"
-              data-testid="workspace-tool-args"
-            />
-          </label>
-          <button
-            type="button"
-            class="workspace__btn workspace__btn--primary"
-            :disabled="isRunningTool || !selectedToolName"
-            data-testid="workspace-run-tool"
-            @click="runConsoleTool"
-          >
-            {{ isRunningTool ? "执行中…" : "执行 L1 Agent 工具" }}
-          </button>
-        </section>
-
-        <section class="workspace__panel workspace__panel--scroll">
-          <div class="workspace__panel-head">
-            <h2>待审阅提案</h2>
-          </div>
-          <div v-if="activePendingProposals.length === 0" class="workspace__empty">
-            暂无待审阅提案。执行任意修改类 Agent 工具后可在此处逐项接受或拒绝回滚。
-          </div>
-          <article
-            v-for="proposal in activePendingProposals"
-            :key="proposal.id"
-            class="workspace__proposal"
-            :data-testid="`workspace-proposal-${proposal.id}`"
-          >
-            <div class="workspace__proposal-summary">{{ proposal.summary }}</div>
-            <div v-if="proposal.beforePreview || proposal.afterPreview" class="workspace__proposal-diff">
-              <span class="workspace__diff-before">{{ proposal.beforePreview || "—" }}</span>
-              <span>→</span>
-              <span class="workspace__diff-after">{{ proposal.afterPreview || "—" }}</span>
-            </div>
-            <div class="workspace__btn-group">
-              <button
-                type="button"
-                class="workspace__btn workspace__btn--xs workspace__btn--primary"
-                data-testid="workspace-proposal-accept"
-                @click="handleAcceptProposal(proposal.id)"
-              >
-                接受
-              </button>
-              <button
-                type="button"
-                class="workspace__btn workspace__btn--xs"
-                data-testid="workspace-proposal-reject"
-                @click="handleRejectProposal(proposal.id)"
-              >
-                拒绝
-              </button>
-            </div>
-          </article>
-        </section>
+            <section class="aw-section">
+              <div class="aw-section-head">
+                <h3>持久化与字节往返验证</h3>
+              </div>
+              <div class="aw-btn-row">
+                <button
+                  type="button"
+                  class="ds-btn ds-btn--xs"
+                  :disabled="isRunningTool"
+                  data-testid="workspace-save-local"
+                  @click="handleSaveLocal"
+                >
+                  Save to Local
+                </button>
+                <button
+                  type="button"
+                  class="ds-btn ds-btn--xs ds-btn--primary"
+                  :disabled="isRunningTool"
+                  data-testid="workspace-reload-saved"
+                  @click="handleReloadSavedBytes"
+                >
+                  Reload Saved Bytes
+                </button>
+              </div>
+              <div v-if="lastSavedInfo" class="aw-saved-info" data-testid="workspace-saved-info">
+                <span>最近导出：</span>
+                <span>{{ lastSavedInfo.byteLength }} bytes · <code>{{ lastSavedInfo.hash }}</code></span>
+              </div>
+            </section>
+          </template>
+        </div>
 
         <section
-          class="workspace__panel workspace__bridge"
+          class="workspace__bridge"
           :data-office-theme="isDark ? 'dark' : 'light'"
           data-testid="workspace-bridge-panel"
           aria-labelledby="workspace-bridge-heading"
@@ -353,7 +438,9 @@
                 @click="bridgePanelOpen = !bridgePanelOpen"
               >
                 <span>Agent Bridge / 内存交互</span>
-                <span class="workspace__bridge-toggle-icon" aria-hidden="true">{{ bridgePanelOpen ? "−" : "+" }}</span>
+                <span class="workspace__bridge-toggle-icon" aria-hidden="true">
+                  <OfficeIcon :name="bridgePanelOpen ? 'minus' : 'plus'" :size="13" />
+                </span>
               </button>
             </h2>
             <span
@@ -515,38 +602,9 @@
             </div>
           </div>
         </section>
-
-        <section class="workspace__panel">
-          <div class="workspace__panel-head">
-            <h2>持久化与字节往返验证</h2>
-          </div>
-          <div class="workspace__btn-group">
-            <button
-              type="button"
-              class="workspace__btn"
-              :disabled="isRunningTool"
-              data-testid="workspace-save-local"
-              @click="handleSaveLocal"
-            >
-              Save to Local
-            </button>
-            <button
-              type="button"
-              class="workspace__btn workspace__btn--primary"
-              :disabled="isRunningTool"
-              data-testid="workspace-reload-saved"
-              @click="handleReloadSavedBytes"
-            >
-              Reload Saved Bytes
-            </button>
-          </div>
-          <div v-if="lastToolOutput" class="workspace__log" data-testid="workspace-tool-output">
-            <pre>{{ lastToolOutput }}</pre>
-          </div>
-        </section>
       </aside>
     </div>
-  </div>
+  </DemoStageShell>
 </template>
 
 <script setup lang="ts">
@@ -586,6 +644,8 @@ import {
   toGeminiTools,
   toOpenAITools,
 } from "@arcships/office-agent"
+import { OfficeIcon } from "@arcships/vue-ui"
+import DemoStageShell from "../site/components/DemoStageShell.vue"
 import { createDemoOfdSampleBytes } from "../lib/demo-ofd-sample"
 import { readDemoTheme } from "../lib/demo-visual-settings"
 
@@ -765,6 +825,7 @@ watch(() => route.fullPath, () => {
   }
 })
 const activeFormat = ref<OfficeFormat>("docx")
+const inspectorTab = ref<"review" | "console">("review")
 const applyMode = ref<OfficeEditApplyMode>("review")
 const statusMessage = ref("正在初始化工作台…")
 const activeRefLabel = ref("未选择")
@@ -2026,142 +2087,53 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-.workspace {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  height: calc(100dvh - 44px);
-  max-height: calc(100dvh - 44px);
-  min-height: 540px;
+.aw-status-dot {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1;
+  max-width: 240px;
   overflow: hidden;
-  padding: 6px 12px 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.workspace__header {
-  align-items: center;
-  background: var(--surface-subtle);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  justify-content: space-between;
-  padding: 6px 10px;
-}
-
-.workspace__title h1 {
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  margin: 0 0 1px;
-}
-
-.workspace__title p {
-  color: var(--muted-foreground);
-  font-size: 11px;
-  margin: 0;
-}
-
-.workspace__header-actions {
+.aw-alert {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-}
-
-.workspace__tabs {
-  background: var(--muted);
-  border: 0.5px solid var(--border);
-  border-radius: 999px;
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-}
-
-.workspace__tab {
-  background: transparent;
-  border: 0;
-  border-radius: 999px;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  font: inherit;
   font-size: 12px;
-  font-weight: 500;
-  padding: 3px 11px;
-  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  gap: 8px 12px;
 }
 
-.workspace__tab:hover {
-  color: var(--foreground);
-}
-
-.workspace__tab--active {
-  background: var(--background);
-  box-shadow: var(--shadow-sm);
-  color: var(--foreground);
-  font-weight: 600;
-}
-
-.workspace__upload {
-  background: var(--background);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  color: var(--foreground);
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 10px;
-}
-
-.workspace__upload:hover {
-  background: var(--accent);
-}
-
-.workspace__upload input {
-  display: none;
-}
-
-.workspace__status-strip {
-  align-items: center;
-  background: var(--surface-subtle);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-md);
-  color: var(--muted-foreground);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 11px;
-  gap: 6px 14px;
-  padding: 4px 10px;
-}
-
-.workspace__status-strip code {
-  background: var(--background);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--foreground);
-  padding: 1px 5px;
-}
-
-.workspace__ref-chip {
-  color: var(--foreground);
+.aw-alert__close {
   margin-left: auto;
+}
+
+.aw-alert--legacy {
+  background: color-mix(in srgb, #f59e0b 10%, var(--background));
+  border: 0.5px solid color-mix(in srgb, #d97706 45%, var(--border));
+  border-radius: var(--ds-radius-control, 6px);
+  color: #92400e;
+  padding: 7px 12px;
+}
+
+:global(:root[data-theme="dark"]) .aw-alert--legacy {
+  background: color-mix(in srgb, #f59e0b 14%, var(--background));
+  border-color: color-mix(in srgb, #f59e0b 45%, var(--border));
+  color: #fde68a;
 }
 
 .workspace__body {
   display: grid;
-  flex: 1;
-  gap: 8px;
-  grid-template-columns: minmax(0, 1fr) 332px;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  height: 100%;
   min-height: 0;
   overflow: hidden;
 }
 
 .workspace__canvas {
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  background: var(--background);
+  height: 100%;
   min-height: 0;
   min-width: 0;
   overflow: hidden;
@@ -2246,216 +2218,303 @@ onBeforeUnmount(() => {
   max-width: 520px;
 }
 
-.workspace__alert {
-  align-items: center;
-  border-radius: var(--radius);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 12px;
-  gap: 8px 12px;
-  padding: 8px 12px;
-}
-
-.workspace__alert--error {
-  background: #fef2f2;
-  border: 1px solid #dc2626;
-  color: #991b1b;
-}
-
-:global(:root[data-theme="dark"]) .workspace__alert--error {
-  background: #450a0a;
-  border-color: #f87171;
-  color: #fecaca;
-}
-
-.workspace__alert--legacy {
-  background: #fef3c7;
-  border: 1px solid #d97706;
-  color: #78350f;
-}
-
-:global(:root[data-theme="dark"]) .workspace__alert--legacy {
-  background: #451a03;
-  border-color: #f59e0b;
-  color: #fde68a;
-}
-
 .workspace__loading {
   align-items: center;
   color: var(--muted-foreground);
   display: flex;
+  font-size: 13px;
   height: 100%;
   justify-content: center;
 }
 
+/* Flush Studio Inspector */
 .workspace__sidebar {
+  background: var(--background);
+  border-left: 0.5px solid var(--border);
   display: flex;
   flex-direction: column;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 0;
+  overflow: hidden;
+}
+
+.aw-insp-head {
+  align-items: center;
+  background: var(--background);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  flex-shrink: 0;
   gap: 8px;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 14px;
+}
+
+.aw-insp-head__left {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.aw-insp-head__title {
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.aw-insp-head__left .ds-pill {
+  font-variant-numeric: tabular-nums;
+  height: 20px;
+  padding: 0 7px;
+}
+
+.aw-insp-head__actions {
+  align-items: center;
+  display: flex;
+  gap: 2px;
+}
+
+.aw-icon-btn {
+  height: 24px;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0;
+  transition:
+    background-color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    transform var(--dur-micro, 130ms) var(--ease-spring, ease);
+  width: 24px;
+}
+
+.aw-icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.aw-insp-tabs {
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+  padding: 8px 14px;
+}
+
+.aw-insp-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+
+.aw-insp-scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding-right: 4px;
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent) transparent;
+  scrollbar-width: thin;
 }
 
-.workspace__panel {
-  background: var(--card);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+.aw-section {
+  border-bottom: 0.5px solid var(--border);
   display: flex;
-  flex: 0 0 auto;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px;
+  gap: 9px;
+  padding: 12px 14px;
 }
 
-.workspace__panel--scroll {
-  flex: 0 0 auto;
-  max-height: 320px;
-  min-height: 110px;
-  overflow: auto;
+.aw-section--proposals {
+  border-bottom: 0;
+  flex: 1 1 auto;
 }
 
-.workspace__panel-head {
+.aw-section-head {
   align-items: center;
   display: flex;
   gap: 8px;
   justify-content: space-between;
 }
 
-.workspace__panel-head h2 {
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+.aw-section-head h3 {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
   margin: 0;
 }
 
-.workspace__badge {
-  background: var(--surface-subtle);
-  border: 0.5px solid var(--border);
-  border-radius: 999px;
+.aw-count-meta {
   color: var(--muted-foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
 }
 
-.workspace__mode-row {
-  align-items: flex-end;
+.aw-mode-row {
+  align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: space-between;
 }
 
-.workspace__mode-row label,
+.aw-mode-select {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.aw-mode-select .ds-select,
+.aw-full-select .ds-select {
+  max-width: none;
+  width: 100%;
+}
+
+.aw-full-select {
+  display: flex;
+  width: 100%;
+}
+
+.aw-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.aw-ref-current {
+  align-items: center;
+  background: var(--surface-subtle);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  font-size: 11px;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 8px;
+}
+
+.aw-ref-current__label {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.aw-ref-current__value {
+  color: var(--foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aw-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.aw-chip.is-active {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+
 .workspace__field {
+  color: var(--muted-foreground);
   display: flex;
   flex-direction: column;
   font-size: 11px;
   gap: 4px;
-  color: var(--muted-foreground);
 }
 
-.workspace__field select,
-.workspace__field textarea,
-.workspace__mode-row select {
+.workspace__field textarea {
   background: var(--surface-subtle);
   border: 0.5px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--foreground);
-  font: inherit;
-  font-size: 12px;
-  padding: 4px 7px;
-}
-
-.workspace__field textarea {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 11.5px;
+  line-height: 1.5;
+  padding: 8px 10px;
   resize: vertical;
+  transition:
+    border-color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    background-color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    box-shadow var(--dur-micro, 130ms) var(--ease-swift, ease);
+  width: 100%;
 }
 
-.workspace__btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.workspace__field textarea:hover:not(:focus-visible) {
+  border-color: var(--input);
 }
 
-.workspace__quick-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.workspace__btn,
-.workspace__chip {
+.workspace__field textarea:focus-visible {
   background: var(--background);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  color: var(--foreground);
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 10px;
+  border-color: var(--foreground);
+  box-shadow: var(--ds-ring-focus, 0 0 0 2px color-mix(in oklch, var(--ring) 28%, transparent));
+  outline: none;
 }
 
-.workspace__btn:hover:not(:disabled),
-.workspace__chip:hover {
-  background: var(--accent);
-}
-
-.workspace__btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-.workspace__btn--xs,
-.workspace__chip {
-  font-size: 11px;
-  padding: 3px 8px;
-}
-
-.workspace__btn--primary {
-  background: var(--secondary);
-  border-color: var(--ring);
-  color: var(--foreground);
-  font-weight: 600;
-}
-
-.workspace__chip--active {
-  background: var(--secondary);
-  border-color: var(--ring);
-  color: var(--foreground);
-  font-weight: 600;
+.aw-run-btn {
+  justify-content: center;
+  width: 100%;
 }
 
 .workspace__empty {
   color: var(--muted-foreground);
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 1.55;
+  padding: 6px 0;
+}
+
+.aw-proposal-list {
+  display: flex;
+  flex-direction: column;
 }
 
 .workspace__proposal {
-  background: var(--surface-subtle);
-  border: 0.5px solid var(--border);
-  border-radius: var(--radius-md);
+  border-top: 0.5px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 8px;
+  gap: 7px;
+  margin: 0 -6px;
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-micro, 130ms) var(--ease-swift, ease);
+}
+
+.workspace__proposal:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.workspace__proposal:hover {
+  background: color-mix(in oklch, var(--surface-subtle) 85%, transparent);
 }
 
 .workspace__proposal-summary {
+  color: var(--foreground);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
 }
 
 .workspace__proposal-diff {
+  align-items: baseline;
+  background: var(--surface-subtle);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-wrap: wrap;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
-  gap: 4px;
+  gap: 4px 6px;
+  line-height: 1.45;
+  padding: 5px 8px;
 }
 
 .workspace__diff-before {
@@ -2463,46 +2522,77 @@ onBeforeUnmount(() => {
   text-decoration: line-through;
 }
 
+.aw-diff-arrow {
+  color: var(--muted-foreground);
+}
+
 .workspace__diff-after {
   color: var(--foreground);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .workspace__log {
   background: var(--surface-subtle);
   border: 0.5px solid var(--border);
   border-radius: var(--radius-md);
-  max-height: 120px;
+  max-height: 140px;
   overflow: auto;
-  padding: 6px;
+  padding: 7px 9px;
 }
 
 .workspace__log pre {
+  color: var(--foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
+  line-height: 1.45;
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
+.aw-saved-info {
+  background: var(--surface-subtle);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  padding: 5px 8px;
+}
+
+.aw-saved-info code {
+  color: var(--foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+/* Always-visible bottom dock for Agent Bridge */
 .workspace__bridge {
-  background: var(--office-card);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-md);
-  color: var(--office-card-foreground);
-  gap: var(--office-control-gap);
+  background: var(--surface-subtle);
+  border-top: 0.5px solid var(--border);
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 8px;
+  max-height: 48%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 9px 14px;
+  scrollbar-color: color-mix(in oklch, var(--muted-foreground) 28%, transparent) transparent;
+  scrollbar-width: thin;
 }
 
 .workspace__bridge-head {
   align-items: center;
   display: flex;
-  gap: var(--office-control-gap);
+  gap: 8px;
   justify-content: space-between;
+  min-height: 24px;
 }
 
 .workspace__bridge-title {
   flex: 1 1 auto;
-  font-size: var(--office-text-sm);
-  line-height: var(--office-leading-sm);
+  font-size: 12px;
+  line-height: 1.2;
   margin: 0;
   min-width: 0;
 }
@@ -2511,33 +2601,45 @@ onBeforeUnmount(() => {
   align-items: center;
   background: transparent;
   border: 0;
-  border-radius: var(--office-radius-sm);
-  color: var(--office-foreground);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
   cursor: pointer;
   display: flex;
   font: inherit;
-  font-size: var(--office-text-xs);
+  font-size: 11.5px;
   font-weight: 600;
-  gap: var(--office-control-gap);
+  gap: 6px;
   justify-content: space-between;
-  line-height: var(--office-leading-xs);
-  padding: 0.25rem 0.5rem;
+  letter-spacing: -0.01em;
+  padding: 4px 6px;
   text-align: left;
+  transition: background-color var(--dur-micro, 130ms) var(--ease-swift, ease);
   width: 100%;
 }
 
 .workspace__bridge-toggle-icon {
   align-items: center;
+  color: var(--muted-foreground);
   display: inline-flex;
   flex: 0 0 auto;
-  height: 1.25rem;
+  height: 18px;
   justify-content: center;
-  line-height: 1;
-  width: 1.25rem;
+  transition:
+    color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    transform var(--dur-micro, 130ms) var(--ease-spring, ease);
+  width: 18px;
 }
 
 .workspace__bridge-toggle:hover {
-  background: var(--office-accent);
+  background: var(--accent);
+}
+
+.workspace__bridge-toggle:hover .workspace__bridge-toggle-icon {
+  color: var(--foreground);
+}
+
+.workspace__bridge-toggle:active {
+  transform: scale(0.985);
 }
 
 .workspace__bridge-toggle:focus-visible,
@@ -2546,86 +2648,86 @@ onBeforeUnmount(() => {
 .workspace__bridge-textarea:focus-visible,
 .workspace__bridge-pre:focus-visible,
 .workspace__bridge-upload:focus-within {
-  outline: var(--office-ring-width) solid var(--office-ring);
-  outline-offset: var(--office-ring-offset-width);
+  outline: 1.5px solid var(--ring);
+  outline-offset: 1px;
 }
 
 .workspace__bridge-badge {
-  background: var(--office-surface);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-full);
-  color: var(--office-surface-foreground);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted-foreground);
   flex: 0 0 auto;
-  font-size: var(--office-text-xs);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
   font-weight: 600;
-  line-height: var(--office-leading-xs);
-  padding: 0.125rem 0.5rem;
+  line-height: 1.2;
+  padding: 2px 7px;
   white-space: nowrap;
 }
 
 .workspace__bridge-badge--active {
-  background: var(--office-accent);
-  border-color: var(--office-border);
-  color: var(--office-foreground);
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
 }
 
 .workspace__bridge-body {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 10px;
+  padding-bottom: 4px;
 }
 
 .workspace__bridge-section {
-  border-top: var(--office-border-width) solid var(--office-border);
+  border-top: 0.5px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
-  padding-top: 0.625rem;
+  gap: 6px;
+  padding-top: 8px;
 }
 
 .workspace__bridge-row {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
+  gap: 6px;
   justify-content: space-between;
 }
 
 .workspace__bridge-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 4px;
 }
 
 .workspace__bridge-label {
-  color: var(--office-foreground);
-  font-size: var(--office-text-xs);
+  color: var(--foreground);
+  font-size: 11px;
   font-weight: 600;
-  line-height: var(--office-leading-xs);
 }
 
 .workspace__bridge-hint {
-  color: var(--office-surface-foreground);
-  font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 .workspace__bridge-upload {
-  background: var(--office-background);
-  border: var(--office-border-width) solid var(--office-input);
-  border-radius: var(--office-radius-sm);
-  color: var(--office-foreground);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
   cursor: pointer;
   display: inline-flex;
-  font-size: var(--office-text-xs);
+  font-size: 11px;
   font-weight: 500;
-  line-height: var(--office-leading-xs);
-  padding: 0.25rem 0.5rem;
+  padding: 3px 7px;
   position: relative;
 }
 
 .workspace__bridge-upload:hover {
-  background: var(--office-accent);
+  background: var(--accent);
 }
 
 .workspace__bridge-upload input {
@@ -2639,7 +2741,7 @@ onBeforeUnmount(() => {
 .workspace__bridge-sessions {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2647,13 +2749,13 @@ onBeforeUnmount(() => {
 
 .workspace__bridge-session-item {
   align-items: center;
-  background: var(--office-surface);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-sm);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   justify-content: space-between;
-  padding: 0.375rem 0.5rem;
+  padding: 5px 7px;
 }
 
 .workspace__bridge-session-meta {
@@ -2663,66 +2765,78 @@ onBeforeUnmount(() => {
 }
 
 .workspace__bridge-session-title {
-  color: var(--office-foreground);
-  font-size: var(--office-text-xs);
+  color: var(--foreground);
+  font-size: 11px;
   font-weight: 600;
-  line-height: var(--office-leading-xs);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .workspace__bridge-session-sub {
-  color: var(--office-surface-foreground);
-  font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
 }
 
 .workspace__bridge-tabs {
-  background: var(--office-surface);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-sm);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.125rem;
-  padding: 0.125rem;
+  gap: 2px;
+  padding: 2px;
 }
 
 .workspace__bridge-tab {
   background: transparent;
   border: 0;
-  border-radius: var(--office-radius-sm);
-  color: var(--office-surface-foreground);
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
   cursor: pointer;
   font: inherit;
-  font-size: var(--office-text-xs);
+  font-size: 11px;
   font-weight: 500;
-  line-height: var(--office-leading-xs);
-  padding: 0.25rem 0.45rem;
+  padding: 3px 6px;
+  transition:
+    background-color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    color var(--dur-micro, 130ms) var(--ease-swift, ease);
+}
+
+.workspace__bridge-tab:hover:not(.workspace__bridge-tab--active) {
+  color: var(--foreground);
 }
 
 .workspace__bridge-tab--active {
-  background: var(--office-background);
-  box-shadow: var(--office-shadow-card);
-  color: var(--office-foreground);
+  background: var(--foreground);
+  color: var(--background);
   font-weight: 600;
 }
 
 .workspace__bridge-btn {
-  background: var(--office-background);
-  border: var(--office-border-width) solid var(--office-input);
-  border-radius: var(--office-radius-sm);
-  color: var(--office-foreground);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
   cursor: pointer;
   font: inherit;
-  font-size: var(--office-text-xs);
+  font-size: 11px;
   font-weight: 500;
-  line-height: var(--office-leading-xs);
-  padding: 0.375rem 0.625rem;
+  padding: 4px 8px;
+  transition:
+    background-color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    border-color var(--dur-micro, 130ms) var(--ease-swift, ease),
+    transform var(--dur-micro, 130ms) var(--ease-spring, ease);
 }
 
 .workspace__bridge-btn:hover:not(:disabled) {
-  background: var(--office-accent);
+  background: var(--accent);
+  border-color: var(--input);
+}
+
+.workspace__bridge-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .workspace__bridge-btn:disabled {
@@ -2731,103 +2845,96 @@ onBeforeUnmount(() => {
 }
 
 .workspace__bridge-btn--xs {
-  padding: 0.1875rem 0.45rem;
+  padding: 2px 6px;
 }
 
 .workspace__bridge-btn--primary {
-  background: var(--office-primary);
-  border-color: var(--office-primary);
-  color: var(--office-primary-foreground);
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
 }
 
 .workspace__bridge-btn--primary:hover:not(:disabled) {
-  background: var(--office-primary);
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .workspace__bridge-textarea {
-  background: var(--office-background);
-  border: var(--office-border-width) solid var(--office-input);
-  border-radius: var(--office-radius-sm);
-  color: var(--office-foreground);
-  font-family: var(--office-font-mono);
-  font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
-  padding: 0.375rem 0.5rem;
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 6px 8px;
   resize: vertical;
   width: 100%;
 }
 
 .workspace__bridge-pre {
-  background: var(--office-code);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-sm);
-  color: var(--office-code-foreground);
-  font-family: var(--office-font-mono);
-  font-size: var(--office-text-xs);
-  line-height: var(--office-leading-xs);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11px;
+  line-height: 1.4;
   margin: 0;
-  max-height: 11rem;
+  max-height: 10rem;
   overflow: auto;
-  padding: 0.5rem;
+  padding: 7px 8px;
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .workspace__bridge-preview {
-  background: var(--office-surface);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-sm);
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--office-control-gap);
-  padding: 0.5rem;
+  gap: 6px;
+  padding: 6px;
 }
 
 .workspace__bridge-preview-img {
-  background: var(--office-background);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-sm);
+  background: var(--surface-subtle);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
   display: block;
   height: auto;
-  max-height: 12rem;
+  max-height: 11rem;
   object-fit: contain;
   width: 100%;
 }
 
 .workspace__bridge-switch {
   align-items: center;
-  color: var(--office-foreground);
+  color: var(--foreground);
   cursor: pointer;
   display: flex;
-  font-size: var(--office-text-xs);
-  gap: 0.5rem;
-  line-height: var(--office-leading-xs);
+  font-size: 11px;
+  gap: 6px;
+  line-height: 1.4;
 }
 
 .workspace__bridge-switch input {
-  accent-color: var(--office-primary);
+  accent-color: var(--foreground);
   cursor: pointer;
   flex: 0 0 auto;
 }
 
 .workspace__bridge-switch code {
-  background: var(--office-code);
-  border: var(--office-border-width) solid var(--office-border);
-  border-radius: var(--office-radius-sm);
-  color: var(--office-code-foreground);
-  font-family: var(--office-font-mono);
-  font-size: var(--office-text-xs);
-  padding: 0 0.25rem;
+  background: var(--background);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10.5px;
+  padding: 0 4px;
 }
 
-@media (max-width: 1080px) {
-  .workspace {
-    height: auto;
-    max-height: none;
-    overflow: visible;
-  }
-
+@media (max-width: 960px) {
   .workspace__body {
     grid-template-columns: 1fr;
     height: auto;
@@ -2835,12 +2942,18 @@ onBeforeUnmount(() => {
   }
 
   .workspace__canvas {
-    height: 600px;
+    height: 540px;
   }
 
   .workspace__sidebar {
+    border-left: 0;
+    border-top: 0.5px solid var(--border);
+    max-height: none;
     overflow: visible;
-    padding-right: 0;
+  }
+
+  .workspace__bridge {
+    max-height: none;
   }
 }
 </style>

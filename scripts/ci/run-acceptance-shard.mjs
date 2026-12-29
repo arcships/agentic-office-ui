@@ -87,9 +87,12 @@ const shards = [
     // error fails the root typecheck: the guard against green-but-empty CI.
     needsBuild: true,
     steps: [
-      command("failure-propagation", process.execPath, [
-        "scripts/ci/verify-failure-propagation.mjs",
-      ]),
+      command(
+        "failure-propagation",
+        process.execPath,
+        ["scripts/ci/verify-failure-propagation.mjs"],
+        { env: { NODE_OPTIONS: "--max-old-space-size=2048" } },
+      ),
     ],
   },
   {

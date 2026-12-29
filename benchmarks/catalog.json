@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0.0",
+  "releaseLine": "0.11.0",
+  "license": "Apache-2.0",
+  "containsSensitiveData": false,
+  "agentToolSchema": "benchmarks/schemas/office-agent-tools.schema.json",
+  "methodologyDoc": "benchmarks/METHODOLOGY.md",
+  "tracks": [
+    {
+      "id": "docx-fidelity",
+      "name": "DOCX Word-Oracle Fidelity",
+      "type": "evaluation-track",
+      "formats": ["docx"],
+      "oracle": "Microsoft Word 16.0 COM",
+      "summary": "Frozen 40-case corpus measuring content completeness, exact page count match, vertical line-anchor alignment (P95/max dy), and regression baselines against Word 16.0.",
+      "counts": {
+        "cases": 40,
+        "revision": "2026-12-09"
+      },
+      "thresholds": {
+        "maxPageCountDelta": 0,
+        "maxParagraphCountDelta": 0,
+        "minPageHitRatio": 0.98,
+        "maxDyP95Px": 2,
+        "maxDyPx": 8,
+        "maxDxP95Px": 4
+      },
+      "suiteIds": ["fidelity"],
+      "manifests": ["tests/fidelity-corpus/word-oracle.json"],
+      "paths": [
+        "tests/fidelity-corpus/word-oracle.json",
+        "tests/fidelity-corpus/BASELINE.md",
+        "tests/fidelity-corpus/ACCEPTANCE.md",
+        "eval.md",
+        "tools/word-oracle/run-fidelity.mjs"
+      ]
+    },
+    {
+      "id": "editing-v1",
+      "name": "Agentic Editing Benchmark v1 (C×M×P)",
+      "type": "evaluation-track",
+      "formats": ["docx", "xlsx", "pptx", "ofd", "pdf"],
+      "oracle": "Runtime + ZIP SHA-256 Blast Radius + optional MS Office 16.0 COM + Chromium",
+      "summary": "Evaluates 29 capabilities and 36 tasks across 4 synthetic fixtures, 10 fault-injected fixtures (F01–F10), and 22 referenced corpus fixtures.",
+      "counts": {
+        "syntheticFixtures": 4,
+        "faultInjectedFixtures": 10,
+        "referencedFixtures": 22,
+        "capabilities": 29,
+        "tasks": 36
+      },
+      "thresholds": {
+        "C": 92,
+        "M": 95,
+        "P": 98,
+        "blastRadiusUntouched": 100,
+        "comRepairDialogs": 0,
+        "ofdSealTamperBlocked": 100,
+        "faultRecall": 95
+      },
+      "suiteIds": ["editing-v1", "editing-browser-v1"],
+      "manifests": [
+        "tests/editing-benchmark-corpus/manifest.json",
+        "tests/editing-benchmark-corpus/capabilities.json",
+        "tests/editing-benchmark-corpus/tasks.json"
+      ],
+      "paths": [
+        "tests/editing-benchmark-corpus/manifest.json",
+        "tests/editing-benchmark-corpus/capabilities.json",
+        "tests/editing-benchmark-corpus/tasks.json",
+        "scripts/fixtures/generate-editing-benchmark-corpus.mjs",
+        "scripts/ci/evaluate-editing-benchmark.mjs",
+        "scripts/ci/evaluate-browser-editing-benchmark.mjs",
+        "scripts/ci/verify-office-com-roundtrip.ps1"
+      ]
+    },
+    {
+      "id": "editing-v2",
+      "name": "Agentic Editing Benchmark v2 (C2×M2×P2)",
+      "type": "evaluation-track",
+      "formats": ["docx", "xlsx", "xlsm", "pptx", "ofd", "pdf"],
+      "oracle": "MCP Native Multimodal + VBA SHA-256 + Zero-Eval Scan + optional MS Office 16.0 COM",
+      "summary": "Evaluates 16 capabilities and 24 tasks covering canonical-handle isomorphism, dual coordinates, native image/audio MCP blocks, AV lifecycle, and 4-class script governance.",
+      "counts": {
+        "syntheticFixtures": 4,
+        "referencedFixtures": 3,
+        "capabilities": 16,
+        "tasks": 24,
+        "fixedZipTimestamp": "2026-01-01T00:00:00.000Z"
+      },
+      "thresholds": {
+        "C2": 95,
+        "M2": 95,
+        "P2": 98,
+        "blastRadiusUntouched": 100,
+        "vbaPassthrough": 100,
+        "comRepairDialogs": 0,
+        "nativeMultimodalCompliance": 100,
+        "zeroEvalVerified": true
+      },
+      "suiteIds": ["editing-v2", "editing-browser-v2"],
+      "manifests": [
+        "tests/editing-benchmark-corpus-v2/manifest.json",
+        "tests/editing-benchmark-corpus-v2/capabilities.json",
+        "tests/editing-benchmark-corpus-v2/tasks.json"
+      ],
+      "paths": [
+        "tests/editing-benchmark-corpus-v2/manifest.json",
+        "tests/editing-benchmark-corpus-v2/capabilities.json",
+        "tests/editing-benchmark-corpus-v2/tasks.json",
+        "scripts/fixtures/generate-editing-benchmark-corpus-v2.mjs",
+        "scripts/ci/evaluate-editing-benchmark-v2.mjs",
+        "scripts/ci/evaluate-browser-editing-benchmark-v2.mjs"
+      ]
+    },
+    {
+      "id": "wps-ofd",
+      "name": "WPS, Legacy & GB/T 33190 OFD Corpus (G0–G5)",
+      "type": "evaluation-track",
+      "formats": ["ofd", "wps", "et", "dps", "doc", "xls", "ppt", "rtf", "mht", "odt", "ods", "odp", "pages"],
+      "oracle": "GB/T 33190 Spec + MS Office 16.0 COM + Preview.pdf",
+      "summary": "Frozen 34-file binary corpus with 34 structured ground-truth oracles (22 positive, 8 disguised extensions, 4 negative security boundaries) scored on non-blended gates G0–G5.",
+      "counts": {
+        "files": 34,
+        "oracles": 34,
+        "positive": 22,
+        "disguised": 8,
+        "negative": 4,
+        "seed": 20261226
+      },
+      "thresholds": {
+        "detectionAccuracy": 100,
+        "textRecall": 100,
+        "maxSniffMs": 200,
+        "maxFatLoopMs": 50,
+        "ofdBoxDeltaP95Px": 1.0,
+        "nonBlendedGates": ["G0", "G1", "G2", "G3", "G4", "G5"]
+      },
+      "suiteIds": ["wps-ofd", "wps-ofd-verify"],
+      "manifests": ["tests/wps-ofd-corpus/manifest.json"],
+      "paths": [
+        "tests/wps-ofd-corpus/manifest.json",
+        "scripts/fixtures/generate-wps-ofd-corpus.py",
+        "scripts/fixtures/verify-wps-ofd-corpus.mjs",
+        "scripts/ci/evaluate-wps-ofd-corpus.mjs",
+        "docs/testing/wps-ofd-evaluation-spec.md"
+      ]
+    },
+    {
+      "id": "core-fixtures",
+      "name": "Core Multi-Format Fixture Corpus",
+      "type": "evaluation-track",
+      "formats": ["docx", "xlsx", "xlsm", "pptx", "pdf", "png", "json"],
+      "oracle": "SHA-256 manifest verification + feature matrix",
+      "summary": "38 non-sensitive baseline fixtures with SHA-256 digests and feature-coverage traceability across DOCX, XLSX, PPTX, PDF, images, and OCR payloads.",
+      "counts": {
+        "entries": 38,
+        "coverageRows": 30
+      },
+      "suiteIds": ["fixtures"],
+      "manifests": [
+        "test-data/manifest.json",
+        "test-data/corpus-coverage.json"
+      ],
+      "paths": [
+        "test-data/manifest.json",
+        "test-data/corpus-coverage.json",
+        "docs/fixture-corpus.md",
+        "scripts/ci/verify-fixtures.mjs"
+      ]
+    },
+    {
+      "id": "ui-parity-a11y",
+      "name": "UI Visual Parity, Icons, Styles & Accessibility",
+      "type": "evaluation-track",
+      "formats": ["ui", "docx", "xlsx", "pptx", "pdf"],
+      "oracle": "Visual baselines + axe-core + stylelint + icon audit",
+      "summary": "Tracks pixel parity, route parity, visual capture matrices, WCAG accessibility checks, icon verification, and stylelint rules across public packages and demo routes.",
+      "counts": {
+        "visualFiles": 899,
+        "baselineFiles": 542
+      },
+      "suiteIds": ["a11y", "ui-parity", "ui-parity-routes"],
+      "manifests": [],
+      "paths": [
+        "tests/visual",
+        "tests/baseline",
+        "scripts/ci/pixel-parity.mjs",
+        "scripts/ci/route-parity.mjs",
+        "scripts/ci/capture-visual-matrix.py",
+        "scripts/ci/a11y-check.mjs",
+        "scripts/ci/verify-icons.mjs",
+        "scripts/ci/lint-styles.mjs"
+      ]
+    },
+    {
+      "id": "performance-playback",
+      "name": "Performance Budgets & PPTX Playback Acceptance",
+      "type": "evaluation-track",
+      "formats": ["xlsx", "pdf", "docx", "pptx"],
+      "oracle": "Chromium 149.0.7827.55 (1440×900, DPR=1, 3 rounds)",
+      "summary": "Enforces approved asset, scroll-frame, memory-retention, and PDF latency budgets on macOS arm64 and Linux x64, alongside DOCX edit-history microbenchmarks and PPTX playback compatibility criteria.",
+      "counts": {
+        "fixtures": 11,
+        "rounds": 3,
+        "scrollSeconds": 10
+      },
+      "thresholds": {
+        "maxRegressionPercent": 10,
+        "maxRegressionAbsoluteMs": 10,
+        "cssRelativeBudgetFloorBytes": 500000
+      },
+      "suiteIds": ["performance"],
+      "manifests": [
+        "tests/blackbox/performance-baseline.json",
+        "tests/blackbox/performance-baseline-linux-x64.json"
+      ],
+      "paths": [
+        "tests/blackbox/performance-baseline.json",
+        "tests/blackbox/performance-baseline-linux-x64.json",
+        "scripts/bench/docx-edit-history.mjs",
+        "scripts/ci/memory-probe.mjs",
+        "docs/testing/performance-baseline.md",
+        "docs/pptx-playback-compatibility-and-acceptance.md"
+      ]
+    },
+    {
+      "id": "ux-graphical-verification",
+      "name": "Full UX Graphical Verification Rubric (Ch01–Ch11)",
+      "type": "rubric",
+      "formats": ["docx", "xlsx", "csv", "pptx", "pdf", "ui"],
+      "oracle": "Recorded Playwright Chromium video, contact sheets & telemetry",
+      "summary": "Eleven long-journey human-like graphical walkthrough chapters covering 68 fixtures, 26 demo routes (including Bare and ?demo=1 modes), and apps/pptx-playback-lab.",
+      "counts": {
+        "chapters": 11,
+        "fixtures": 68,
+        "demoRoutes": 26,
+        "labApps": 1
+      },
+      "suiteIds": [],
+      "manifests": [],
+      "paths": [
+        "docs/testing/full-ux-graphical-verification-plan.md"
+      ]
+    }
+  ]
+}

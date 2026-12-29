@@ -1,0 +1,352 @@
+@import "./site-motion.css";
+
+/* Agentic Office UI — Official Site Design Tokens
+ * Obsidian Silk (Dark) & Warm Alabaster (Light) architectural canvas + crisp 1px hairlines,
+ * accented ONLY by the 5 Mineral Editorial Office file-format colors.
+ * Scoped to [data-site-theme] so verification routes keep their light-default behavior.
+ */
+
+:root[data-site-theme="dark"],
+[data-site-theme="dark"] {
+  --site-bg: #09090b;
+  --site-bg-elevated: #101012;
+  --site-surface: #161619;
+  --site-surface-hover: #1d1d21;
+  --site-surface-subtle: #121215;
+  --site-code-bg: #0c0c0e;
+  --site-code-header: #111114;
+  --site-nav-bg: rgba(9, 9, 11, 0.82);
+  --site-overlay-bg: rgba(6, 6, 8, 0.72);
+  --site-grid-line: rgba(255, 255, 255, 0.07);
+  --site-grid-line-strong: rgba(255, 255, 255, 0.135);
+  --site-specular: rgba(255, 255, 255, 0.065);
+  --site-text: #f4f4f6;
+  --site-text-prose: #c6c6ce;
+  --site-text-secondary: #8c8c96;
+  --site-text-muted: #5f5f6a;
+  --site-text-invert: #09090b;
+  --site-primary-bg: #f4f4f6;
+  --site-primary-text: #09090b;
+  --site-primary-hover: #e2e2e7;
+  --site-chip-bg: rgba(255, 255, 255, 0.045);
+  --site-chip-hover: rgba(255, 255, 255, 0.085);
+  --site-badge-bg: #161619;
+  --site-shadow-card: 0 22px 54px rgba(0, 0, 0, 0.56), 0 1px 0 var(--site-specular) inset;
+  --site-shadow-pop: 0 18px 46px rgba(0, 0, 0, 0.68), 0 1px 0 var(--site-specular) inset, 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --site-syntax-kw: #c6c6ce;
+  --site-syntax-str: #8c8c96;
+  --site-syntax-fn: #f4f4f6;
+  --site-syntax-tag: #e2e2e7;
+  --site-syntax-attr: #9b9ba6;
+  --site-syntax-com: #5f5f6a;
+  --site-syntax-num: #d4d4dc;
+  --site-syntax-punc: #74747e;
+  --site-syntax-type: #e2e2e7;
+
+  /* 5 Mineral Editorial Office format colors (Dark — Obsidian Silk) */
+  --fmt-docx: #6495f5;
+  --fmt-docx-soft: rgba(100, 149, 245, 0.12);
+  --fmt-docx-border: rgba(100, 149, 245, 0.36);
+  --fmt-docx-glow: rgba(100, 149, 245, 0.22);
+
+  --fmt-xlsx: #39b588;
+  --fmt-xlsx-soft: rgba(57, 181, 136, 0.12);
+  --fmt-xlsx-border: rgba(57, 181, 136, 0.36);
+  --fmt-xlsx-glow: rgba(57, 181, 136, 0.22);
+
+  --fmt-pptx: #e4874b;
+  --fmt-pptx-soft: rgba(228, 135, 75, 0.12);
+  --fmt-pptx-border: rgba(228, 135, 75, 0.36);
+  --fmt-pptx-glow: rgba(228, 135, 75, 0.22);
+
+  --fmt-pdf: #df6c70;
+  --fmt-pdf-soft: rgba(223, 108, 112, 0.12);
+  --fmt-pdf-border: rgba(223, 108, 112, 0.36);
+  --fmt-pdf-glow: rgba(223, 108, 112, 0.22);
+
+  --fmt-ofd: #d45c7d;
+  --fmt-ofd-soft: rgba(212, 92, 125, 0.12);
+  --fmt-ofd-border: rgba(212, 92, 125, 0.36);
+  --fmt-ofd-glow: rgba(212, 92, 125, 0.22);
+
+  --site-fmt-neutral: #f4f4f6;
+  --site-fmt-neutral-soft: rgba(255, 255, 255, 0.075);
+  --site-fmt-neutral-border: rgba(255, 255, 255, 0.2);
+  --site-fmt-neutral-glow: rgba(255, 255, 255, 0.1);
+
+  /* Typography & layout tokens */
+  --site-font-sans: "Geist Variable", "Geist", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --site-font-mono: "JetBrains Mono", "Geist Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+  --site-container-max: 1408px;
+  --site-nav-height: 68px;
+  --site-radius-sm: 6px;
+  --site-radius-md: 10px;
+  --site-radius-lg: 14px;
+  --site-radius-full: 9999px;
+}
+
+:root[data-site-theme="light"],
+[data-site-theme="light"] {
+  --site-bg: #fafaf8;
+  --site-bg-elevated: #f3f3f0;
+  --site-surface: #ffffff;
+  --site-surface-hover: #f1f1ee;
+  --site-surface-subtle: #f5f5f2;
+  --site-code-bg: #f4f4f1;
+  --site-code-header: #ecece8;
+  --site-nav-bg: rgba(250, 250, 248, 0.84);
+  --site-overlay-bg: rgba(17, 17, 19, 0.36);
+  --site-grid-line: rgba(20, 20, 22, 0.075);
+  --site-grid-line-strong: rgba(20, 20, 22, 0.145);
+  --site-specular: rgba(255, 255, 255, 0.85);
+  --site-text: #111113;
+  --site-text-prose: #2b2b30;
+  --site-text-secondary: #5c5c64;
+  --site-text-muted: #82828c;
+  --site-text-invert: #fafaf8;
+  --site-primary-bg: #111113;
+  --site-primary-text: #fafaf8;
+  --site-primary-hover: #27272b;
+  --site-chip-bg: rgba(20, 20, 22, 0.04);
+  --site-chip-hover: rgba(20, 20, 22, 0.075);
+  --site-badge-bg: #f1f1ee;
+  --site-shadow-card: 0 18px 40px rgba(17, 17, 19, 0.065), 0 1px 2px rgba(17, 17, 19, 0.035), 0 1px 0 var(--site-specular) inset;
+  --site-shadow-pop: 0 18px 44px rgba(17, 17, 19, 0.12), 0 1px 0 var(--site-specular) inset, 0 0 0 1px rgba(20, 20, 22, 0.075);
+  --site-syntax-kw: #1d1d21;
+  --site-syntax-str: #5c5c64;
+  --site-syntax-fn: #111113;
+  --site-syntax-tag: #27272b;
+  --site-syntax-attr: #5c5c64;
+  --site-syntax-com: #82828c;
+  --site-syntax-num: #2b2b30;
+  --site-syntax-punc: #74747e;
+  --site-syntax-type: #2b2b30;
+
+  /* 5 Mineral Editorial Office format colors (Light — Warm Alabaster) */
+  --fmt-docx: #2858bd;
+  --fmt-docx-soft: rgba(40, 88, 189, 0.09);
+  --fmt-docx-border: rgba(40, 88, 189, 0.30);
+  --fmt-docx-glow: rgba(40, 88, 189, 0.15);
+
+  --fmt-xlsx: #177858;
+  --fmt-xlsx-soft: rgba(23, 120, 88, 0.09);
+  --fmt-xlsx-border: rgba(23, 120, 88, 0.30);
+  --fmt-xlsx-glow: rgba(23, 120, 88, 0.15);
+
+  --fmt-pptx: #c2571d;
+  --fmt-pptx-soft: rgba(194, 87, 29, 0.09);
+  --fmt-pptx-border: rgba(194, 87, 29, 0.30);
+  --fmt-pptx-glow: rgba(194, 87, 29, 0.15);
+
+  --fmt-pdf: #be343b;
+  --fmt-pdf-soft: rgba(190, 52, 59, 0.09);
+  --fmt-pdf-border: rgba(190, 52, 59, 0.30);
+  --fmt-pdf-glow: rgba(190, 52, 59, 0.15);
+
+  --fmt-ofd: #a5244a;
+  --fmt-ofd-soft: rgba(165, 36, 74, 0.09);
+  --fmt-ofd-border: rgba(165, 36, 74, 0.30);
+  --fmt-ofd-glow: rgba(165, 36, 74, 0.15);
+
+  --site-fmt-neutral: #111113;
+  --site-fmt-neutral-soft: rgba(20, 20, 22, 0.05);
+  --site-fmt-neutral-border: rgba(20, 20, 22, 0.17);
+  --site-fmt-neutral-glow: rgba(20, 20, 22, 0.07);
+
+  --site-font-sans: "Geist Variable", "Geist", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --site-font-mono: "JetBrains Mono", "Geist Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+  --site-container-max: 1408px;
+  --site-nav-height: 68px;
+  --site-radius-sm: 6px;
+  --site-radius-md: 10px;
+  --site-radius-lg: 14px;
+  --site-radius-full: 9999px;
+}
+
+/* Keep root background synced only while a portal route sets data-site-theme. */
+:root[data-site-theme],
+:root[data-site-theme] body {
+  background: var(--site-bg);
+  color: var(--site-text);
+}
+
+/* Clean portal container & isolation from legacy .page rules in index.html */
+.site-portal {
+  font-family: var(--site-font-sans);
+  background: var(--site-bg);
+  color: var(--site-text);
+  min-width: 0;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.site-portal *,
+.site-portal *::before,
+.site-portal *::after {
+  box-sizing: border-box;
+}
+
+.site-portal button,
+.site-portal input,
+.site-portal select,
+.site-portal textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.site-portal button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.site-portal a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-portal :is(a, button, input, select, summary):focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.site-portal :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--site-text);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Refined thin scrollbars across portal */
+.site-portal ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.site-portal ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.site-portal ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.site-portal ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+[data-site-theme="light"] .site-portal ::-webkit-scrollbar-thumb,
+.site-portal[data-site-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 22, 0.14);
+}
+
+[data-site-theme="light"] .site-portal ::-webkit-scrollbar-thumb:hover,
+.site-portal[data-site-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 22, 0.24);
+}
+
+.site-portal code,
+.site-portal pre {
+  font-family: var(--site-font-mono);
+}
+
+/* Centered architectural 1408px 1px hairline frame */
+.site-frame {
+  max-width: var(--site-container-max);
+  margin: 0 auto;
+  width: 100%;
+  border-left: 1px solid var(--site-grid-line);
+  border-right: 1px solid var(--site-grid-line);
+}
+
+.site-section-divider {
+  border-bottom: 1px solid var(--site-grid-line);
+}
+
+/* Subtle shared portal animations */
+@keyframes site-pulse-dot {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes site-trace-flow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes site-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes site-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Format accent utility classes */
+.fmt-accent-docx {
+  --accent-color: var(--fmt-docx);
+  --accent-soft: var(--fmt-docx-soft);
+  --accent-border: var(--fmt-docx-border);
+  --accent-glow: var(--fmt-docx-glow);
+}
+.fmt-accent-xlsx {
+  --accent-color: var(--fmt-xlsx);
+  --accent-soft: var(--fmt-xlsx-soft);
+  --accent-border: var(--fmt-xlsx-border);
+  --accent-glow: var(--fmt-xlsx-glow);
+}
+.fmt-accent-pptx {
+  --accent-color: var(--fmt-pptx);
+  --accent-soft: var(--fmt-pptx-soft);
+  --accent-border: var(--fmt-pptx-border);
+  --accent-glow: var(--fmt-pptx-glow);
+}
+.fmt-accent-pdf {
+  --accent-color: var(--fmt-pdf);
+  --accent-soft: var(--fmt-pdf-soft);
+  --accent-border: var(--fmt-pdf-border);
+  --accent-glow: var(--fmt-pdf-glow);
+}
+.fmt-accent-ofd {
+  --accent-color: var(--fmt-ofd);
+  --accent-soft: var(--fmt-ofd-soft);
+  --accent-border: var(--fmt-ofd-border);
+  --accent-glow: var(--fmt-ofd-glow);
+}
+.fmt-accent-neutral {
+  --accent-color: var(--site-fmt-neutral);
+  --accent-soft: var(--site-fmt-neutral-soft);
+  --accent-border: var(--site-fmt-neutral-border);
+  --accent-glow: var(--site-fmt-neutral-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-portal * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
