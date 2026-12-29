@@ -43,6 +43,7 @@ withDefaults(
         <slot name="actions" />
       </Teleport>
       <div class="ds-sr-only">
+        <h1 class="ds-sr-only">{{ title }}</h1>
         <span
           v-if="fileName && fileNameTestId"
           class="ds-sr-only"
