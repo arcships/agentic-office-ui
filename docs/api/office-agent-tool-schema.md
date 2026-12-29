@@ -1,6 +1,6 @@
-# `@arcships/office-agent` 工具与协议 Schema 参考（v0.11.0）
+# `@arcships/office-agent` 工具与协议 Schema 参考（v1.0.0-rc.1）
 
-> **版本**：`v0.11.0`（2026-12-28）
+> **版本**：`v1.0.0-rc.1`（2026-12-29）
 > **机器可读 Schema**：[`benchmarks/schemas/office-agent-tools.schema.json`](../../benchmarks/schemas/office-agent-tools.schema.json)
 > **数据来源**：直接提取自已构建产物 `packages/{docx-core,xlsx-core,pptx-core,ofd-core,vue-pdf,office-agent}/dist/*` 及 `packages/office-agent/src/{transports/mcp.ts,batch-dsl.ts}`，共 **42 个 JSON-RPC 2.0 方法**（含 **27 个内置 MCP `office_*` 工具**）、**91 个分格式会话工具** 与 **20 个独立错误码**。
 > **关联文档**：[渲染与协作操作规范](../standards/rendering-and-operations-standard.md) · [Office Agent v2 技术 RFC](../testing/office-agent-v2-multimodal-alignment-and-scripts-plan.md) · [公开 API 合同](public-api-contract.md)

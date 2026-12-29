@@ -13,14 +13,16 @@ See the document. Point to the right thing. Give the agent a reference it can ac
 
 English · [简体中文](README.zh-CN.md)
 
+[![Docs & Demo](https://img.shields.io/badge/Docs%20%26%20Demo-pages.dev-09090b?logo=cloudflarepages&logoColor=F38020)](https://agentic-office-ui.pages.dev)
+[![npm rc](https://img.shields.io/npm/v/@arcships/vue-docx/rc?label=npm%20rc&color=2563eb)](https://www.npmjs.com/org/arcships)
 [![npm stable](https://img.shields.io/npm/v/@arcships/vue-docx?label=npm%20stable&color=cb3837)](https://www.npmjs.com/org/arcships)
-[![CI](https://github.com/arcships/agentic-office-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/arcships/agentic-office-ui/actions/workflows/ci.yml)
-[![Release](https://github.com/arcships/agentic-office-ui/actions/workflows/release.yml/badge.svg)](https://github.com/arcships/agentic-office-ui/actions/workflows/release.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/arcships/agentic-office-ui/ci.yml?branch=master&event=push&label=CI)](https://github.com/arcships/agentic-office-ui/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/actions/workflow/status/arcships/agentic-office-ui/release.yml?event=push&label=Release)](https://github.com/arcships/agentic-office-ui/actions/workflows/release.yml)
 [![Vue](https://img.shields.io/badge/Vue-%3E%3D3.2.25%20%3C4-42b883)](https://vuejs.org/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/arcships/agentic-office-ui?style=flat)](https://github.com/arcships/agentic-office-ui/stargazers)
 
-[Get started](docs/guide/getting-started.md) · [Reference selection](docs/guide/reference-selection.md) · [Agent tools & MCP](docs/api/office-agent-tool-schema.md) · [Benchmarks](benchmarks/README.md) · [Components](docs/components/README.md) · [All docs](docs/INDEX.md)
+[Live Demo & Docs](https://agentic-office-ui.pages.dev) · [Get started](docs/guide/getting-started.md) · [Reference selection](docs/guide/reference-selection.md) · [Agent tools & MCP](docs/api/office-agent-tool-schema.md) · [Benchmarks](benchmarks/README.md) · [Components](docs/components/README.md) · [All docs](docs/INDEX.md)
 
 <br/>
 
@@ -188,7 +190,7 @@ const tools = await mcp.listTools()
 console.log(session.sessionId, tools.length)
 ```
 
-Full live-extracted protocol spec: [Office Agent tool & protocol schema (`v0.11.0`)](docs/api/office-agent-tool-schema.md).
+Full live-extracted protocol spec: [Office Agent tool & protocol schema (`v1.0.0-rc.1`)](docs/api/office-agent-tool-schema.md).
 
 ## Scope and boundaries
 
@@ -254,8 +256,8 @@ All twelve public packages share one release train aligned at `1.0.0-rc.1` (npm 
 ## Open-source benchmarks & standards
 
 - **[`benchmarks/`](benchmarks/README.md)** — 7 reproducible evaluation tracks plus the UX rubric, runnable via `node benchmarks/run.mjs`, indexed in [`benchmarks/catalog.json`](benchmarks/catalog.json), with machine-readable schemas in [`benchmarks/schemas/office-agent-tools.schema.json`](benchmarks/schemas/office-agent-tools.schema.json).
-- **[Rendering & operations standard (`v0.11.0`)](docs/standards/rendering-and-operations-standard.md)** — five-format rendering contracts, 51-format routing, Design System v2 & Kubai Icons, dual-mode editing, byte-preserving round-trips, and quality gates.
-- **[Office Agent tool & protocol schema (`v0.11.0`)](docs/api/office-agent-tool-schema.md)** — live-extracted reference for all 42 JSON-RPC 2.0 methods, 27 built-in MCP `office_*` tools, 91 per-format session tools, zero-`eval` Batch DSL v2.0, and 20 distinct error codes.
+- **[Rendering & operations standard (`v1.0.0-rc.1`)](docs/standards/rendering-and-operations-standard.md)** — five-format rendering contracts, 51-format routing, Design System v2 & Kubai Icons, dual-mode editing, byte-preserving round-trips, and quality gates.
+- **[Office Agent tool & protocol schema (`v1.0.0-rc.1`)](docs/api/office-agent-tool-schema.md)** — live-extracted reference for all 42 JSON-RPC 2.0 methods, 27 built-in MCP `office_*` tools, 91 per-format session tools, zero-`eval` Batch DSL v2.0, and 20 distinct error codes.
 
 ## Documentation
 
