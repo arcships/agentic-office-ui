@@ -6,7 +6,7 @@ A reproducible, non-sensitive, Apache-2.0 benchmark suite for evaluating **docum
 
 All benchmark tracks reference frozen corpora **in-place** (zero copied binaries) and pair machine-readable manifests with deterministic verification CLIs so third-party engines, renderers, and AI agent harnesses can adopt the exact same evaluation protocol and compare results apples-to-apples.
 
-- **Catalog:** [catalog.json](catalog.json) (`schemaVersion: "1.0.0"`, `releaseLine: "0.11.0"`)
+- **Catalog:** [catalog.json](catalog.json) (`schemaVersion: "1.0.0"`, `releaseLine: "1.0.0-rc.1"`)
 - **Tool & RPC Schema:** [schemas/office-agent-tools.schema.json](schemas/office-agent-tools.schema.json) (`schemaVersion: "2.0.0"`, MCP `2025-03-26`)
 - **Evaluation Methodology:** [METHODOLOGY.md](METHODOLOGY.md)
 - **Unified Runner:** [run.mjs](run.mjs)

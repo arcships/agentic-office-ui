@@ -171,7 +171,7 @@ async function buildSchema() {
   const schema = {
     schemaVersion: "2.0.0",
     packageName: "@arcships/office-agent",
-    releaseLine: "0.11.0",
+    releaseLine: "1.0.0-rc.1",
     mcpProtocolVersion: "2025-03-26",
     license: "Apache-2.0",
     summary: {

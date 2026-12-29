@@ -31,7 +31,7 @@
 
 </div>
 
-> **v0.11.0 发布线：** 12 个公开包统一版本号——浏览器原生查看与编辑 **Word、Excel、PPT、PDF、OFD** 五种格式，按文件内容自动识别 51 种格式，配备 Design System v2 与 Kubai Icons，以及可选的 `@arcships/office-agent` 多模态 MCP 运行时。
+> **v1.0.0-rc.1 候选版本（`@rc`）：** 12 个公开包统一版本号——浏览器原生查看与编辑 **Word、Excel、PPT、PDF、OFD** 五种格式，按文件内容自动识别 51 种格式，配备 Design System v2 与 Kubai Icons，以及可选的 `@arcships/office-agent` 多模态 MCP 运行时。（稳定版 `@latest` 仍为 `0.11.0`。）
 
 ## 真实界面预览
 
@@ -220,7 +220,7 @@ console.log(session.sessionId, tools.length)
 </details>
 
 <details>
-<summary><strong>全部 12 个公开包（<code>v0.11.0</code>）与版本线</strong></summary>
+<summary><strong>全部 12 个公开包（<code>v1.0.0-rc.1</code>）与版本线</strong></summary>
 
 | 包 | 用途 |
 |---|---|
@@ -237,7 +237,7 @@ console.log(session.sessionId, tools.length)
 | [`@arcships/vue-ofd`](packages/vue-ofd/README.md) | Vue 3 OFD 查看器、编辑器、页面画布与 Agent 会话组合函数 |
 | [`@arcships/office-agent`](packages/office-agent/README.md) | 浏览器和 Node 可用的纯逻辑 Office Agent 运行时、JSON-RPC/MCP 桥接、大模型适配与 6 种浏览器通信方式 |
 
-12 个公开包统一在 `0.11.0` 发布版本线上。PPTX 两个包从 `0.3.0` 开始公开，`0.4.0` 增加了最小组合接口；OFD 两个包从 `0.10.0` 开始加入，`@arcships/office-agent` 从 `0.11.0` 开始加入。
+12 个公开包统一在 `1.0.0-rc.1` 候选版本线上（npm dist-tag `rc`，稳定版 `latest` 仍为 `0.11.0`）。PPTX 两个包从 `0.3.0` 开始公开，`0.4.0` 增加了最小组合接口；OFD 两个包从 `0.10.0` 开始加入，`@arcships/office-agent` 从 `0.11.0` 开始加入。
 
 `@arcships/xlsx-core` 已经把 patched `duke-sheets 0.1.24` WASM 打包在一起，业务页面只需装这一个依赖就能运行公式引擎。
 

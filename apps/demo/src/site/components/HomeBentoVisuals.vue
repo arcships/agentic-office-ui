@@ -126,7 +126,7 @@ const ciSteps = [
   { label: "turbo build · 31 packages", time: "18s", highlight: false },
   { label: "axe-core a11y · 0 violations", time: "6s", highlight: false },
   { label: "verify-icons & lint:style", time: "3s", highlight: false },
-  { label: "npm publish · v0.11.0 12/12", time: "9s", highlight: false },
+  { label: "npm publish · v1.0.0-rc.1 12/12", time: "9s", highlight: false },
 ]
 </script>
 
@@ -143,7 +143,7 @@ const ciSteps = [
       <div class="bv-pill-float">
         <OfficeIcon name="file-text" :size="13" :stroke-width="1.8" class="c-blue bv-pill-ico" />
         <span class="c-blue">DOCX</span>
-        <span class="c-dim">v0.11.0</span>
+        <span class="c-dim">v1.0.0-rc.1</span>
         <span class="c-gap" aria-hidden="true" />
         <span class="c-dim">ready in</span>
         <strong class="c-hi">42</strong>

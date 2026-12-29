@@ -107,7 +107,7 @@ const hits = computed<SearchHit[]>(() => {
 const groupedHits = computed(() => {
   const sections: Array<{ key: SearchHit["kind"]; label: string; items: Array<{ hit: SearchHit; flatIndex: number }> }> = [
     { key: "doc", label: t("文档", "Documentation"), items: [] },
-    { key: "package", label: t("公开包 v0.11.0", "Public Packages v0.11.0"), items: [] },
+    { key: "package", label: t("公开包 v1.0.0-rc.1", "Public Packages v1.0.0-rc.1"), items: [] },
     { key: "demo", label: t("在线演示", "Interactive Demos"), items: [] },
   ]
   hits.value.forEach((hit, flatIndex) => {

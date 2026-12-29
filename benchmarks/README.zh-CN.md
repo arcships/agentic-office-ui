@@ -6,7 +6,7 @@
 
 所有评测轨道均**原地引用**既有冻结语料（零复制二进制文件），并将机器可读清单与确定性校验 CLI 配对，方便第三方排版引擎、编辑器与 AI Agent 运行时直接复用同一套基准并进行同口径横向对比。
 
-- **评测总清单：** [catalog.json](catalog.json)（`schemaVersion: "1.0.0"`，`releaseLine: "0.11.0"`）
+- **评测总清单：** [catalog.json](catalog.json)（`schemaVersion: "1.0.0"`，`releaseLine: "1.0.0-rc.1"`）
 - **工具与 RPC Schema：** [schemas/office-agent-tools.schema.json](schemas/office-agent-tools.schema.json)（`schemaVersion: "2.0.0"`，MCP `2025-03-26`）
 - **评测方法论：** [METHODOLOGY.md](METHODOLOGY.md)
 - **统一运行器：** [run.mjs](run.mjs)

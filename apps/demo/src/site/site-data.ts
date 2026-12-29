@@ -74,7 +74,7 @@ export interface DemoItem {
   badge?: string
 }
 
-export const SITE_VERSION = "v0.11.0"
+export const SITE_VERSION = "v1.0.0-rc.1"
 export const REPO_URL = "https://github.com/arcships/agentic-office-ui"
 export const RELEASES_URL = "https://github.com/arcships/agentic-office-ui/releases"
 
@@ -331,7 +331,7 @@ console.log(content.format, Boolean(mcp && webMcp))`,
 export const PUBLIC_PACKAGES: PackageMeta[] = [
   {
     name: "@arcships/office-agent",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "agent",
     accent: "neutral",
     descZh: "纯前端不依赖界面的 Agent 运行时，内置 MCP 接口、批量操作和 6 种接入方式",
@@ -341,7 +341,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/office-interaction",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "agent",
     accent: "neutral",
     descZh: "不绑定框架的对象引用规范、选区事件、数据校验与坐标模型",
@@ -351,7 +351,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/vue-ui",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "vue",
     accent: "neutral",
     descZh: "Reka UI 基础组件、图标、区域标注、文件浏览器和 Schema 编辑器",
@@ -361,7 +361,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/vue-docx",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "vue",
     accent: "docx",
     descZh: "Vue 3 DOCX 预览器、纯文档画布和完整编辑器",
@@ -371,7 +371,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/docx-core",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "core",
     accent: "docx",
     descZh: "DOCX 文档模型、排版引擎、编辑命令、ODT 读取与后台运行实例",
@@ -381,7 +381,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/vue-xlsx",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "vue",
     accent: "xlsx",
     descZh: "Vue 3 XLSX 预览与编辑器，支持图表、地图、公式栏和 Agent 会话",
@@ -391,7 +391,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/xlsx-core",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "core",
     accent: "xlsx",
     descZh: "XLSX 工作簿模型、WASM 公式引擎、图表处理与后台线程恢复",
@@ -401,7 +401,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/vue-pptx",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "vue",
     accent: "pptx",
     descZh: "Vue 3 PPTX 浏览与放映组件、缩略图以及不带界面的组合式 API",
@@ -411,7 +411,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/pptx-core",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "core",
     accent: "pptx",
     descZh: "PPTX 演示模型、浏览器会话、转场动画时间轴与播放控制",
@@ -421,7 +421,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/vue-pdf",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "vue",
     accent: "pdf",
     descZh: "基于 PDFium WASM 的 Vue 3 PDF 预览器、纯文档画布与批注编辑器",
@@ -431,7 +431,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/vue-ofd",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "vue",
     accent: "ofd",
     descZh: "纯浏览器 Vue 3 OFD 预览与编辑器，支持电子签章核验与 Agent 会话",
@@ -441,7 +441,7 @@ export const PUBLIC_PACKAGES: PackageMeta[] = [
   },
   {
     name: "@arcships/ofd-core",
-    version: "0.11.0",
+    version: "1.0.0-rc.1",
     layer: "core",
     accent: "ofd",
     descZh: "GB/T 33190-2016 解析、GB/T 38540-2020 验签、增量保存与转 PDF",

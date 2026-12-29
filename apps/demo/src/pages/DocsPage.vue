@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
       >
         <div class="docs-sidebar__inner">
           <div class="docs-sidebar__header">
-            <span class="docs-sidebar__ver">v0.11.0 Docs</span>
+            <span class="docs-sidebar__ver">v1.0.0-rc.1 Docs</span>
             <button
               type="button"
               class="docs-sidebar__close"
