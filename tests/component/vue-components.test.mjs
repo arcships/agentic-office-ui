@@ -372,7 +372,11 @@ test("DocxViewer displays model-derived tracked changes and comments without an 
   const file = readFileSync(new URL("../../apps/demo/public/samples/review-comments.docx", import.meta.url));
   const bytes = file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength);
   const { model } = await wasmBuildDocModelFromBytes(bytes);
-  const mounted = await mount(DocxViewer, { model, fileName: "review-comments.docx" });
+  const mounted = await mount(DocxViewer, {
+    model,
+    fileName: "review-comments.docx",
+    defaultRevisionDisplay: "balloons",
+  });
   await vue.nextTick();
 
   const viewer = findByTestId(mounted.root, "docx-viewer");
