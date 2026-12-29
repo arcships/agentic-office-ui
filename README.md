@@ -2,6 +2,13 @@
 
 <img src="docs/assets/banner-agent-collaboration.png" alt="Agentic Office UI — make Office documents visible to people and addressable by agents" width="100%">
 
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/hex-prism-app-icon-dark.svg">
+  <img src="docs/assets/brand/hex-prism-app-icon-light.svg" alt="Agentic Office UI — Hex Prism logo" width="76" height="76">
+</picture>
+
 # Agentic Office UI
 
 **Vue 3 components for human–agent collaboration on Office documents.**

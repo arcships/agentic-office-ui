@@ -2,6 +2,13 @@
 
 <img src="docs/assets/banner-agent-collaboration.png" alt="Agentic Office UI：让人看得见、指得准，让 Agent 找得到" width="100%">
 
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/hex-prism-app-icon-dark.svg">
+  <img src="docs/assets/brand/hex-prism-app-icon-light.svg" alt="Agentic Office UI — Hex Prism 标志" width="76" height="76">
+</picture>
+
 # Agentic Office UI
 
 **面向 Office Agent 人机协作的 Vue 3 组件库。**
