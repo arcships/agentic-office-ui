@@ -24,6 +24,7 @@
 
 .site-pop-leave-active {
   transform-origin: top left;
+  pointer-events: none;
   transition:
     opacity 120ms var(--ease-swift),
     transform 120ms var(--ease-swift);

@@ -581,7 +581,6 @@ onBeforeUnmount(() => {
   border: 1px solid var(--site-grid-line-strong);
   background: var(--site-surface);
   box-shadow: var(--site-shadow-pop);
-  overflow: hidden;
   z-index: 60;
 }
 
@@ -650,6 +649,7 @@ onBeforeUnmount(() => {
 .sn-mega-foot {
   padding: 10px 18px;
   border-top: 1px solid var(--site-grid-line);
+  border-radius: 0 0 11px 11px;
   background: var(--site-bg-elevated);
 }
 
