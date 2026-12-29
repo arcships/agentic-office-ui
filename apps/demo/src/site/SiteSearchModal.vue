@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue"
 import { useRouter } from "vue-router"
 import { OfficeIcon } from "@arcships/vue-ui"
-import { searchDocs } from "./docs/registry"
+import { ensureDocsLoaded, searchDocs } from "./docs/registry"
 import type { FormatAccent } from "./docs/types"
 import { PUBLIC_PACKAGES, SHOWCASE_DEMOS } from "./site-data"
 import { formatAccentColor, useSiteLocale } from "./site-theme"
@@ -122,6 +122,16 @@ watch(
   () => {
     selectedIndex.value = 0
   },
+)
+
+watch(
+  [() => props.open, locale],
+  ([isOpen, loc]) => {
+    if (isOpen) {
+      void ensureDocsLoaded(loc)
+    }
+  },
+  { immediate: true },
 )
 
 watch(

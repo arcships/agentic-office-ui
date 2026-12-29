@@ -251,6 +251,15 @@
   font-family: var(--site-font-mono);
 }
 
+/* Base icon sizing on portal routes so @arcships/vue-ui/style.css stays lazy-loaded for demos. */
+.site-portal .office-icon {
+  display: inline-block;
+  inline-size: var(--office-icon-size, 1rem);
+  block-size: var(--office-icon-size, 1rem);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
 /* Centered architectural 1408px 1px hairline frame */
 .site-frame {
   max-width: var(--site-container-max);

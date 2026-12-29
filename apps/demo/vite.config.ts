@@ -226,9 +226,50 @@ export default defineConfig(({ command }) => {
       dedupe: ["vue"],
     },
     build: {
+      target: "es2022",
+      cssMinify: "esbuild",
+      assetsInlineLimit: 4096,
       rollupOptions: {
         output: {
           chunkFileNames: "assets/chunk-[name]-[hash].js",
+          manualChunks(id) {
+            const normalized = id.replace(/\\/g, "/")
+            if (/\.(?:css|scss|less|postcss)(?:\?|$)/.test(normalized)) {
+              return
+            }
+            if (
+              normalized.includes("/apps/demo/src/site/docs/bundles/en") ||
+              normalized.includes("/apps/demo/src/site/docs/content/en/")
+            ) {
+              return "docs-en"
+            }
+            if (
+              normalized.includes("/apps/demo/src/site/docs/bundles/zh") ||
+              normalized.includes("/apps/demo/src/site/docs/content/")
+            ) {
+              return "docs-zh"
+            }
+            if (normalized.includes("/node_modules/")) {
+              if (normalized.includes("/kubai-icons-vue/")) {
+                return "vendor-kubai-icons"
+              }
+              if (normalized.includes("/echarts/") || normalized.includes("/zrender/")) {
+                return "vendor-charts"
+              }
+              if (
+                normalized.includes("/vue/dist/") ||
+                normalized.includes("/@vue/runtime-") ||
+                normalized.includes("/@vue/reactivity/") ||
+                normalized.includes("/@vue/shared/") ||
+                normalized.includes("/vue-router/dist/")
+              ) {
+                return "vendor-vue"
+              }
+            }
+            if (normalized.includes("/packages/vue-ui/dist/")) {
+              return "vendor-vue-ui"
+            }
+          },
         },
       },
     },

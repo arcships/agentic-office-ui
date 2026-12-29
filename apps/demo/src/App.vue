@@ -1,17 +1,20 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue"
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 import { isBareBlockRoute } from "./lib/host-layout"
 import SiteNavbar from "./site/SiteNavbar.vue"
-import SiteSearchModal from "./site/SiteSearchModal.vue"
 import { isPortalRoute, syncSiteTheme } from "./site/site-theme"
+
+const SiteSearchModal = defineAsyncComponent(() => import("./site/SiteSearchModal.vue"))
 
 const route = useRoute()
 const bare = computed(() => isBareBlockRoute(route.path, route.query))
 const portal = computed(() => isPortalRoute(route.path))
 const searchOpen = ref(false)
+const searchActivated = ref(false)
 
 function openSearch() {
+  searchActivated.value = true
   searchOpen.value = true
 }
 
@@ -22,6 +25,9 @@ function closeSearch() {
 function handleGlobalKeydown(event: KeyboardEvent) {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault()
+    if (!searchOpen.value) {
+      searchActivated.value = true
+    }
     searchOpen.value = !searchOpen.value
   }
 }
@@ -49,7 +55,7 @@ onBeforeUnmount(() => {
     <main :class="['main', { 'main--bare': bare }]">
       <router-view />
     </main>
-    <SiteSearchModal :open="searchOpen" @close="closeSearch" />
+    <SiteSearchModal v-if="searchActivated" :open="searchOpen" @close="closeSearch" />
   </div>
 </template>
 
