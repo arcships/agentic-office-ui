@@ -28,7 +28,7 @@ English · [简体中文](README.zh-CN.md)
 
 </div>
 
-> **v0.11.0 release line:** 12 public packages sharing one version train — five-format viewing and editing (**Word, Excel, PPT, PDF, OFD**), 51-format content-based routing, Design System v2 with single-track Kubai Icons, and the optional `@arcships/office-agent` multimodal MCP runtime.
+> **v1.0.0-rc.1 release candidate (`@rc`):** 12 public packages sharing one version train — five-format viewing and editing (**Word, Excel, PPT, PDF, OFD**), 51-format content-based routing, Design System v2 with single-track Kubai Icons, and the optional `@arcships/office-agent` multimodal MCP runtime. (Stable `@latest` remains `0.11.0`.)
 
 ## Live product showcase
 
@@ -217,7 +217,7 @@ The library separates rendering, optional agent orchestration, and host product 
 </details>
 
 <details>
-<summary><strong>All 12 public packages (<code>v0.11.0</code>) &amp; release history</strong></summary>
+<summary><strong>All 12 public packages (<code>v1.0.0-rc.1</code>) &amp; release history</strong></summary>
 
 | Package | Purpose |
 |---|---|
@@ -234,7 +234,7 @@ The library separates rendering, optional agent orchestration, and host product 
 | [`@arcships/vue-ofd`](packages/vue-ofd/README.md) | Vue 3 OFD viewer, editor, page canvas, and Agent session composables |
 | [`@arcships/office-agent`](packages/office-agent/README.md) | Headless browser/Node Office Agent runtime, JSON-RPC/MCP bridge, LLM adapters, and 6 browser transports |
 
-All twelve public packages share one release train aligned at `0.11.0`. PPTX packages became public in `0.3.0`, and `0.4.0` added their minimal composable interface. OFD packages joined the public release set in `0.10.0`, and `@arcships/office-agent` joined in `0.11.0`.
+All twelve public packages share one release train aligned at `1.0.0-rc.1` (npm dist-tag `rc`; stable `latest` is `0.11.0`). PPTX packages became public in `0.3.0`, and `0.4.0` added their minimal composable interface. OFD packages joined the public release set in `0.10.0`, and `@arcships/office-agent` joined in `0.11.0`.
 
 `@arcships/xlsx-core` bundles the patched `duke-sheets 0.1.24` WASM as a private asset so applications install a single cohesive dependency.
 

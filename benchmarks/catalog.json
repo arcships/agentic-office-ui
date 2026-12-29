@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "releaseLine": "0.11.0",
+  "releaseLine": "1.0.0-rc.1",
   "license": "Apache-2.0",
   "containsSensitiveData": false,
   "agentToolSchema": "benchmarks/schemas/office-agent-tools.schema.json",

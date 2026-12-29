@@ -2,6 +2,25 @@
 
 All notable changes to the `@arcships` package family are documented in this file.
 
+## [1.0.0-rc.1] - 2026-12-29
+
+1.0.0-rc.1 aligns all twelve public `@arcships/*` packages onto the `1.0.0` release candidate train (published under the `rc` npm dist-tag; `@latest` remains on `0.11.0`).
+
+### DOCX comments, inline revisions & direct connectors (PR #368)
+- Changed `DocxViewer` `defaultRevisionDisplay` from `"balloons"` to `"inline"` so insertions and deletions appear inline by default and the right gutter holds real comment cards (`"balloons"` and `"none"` remain selectable).
+- Filtered false-positive WASM `paragraphMarkDeleted` cards and excluded paragraph-mark revisions from gutter balloons.
+- Preserved block-level, single-quoted, multi-paragraph, and post-deletion comment ranges with fallback page assignment, fixed reply-thread anchor ordering, removed global upward overflow shifting, and rendered consistent dashed SVG connectors directly from highlights and deletion carets.
+- Exported `resolveGutterAnnotationAnchorRectsInPage` and `TrackedChangeAnchorRect` from `@arcships/docx-core` (updated public API contract fingerprint) and aligned `tests/component/vue-components.test.mjs` with the new default.
+
+### Developer portal, full bilingual docs & open-source benchmarks (PR #367, #371)
+- Delivered 22 full Chinese & English documentation pages across 6 groups with 1:1 structural parity, `?lang=en` / `?locale=en` URL switching, and bilingual `Ctrl+K` search (removing the legacy Chinese-only notice banner).
+- Added pure API reference tables (14 Vue components, composables/runtimes, Agent & interaction APIs, UI blocks) and the standalone `benchmarks/` suite (7 evaluation tracks + UX rubric, `node benchmarks/run.mjs`, machine-readable `catalog.json` & `office-agent-tools.schema.json`).
+- Unified demo pages behind the 46px Studio Demo Bar and fixed `DemoStageShell` sr-only `h1` accessibility and CI `release-pack` heap scoping.
+
+### Brand identity & README repackaging (PR #369, #370, #372)
+- Added the official `Hex Prism` brand kit and interactive `Optical Hex Prism` homepage hero.
+- Adopted the V2-B Obsidian App Stage English GitHub cover (`docs/assets/brand/github-social-preview.png`), replaced the legacy banner with a 6-surface live README gallery, and streamlined bilingual READMEs with `<details>` folding.
+
 ## [0.11.0] - 2026-12-28
 
 0.11.0 expands the public release train from eleven to twelve packages with `@arcships/office-agent`, delivers the Design System v2 refinement and Kubai Icons single-track migration, overhauls XLSX and DOCX editing interactions, and polishes PPTX, PDF, and OFD viewers and editors.

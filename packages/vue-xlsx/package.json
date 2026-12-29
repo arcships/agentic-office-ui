@@ -1,6 +1,6 @@
 {
   "name": "@arcships/vue-xlsx",
-  "version": "0.11.0",
+  "version": "1.0.0-rc.1",
   "license": "Apache-2.0",
   "description": "Vue 3 XLSX spreadsheet viewer with charts, maps, WebGL, and controller composables",
   "keywords": [
@@ -67,9 +67,9 @@
     "typecheck": "vue-tsc -p tsconfig.typecheck.json --noEmit"
   },
   "dependencies": {
-    "@arcships/office-interaction": "^0.11.0",
-    "@arcships/vue-ui": "^0.11.0",
-    "@arcships/xlsx-core": "^0.11.0",
+    "@arcships/office-interaction": "^1.0.0-rc.1",
+    "@arcships/vue-ui": "^1.0.0-rc.1",
+    "@arcships/xlsx-core": "^1.0.0-rc.1",
     "d3-geo": "^3.1.1",
     "d3-hierarchy": "^3.1.2",
     "d3-scale": "^4.0.2",
