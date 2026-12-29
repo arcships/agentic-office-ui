@@ -12,6 +12,7 @@ import {
 } from "./site-data"
 import { formatAccentColor, isPortalRoute, useSiteLocale, useSiteTheme } from "./site-theme"
 import { studioActionsTarget } from "./studio-shell-state"
+import BrandLogoMark from "./components/BrandLogoMark.vue"
 
 const emit = defineEmits<{
   (e: "open-search"): void
@@ -115,18 +116,7 @@ onBeforeUnmount(() => {
     <div class="sn-portal-inner">
       <div class="sn-left">
         <router-link to="/" class="sn-brand" @click="closeAllMenus">
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            class="sn-logo-svg"
-            aria-hidden="true"
-          >
-            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" stroke="currentColor" stroke-width="1.8" />
-            <path d="M12 7L17 9.8V15.2L12 18L7 15.2V9.8L12 7Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.4" />
-            <circle cx="12" cy="12.5" r="2" style="fill: var(--fmt-docx)" />
-          </svg>
+          <BrandLogoMark :size="24" class="sn-logo-svg" />
           <span class="sn-brand-name">Agentic Office UI</span>
         </router-link>
 

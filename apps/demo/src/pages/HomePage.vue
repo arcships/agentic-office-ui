@@ -23,12 +23,12 @@ const activeKeyApi = computed(() => {
 })
 
 const formatStrip = [
-  { id: "docx", icon: "file-text", label: "DOCX", to: "/docx-editor", color: "var(--fmt-docx)" },
-  { id: "xlsx", icon: "file-spreadsheet", label: "XLSX", to: "/xlsx-editor", color: "var(--fmt-xlsx)" },
-  { id: "pptx", icon: "presentation", label: "PPTX", to: "/pptx-editor", color: "var(--fmt-pptx)" },
-  { id: "pdf", icon: "file-pdf", label: "PDF", to: "/pdf-editor", color: "var(--fmt-pdf)" },
-  { id: "ofd", icon: "stamp", label: "OFD", to: "/ofd-editor", color: "var(--fmt-ofd)" },
-  { id: "agent", icon: "bot", label: "Agent", to: "/agent-workspace", color: "var(--site-text)" },
+  { id: "docx", icon: "file-text", label: "Word", subZh: "Office · WPS", subEn: "Office · WPS", to: "/docx-editor", color: "var(--fmt-docx)" },
+  { id: "xlsx", icon: "file-spreadsheet", label: "Excel", subZh: "Office · WPS", subEn: "Office · WPS", to: "/xlsx-editor", color: "var(--fmt-xlsx)" },
+  { id: "pptx", icon: "presentation", label: "PPT", subZh: "Office · WPS", subEn: "Office · WPS", to: "/pptx-editor", color: "var(--fmt-pptx)" },
+  { id: "pdf", icon: "file-pdf", label: "PDF", subZh: "PDFium · 表单", subEn: "PDFium · Forms", to: "/pdf-editor", color: "var(--fmt-pdf)" },
+  { id: "ofd", icon: "stamp", label: "OFD", subZh: "国标版式 · 签章", subEn: "GB/T · e-Seal", to: "/ofd-editor", color: "var(--fmt-ofd)" },
+  { id: "agent", icon: "bot", label: "Agent", subZh: "MCP · Diff", subEn: "MCP · Diff", to: "/agent-workspace", color: "var(--site-text)" },
 ]
 
 const quickStartIcons: Record<FormatAccent, string> = {
@@ -98,8 +98,8 @@ const quickStartIcons: Record<FormatAccent, string> = {
         <div class="hp-strip-head">
           {{
             t(
-              "五种文档格式 · 一套统一接口",
-              "Five Native Engines · One Runtime",
+              "五大文档生态 · 一套浏览器引擎",
+              "Five Document Ecosystems · One Browser Engine",
             )
           }}
         </div>
@@ -118,7 +118,10 @@ const quickStartIcons: Record<FormatAccent, string> = {
               trigger="hover"
               class="hp-strip-icon"
             />
-            <span class="hp-strip-label">{{ item.label }}</span>
+            <span class="hp-strip-text">
+              <span class="hp-strip-label">{{ item.label }}</span>
+              <span class="hp-strip-sub">{{ t(item.subZh, item.subEn) }}</span>
+            </span>
           </router-link>
         </div>
       </div>
@@ -601,10 +604,25 @@ const quickStartIcons: Record<FormatAccent, string> = {
   color: var(--strip-color, var(--site-text));
 }
 
+.hp-strip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .hp-strip-label {
-  font-size: 14.5px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.hp-strip-sub {
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--site-text-muted);
+  white-space: nowrap;
 }
 
 /* ===== Centered Header Bands ===== */
